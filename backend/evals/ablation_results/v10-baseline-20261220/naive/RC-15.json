@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:56:11.568375+00:00",
+  "finished_at": "2026-12-20T06:56:25.468845+00:00",
+  "result": {
+    "qid": "RC-15",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon",
+        "sop_marketing_coupon_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9991416931152344,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 935,
+      "context_budget": 935,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 567,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、生效日期、互斥二选一及旧条款废止均与公告和工单证据一致，未编造计算细节，并明确说明检索片段不足以确定具体结算公式。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n自 **2026-11-20** 起，**跨店满减与店铺优惠券不能同时叠加使用**，二者改为**互斥**，买家结算时须**二选一**；不再按“先计算满减、再核销优惠券”的方式结算。至于二选一后的具体金额计算顺序或公式，检索片段未给出，无法确定。\n\n## 依据\n- 《优惠券与跨店满减叠加关系调整公告》（2026-11-20）明确修改《优惠券叠加与核销规则》第3.3条：跨店满减与店铺优惠券改为互斥，结算时须二选一，不再先满减后核券；旧条款同时停止适用。\n- 旧规则《优惠券叠加与核销规则》第3.3条（2026-07-15）原为“可同时叠加使用，结算时先计算满减再核销优惠券”，但已被上述公告修改并留档废止。\n- 工单 TK-20261121-302 摘要也确认：叠加关系已改为互斥，商家话术未同步更新是争议根因之一。\n\n## 建议操作\n1. 对买家/商家统一口径：**跨店满减和店铺优惠券只能选一个，不能叠加**。\n2. 更新商品页/活动页及客服话术，明确提示“二选一”，避免按旧规则承诺“先满减后用券”。\n3. 如商家对调整有异议，公告说明可在**生效日前**通过商家后台提交异议工单；**生效日起按新规则执行**。\n4. 若需确认二选一后的具体结算公式或价保补差细节，需另行核对最新规则原文；现有片段不足以确定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 935,
+      "budget": 935,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 26121.6,
+    "error": ""
+  }
+}

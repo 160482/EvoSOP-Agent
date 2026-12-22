@@ -1,0 +1,92 @@
+{
+  "doc_id": "TK-20261121-302",
+  "doc_type": "ticket",
+  "title": "满减与优惠券叠加失效争议",
+  "category": "营销活动",
+  "channel": "在线客服",
+  "created_at": "2026-11-21 20:33",
+  "merchant_id": "M-33458",
+  "summary": "买家按旧规则预期先满减后用券，结算时无法叠加，商家咨询话术",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "20:33:54",
+      "text": "买家拍前问我：跨店满减每满 300 减 50，再加一张店铺券满 299 减 30，能一起用不？",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "20:34:35",
+      "text": "您好，11 月 20 日生效的调整公告：跨店满减与店铺优惠券改为互斥，结算时二选一，不再先满减后核券。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "20:35:17",
+      "text": "啊？我上个月还跟买家说能叠加的，这打脸了。",
+      "noise": true
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "20:36:09",
+      "text": "理解。您可以引导买家对比两种方案取优惠更大的那个：300 减 50，或先店铺券再满减的组合已被互斥禁止。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "20:37:08",
+      "text": "那买家要是拍完发现不能叠加来骂我怎么办？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "20:37:41",
+      "text": "请在商品页或客服话术中明示“满减与券二选一”，因页面未明示产生的争议平台会按有利于买家处理，建议您尽快同步文案。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "20:38:17",
+      "text": "得，我这就去改详情页。另外问一句，这互斥是全国统一生效的吧？我没看错日期吧？",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "20:38:39",
+      "text": "是的，2026 年 11 月 20 日 0 点起全平台生效。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "20:39:42",
+      "text": "唉，规则一变我这些客服话术全得重写，头大。",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "20:40:04",
+      "text": "OK 明白了。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "优惠券与跨店满减叠加关系已改为互斥，商家话术未同步更新。",
+    "action": "提供新规生效时间与话术口径，提示页面明示义务。",
+    "related_docs": [
+      "sop_marketing_coupon_v2",
+      "notice_20261120_coupon",
+      "sop_marketing_fullreduce_v1"
+    ]
+  }
+}

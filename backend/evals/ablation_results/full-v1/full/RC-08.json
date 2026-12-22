@@ -1,0 +1,105 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:19:42.558857+00:00",
+  "finished_at": "2026-12-18T03:20:01.136656+00:00",
+  "result": {
+    "qid": "RC-08",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261111-401#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9955161213874817,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3384,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1525,
+        "history": 1488
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1228,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖到账时效改为T+2、重试改为5次（间隔10分钟）及变更原因，并明确旧条款已废止，所有引用均有证据支持。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **到账时效已由 T+1 调整为 T+2**，原因是银行通道升级后 T+1 达成率下降，因此延长到账时效并增加一道资金风控复核 [Doc:notice_20261110_withdraw#body]。\n2. **自动重试次数已不再是 3 次，现行规则为 5 次**（每次间隔 10 分钟）[Doc:notice_20261110_withdraw#body]。旧版《商家提现规则》第 2.3 条中的“重试 3 次、T+1 到账”已自 2026-11-10 起停止适用 [Doc:notice_20261110_withdraw#body][Doc:sop_payment_withdraw_v1#2.3]。\n\n> 说明：本系统 Wiki 索引仅收录“运费险理赔与运费承担规则”“延迟发货判定与赔付规则”两个词条，**未覆盖提现到账时效与重试次数问题**；以下结论均来自检索到的公告与工单证据。\n\n## 依据条款\n\n| 事项 | 现行规则 | 依据 |\n|---|---|---|\n| 到账时效 | T+2（增加一道资金风控复核） | [Doc:notice_20261110_withdraw#body] |\n| 自动重试 | 5 次，每次间隔 10 分钟 | [Doc:notice_20261110_withdraw#body] |\n| 变更原因 | 银行通道升级后 T+1 达成率下降，延长时效并增加重试次数以提升成功率 | [Doc:notice_20261110_withdraw#body] |\n| 生效时间 | 2026-11-10 起按新规则执行，旧条款同时停止适用 | [Doc:notice_20261110_withdraw#body] |\n| 旧条款（已废止，仅留档） | “提现失败后系统自动重试 3 次，每次间隔 10 分钟，资金于 T+1 日内到账” | [Doc:sop_payment_withdraw_v1#2.3] |\n\n同类工单佐证：\n- 商家按旧规则预期 T+1 到账、第 2 天未到账来电催办，根因即“到账时效已调整为 T+2，商家仍按旧规则预期判断异常” [Doc:TK-20261117-402#summary]。\n- 换绑银行卡触发提现风控人工审核场景，处置口径为“新版重试/到账时效（T+2、5 次）” [Doc:TK-20261111-401#summary]。\n- 银行卡通道异常连续失败至第 4 次时，商家按旧规则（3 次）误判剩余机会，实际新规为 5 次 [Doc:TK-20261208-405#summary]。\n\n## 建议操作步骤\n\n1. **口径同步**：向商家明确“T+2 到账 + 失败自动重试 5 次（间隔 10 分钟）”，并说明旧规则（T+1、3 次）已于 2026-11-10 停止适用 [Doc:notice_20261110_withdraw#body]。\n2. **异常判定**：商家反馈“第 2 天未到账”时，先按 T+2 时效判断是否仍在正常区间，避免误报催办 [Doc:TK-20261117-402#summary]。\n3. **重试次数核对**：商家咨询“只剩最后一次机会”时，按 5 次上限重新核算剩余重试次数，并同步重试耗尽后的资金回退机制 [Doc:TK-20261208-405#summary]。\n4. **叠加风控场景**：若提现失败已进入风控人工审核（如换绑银行卡触发），需向商家解释风控审核流程与新版重试/到账时效的叠加关系，等待审核结果 [Doc:TK-20261111-401#summary]。\n5. **异议处理**：若商家对本次调整有异议，告知其可在生效日前通过商家后台提交异议工单；生效日起按新规则执行 [Doc:notice_20261110_withdraw#body]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "提现到账时间由 T+1 变更为 T+2 的原因；提现自动重试次数是否仍为 3 次",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261111-401#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9955161213874817,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3384,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1525,
+        "history": 1488
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17169
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 35148.1,
+    "error": ""
+  }
+}

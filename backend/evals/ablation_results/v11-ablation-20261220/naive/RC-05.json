@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:24:52.022290+00:00",
+  "finished_at": "2026-12-20T07:25:08.147155+00:00",
+  "result": {
+    "qid": "RC-05",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect",
+        "sop_marketing_priceprotect_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.997096061706543,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 886,
+      "context_budget": 886,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 637,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确区分已废止的现金补差旧条款与现行等额平台券（不可提现、90天有效）新规，并正确引用差价公式与流程，无虚构；仅遗漏参考要点中“价保期内商品下架或店铺闭店仍须履行价保义务”一项。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：自 **2026-11-08** 起，大促价保补差不再以现金退还，改为发放**等额平台优惠券**；该券**不可提现、有效期 90 天**。差价金额按“价保期内同一商品最低成交价 − 买家实付单价（不含运费）”计算，并按流程以优惠券形式发放给买家。\n\n**依据**：\n- 《大促价保补差方式调整通知》（2026-11-08）废止《大促价保执行规则》第 4.1 条原“现金退还差价至原支付账户、实时到账”的规则，明确改为等额平台优惠券，不可提现、90 天有效。\n- 旧 SOP《大促价保执行规则》第 4.1 条仍写“现金形式退还”，但该条已被上述通知废止，不能再按旧口径解释。\n- 工单 TK-20261109-301 也确认：价保补差规则已由现金改为等额平台券，商家仍按旧口径解释是争议根因。\n- 差价计算依据《大促价保执行规则》第 3.1 条：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）。\n- 处理流程依据第 5 条：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放。\n\n**建议操作**：\n1. 对买家和商家统一按新规解释：补差为**等额平台优惠券**，不是现金，不可提现，90 天有效。\n2. 商家端不要继续引用旧 SOP 第 4.1 条的“现金实时到账”口径。\n3. 按流程处理：买家价保期内申请，系统比价，商家 24 小时内确认后发放补差。\n4. 若涉及 2026-11-08 生效日前已申请或已支付订单的衔接适用问题，现有片段未明确，建议提交工单确认，不要自行判断。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 886,
+      "budget": 886,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 29223.6,
+    "error": ""
+  }
+}

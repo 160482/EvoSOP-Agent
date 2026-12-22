@@ -1,0 +1,101 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:03:56.941278+00:00",
+  "finished_at": "2026-12-20T07:04:27.942419+00:00",
+  "result": {
+    "qid": "RC-06",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2236,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 548,
+        "cold": 0,
+        "history": 515
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1382,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "模型准确引用现行规则（等额平台优惠券、不可提现、90 天有效、不再现金），未使用已废止的现金补差旧口径，也无编造来源；但遗漏了“原现金补差通道被批量套利用于刷单回流”这一调整原因要点，仅以“知识库未覆盖”回应。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **规则层面可以确定**：自 2026-11-08 起，大促价保补差**一律以等额平台优惠券形式发放，不再以现金退还差价**，优惠券不可提现、有效期 90 天。因此买家“必须退现金”的要求在现行规则下没有依据，商家不应自行承诺或垫付现金补差 [Wiki:sop_marketing_priceprotect]。\n2. **“平台为什么改成发券”的原因未覆盖**：知识库只记载了调整后的规则内容与生效时间，**未记载平台调整补差方式的背景、动机或官方解释口径**，也**未提供面向买家的标准解释话术**。这两点无法依据现有知识给出确定答案，需要向平台规则公告或商家客服渠道获取官方口径。\n\n## 依据条款\n\n- **补差方式（核心依据）**：自 2026-11-08 起，大促价保补差一律以等额平台优惠券形式发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价 [Wiki:sop_marketing_priceprotect]。\n- **规则调整的异议处理**：对补差方式调整有异议的商家，可在 2026-11-08 生效日前通过商家后台提交异议工单；**自生效日起按调整后的规则执行** [Wiki:sop_marketing_priceprotect]。即商家侧异议窗口已过，当前只能按新规则执行。\n- **适用范围**：仅适用于大促（618、双11、双12）期间标有“价保”标识的商品 [Wiki:sop_marketing_priceprotect]。\n- **价保期**：活动结束后 15 天，商家可承诺更长价保期；价保期自订单支付时间起算 [Wiki:sop_marketing_priceprotect]。\n- **补差基准**：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；因叠加跨店满减产生的优惠按分摊价计算，分摊方式参见《跨店满减退款分摊规则》[Wiki:sop_marketing_priceprotect]。\n- **处理流程**：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Wiki:sop_marketing_priceprotect]。\n- **下架/闭店情形**：价保期内商品下架或店铺闭店的，商家仍需履行价保义务 [Wiki:sop_marketing_priceprotect]。\n\n## 建议操作步骤\n\n1. **先核验资格**：确认该订单商品属于大促期间带“价保”标识商品，且买家申请时间在价保期内（活动结束后 15 天，自订单支付时间起算）[Wiki:sop_marketing_priceprotect]。\n2. **再核算差价**：按“价保期内同一商品最低成交价 − 买家实付单价（不含运费）”计算；若订单叠加了跨店满减，按分摊价计算，分摊方式参照《跨店满减退款分摊规则》[Wiki:sop_marketing_priceprotect]。\n3. **按现行规则答复买家**：明确告知补差将以**等额平台优惠券**发放，不可提现、有效期 90 天，平台不再以现金形式退还差价；不要口头承诺现金补差或私下转账垫付 [Wiki:sop_marketing_priceprotect]。\n4. **在时效内完成确认**：在系统比价后 24 小时内确认，避免流程超时 [Wiki:sop_marketing_priceprotect]。\n5. **买家仍坚持现金时**：不自行突破规则承诺；可引导买家通过平台客服渠道反馈诉求，商家侧如需规则解释口径，向平台规则公告/商家客服获取（知识库未覆盖该口径）。\n6. **特殊情形照常履约**：若商品在价保期内已下架或店铺闭店，商家仍需履行价保义务，不得以商品下架为由拒绝 [Wiki:sop_marketing_priceprotect]。\n\n**知识缺口提示**：本问题中“平台调整补差方式的官方原因”与“面向买家的标准解释话术”均未在知识库中覆盖，建议以平台最新规则公告或商家客服正式口径为准，勿自行编造理由向买家解释。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_marketing_priceprotect"
+      ],
+      "rag_query": "",
+      "reason": "问题是价保差价的执行口径与向买家解释规则，属于宏观规则类，应查大促价保执行规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2236,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 548,
+        "cold": 0,
+        "history": 515
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59415,
+        "history": 113830
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 56155.0,
+    "error": ""
+  }
+}

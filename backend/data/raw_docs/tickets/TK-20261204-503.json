@@ -1,0 +1,90 @@
+{
+  "doc_id": "TK-20261204-503",
+  "doc_type": "ticket",
+  "title": "虚假宣传处罚申诉（检测报告争议）",
+  "category": "店铺合规",
+  "channel": "在线客服",
+  "created_at": "2026-12-04 13:55",
+  "merchant_id": "M-90031",
+  "summary": "商品被认定伪造检测报告扣罚 1000 元，商家坚称报告真实",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "13:56:02",
+      "text": "我的保健品详情页放的是正规机构检测报告，你们说我“伪造”，还扣了我 1000 保证金！",
+      "noise": true
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "13:56:17",
+      "text": "您好，请您提供该检测报告的原始文件与出具机构官网可查的编号，我们转交合规复核。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "13:56:28",
+      "text": "原始文件在电脑里，编号我也发你。机构是“华检认证”，你们可以查！",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "13:56:40",
+      "text": "收到，已记录。复核期间处罚不解除但暂不执行进一步措施，复核结果 5 个工作日内通知。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "13:56:58",
+      "text": "那要是证明报告是真的呢？扣的 1000 退我吗？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "13:57:28",
+      "text": "复核认定报告真实有效的，扣罚原路退回并恢复商品，同时向您致歉。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "13:57:51",
+      "text": "行。哎对了，我同行用的报告比我的夸张多了，写了“七天白三个度”，怎么没事？",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "13:58:32",
+      "text": "如您掌握具体商品链接，可通过“违规举报”入口提交，合规团队会一并核查。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "13:59:21",
+      "text": "那我举报一下。你们可别只查我一家啊。",
+      "noise": false
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "ts": "14:00:03",
+      "text": "举报一视同仁，感谢您的配合。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": false,
+    "root_cause": "商品涉嫌伪造检测报告被处罚，商家主张报告真实，等待合规复核结论。",
+    "action": "受理申诉材料转合规复核，告知复核期间处罚维持但暂不升级。",
+    "related_docs": [
+      "sop_compliance_ads_v1"
+    ]
+  }
+}

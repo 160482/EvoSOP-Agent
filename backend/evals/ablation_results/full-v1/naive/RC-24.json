@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:04:51.060689+00:00",
+  "finished_at": "2026-12-18T03:05:09.027041+00:00",
+  "result": {
+    "qid": "RC-24",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook",
+        "sop_it_webhook_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9954323768615723,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 925,
+      "context_budget": 925,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 634,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖了指数退避 1/2/4/8/16 分钟共 5 次、每次重试重新计算签名、旧固定 5 分钟条款已废止以及通过“消息补偿”接口按时间窗兜底等要点，并对证据未明确的时间窗长度与补偿消息签名规则作了恰当保留，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：可以尝试补救，但只能通过开放平台“消息补偿”接口按时间窗拉取重试耗尽被丢弃的消息；能否全部找回取决于这些消息是否仍在补偿时间窗内，片段未给出时间窗长度，无法确定。签名方面：新重试策略下每次重试都要重新计算签名；但“消息补偿”接口拉取的消息是否重算签名，片段未明确，不能确定。\n\n**依据**：\n- 公告（2026-12-05 生效）：Webhook 推送失败重试改为指数退避，按 **1/2/4/8/16 分钟重试共 5 次**，且**每次重试重新计算签名（时间戳更新）**；旧“固定间隔 5 分钟、最多 5 次后丢弃”条款已停止适用。\n- SOP《消息推送 Webhook 重试规则》第 4 条：重试耗尽丢弃的消息可通过开放平台“消息补偿”接口按时间窗拉取。\n- SOP 第 2.2 条：推送消息带签名头 `X-Evosop-Signature`，接收端应验签。\n- 工单摘要（2026-12-07）：网络抖动 20 分钟导致按旧固定间隔重试丢消息，处置方案为同步指数退避新策略与消息补偿接口兜底。\n\n**建议操作**：\n1. 尽快在开放平台调用“消息补偿”接口，按消息时间窗拉取被丢弃消息；先确认目标消息是否仍在可拉取时间窗内。\n2. 接收端继续按 `X-Evosop-Signature` 验签；若补偿接口返回签名/时间戳，按接口文档规则验签。\n3. 就“补偿接口拉取消息是否重新计算签名”向开放平台或提交工单确认，片段不足以给出确定规则。\n4. 核对当前 Webhook 重试是否已按 2026-12-05 新指数退避策略执行，避免继续使用旧固定 5 分钟策略。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 925,
+      "budget": 925,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 33682.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:52:05.889519+00:00",
+  "finished_at": "2026-12-20T08:52:48.821720+00:00",
+  "result": {
+    "qid": "MH-09",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:sop_aftersales_freight_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.7869188785552979,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7189,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 459,
+        "cold": 2665,
+        "history": 3051
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1887,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4013,
+      "session_prefix_ratio": 0.5582139379607735,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3017.23,
+      "ttft_ms": 12922.03,
+      "prompt_tokens": 5192,
+      "completion_tokens": 2017,
+      "cached_tokens": 768,
+      "cache_miss_tokens": 4424,
+      "reasoning_tokens": 693,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 2.0,
+      "fabrications": [],
+      "rationale": "回复所引条款均有证据支撑、无虚构来源，但遗漏了“商家需提供开箱视频/清晰对比照片举证”及“举证失败按不影响二次销售处理、需正常退款”的参考要点，并将二次销售举证责任条款排除在仅退款仲裁之外，导致核心处理路径缺失。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **可以抗辩，但知识库未给出「仅退款仲裁」场景下商家举证的具体清单与提交时限**。现行《仅退款仲裁标准》只规定了「买家凭照片/视频证明质量问题即可支持仅退款」这一正向条件，以及高价值商品、买家历史滥用等反向排除条件，**没有条款明确商家应提交何种反证、举证期限，也没有直接规定「商家举证失败」的后果** [Wiki:sop_aftersales_refund_only][Doc:sop_aftersales_refund_only_v1#2.1]。\n2. 可用的抗辩抓手是**从「是否落入支持仅退款的条件」反向切入**：若订单金额 ≥ 1000 元，原则上不支持仅退款、应走退货退款；若买家近 90 天有 ≥ 5 次仅退款被驳回，应转人工审核 [Doc:sop_aftersales_refund_only_v1#3.1][Doc:sop_aftersales_refund_only_v1#3.2]。\n3. 若仲裁结果对商家不利，**可在结果下发后 7 日内提交二次申诉，平台在收到申诉后 3 个工作日内完成复核** [Doc:sop_aftersales_refund_only_v1#sec:3]。\n4. 若平台判仅退款后买家实际拒不退货，可走**欺诈投诉单**路径，由平台核实买家滥用行为后限制其账户并评估补偿 [Doc:TK-20261112-202#summary]。\n\n---\n\n## 依据条款\n\n| 事项 | 规则内容 | 来源 |\n|---|---|---|\n| 买家侧支持条件 | 商品存在质量问题的，凭照片、视频凭证支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.1] |\n| 小额自动支持 | 金额 ≤ 10 元且退货成本高于商品价值，系统可自动支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.2] |\n| 生鲜例外 | 签收后 24 小时内坏果率超 30% 支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.3] |\n| 高价值排除 | 金额 ≥ 1000 元原则上不支持仅退款，需走退货退款 | [Doc:sop_aftersales_refund_only_v1#3.1] |\n| 滥用排除 | 买家近 90 天 ≥ 5 次仅退款被驳回，进入人工审核 | [Doc:sop_aftersales_refund_only_v1#3.2] |\n| 申诉时效 | 结果下发后 7 日内二次申诉，平台 3 个工作日内复核 | [Doc:sop_aftersales_refund_only_v1#sec:3] |\n| 举证责任（**仅适用于二次销售判定，不可直接套用于仅退款仲裁**） | 商家未提供有效举证的，按不影响二次销售处理，需正常退款 | [Doc:sop_aftersales_resale_v1#3.2] |\n| 质量问题的运费后果 | 质量问题退货未投保的，商家承担全部运费，不得以「未投保」抗辩 | [Doc:sop_aftersales_freight_v1#4.1] |\n| 判后退货纠纷处置 | 引导商家提交欺诈投诉单，平台核实后限制买家账户并评估补偿 | [Doc:TK-20261112-202#summary] |\n\n**知识缺口（需补充信息才能给确定结论）**：① 仅退款仲裁中商家反证的**有效证据类型清单**（如质检报告、开箱视频、进货凭证等）；② 商家提交抗辩的**时限与入口**；③ 商家举证失败后**是否直接按 2.1 支持仅退款**的明文条款。以上均未在知识库中覆盖，建议以工单形式向平台仲裁侧确认，勿向商家承诺规则外时效。\n\n---\n\n## 建议操作步骤\n\n1. **先核对订单是否落入排除情形**（最有力的抗辩点）\n   - 订单实付金额是否 ≥ 1000 元 → 若是，主张应走退货退款流程 [Doc:sop_aftersales_refund_only_v1#3.1]。\n   - 核查买家近 90 天仅退款被驳回次数是否 ≥ 5 次 → 若是，主张转人工审核 [Doc:sop_aftersales_refund_only_v1#3.2]。\n   - 若为生鲜，核对是否在签收 24 小时内、坏果率是否超 30% [Doc:sop_aftersales_refund_only_v1#2.3]。\n\n2. **针对买家「质量问题」凭证做逐项反驳**\n   - 要求买家提供照片/视频原件，核对拍摄时间、商品批次、是否为本单商品；对模糊、非本单、无法定位瑕疵的凭证提出异议 [Doc:sop_aftersales_refund_only_v1#2.1]。\n   - 商家侧同步准备反证（开箱/打包视频、同批次质检或进货凭证等）——**注意：此类证据清单知识库未覆盖，属建议性做法，非规则明文要求**。\n\n3. **在仲裁工单中明确抗辩主张**：请求驳回仅退款、转为退货退款流程，并说明理由对应上述条款。\n\n4. **结果不利时**：在结果下发后 **7 日内**提交二次申诉，平台 **3 个工作日内**复核；不得向商家承诺该时限之外的时效 [Doc:sop_aftersales_refund_only_v1#sec:3]。\n\n5. **判后买家拒不退货**：引导商家提交**欺诈投诉单**，由平台核实买家滥用行为后限制其账户并评估补偿 [Doc:TK-20261112-202#summary]。\n\n6. **运费提示**：若最终认定为质量问题退货且未投保运费险，运费由商家承担，不得以「未投保」抗辩 [Doc:sop_aftersales_freight_v1#4.1]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "仅退款 质量问题 举证 抗辩 商家举证失败 仲裁后果",
+      "reason": "问题既涉及仅退款仲裁的现行规则，又涉及举证操作与失败后果的场景细节，需规则与实操对照。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:sop_aftersales_freight_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.7869188785552979,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7189,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 459,
+        "cold": 2665,
+        "history": 3051
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16548,
+        "history": 33886
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4013,
+      "session_prefix_ratio": 0.5582139379607735,
+      "session_prefix_sha": "84ef37ce9333d55b",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 76701.0,
+    "error": ""
+  }
+}

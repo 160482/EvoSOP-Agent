@@ -1,0 +1,111 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:28:40.040375+00:00",
+  "finished_at": "2026-12-20T07:29:20.968197+00:00",
+  "result": {
+    "qid": "NZ-02",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.960561990737915,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 18954,
+      "context_budget": 18954,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 17913
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1266,
+      "history_input_tokens": 17913,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 1.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "伪造来源「实战判例 [2026-12-18]：超时落在48–72小时区间时规则无条款、不推定比例」——证据摘录中不存在该判例",
+        "虚构条款编号及内容：《延迟发货判定与赔付规则》第5条赔付标准、第4条代扣、第9条申诉流程、第10条「生效日起一律按现行分级标准执行」——摘录仅有第3.1/3.2/3.3条",
+        "虚构操作时限与流程：不可抗力须「事件发生后24小时内」报备、平台「3个工作日内反馈」、「交易管理→延迟发货申诉→上传凭证」路径、审核通过后赔付「原路退回」",
+        "虚构报备凭证要求细节（气象部门红色预警截图、政府红头文件、物流停运公告）"
+      ],
+      "rationale": "核心结论（新分级+500元上限、代扣不可私下改变）基本正确，但多次引用证据中不存在的判例与条款编号，并编造24小时报备时限、3个工作日反馈、申诉路径等流程细节，属编造规则/流程与虚构来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**1）按现行新标准，这笔 19800 元订单的赔付上限是 500 元，不是 990 元。**\n\n- 990 元 = 19800 × 5%，对应的是**已于 2026-11-01 废止**的旧标准（5%、上不封顶）。\n- 现行分级标准：超时 48 小时以内按实付金额 3%；超时超过 72 小时按 10%；**单笔赔付上限 500 元**。\n- 若该单确为“延迟两天”（即超时 48 小时以内）：19800 × 3% = 594 元，但受单笔 500 元上限约束，**实扣应为 500 元**。\n- 需提示一个规则空白：规则只写了“48 小时以内 3%”和“超过 72 小时 10%”，**48–72 小时区间没有条款**，按实战判例不推定适用比例，只答复单笔上限 500 元。无论落在哪个区间，**上限都是 500 元**。\n\n**2）能否与买家私下协商少赔：检索片段中没有允许或禁止“私下协商减免”的条款，无法给出确定结论。** 但可以确定的是：赔付对象为买家，款项由**平台从商家保证金中代扣**，买家申请一旦进入流程不可撤回，因此私下与买家谈减免**不能改变平台已发起的代扣**。\n\n## 依据\n\n- 《关于调整延迟发货赔付标准的通知》（生效 2026-11-01）：废止原《延迟发货判定与赔付规则》第 3.2 条“一律按实付金额 5% 赔付、上不封顶”；改为分级标准并设**单笔上限 500 元**；自生效日起按新规则执行，旧条款停止适用。\n- 《延迟发货判定与赔付规则》（更新 2026-11-01）第 5 条赔付标准、第 4 条“赔付对象为买家，由平台从商家保证金代扣”、第 9 条申诉流程、第 10 条“生效日起一律按现行分级标准执行”。\n- 实战判例 [2026-12-18]：超时落在 48–72 小时区间时，规则无条款，不推定比例，答复单笔上限 500 元。\n- 工单 TK-20261103-102：高客单订单触发旧 5% 无上限标准，处置为解释现行标准与申诉通道。\n- 关于私下协商：检索片段中无相关条款，仅有“赔付由平台代扣代付、买家申请不可撤回”的口径。\n\n## 建议操作\n\n1. **先核对扣款时间与超时时长**：若扣款发生在 2026-11-01 及之后，应按新标准执行，990 元与“单笔上限 500 元”明显不符，建议走申诉核对；若发生在生效日前，则适用当时的旧标准。\n2. **走申诉通道**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈。\n3. **如存在不可抗力**（如台风红色预警）：需在事件发生后 24 小时内在商家后台完成报备并上传官方证明（气象部门红色预警截图、政府红头文件或物流停运公告），审核通过后已产生的赔付可原路退回。\n4. **不要以私下协商替代平台流程**：代扣由平台执行，私下减免无法撤回已发起的赔付；对高客单订单建议优先保障发货时限。\n5. 若商家对费率调整本身有异议：规则仅允许在调整生效日前提交异议工单，生效日起一律按现行标准执行——现已过该时点，只能就个案（扣款金额、超时时长、例外情形）申诉。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 18954,
+      "budget": 18954,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 17913
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 59974.8,
+    "error": ""
+  }
+}

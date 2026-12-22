@@ -1,0 +1,145 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:50:41.564589+00:00",
+  "finished_at": "2026-12-20T08:51:23.411276+00:00",
+  "result": {
+    "qid": "RC-24",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:TK-20261207-603#summary",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9822335839271545,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8056,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 399,
+        "cold": 3248,
+        "history": 3395
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1469,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4355,
+      "session_prefix_ratio": 0.5405908639523337,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 4448.59,
+      "ttft_ms": 14514.17,
+      "prompt_tokens": 5892,
+      "completion_tokens": 1829,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5380,
+      "reasoning_tokens": 777,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "“最后一次重试发生在失败后第16分钟”及由此推出“大概率仍落在抖动窗口内而失败”无证据支持；规则为1/2/4/8/16分钟共5次，总跨度为31分钟。"
+      ],
+      "rationale": "答复覆盖了指数退避、每次重试重算签名及消息补偿接口兜底，且正确指出旧固定间隔条款已废止；但把最后一次重试误判为第16分钟，遗漏总跨度31分钟和验签允许时间戳窗口，导致时机推断错误。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**可以补救。** 重试耗尽被丢弃的消息并非永久丢失，可通过开放平台「消息补偿」接口按时间窗拉取回来 [Wiki:sop_it_webhook][Doc:sop_it_webhook_v1#sec:3]。但需注意：现行重试策略为指数退避（第 1/2/4/8/16 分钟各重试一次，共 5 次），**最后一次重试发生在失败后第 16 分钟**，而你们的网络抖动持续 20 分钟，因此最后一次重试大概率仍落在抖动窗口内而失败，最终耗尽丢弃——这正是需要走补偿接口兜底的场景 [Wiki:sop_it_webhook][Doc:TK-20261207-603#summary]。\n\n**关于签名：** 规则明确「每次重试均重新计算签名，签名时间戳同步更新」[Wiki:sop_it_webhook][Doc:notice_20261205_webhook#body]，即重试消息的签名不是首次推送时的旧签名，接收端验签须以最新时间戳为准，不能缓存或复用旧签名。**但「消息补偿」接口拉取到的消息是否同样重新计算签名，知识库未明确覆盖**，需向开放平台确认后再定验签实现。\n\n## 依据条款\n\n1. **重试策略（现行）**：推送失败后按指数退避重试，第 1/2/4/8/16 分钟各重试一次，共 5 次，重试耗尽后丢弃该消息 [Wiki:sop_it_webhook]。\n2. **签名重算**：每次重试均重新计算签名，签名时间戳同步更新 [Wiki:sop_it_webhook]；该变更自 2026-12-05 生效 [Doc:notice_20261205_webhook#body]。\n3. **消息补偿**：重试耗尽被丢弃的消息，可通过开放平台「消息补偿」接口按时间窗拉取 [Wiki:sop_it_webhook][Doc:sop_it_webhook_v1#sec:3]。\n4. **推送失败判定**：接收端须在 3 秒内返回 2xx，超时或返回非 2xx 均视为推送失败 [Wiki:sop_it_webhook][Doc:sop_it_webhook_v1#2.1]；推送消息带签名头 `X-Evosop-Signature`，接收端应验签 [Wiki:sop_it_webhook][Doc:sop_it_webhook_v1#2.2]。\n5. **同类案例处置口径**：网络抖动 20 分钟导致旧固定间隔策略重试耗尽丢消息的工单，处置方案为「同步指数退避新策略 + 消息补偿接口兜底」[Doc:TK-20261207-603#summary]。\n6. **旧条款已废止**：原「固定间隔 5 分钟重试、最多 5 次」条款已随 2026-12-05 公告停止适用，仅作留档，不得作为现行依据 [Doc:notice_20261205_webhook#body][Doc:sop_it_webhook_v1#3.2]。\n\n## 建议操作步骤\n\n1. **先确认接收端已恢复**：检查自建系统网络与接口，确保能在 3 秒内返回 2xx，避免补偿拉取后再次因超时/非 2xx 被判失败 [Wiki:sop_it_webhook]。\n2. **走消息补偿接口兜底**：登录开放平台，使用「消息补偿」接口按本次抖动的时间窗（覆盖抖动开始至恢复的区间）拉取被丢弃的订单/售后/物流消息 [Wiki:sop_it_webhook][Doc:sop_it_webhook_v1#sec:3]。\n3. **验签按最新时间戳处理**：对重试推送的消息，使用其最新签名与时间戳验签，勿复用首次推送的旧签名 [Wiki:sop_it_webhook]。\n4. **确认补偿消息的签名机制**：补偿接口拉取消息的签名是否重算，知识库未覆盖，建议向开放平台/技术支持确认后再实现验签逻辑。\n5. **核对消息完整性**：将补偿拉取的消息与业务单据（订单、售后、物流）逐条比对，确认无遗漏后再做业务处理。\n6. **后续加固**：评估接收端处理耗时与网络冗余，降低再次触发重试耗尽的风险；如抖动可能超过 16 分钟，应把「消息补偿」接口纳入常规兜底流程 [Doc:TK-20261207-603#summary]。\n\n> 说明：知识库未覆盖「消息补偿接口的时间窗上限、可拉取次数、补偿消息的签名重算规则」等细节，如需这些参数请补充查询开放平台接口文档或咨询技术支持。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_it_webhook"
+      ],
+      "rag_query": "Webhook 重试耗尽 消息丢失 补救 补推 签名重算 网络抖动",
+      "reason": "需以 Webhook 重试规则为现行依据，同时检索重试耗尽后能否补推与签名是否重算的具体操作细节",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:TK-20261207-603#summary",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9822335839271545,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8056,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 399,
+        "cold": 3248,
+        "history": 3395
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16603,
+        "history": 33367
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4355,
+      "session_prefix_ratio": 0.5405908639523337,
+      "session_prefix_sha": "8272963d7f41a876",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 72117.0,
+    "error": ""
+  }
+}

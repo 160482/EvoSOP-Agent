@@ -1,0 +1,134 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:48:56.114899+00:00",
+  "finished_at": "2026-12-20T08:49:16.334717+00:00",
+  "result": {
+    "qid": "RC-05",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2799,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 913,
+        "cold": 0,
+        "history": 872
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1266,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1850,
+      "session_prefix_ratio": 0.660950339406931,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1991.36,
+      "ttft_ms": 6023.7,
+      "prompt_tokens": 1955,
+      "completion_tokens": 1236,
+      "cached_tokens": 1024,
+      "cache_miss_tokens": 931,
+      "reasoning_tokens": 308,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖补差改为等额平台优惠券（不可提现、90天有效）、差价计算口径、处理流程及下架/闭店仍需履约等全部参考要点，引用来源真实且未采用已废止的现金退还旧条款。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自 2026-11-08 起，大促价保补差**不再以现金形式退还差价，一律以等额平台优惠券形式发放**；该券不可提现，有效期为 90 天 [Wiki:sop_marketing_priceprotect]。\n\n差价金额按“价保期内同一商品最低成交价 − 买家实付单价（不含运费）”计算；如果优惠来自叠加跨店满减，则按分摊价计算 [Wiki:sop_marketing_priceprotect]。补差通过“买家一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放”的流程完成 [Wiki:sop_marketing_priceprotect]。\n\n## 依据条款\n\n1. **补差方式（核心）**：《大促价保执行规则》第 4 条：自 2026-11-08 起，大促价保补差一律以等额平台优惠券形式发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价；价保期内商品下架或店铺闭店的，商家仍需履行价保义务 [Wiki:sop_marketing_priceprotect]。\n2. **补差基准**：同规则第 3 条：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；因叠加跨店满减产生的优惠，按分摊价计算，分摊方式参见《跨店满减退款分摊规则》 [Wiki:sop_marketing_priceprotect]。\n3. **价保期**：同规则第 2 条：价保期为活动结束后 15 天，商家可承诺更长价保期；价保期自订单支付时间起算 [Wiki:sop_marketing_priceprotect]。\n4. **处理流程**：同规则第 5 条：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Wiki:sop_marketing_priceprotect]。\n5. **规则调整的异议处理**：同规则第 6 条：对补差方式调整有异议的商家，可在 2026-11-08 生效日前通过商家后台提交异议工单；自生效日起按调整后的规则执行 [Wiki:sop_marketing_priceprotect]。\n6. **适用范围**：同规则第 1 条：适用于大促（618、双11、双12）期间标有“价保”标识的商品 [Wiki:sop_marketing_priceprotect]。\n\n## 建议操作步骤\n\n1. **确认订单是否在价保范围内**：核对商品是否带有“价保”标识，以及买家申请时间是否在价保期内（活动结束后 15 天，自订单支付时间起算；商家承诺更长价保期的，按承诺执行） [Wiki:sop_marketing_priceprotect]。\n2. **核对差价金额**：按“价保期内最低成交价 − 买家实付单价（不含运费）”核算；如果涉及跨店满减，按分摊价计算 [Wiki:sop_marketing_priceprotect]。\n3. **在 24 小时内确认**：收到买家一键申请及系统自动比价结果后，商家须在 24 小时内确认，随后系统发放等额平台优惠券 [Wiki:sop_marketing_priceprotect]。\n4. **向买家说明补差形式**：明确告知补差为平台优惠券、不可提现、有效期 90 天，避免买家误以为会收到现金退款 [Wiki:sop_marketing_priceprotect]。\n5. **特殊情形处理**：价保期内商品已下架或店铺闭店的，仍需履行价保义务，不得以商品下架或闭店为由拒绝 [Wiki:sop_marketing_priceprotect]。\n6. **对补差方式有异议**：如果商家对补差方式调整有异议，应在 2026-11-08 生效日前通过商家后台提交异议工单；生效日之后按调整后的规则执行 [Wiki:sop_marketing_priceprotect]。\n\n> 说明：知识库未覆盖补差优惠券的具体发放账户、到账时点及券的使用门槛等细节；如需确认，请补充相关规则或咨询平台客服。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_marketing_priceprotect",
+        "sop_marketing_coupon"
+      ],
+      "rag_query": "",
+      "reason": "该问题询问大促价保补差的退还形式与差价发放方式，属于营销活动域的规则定义类问题，因此优先查阅价保执行规则，并参考优惠券核销规则作为辅助。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2799,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 913,
+        "cold": 0,
+        "history": 872
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16104,
+        "history": 35485
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1850,
+      "session_prefix_ratio": 0.660950339406931,
+      "session_prefix_sha": "a6d509cb72585e7b",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 38320.2,
+    "error": ""
+  }
+}

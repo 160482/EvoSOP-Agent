@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:03:51.705676+00:00",
+  "finished_at": "2026-12-18T03:04:14.429474+00:00",
+  "result": {
+    "qid": "RC-06",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect",
+        "sop_marketing_priceprotect_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9906747937202454,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 824,
+      "context_budget": 824,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 551,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "该回复严格依据证据，正确指出补差已由现金改为等额平台券、差价计算口径与不得再承诺现金，未编造改券动机或出资方；但未覆盖“不可提现、90 天有效”及“现金通道被套利刷单”等参考要点（证据中亦无此内容），故准确率略扣。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：现有片段只能确认“价保补差方式已由现金改为等额平台券”，**无法确定平台改发券的具体原因或政策动机**；商家不应再按旧口径承诺现金补差，应按新规向买家解释为等额平台券，并核对差价计算口径。\n\n**依据**：\n- `TK-20261109-301`：双11价保申请通过后，补差由现金改为优惠券；根因是“价保补差规则已由现金改为等额平台券，商家仍按旧口径向买家解释”。处置为向商家提供新规解释口径与出资说明。\n- `TK-20261126-303`：价保差价基数需计入跨店满减分摊优惠，并同步补差方式为新规口径（平台券）。\n- `sop_marketing_priceprotect_v1#3.1`：差价 = 价保期内同一商品最低成交价 - 买家实付单价（不含运费）。\n\n**建议操作**：\n1. 向买家明确：价保申请通过后，按现行规则补差以**等额平台券**发放，不再以现金补差；此前按现金解释属于旧口径。\n2. 按规则核对差价：以价保期内同一商品最低成交价减买家实付单价（不含运费）；如新低价使用了跨店满减分摊，需计入差价基数。\n3. 使用平台提供的新规解释口径与出资说明向买家说明；片段未给出具体出资方，**不要自行编造出资主体**。\n4. 买家坚持现金时，不要自行承诺现金补差，建议转交营销活动工单/在线客服按新规口径处理。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 824,
+      "budget": 824,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 41806.4,
+    "error": ""
+  }
+}

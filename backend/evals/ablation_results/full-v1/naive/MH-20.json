@@ -1,0 +1,79 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:06:24.177764+00:00",
+  "finished_at": "2026-12-18T03:06:48.179703+00:00",
+  "result": {
+    "qid": "MH-20",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway",
+        "sop_api_gateway_v1",
+        "TK-20261202-601"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9935643076896667,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1073,
+      "context_budget": 1073,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 898,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "事实与数值均与证据一致且无编造，但遗漏了参考要点中改用增量推送（Webhook）替代轮询的建议。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n- **当前单应用限流阈值：60 QPS**。原 **100 QPS** 条款已于 **2026-12-01** 废止，不再适用。\n- **客户端重试逻辑**：遇到 429 时，应读取响应头 **`Retry-After`（秒）**，按该值退避重试；若部分接口缺失该头，属于已知异常，临时可用**指数退避兜底**，避免重试风暴。\n- **配额提升**：按现有 SOP，走**工单 + 业务说明**申请；片段未给出具体审批时限或额外入口，无法确定。\n\n## 依据\n- `notice_20261201_apigateway#body`：2026-12-01 生效，废止原《开放平台 API 网关限流规则》第 4.1 条；变更后**单应用限流阈值下调为 60 QPS**；**429 响应必须携带 `Retry-After` 头（秒）**，客户端应按该值退避重试。\n- `TK-20261202-601#summary`：大促期间高频 429 的根因是网关阈值 **100→60 QPS 全局下调**，商家轮询拉单方式在新阈值下触发限流；处置建议为读取退避头 + 降频 + 申请配额提升。\n- `sop_api_gateway_v1#sec:3`：客户端遇到 429 应读取响应头中的限流提示字段并退避重试；持续触发限流的应用可申请配额提升（**工单 + 业务说明**）。\n- `sop_api_gateway_v1#3.1`：**读接口与写接口共享应用级配额**。\n- `TK-20261206-602#summary`：部分接口 429 响应缺失 `Retry-After` 头，违反 12-01 公告的响应契约，疑似网关版本未全量发布；临时建议客户端**指数退避兜底**。\n\n## 建议操作\n1. **按 60 QPS 重新评估 ERP 同步订单的轮询频率**，并注意读/写接口共享同一应用级配额，避免高频轮询拉单。\n2. **改造 429 处理**：\n   - 优先读取 `Retry-After`，按其秒数等待后重试；\n   - 若响应缺失 `Retry-After`，使用**指数退避 + 重试上限**兜底，避免重试风暴；\n   - 对持续 429 的接口记录响应头缺失情况。\n3. **缺失 `Retry-After` 的接口**：可参照 `TK-20261206-602` 的处置，提交网关团队核查工单；片段显示该问题已在核查中，但无法确定具体修复时间。\n4. **申请配额提升**：提交工单并附业务说明，建议包含业务场景、峰值 QPS、涉及接口、持续时间及 429 证据；具体审批时限和是否批准无法从片段确定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1073,
+      "budget": 1073,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 43578.3,
+    "error": ""
+  }
+}

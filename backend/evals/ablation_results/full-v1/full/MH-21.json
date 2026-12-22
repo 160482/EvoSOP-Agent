@@ -1,0 +1,111 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:23:33.634045+00:00",
+  "finished_at": "2026-12-18T03:24:03.191237+00:00",
+  "result": {
+    "qid": "MH-21",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#3.2",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9829787611961365,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3055,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1369,
+        "history": 1315
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1828,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖了 3 秒内返回 2xx、X-Evosop-Signature 验签、指数退避 1/2/4/8/16 分钟共 5 次且每次重算签名，以及消息补偿接口等全部参考要点，并正确区分了已废止的旧固定间隔条款；未发现虚构来源或无依据规则，未覆盖内容也明确说明。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **接入硬性要求（知识库已覆盖部分）**：接收端必须在 **3 秒内返回 2xx**，超时或返回非 2xx 均视为推送失败；推送消息会带签名头 `X-Evosop-Signature`，接收端**应进行验签** [Doc:sop_it_webhook_v1#2.1][Doc:sop_it_webhook_v1#2.2]。\n2. **失败重试策略（以现行有效版本为准）**：自 2026-12-05 起，第 3.2 条已改为**指数退避**：失败后按 **1/2/4/8/16 分钟**重试，共 **5 次**；原“固定 5 分钟间隔重试 5 次”的旧条款自生效日起停止适用 [Doc:notice_20261205_webhook#body]。失败消息进入重试队列，按**先进先出**顺序重试 [Doc:sop_it_webhook_v1#3.1]。\n3. **重试时的签名处理**：**每次重试都会重新计算签名，并更新时间戳**，因此接收端每次重试都应使用本次请求携带的签名头重新验签，不能沿用首次推送的签名或时间戳 [Doc:notice_20261205_webhook#body][Doc:sop_it_webhook_v1#2.2]。\n4. **重试耗尽后的兜底**：重试耗尽后被丢弃的消息，可通过开放平台“**消息补偿**”接口按时间窗拉取 [Doc:sop_it_webhook_v1#sec:3]。\n\n> 说明：本问题属于《消息推送 Webhook 重试规则》的范畴，Wiki 索引中的两个词条（运费险、延迟发货）均未覆盖该主题，以下结论全部依据检索证据。\n\n## 依据条款\n\n| 事项 | 条款内容 | 来源 |\n|---|---|---|\n| 适用范围 | 适用于订单、售后、物流消息通过 Webhook 推送到商家自建系统的失败重试 | [Doc:sop_it_webhook_v1#sec:2] |\n| 响应时限（硬性） | 接收端须在 3 秒内返回 2xx；超时或非 2xx 视为推送失败 | [Doc:sop_it_webhook_v1#2.1] |\n| 签名（硬性） | 推送消息带签名头 `X-Evosop-Signature`，接收端应验签 | [Doc:sop_it_webhook_v1#2.2] |\n| 重试队列 | 失败消息进入重试队列，按先进先出顺序重试 | [Doc:sop_it_webhook_v1#3.1] |\n| 重试策略（现行） | 指数退避 1/2/4/8/16 分钟共 5 次，每次重试重新计算签名（时间戳更新）；生效日期 2026-12-05，修改原第 3.2 条 | [Doc:notice_20261205_webhook#body] |\n| 旧条款（已废止） | 原第 3.2 条：固定间隔 5 分钟重试，最多 5 次后丢弃该消息；生效日起停止适用 | [Doc:sop_it_webhook_v1#3.2][Doc:notice_20261205_webhook#body] |\n| 补偿 | 重试耗尽丢弃的消息可通过开放平台“消息补偿”接口按时间窗拉取 | [Doc:sop_it_webhook_v1#sec:3] |\n| 变更原因与佐证 | 固定 5 分钟间隔在短时网络抖动场景恢复过慢；工单记录显示，网络抖动 20 分钟时，旧策略导致消息被丢弃，处置为同步指数退避新策略与消息补偿兜底 | [Doc:notice_20261205_webhook#body][Doc:TK-20261207-603#summary] |\n\n**知识库未覆盖的信息（无法给出确定结论）**：\n- 签名算法、密钥获取方式、时间戳容差（允许的时钟偏差窗口）等验签细则；\n- 除“3 秒内返回 2xx”和“验签”外，是否还有其他接入硬性要求（如回调地址协议、IP 白名单、并发或限流要求等）；\n- 重试队列的并发度、单条消息重试的起算时点等实现细节。\n\n## 建议操作步骤\n\n1. **接口实现**：将回调接口的响应耗时控制在 3 秒内，成功时返回 2xx；业务处理建议异步化，避免因处理耗时导致超时被判为失败 [Doc:sop_it_webhook_v1#2.1]。\n2. **验签实现**：读取请求头 `X-Evosop-Signature` 进行验签；**每次重试请求都要重新验签**，因为重试会重新计算签名并更新时间戳，不能缓存首次签名结果 [Doc:sop_it_webhook_v1#2.2][Doc:notice_20261205_webhook#body]。\n3. **重试预期管理**：按 1/2/4/8/16 分钟的指数退避节奏设计接收端的幂等与去重逻辑（同一消息可能被多次投递），并注意重试队列为先进先出 [Doc:notice_20261205_webhook#body][Doc:sop_it_webhook_v1#3.1]。\n4. **兜底补偿**：对重试 5 次后仍失败、消息被丢弃的场景，接入开放平台“消息补偿”接口，按时间窗定时拉取补漏，避免网络抖动超过重试窗口时丢消息 [Doc:sop_it_webhook_v1#sec:3][Doc:TK-20261207-603#summary]。\n5. **规则版本核对**：确认对接文档使用的是 2026-12-05 生效后的指数退避版本，避免按已废止的“固定 5 分钟”旧条款做容量与告警设计 [Doc:notice_20261205_webhook#body]。\n6. **待补充确认**：签名算法、时间戳容差及其他接入硬性要求，知识库未覆盖，建议向开放平台索取最新接入文档或提交工单确认后再定稿联调方案。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "Webhook 消息推送接入硬性要求 推送失败重试策略 重试时签名校验处理方式",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#3.2",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9829787611961365,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3055,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1369,
+        "history": 1315
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17331
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 56385.0,
+    "error": ""
+  }
+}

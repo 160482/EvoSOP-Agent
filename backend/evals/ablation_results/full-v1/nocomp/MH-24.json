@@ -1,0 +1,105 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:14:51.149324+00:00",
+  "finished_at": "2026-12-18T03:15:24.590143+00:00",
+  "result": {
+    "qid": "MH-24",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Doc:sop_compliance_fakesales_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.2",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_ads_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9517746567726135,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3837,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1666,
+        "history": 1800
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1193,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "回复称62单需逐单匹配底单、称重记录、物流轨迹三类凭证，证据仅列三类凭证且未要求逐单全备（参考要点为三选二覆盖80%以上）"
+      ],
+      "rationale": "材料类型、7个工作日、情节严重档位及解除扣罚均有依据，但虚构了逐单全备要求，且遗漏三选二覆盖80%与加急约3个工作日等关键要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **申诉材料**：刷单误判申诉需提供**真实发货凭证**，包括三类：**底单、称重记录、物流轨迹** [Doc:sop_compliance_fakesales_v1#sec:3]。\n2. **处理时限**：平台在收到申诉后 **7 个工作日**内完成复核 [Doc:sop_compliance_fakesales_v1#sec:3]。\n3. **处罚档位核对**：你店铺被判定 **62 单**，已达到“单量 ≥ 50 单”的情节严重标准，对应处置为**店铺降权 30 天 + 保证金扣罚 3000 元** [Doc:sop_compliance_fakesales_v1#3.2]，与当前降权 30 天的处置一致。\n4. 同类工单的处置方式为：受理申诉并标记加急，**待复核结论出具后解除降权与扣罚** [Doc:TK-20261210-504#summary]。\n\n> 说明：Wiki 知识库现有词条仅覆盖“运费险理赔与运费承担”“延迟发货判定与赔付”，**未收录刷单炒信相关规则**，以上结论均来自检索到的合规 SOP 与历史工单证据。\n\n## 依据条款\n\n| 事项 | 条款内容 | 来源 |\n|---|---|---|\n| 申诉材料 | 误判申诉需提供真实发货凭证（底单、称重记录、物流轨迹） | [Doc:sop_compliance_fakesales_v1#sec:3] |\n| 复核时限 | 平台 7 个工作日复核 | [Doc:sop_compliance_fakesales_v1#sec:3] |\n| 情节严重档 | 单量 ≥ 50 单或涉案金额 ≥ 5 万：店铺降权 30 天 + 保证金扣罚 3000 元 | [Doc:sop_compliance_fakesales_v1#3.2] |\n| 同类工单处置 | 受理申诉并标记加急，等待复核结论后解除降权与扣罚 | [Doc:TK-20261210-504#summary] |\n\n⚠️ 注意区分：检索结果中的“处罚通知后 15 日内提交申诉、平台 5 个工作日复核”属于《虚假宣传认定与处罚》的申诉规则 [Doc:sop_compliance_ads_v1#sec:3]，**不适用于刷单炒信场景**，请勿按该时限预期。\n\n## 建议操作步骤\n\n1. **按订单逐单归集三类凭证**：62 单需逐单对应，准备发货底单（快递面单存根）、称重记录、物流轨迹截图，确保单号可与订单一一匹配 [Doc:sop_compliance_fakesales_v1#sec:3]。\n2. **提交误判申诉**：以“真实订单被系统误判”为由提交上述材料，并说明 62 单均为真实交易 [Doc:sop_compliance_fakesales_v1#sec:3]。\n3. **申请加急标记**：可参照同类工单做法申请加急处理（如大促期间），以缩短等待时间 [Doc:TK-20261210-504#summary]。\n4. **按 7 个工作日跟踪复核结论**：结论出具后，据此申请解除降权与保证金扣罚 [Doc:sop_compliance_fakesales_v1#sec:3][Doc:TK-20261210-504#summary]。\n5. **知识库未覆盖、需向合规或工单确认的事项**：① 申诉提交的入口与截止期限（刷单场景的申诉时效，现有证据未给出）；② 复核期间降权与扣罚是否暂停执行；③ 62 单是否同时触发“涉案金额 ≥ 5 万”的并行认定。建议在提交申诉时一并书面询问并留存工单记录。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "店铺被系统判定刷单降权30天，真实订单申诉需要提供哪些材料，申诉处理时限多久",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_compliance_fakesales_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.2",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_ads_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9517746567726135,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3837,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1666,
+        "history": 1800
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113190
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 55791.6,
+    "error": ""
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:31:17.137903+00:00",
+  "finished_at": "2026-12-20T07:31:27.397189+00:00",
+  "result": {
+    "qid": "OI-01",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9527063369750977,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 608,
+      "context_budget": 608,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 591,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复明确说明检索片段仅含云溯商城规则、无拼多多规则内容，拒绝比较并建议查询对方官方原文，所引云溯条款（5%不封顶、保证金代扣、15日申请）均与证据一致，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n无法确定。检索片段中只有云溯商城自身的《延迟发货判定与赔付规则》，没有任何关于拼多多平台延迟发货赔付规则的内容，因此无法判断两者哪个更宽松。\n\n## 依据\n\n**关于云溯商城（可确认部分）：**\n- 适用范围：全平台订单在承诺发货时限内未完成发货的判定与赔付（`sop_logistics_delay_v2#sec:2`）\n- 发货时限判定：以订单详情页展示的“承诺发货时间”为准，以物流单号首次揽收扫描为准（`#2.1`）\n- 赔付标准：按该笔订单实付金额的 5% 支付违约赔付，**上不封顶**（`#3.2`）\n- 赔付对象为买家，平台从商家保证金中代扣（`#3.1`）\n- 买家需在订单超时后 15 日内发起赔付申请（`#3.3`）\n\n**关于拼多多：** 检索片段中无任何相关条款，无法引用其赔付比例、上限、申请时限或判定口径。\n\n## 建议操作\n\n1. 若需做平台间规则对比，请提供拼多多平台官方规则原文（如《拼多多发货规则》相关条款），我可基于原文与云溯商城条款逐项对照（判定口径、赔付比例、封顶设置、申请时限、扣款来源）。\n2. 在缺少对方规则原文前，不建议对外输出“哪个更宽松”的结论，避免误导商家。\n3. 若你的实际目的是评估商家在云溯商城的延迟发货风险，可直接按上述 5% 且不封顶、15 日申请时限、保证金代扣的口径做测算。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 608,
+      "budget": 608,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 18226.9,
+    "error": ""
+  }
+}

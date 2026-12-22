@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:02:32.871037+00:00",
+  "finished_at": "2026-12-20T07:02:43.217000+00:00",
+  "result": {
+    "qid": "OI-01",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9526754021644592,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 608,
+      "context_budget": 608,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 600,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库仅覆盖云溯商城、拒绝编造拼多多规则并建议查询官方文本，所引云溯商城条款（5%、不封顶、15日、保证金代扣）均与证据一致。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n\n无法确定。检索片段中仅包含云溯商城自身的《延迟发货判定与赔付规则》，没有任何关于拼多多平台规则的内容，因此无法回答拼多多的赔付规定，也无法比较两个平台哪个更宽松。任何关于拼多多规则的描述都会是编造。\n\n**依据**\n\n以下为片段中可确认的云溯商城规则（sop｜2026-03-01）：\n\n- 适用范围：全平台订单在承诺发货时限内未完成发货的判定与赔付（#sec:2）\n- 判定标准：发货时限以订单详情页展示的“承诺发货时间”为准，以物流单号首次揽收扫描为准（#2.1）\n- 赔付对象与资金来源：赔付对象为买家，平台从商家保证金中代扣（#3.1）\n- 赔付标准：一律按该笔订单实付金额的 5% 支付违约赔付，赔付金额上不封顶（#3.2）\n- 申请时限：买家需在订单超时后 15 日内发起赔付申请（#3.3）\n\n片段中不含拼多多平台的任何条款、数值或流程，故比较结论无法给出。\n\n**建议操作**\n\n1. 如需做平台间对比，请提供拼多多平台延迟发货规则的正式文本或截图，我可据此逐条对照（判定口径、赔付比例、上限、申请时限、资金来源）。\n2. 若当前问题是处理具体订单，请提供订单详情页的“承诺发货时间”与物流首次揽收时间，我按云溯商城规则判定是否构成延迟发货并测算赔付金额（实付金额 × 5%）。\n3. 注意买家申请时限为超时后 15 日内，超期申请的处理方式片段中未规定，需另行确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 608,
+      "budget": 608,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 18714.7,
+    "error": ""
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T12:01:19.664617+00:00",
+  "finished_at": "2026-12-20T12:01:36.387786+00:00",
+  "result": {
+    "qid": "RC-15",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2598,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 765,
+        "cold": 0,
+        "history": 724
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1109,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 1797,
+      "session_prefix_ratio": 0.6916859122401847,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1873.29,
+      "ttft_ms": 4747.05,
+      "prompt_tokens": 1812,
+      "completion_tokens": 1060,
+      "cached_tokens": 1536,
+      "cache_miss_tokens": 276,
+      "reasoning_tokens": 247,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论与现行条款一致，明确互斥二选一且否定了废止的叠加算法，所引条款与退款分摊、运费规则均可在证据摘录中核到，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能同时叠加使用。** 跨店满减活动与店铺优惠券互斥，买家在结算时只能二选一，不可叠加；并且平台已不再采用“先计算满减、再核销优惠券”的旧算法 [Wiki:sop_marketing_coupon]。\n\n## 依据条款\n\n1. **互斥规则**：跨店满减活动与店铺优惠券互斥，买家结算时须二选一，不可叠加使用，不再采用先计算满减后核销优惠券的方式 [Wiki:sop_marketing_coupon]（第 3.3 条）。\n2. **其他叠加边界**（同规则）：\n   - 同一订单最多使用 1 张平台券 + 1 张店铺券 [Wiki:sop_marketing_coupon]（第 3.1 条）；\n   - 店铺券与商品券互斥，不可同时使用 [Wiki:sop_marketing_coupon]（第 3.2 条）；\n   - 券不可抵扣运费 [Wiki:sop_marketing_coupon]（第 3.4 条）。\n3. **若买家选择跨店满减，后续发生退款**：满减优惠按各商品实付金额占比分摊到单品；部分退款时仅退还该单品分摊的优惠部分，单品退款金额 = 单品实付价 − 该单品分摊的满减优惠；退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Wiki:sop_marketing_fullreduce]（第 2.1、2.2、3.1、3.2 条）。\n   - 规则示例：订单含 A 商品 60 元、B 商品 90 元，使用跨店每满 100 减 30，A 分摊 12 元、B 分摊 18 元；仅退 A 时退款金额 = 60 − 12 = 48 元 [Wiki:sop_marketing_fullreduce]（第 4 条）。\n4. **若买家选择店铺优惠券**：退款时按实付比例退回，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]（第 4.1 条）。\n\n## 建议操作步骤\n\n1. **向买家明确说明**：结算页只能在“跨店满减”与“店铺优惠券”中选一个，不存在两者叠加或“先满减再核销券”的计算方式 [Wiki:sop_marketing_coupon]。\n2. **核对订单优惠构成**：确认该订单实际选用的是满减还是店铺券，并检查是否同时存在平台券（最多 1 张平台券 + 1 张店铺券）或店铺券与商品券同时使用的情况 [Wiki:sop_marketing_coupon]。\n3. **按所选优惠类型处理退款**：\n   - 走满减的订单：按单品实付金额占比分摊满减额，退款金额 = 单品实付价 − 分摊满减额；门槛不再满足也不向其余商品追回 [Wiki:sop_marketing_fullreduce]。\n   - 走店铺券的订单：按实付比例退回，已核销券不返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]。\n4. **运费单独处理**：券不可抵扣运费，运费部分不纳入上述优惠分摊计算 [Wiki:sop_marketing_coupon]。\n\n> 说明：以上仅覆盖优惠叠加与退款分摊规则；若涉及具体订单的优惠金额核算，需以该订单实际支付明细为准，知识库未提供逐单核算工具或额外计算口径。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "marketing",
+        "payment"
+      ],
+      "wiki_topics": [
+        "sop_marketing_coupon",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "",
+      "reason": "问题询问优惠券与跨店满减能否叠加及结算计算规则，属于营销规则定义类，直接命中优惠券叠加核销与满减分摊两个词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2598,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 765,
+        "cold": 0,
+        "history": 724
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9050,
+        "history": 14379
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 1797,
+      "session_prefix_ratio": 0.6916859122401847,
+      "session_prefix_sha": "477149651905d30a",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 31868.3,
+    "error": ""
+  }
+}

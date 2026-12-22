@@ -1,0 +1,136 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:02:52.268976+00:00",
+  "finished_at": "2026-12-20T09:03:12.420720+00:00",
+  "result": {
+    "qid": "MH-12",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_coupon_v2"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1798,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 400,
+        "cold": 0,
+        "history": 384
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 867,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1340,
+      "session_prefix_ratio": 0.7452725250278087,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3136.6,
+      "ttft_ms": 6596.35,
+      "prompt_tokens": 1255,
+      "completion_tokens": 899,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 743,
+      "reasoning_tokens": 238,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "规则条目“更新 2026-09-25”的日期无证据出处"
+      ],
+      "rationale": "结论、分摊数值与不追回规则均与参考要点一致且完整覆盖，仅凭空附加了证据中不存在的规则更新日期这一元数据细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n- **仅退 A 商品时，退款金额为 48 元**（A 实付 60 元 − A 分摊满减 12 元）[Wiki:sop_marketing_fullreduce]。\n- **B 商品分摊的 18 元优惠不会被追回**；即使退款后订单剩余金额不再满足满减门槛，其余商品仍按原分摊执行 [Wiki:sop_marketing_fullreduce]。\n\n## 依据条款\n\n| 条款 | 内容 | 适用 |\n|---|---|---|\n| 2.1 | 满减优惠按各商品实付金额占比分摊到单品 | 订单合计 150 元，达到“每满 100 减 30”一档，满减共 30 元；A 分摊 30×60/150 = 12 元，B 分摊 30×90/150 = 18 元 [Wiki:sop_marketing_fullreduce] |\n| 2.2 | 部分退款时，仅退还该单品分摊的优惠部分 | 只退 A，仅处理 A 名下分摊的 12 元 [Wiki:sop_marketing_fullreduce] |\n| 3.1 | 单品退款金额 = 单品实付价 − 该单品分摊的满减优惠 | 60 − 12 = **48 元** [Wiki:sop_marketing_fullreduce] |\n| 3.2 | 退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 | 退 A 后剩余 B 为 90 元，低于 100 元门槛，但 B 的 18 元分摊不追回 [Wiki:sop_marketing_fullreduce] |\n\n规则第 4 节的计算示例与本单结构一致（A 60 元、B 90 元，每满 100 减 30），示例结论同为退 A 时退款 48 元 [Wiki:sop_marketing_fullreduce]。\n\n## 建议操作步骤\n\n1. 确认订单满减档位与总优惠额（本单 150 元，满减 30 元）。\n2. 按实付金额占比计算单品分摊：A = 12 元、B = 18 元。\n3. 对 A 发起部分退款，退款金额录入 **48 元**（60 − 12）。\n4. B 商品订单保留，**不追回**其已分摊的 18 元优惠，也不因门槛失效重新计费。\n5. 若后续再退 B，按同一分摊口径处理（B 退款 = 90 − 18 = 72 元），保持分摊结果一致。\n\n> 说明：本次检索未返回除该 Wiki 条目外的其他证据片段，以上结论仅依据《跨店满减退款分摊规则》（更新 2026-09-25）[Wiki:sop_marketing_fullreduce]。若该订单同时叠加店铺券、平台红包等其他优惠，其分摊与退款口径本知识片段未覆盖，需另行确认对应规则。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "marketing",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "",
+      "reason": "询问跨店满减退款时优惠如何分摊及是否追回，属于营销规则定义类问题，已加载的营销域子索引中有对应词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1798,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 400,
+        "cold": 0,
+        "history": 384
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28207,
+        "history": 70701
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1340,
+      "session_prefix_ratio": 0.7452725250278087,
+      "session_prefix_sha": "2f2aac715f21707c",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 36889.8,
+    "error": ""
+  }
+}

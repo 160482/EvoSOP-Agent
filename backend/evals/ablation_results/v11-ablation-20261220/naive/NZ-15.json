@@ -1,0 +1,111 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:31:10.186690+00:00",
+  "finished_at": "2026-12-20T07:32:02.082446+00:00",
+  "result": {
+    "qid": "NZ-15",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit",
+        "sop_compliance_deposit_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9975327253341675,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 17248,
+      "context_budget": 17248,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 16252
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1310,
+      "history_input_tokens": 16252,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 1.0,
+      "accuracy": 2.0,
+      "fabrications": [
+        "《店铺保证金规则》2.5「存量店铺续营时按所属类目标准补齐差额」——摘录中无此条款编号",
+        "《店铺保证金规则》4.1（30 天公示期）、4.2（原支付账户 T+7）——该条号与内容未在证据摘录中出现",
+        "《店铺保证金规则》5.2「自 2026-11-12 起按类目分级执行，原 5000 元标准及退还时限条款停止适用」——无此来源",
+        "把「异议工单」安到《店铺保证金规则》5.1 名下；摘录中 5.1 实为已废止的「全类目统一 5000 元，退店时最后一笔订单完结满 30 天后无息退还」条款"
+      ],
+      "rationale": "分级 8000 元、存量续营补差额及退店 30 天公示期 + T+7 原路退回均正确，但凭空给出 2.5、4.1、4.2、5.2 等条款号并错引 5.1，同时把参考要点中明确的「不补缴即限流与限制提现」判为无法确定，导致核心处置路径缺失。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**1）不补缴的后果：无法完全确定。** 检索片段中唯一明确的\"逾期不补缴\"后果条款，只适用于**赔付代扣、违规罚款导致保证金余额不足**的情形（7 日内补缴，逾期限制提现）。对于**类目分级差额（5000→8000）在续营时未补齐**会触发什么处置（是否限制提现、限流、清退），片段中没有对应规则，无法给出确定结论。历史对话中助手曾回复\"进入限流与限制提现状态\"，但该说法在检索片段中找不到规则依据，不建议作为口径使用。\n\n**2）退店退款：** 申请退店后进入 **30 天公示期**，须**处理完结全部售后与赔付**后方可退还；退还路径为**原支付账户**，到账时效 **T+7**。注意：旧规则中\"最后一笔订单完结满 30 天后无息退还\"的表述已随原第 5.1 条停止适用，现行口径以公示期 + 售后/赔付完结为准。\n\n## 依据\n\n- 补缴差额义务：《店铺保证金类目分级实施方案》（生效 2026-11-12）——食品/美妆类目 8000 元，**存量店铺在续营时补齐差额**；同时废止原《店铺保证金规则》第 5.1 条（全类目统一 5000 元）。\n- 现行缴纳标准：《店铺保证金规则》2.2 食品/美妆 8000 元；2.5 存量店铺续营时按所属类目标准补齐差额。\n- 逾期后果（仅限特定情形）：《店铺保证金规则》3.1——**赔付代扣、违规罚款**导致余额不足的，须 7 日内补缴，逾期限制提现。该条未覆盖\"类目分级差额未补\"的情形。\n- 退店退还：《店铺保证金规则》4.1（30 天公示期，处理完结全部售后与赔付后退还）、4.2（原支付账户，T+7）。\n- 旧条款停止适用：《店铺保证金规则》5.2——自 2026-11-12 起按类目分级执行，原统一 5000 元标准及对应退还时限条款同时停止适用。\n- 异议通道：《店铺保证金规则》5.1——对类目分级调整有异议的，可在**生效日前**通过商家后台提交异议工单（生效日为 2026-11-12，该时点已过）。\n\n## 建议操作\n\n1. **先确认类目归属**：核对店铺经营类目是否确属食品/美妆（8000 元档），若实际为普通类目则标准为 3000 元，需先纠正类目再谈补缴金额。\n2. **对\"不补缴后果\"不要给承诺性口径**：现有规则未规定类目差额逾期的处置，建议向商家说明\"续营须补齐差额\"是现行规则要求，具体逾期处置以系统通知/商家后台规则页为准，必要时提交工单由合规侧确认后再回复。\n3. **合同 5000 的争议**：可说明本次调整依据平台规则修订流程发布、原 5.1 条已废止；但**不要引用片段中不存在的\"合同条款以最新公示规则为准\"或\"法务通道\"说法**——这两项在检索片段中无依据，需先核实合同原文与可用异议通道。\n4. **退店路径**：如商家倾向退出，告知 30 天公示期 + 售后与赔付完结 + 原路退回 T+7，并提示公示期内仍需处理完售后与赔付，否则无法退还。\n5. **留痕**：按工单 TK-20261113-501 的处置口径记录——解释分级方案与合同条款依据、告知不补缴影响与退店退还路径，等待商家决策。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 17248,
+      "budget": 17248,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 16252
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 71571.6,
+    "error": ""
+  }
+}

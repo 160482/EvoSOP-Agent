@@ -1,0 +1,109 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:45:26.668875+00:00",
+  "finished_at": "2026-12-18T03:45:56.589397+00:00",
+  "result": {
+    "qid": "NZ-14",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:sop_it_dashboard_v1#2.1",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#sec:2",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.982964813709259,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 23126,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2948,
+        "history": 19807
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1073,
+      "history_input_tokens": 16827,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "延迟标准、异常处理路径、CSV 临时对账均覆盖且数值正确，但漏掉并否认了“大促积压一般自动追平并回补”这一要点（对话记忆中有依据），属覆盖不全而非编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不正常。** 40 分钟已明显超出大促期间的放宽标准（≤ 15 分钟），更远超日常标准（≤ 5 分钟），属于看板延迟超标，需要按异常处理流程走工单 [Doc:sop_it_dashboard_v1#2.2][Doc:sop_it_dashboard_v1#2.1][Doc:sop_it_dashboard_v1#sec:3]。\n\n**今晚对账请先用订单明细 CSV 作为临时口径**，这是同类工单的标准处置建议 [Doc:TK-20261209-604#summary]。\n\n## 依据条款\n\n1. **延迟标准**：实时看板延迟标准 ≤ 5 分钟；大促期间放宽至 ≤ 15 分钟，且需提前公告 [Doc:sop_it_dashboard_v1#2.1][Doc:sop_it_dashboard_v1#2.2]。您反馈的 40 分钟 > 15 分钟，判定为超标 [Doc:TK-20261209-604#summary]。\n2. **适用范围**：本规则适用于商家端数据看板（交易/流量/售后）的数据延迟与统计口径问题，交易看板在适用范围内 [Doc:sop_it_dashboard_v1#sec:2]。\n3. **异常处理路径**：看板延迟超标的，先查系统公告（确认是否大促放宽），再提工单，IT 值班 30 分钟内响应 [Doc:sop_it_dashboard_v1#sec:3]。\n4. **同类工单处置**：大促预热期数据链路积压导致看板延迟超标时，处置为提交 IT 值班加急工单，并建议临时使用订单明细 CSV 对账 [Doc:TK-20261209-604#summary]。\n5. **对账口径提醒**（用 CSV 核对时请注意）：\n   - 支付口径：以支付成功时间为准，**不含风控拦截订单** [Doc:sop_it_dashboard_v1#3.1]；\n   - 退款口径：退款成功**当日**从当日交易中扣减，**非追溯** [Doc:sop_it_dashboard_v1#3.2]。\n\n## 建议操作步骤\n\n1. **先查系统公告**：确认当前是否处于大促放宽公告窗口内 [Doc:sop_it_dashboard_v1#sec:3]。\n2. **提 IT 值班加急工单**（已为您提交，工单号 IT-20261209-887），IT 值班 30 分钟内响应 [Doc:sop_it_dashboard_v1#sec:3]。\n3. **今晚对账用订单明细 CSV**，按上述支付/退款口径核对 [Doc:TK-20261209-604#summary][Doc:sop_it_dashboard_v1#3.1][Doc:sop_it_dashboard_v1#3.2]。\n4. **离线报表**为 T+1 上午 10 点前产出，今晚不可用，不能作为今晚对账依据 [Doc:sop_it_dashboard_v1#2.1]。\n\n## 需要说明的知识缺口\n\n- **数据回补/追平机制**：知识库未覆盖看板延迟后数据是否自动回补、回补时效如何，无法给出确定结论。我此前提到“追平后会有数据回补”缺乏依据，请以 IT 工单回复为准。\n- **责任归属**：知识库未覆盖看板延迟的责任认定与赔付规则，无法判定责任方。\n- 若需进一步定位，建议向 IT 值班补充：店铺 ID（M-88921）、数据停滞起点（19:30）、发现时间（19:35 起）、看板模块（交易）。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "双12预热交易看板 40 分钟未更新 是否正常 数据延迟回补 对账 先用订单明细 CSV 临时口径",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:sop_it_dashboard_v1#2.1",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#sec:2",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.982964813709259,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 23126,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2948,
+        "history": 19807
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 111944
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 56542.3,
+    "error": ""
+  }
+}

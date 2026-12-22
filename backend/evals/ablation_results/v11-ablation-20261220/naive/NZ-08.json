@@ -1,0 +1,112 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:29:51.545551+00:00",
+  "finished_at": "2026-12-20T07:30:34.394249+00:00",
+  "result": {
+    "qid": "NZ-08",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_lost_v1",
+        "sop_aftersales_freight_v1",
+        "TK-20261202-205"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.944774866104126,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 18668,
+      "context_budget": 18668,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 17934
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1276,
+      "history_input_tokens": 17934,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 1.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "《包裹丢失认定与理赔规则》3.2「理赔金额按订单实付金额全额赔付（含运费）」——证据摘录中无此条款，属编造赔付标准",
+        "《包裹丢失理赔申请时效调整公告》（2026-11-15）及其「停滞满10天可申请、满20天不再受理」的时效数值——证据中无此来源与任何时效规定",
+        "「规则原文3.4条『满15天』为已废止旧条款」——无依据的条款引用",
+        "将处理流程标为「同规则5」，而历史观测中该流程为第4条（条款编号错误）"
+      ],
+      "rationale": "责任划分、垫付退款、物流理赔、责任外退货标记等要点覆盖正确，但凭空编造了全额赔付口径、10天/20天理赔时效及一份不存在的调整公告，属严重虚构规则与数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **退款**：退货包裹在运输环节丢失，责任归属物流公司；由**平台先行垫付买家退款**，再向物流公司追偿，商家无需承担买家退款。\n2. **货物损失**：同样由物流公司承担，商家可就该退货运单**发起物流理赔**，理赔金额按**订单实付金额全额赔付（含运费）**。规则中未见超出订单实付金额的额外货损赔付口径，因此货损赔付以订单实付金额（含运费）为限。\n3. **时效提醒**：该包裹 11 月 30 日派送失败后无轨迹，按现行口径需**物流停滞满 10 天**才可申请理赔（按最后轨迹日推算约 12 月 10 日起可申请），**停滞满 20 天后不再受理**（约 12 月 20 日后），请勿错过窗口。\n4. **退货率**：可同时申请“责任外退货”标记，标记成功后不计入店铺退货率考核。\n\n## 依据\n\n- 《包裹丢失认定与理赔规则》2.1：物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”的，认定为包裹丢失。（本案 11-30 派送失败后无轨迹，符合停滞无更新情形；2.2 的“派送失败 3 次以上”是另一条疑似丢失口径，本案仅 1 次派送失败，走 2.1 即可）\n- 同规则 3.1：买家或商家均可发起理赔；责任方为物流公司时，由平台先行垫付，再向物流公司追偿。\n- 同规则 3.2：理赔金额按订单实付金额全额赔付，含运费。\n- 同规则 4（经 2026-11-15《包裹丢失理赔申请时效调整公告》修改）：停滞满 10 天即可申请，满 20 天不再受理。（规则原文 3.4 条的“满 15 天”为已废止旧条款，勿按旧口径判断）\n- 同规则 5：处理流程为 商家后台 → 物流管理 → 异常包裹 → 发起理赔 → 平台 3 个工作日核定。\n- 工单 TK-20261202-205：退货包裹在运输环节丢失，责任归属物流公司；处置为平台垫付买家退款，商家对退货运单发起物流理赔并申请责任外退货标记。\n\n## 建议操作\n\n1. **退款侧**：向买家说明责任在物流公司，由平台先行垫付退款，商家不必自行退款给买家；如退款尚未到账，可提交工单催办平台垫付。\n2. **货损侧**：在商家后台 → 物流管理 → 异常包裹 → 对该退货运单发起理赔，按订单实付金额（含运费）申请全额赔付；平台 3 个工作日核定。\n3. **时效把控**：从 11-30 最后轨迹日起算，满 10 天（约 12-10）即提交理赔，务必在满 20 天（约 12-20）前完成提交，逾期不受理。\n4. **退货率**：在售后管理-退货详情页申请“责任外退货”标记，避免计入店铺退货率。\n5. **材料准备**：退货运单号、物流轨迹截图、商品价值凭证（进价单或销售记录）——此项来自此前对话中的口径，规则片段未列明材料清单，提交前可在理赔页面核对系统要求。\n\n**无法确定的部分**：买家退款的具体金额、是否已完成垫付，需以该订单实付金额和退款单状态为准；规则未规定超出订单实付金额的额外货损补偿，若衣服价值高于订单实付金额，超出部分无规则依据，建议以平台核定结果为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 18668,
+      "budget": 18668,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 17934
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 65693.6,
+    "error": ""
+  }
+}

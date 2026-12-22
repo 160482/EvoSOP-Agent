@@ -1,0 +1,113 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:13:20.420907+00:00",
+  "finished_at": "2026-12-18T03:13:51.004841+00:00",
+  "result": {
+    "qid": "MH-09",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:TK-20261112-202#summary",
+        "Doc:TK-20261128-204#summary",
+        "Doc:sop_aftersales_freight_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9150141477584839,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3259,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1393,
+        "history": 1495
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1922,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 2.0,
+      "fabrications": [],
+      "rationale": "引用均能在证据摘录中找到依据，但遗漏“商家主张完好需提供开箱视频或清晰对比照片”及“举证失败按不影响二次销售处理、需正常退款”两个核心要点，并误称知识库未覆盖举证失败后果。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **买家以“质量问题”申请仅退款不退货时，仲裁的核心是凭证**：商品存在质量问题的，凭照片/视频凭证即支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.1]；该标准适用于“仅退款不退货”的争议仲裁 [Doc:sop_aftersales_refund_only_v1#sec:2]。因此，商家抗辩的关键是**提交反证，推翻买家提交的质量问题照片/视频凭证**。\n2. **商家可先核查两类“不支持仅退款”的例外情形**：高价值商品（≥1000 元）原则上不支持仅退款，需走退货退款 [Doc:sop_aftersales_refund_only_v1#3.1]；买家历史仅退款滥用（近 90 天 ≥5 次被驳回）进入人工审核 [Doc:sop_aftersales_refund_only_v1#3.2]。生鲜类另有专门口径：签收后 24 小时内坏果率超 30% 支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.3]。\n3. **举证失败会怎样**：知识库**未覆盖**“商家举证失败的具体后果、责任承担与赔付口径”。可确定的只有：若买家质量问题凭证成立且无例外情形，仲裁将按第 2.1 条支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.1]。事后救济方面，若平台判定仅退款后买家实际拒不退货，可引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿 [Doc:TK-20261112-202#summary]。\n\n## 依据条款\n\n| 条款 | 内容 | 引用 |\n|---|---|---|\n| 适用范围 | 适用于买家申请“仅退款不退货”的争议仲裁 | [Doc:sop_aftersales_refund_only_v1#sec:2] |\n| 支持条件 2.1 | 商品存在质量问题的，凭照片/视频凭证支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.1] |\n| 支持条件 2.3 | 生鲜商品签收后 24 小时内坏果率超 30% 的，支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.3] |\n| 不支持条件 3.1 | 高价值商品（≥1000 元）原则上不支持仅退款，需走退货退款 | [Doc:sop_aftersales_refund_only_v1#3.1] |\n| 不支持条件 3.2 | 买家历史仅退款滥用（近 90 天 ≥5 次被驳回）进入人工审核 | [Doc:sop_aftersales_refund_only_v1#3.2] |\n| 事后追偿 | 仅退款仲裁误判、买家滥用且拒不退货的，引导商家提交欺诈投诉单，平台核实后限制账户并评估补偿 | [Doc:TK-20261112-202#summary] |\n| 举证方式参考 | 争议中指引商家通过工单上传开箱视频举证，并说明折价协商与平台仲裁路径（退货场景工单） | [Doc:TK-20261128-204#summary] |\n| 运费承担（若转为退货退款） | 质量问题退货未投保的，商家承担全部运费，不得以“未投保”抗辩 | [Doc:sop_aftersales_freight_v1#4.1] |\n\n## 建议操作步骤\n\n1. **先做例外筛查（可能直接改变处理路径）**\n   - 核对订单金额：若商品单价 ≥1000 元，主张按第 3.1 条走退货退款，而非仅退款 [Doc:sop_aftersales_refund_only_v1#3.1]。\n   - 核对买家历史：若近 90 天仅退款被驳回 ≥5 次，主张进入人工审核 [Doc:sop_aftersales_refund_only_v1#3.2]。\n   - 若为生鲜：核对签收时间与坏果率是否满足“24 小时内、坏果率超 30%”的支持条件 [Doc:sop_aftersales_refund_only_v1#2.3]。\n2. **提交反证材料（针对买家质量问题凭证）**\n   - 通过工单上传开箱视频等举证材料（该路径在退货争议工单中已被采用）[Doc:TK-20261128-204#summary]，用以对抗买家依第 2.1 条提交的照片/视频凭证 [Doc:sop_aftersales_refund_only_v1#2.1]。\n   - 说明商品不存在质量问题的具体事实与凭证对应关系，明确争议焦点为“举证与协商” [Doc:TK-20261128-204#summary]。\n3. **预判结果并准备后续路径**\n   - 若买家凭证被采信且无例外情形，仲裁将支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.1]。\n   - 若已判定仅退款但买家实际拒不退货，引导商家提交欺诈投诉单，由平台核实买家滥用行为后限制其账户并评估补偿 [Doc:TK-20261112-202#summary]。\n   - 若最终转为退货退款且属质量问题，注意未投保情形下运费由商家承担，不得以“未投保”抗辩 [Doc:sop_aftersales_freight_v1#4.1]。\n\n## 知识库未覆盖的信息（需补充确认）\n\n- 商家举证的具体**时限、举证材料清单与格式要求**；\n- 商家举证失败后的**具体后果**（是否自动支持仅退款、是否计入商家责任、赔付/扣款口径）；\n- “质量问题”的**判定标准细则**（如瑕疵程度、是否影响使用等）；\n- 商家对仲裁结果不服的**申诉/复核通道与期限**。\n\n以上内容在现有 Wiki 词条与检索证据中均无对应条款，建议向平台仲裁或规则归口部门确认后再对外答复。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "买家以质量问题申请仅退款不退货 商家抗辩举证流程 举证失败后果 质量问题判定标准",
+      "reason": "现有 Wiki 仅有运费险与延迟发货规则，未涉及质量问题的举证抗辩与举证失败后果，需走 RAG 检索具体处理规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:TK-20261112-202#summary",
+        "Doc:TK-20261128-204#summary",
+        "Doc:sop_aftersales_freight_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9150141477584839,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3259,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1393,
+        "history": 1495
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113491
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 56969.6,
+    "error": ""
+  }
+}

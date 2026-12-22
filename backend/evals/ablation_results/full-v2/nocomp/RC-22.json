@@ -1,0 +1,109 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:39:51.776474+00:00",
+  "finished_at": "2026-12-18T03:40:27.279952+00:00",
+  "result": {
+    "qid": "RC-22",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9775885343551636,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5634,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2651,
+        "history": 2612
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1590,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "覆盖了新类目分级、续营补差额、7日补缴限制提现及退店30天公示、原路退回T+7等要点，但漏答“不按期补缴将限流且不影响已售订单履约”的关键后果并称知识库未覆盖；另有“当前日期已过生效日、异议窗口已关闭”的轻微无依据推断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **补缴金额**：按 2026-11-12 生效的类目分级方案，保证金按经营类目分三级收取：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元；存量店铺在续营时补齐差额 [Doc:notice_20261112_deposit#body]。您被通知补至 8000 元，对应的是**食品/美妆类目**档位，建议先核对店铺经营类目是否确属该档。\n2. **不补缴的后果**：知识库**未覆盖**“续营补差额逾期不补缴”的直接后果条款。现有规则中只有“因赔付代扣、违规罚款导致保证金余额不足”的情形，要求 7 日内补缴，逾期限制提现 [Doc:sop_compliance_deposit_v1#3.1]；该条针对的是余额不足场景，不能直接等同于续营补差额场景。工单处置记录提到“告知不补缴的影响与退店退还路径”，但摘要未记录具体影响内容 [Doc:TK-20261113-501#summary]，因此无法给出确定结论。\n3. **退店退还**：申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]；退还路径为原支付账户，到账时效 T+7 [Doc:sop_compliance_deposit_v1#4.2]。原第 5.1 条“全类目统一 5000 元、最后一笔订单完结满 30 天后无息退还”已被新方案废止 [Doc:notice_20261112_deposit#body]，退店退还按第 4 章执行。\n\n## 依据条款\n\n- 类目分级标准、存量店铺续营补齐差额、废止原第 5.1 条：[Doc:notice_20261112_deposit#body]\n- 争议处理：对调整有异议的商家可在生效日前通过商家后台提交异议工单；生效日起按新规则执行，旧条款同时停止适用 [Doc:notice_20261112_deposit#body]\n- 余额不足补缴与逾期限制提现（7 日）：[Doc:sop_compliance_deposit_v1#3.1]\n- 扣罚前站内信与短信双重通知：[Doc:sop_compliance_deposit_v1#3.2]\n- 退店公示期与退还条件：[Doc:sop_compliance_deposit_v1#4.1]；退还路径与到账时效：[Doc:sop_compliance_deposit_v1#4.2]\n- 资金操作（提现、保证金）仅主账号可用，子账号无权限：[Doc:sop_account_subaccount_v1#3.2]\n- 同类争议工单处置口径（解释分级方案与合同条款依据、告知不补缴影响与退店退还路径、等待商家决策）：[Doc:TK-20261113-501#summary]\n\n> 说明：本问题涉及保证金管理，但当前 Wiki 索引仅含“运费险理赔与运费承担”“延迟发货判定与赔付”两个词条，**保证金相关规则未收录于 Wiki**，以上结论均来自检索证据。\n\n## 建议操作步骤\n\n1. **核对档位**：确认店铺经营类目对应档位（普通 3000 / 食品美妆 8000 / 医疗器械大家电 20000），确认 8000 元补缴金额无误 [Doc:notice_20261112_deposit#body]。\n2. **确认时效与异议窗口**：新方案自 2026-11-12 生效，生效日起按新规则执行、旧条款停止适用；若对调整有异议，需在生效日前通过商家后台提交异议工单 [Doc:notice_20261112_deposit#body]。当前日期已过生效日，异议窗口已关闭，应按新规处理。\n3. **补缴操作**：由**主账号**在商家后台完成保证金补缴（子账号无资金操作权限）[Doc:sop_account_subaccount_v1#3.2]。\n4. **不补缴的处置口径**：向商家说明——知识库未明确续营补差额逾期不补缴的直接后果；可参照的最相近规则是余额不足需 7 日内补缴、逾期限制提现 [Doc:sop_compliance_deposit_v1#3.1]，扣罚前会有站内信与短信双重通知 [Doc:sop_compliance_deposit_v1#3.2]。**如需向商家给出确定的不补缴后果，请先向合规/商家运营条线确认最新口径**（缺少信息：续营补差额的补缴时限、逾期处置措施、是否影响续营资格）。\n5. **退店路径说明**：如商家选择退店，告知其申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]，退还至原支付账户、到账时效 T+7 [Doc:sop_compliance_deposit_v1#4.2]；等待商家决策 [Doc:TK-20261113-501#summary]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "店铺保证金补缴 8000 元 不补缴后果 退店保证金退还流程",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9775885343551636,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5634,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2651,
+        "history": 2612
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112246
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 63642.8,
+    "error": ""
+  }
+}

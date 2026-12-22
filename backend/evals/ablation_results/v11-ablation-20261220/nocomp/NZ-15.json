@@ -1,0 +1,140 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:36:31.059239+00:00",
+  "finished_at": "2026-12-20T08:37:23.247227+00:00",
+  "result": {
+    "qid": "NZ-15",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8726487755775452,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 23862,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 2882,
+        "history": 19369
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1529,
+      "history_input_tokens": 16076,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 20330,
+      "session_prefix_ratio": 0.8519822311625178,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 4896.96,
+      "ttft_ms": 16599.08,
+      "prompt_tokens": 17108,
+      "completion_tokens": 2025,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 16596,
+      "reasoning_tokens": 894,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 2.0,
+      "fabrications": [],
+      "rationale": "分级标准、退店公示与 T+7 到账均引用准确，但把「不补缴进入限流与限制提现、不影响已售订单履约」的口径判为无依据并撤回，遗漏关键处理路径，与参考要点不符。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**1. 补缴到 8000 的依据**：现行规则按经营类目三级收取保证金，食品/美妆类目为 8000 元，存量店铺在续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]；类目分级方案自 2026-11-12 生效，原全类目统一 5000 元的标准及对应退还时限条款同时停止适用 [Doc:notice_20261112_deposit#body]。您从 5000 补 3000 到 8000，对应的是食品/美妆类目档位。\n\n**2. 不补缴的后果：知识库未覆盖该情形，无法给出确定结论。**\n现行规则中“须在 7 日内补缴、逾期限制提现”的条款，适用前提是**赔付代扣、违规罚款导致保证金余额不足** [Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#3.1]，并不直接对应“类目分级差额未补齐”这一情形。知识库中也没有针对“续营差额逾期未补”的处置条款（如限流、下架、暂停续营等）。\n需要说明：此前对话中“未按期补缴会进入限流与限制提现状态”的表述，在知识库中没有对应条款支撑，我在此更正，请勿以此为准。要确认实际处置口径，需补充的信息包括：您店铺所属的具体经营类目、续营通知中载明的补缴截止时间，以及合规/类目运营侧对该情形的处置规则。\n\n**3. 退店时保证金的退还**：申请退店后进入 **30 天公示期**，须处理完结全部售后与赔付后方可退还 [Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#4.1]；退还路径为**原支付账户，到账时效 T+7** [Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#4.2]。原“最后一笔订单完结满 30 天后无息退还”的旧条款已随统一 5000 元标准一并停止适用 [Doc:notice_20261112_deposit#body]。\n\n## 依据条款\n\n| 事项 | 条款 | 来源 |\n|---|---|---|\n| 食品/美妆类目保证金 8000 元 | 缴纳标准 2.2 | [Wiki:sop_compliance_deposit] |\n| 存量店铺续营补齐差额 | 缴纳标准 2.5 | [Wiki:sop_compliance_deposit] |\n| 分级方案 2026-11-12 生效、旧 5000 元标准停止适用 | 调整过渡与异议 5.2；实施方案 | [Wiki:sop_compliance_deposit] [Doc:notice_20261112_deposit#body] |\n| 7 日内补缴、逾期限制提现（仅限赔付代扣/违规罚款致余额不足） | 补缴与扣罚 3.1 | [Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#3.1] |\n| 退店 30 天公示期、处理完结售后与赔付后退还 | 退店退还 4.1 | [Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#4.1] |\n| 原支付账户退还、T+7 到账 | 退店退还 4.2 | [Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#4.2] |\n| 异议工单须在生效日前提交 | 调整过渡与异议 5.1 | [Wiki:sop_compliance_deposit] |\n\n## 建议操作步骤\n\n1. **先核对类目档位**：确认店铺经营类目是否属于食品/美妆（8000 元档），若实际为普通类目（3000 元档）或医疗器械/大家电（20000 元档），补缴金额应重新核算，可提工单更正。\n2. **补缴路径**：按续营通知的差额（3000 元）在截止时间前完成补缴，避免进入不确定的处置状态。\n3. **不补缴的处置口径**：不要向商家承诺具体后果，先向合规/类目运营确认“续营差额逾期未补”的处置规则后再答复；可同步告知商家退店退还路径作为备选决策依据。\n4. **若选择退店**：提交退店申请 → 30 天公示期 → 处理完结全部售后与赔付 → 保证金按原支付账户退还，到账 T+7。\n5. **异议渠道**：规则 5.1 的异议工单须在**生效日前**提交，2026-11-12 已生效，该窗口已关闭 [Wiki:sop_compliance_deposit]；如商家仍有异议，可按工单流程登记反馈，但知识库未覆盖生效后异议的受理与处理规则，不得承诺受理结果或时效。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "compliance",
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "保证金标准上调差额补缴 逾期未补缴后果 限制提现 退店保证金退款到账时效",
+      "reason": "保证金补缴与退店退款需以现行保证金规则为依据，同时需检索补缴期限、逾期处置与退款到账时效等具体场景细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8726487755775452,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 23862,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 2882,
+        "history": 19369
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59365,
+        "history": 110991
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 20330,
+      "session_prefix_ratio": 0.8519822311625178,
+      "session_prefix_sha": "981259ebc44bcec9",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 83523.2,
+    "error": ""
+  }
+}

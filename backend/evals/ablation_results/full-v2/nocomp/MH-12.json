@@ -1,0 +1,115 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:41:47.236382+00:00",
+  "finished_at": "2026-12-18T03:42:06.855778+00:00",
+  "result": {
+    "qid": "MH-12",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:sop_marketing_fullreduce_v1#sec:2",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#sec:3",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary",
+        "Doc:notice_20261120_coupon#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_coupon_v2"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9962838292121887,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6117,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2825,
+        "history": 2921
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1041,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论正确覆盖分摊、计算公式与不追回要点；所有引用条款均能在证据摘录中找到，附加的价保与满减互斥提示也均有原文依据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n- **仅退 A 商品时，退款金额 = 48 元**（A 实付 60 元 − A 分摊的满减优惠 12 元）。\n- **B 商品分摊的 18 元满减优惠不会被追回**；即使退款后订单不再满足“每满 100 减 30”的门槛，其余商品仍按原分摊执行。\n\n## 依据条款\n\n1. **适用范围**：本规则适用于使用跨店满减优惠的订单发生部分或全部退款时的优惠分摊 [Doc:sop_marketing_fullreduce_v1#sec:2]。\n2. **分摊算法**：满减优惠按各商品实付金额占比分摊到单品 [Doc:sop_marketing_fullreduce_v1#2.1]；部分退款时，仅退还该单品分摊的优惠部分 [Doc:sop_marketing_fullreduce_v1#2.2]。\n   - 本单满减总额 30 元（150 元满足每满 100 减 30），A 占比 60/150 → 分摊 12 元；B 占比 90/150 → 分摊 18 元。\n3. **退款计算公式**：单品退款金额 = 单品实付价 − 该单品分摊的满减优惠 [Doc:sop_marketing_fullreduce_v1#3.1]。\n4. **规则例示（与本单完全一致）**：订单 A 商品 60 元、B 商品 90 元，用跨店每满 100 减 30：A 分摊 12 元、B 分摊 18 元；仅退 A 时退款 = 60 − 12 = 48 元 [Doc:sop_marketing_fullreduce_v1#sec:3]。\n5. **门槛不满足的处理**：退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Doc:sop_marketing_fullreduce_v1#3.2]。\n\n## 建议操作步骤\n\n1. **核算退款金额**：按“单品实付价 − 单品分摊满减”计算，本单 A 商品退款 48 元，向买家/客服口径统一为 48 元。\n2. **确认不追回**：B 商品保留 18 元分摊优惠，不做追回或补扣；不要因订单剩余金额（90 元）不再满足满减门槛而重新计算 B 的价格。\n3. **留档说明**：在工单/退款备注中写明分摊明细（满减总额 30 元，A 分摊 12 元、B 分摊 18 元）及依据条款，便于后续争议复核。\n4. **如涉及价保**：叠加跨店满减产生的优惠按分摊价计算补差基准 [Doc:sop_marketing_priceprotect_v1#3.2]；同类争议工单中已确认“价保差价基数需计入跨店满减分摊优惠”的口径 [Doc:TK-20261126-303#summary]。\n5. **补充核对（若订单同时用了店铺优惠券）**：自 2026-11-20 起，跨店满减与店铺优惠券改为互斥、结算时二选一，不再“先满减后核券” [Doc:notice_20261120_coupon#body]；若该订单结算时间在生效日之后且同时出现满减与店铺券，需另行核查结算口径（旧条款已停止适用）。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "跨店满减订单部分退款 退款金额计算 优惠分摊 满减优惠是否追回 每满100减30 只退一件商品",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_marketing_fullreduce_v1#sec:2",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#sec:3",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary",
+        "Doc:notice_20261120_coupon#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9962838292121887,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6117,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2825,
+        "history": 2921
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112090
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 37221.0,
+    "error": ""
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:28:11.471581+00:00",
+  "finished_at": "2026-12-20T07:28:35.910824+00:00",
+  "result": {
+    "qid": "MH-22",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon",
+        "sop_marketing_coupon_v2",
+        "TK-20261121-302"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9655234813690186,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1035,
+      "context_budget": 1035,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 659,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确引用公告与工单说明2026-11-20起满减与店铺券互斥、话术应明示二选一且旧条款失效，未编造判责结论；但遗漏了同一订单最多1张平台券+1张店铺券、店铺券与商品券互斥的要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 买家拍前问“跨店满减和店铺券能不能一起用”：客服应按现行规则答复——**不能同时叠加，结算时二选一**。旧规则“先满减再核销店铺券”已停止适用。\n- “页面没写清楚产生纠纷会怎么判”：检索片段**不足以确定具体判责规则**，不能据此判断平台一定判商家责任或买家责任；只能确认应按新规生效时间执行，并提示页面明示义务。\n\n**依据**\n- 公告 `notice_20261120_coupon`：自 **2026-11-20** 起修改《优惠券叠加与核销规则》第3.3条，跨店满减与店铺优惠券改为**互斥**，买家结算时须二选一，不再先满减后核券；旧条款同时停止适用。\n- 工单 `TK-20261121-302`：争议根因为叠加关系已改为互斥、商家话术未同步更新；处置为提供新规生效时间与话术口径，并提示页面明示义务。\n- 旧 SOP `sop_marketing_coupon_v2#3.3` 虽写“可同时叠加”，但已被上述公告修改/废止，不能作为当前客服口径。\n\n**建议操作**\n1. 客服话术可用：  \n   “您好，自2026年11月20日起，跨店满减与店铺优惠券为互斥关系，结算时只能二选一，不能先满减再核销店铺券；此前可叠加的旧规则已停止适用。您可在结算页选择更划算的一项优惠。”\n2. 同步更新客服话术和页面提示，避免继续引用旧 SOP 第3.3条。\n3. 若页面未写清楚并已产生纠纷：保留公告、页面截图、咨询记录，按新规生效时间解释，并提交/升级工单请平台或主管确认判责；**不要自行承诺叠加、补差或判责结论**。具体纠纷判责因片段不足，无法确定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1035,
+      "budget": 1035,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 45772.7,
+    "error": ""
+  }
+}

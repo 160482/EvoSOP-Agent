@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:26:40.399258+00:00",
+  "finished_at": "2026-12-20T07:27:03.761570+00:00",
+  "result": {
+    "qid": "MH-03",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_force_v1",
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9945153594017029,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 732,
+      "context_budget": 732,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 646,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复的事实性陈述（24 小时报备要求、工单补报备路径、赔付对象与代扣）均有证据依据，且未虚构来源；但遗漏了参考要点中的赔付分级标准（48 小时内 3%、超过 72 小时 10%、500 元上限）与买家 15 日内申请期限，且未明确『未按期报备的订单不享受免责』这一规则结论。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**：还有补救路径，但不是“补报备就自动免责”。按现有片段，台风红色预警可归入不可抗力；商家未在 24 小时内报备，订单已进入赔付流程。工单处置显示可引导商家**补报不可抗力并上传红色预警凭证**，审核通过后赔付申诉原路退回。但片段未明确“逾期补报是否必然受理/必然免责”，因此现在补报备**可以尝试，最终以平台审核为准**。\n\n**依据**：\n- 《延迟发货判定与赔付规则》4.1：因不可抗力导致延迟，商家应在 24 小时内完成报备，处理标准参见《不可抗力报备与免责规则》。\n- 《不可抗力报备与免责规则》2.1：不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备。\n- 工单 TK-20261102-101：台风红色预警属不可抗力；商家未在 24 小时内报备，导致延迟发货订单进入赔付流程；处置为引导商家补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回。\n- 《延迟发货判定与赔付规则》3.1：延迟发货赔付对象为买家，平台从商家保证金中代扣。\n\n**建议操作**：\n1. 立即在商家后台补报不可抗力，上传台风红色预警凭证及停工/受影响证明。\n2. 对已进入赔付流程的订单提交赔付申诉，说明未在 24 小时内报备的原因，请求按不可抗力复核。\n3. 联系在线客服/工单跟进，引用 TK-20261102-101 的处置路径，确认补报入口和申诉材料要求。\n4. 保留报备、凭证、申诉记录；在审核通过前，不要向买家承诺赔付一定退回。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 732,
+      "budget": 732,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 38922.0,
+    "error": ""
+  }
+}

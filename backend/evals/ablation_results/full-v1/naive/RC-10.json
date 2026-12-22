@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:04:13.359082+00:00",
+  "finished_at": "2026-12-18T03:04:43.381631+00:00",
+  "result": {
+    "qid": "RC-10",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit",
+        "sop_compliance_deposit_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9976317882537842,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 962,
+      "context_budget": 962,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1090,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖类目分级保证金标准与存量店铺续营补差额规则，明确旧5000元统一标准已废止且未将其作为现行依据，未编造规则或来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n不能简单说“合理”或“不合理”，要看你店铺的经营类目和续营时间。按平台规则文本：若店铺属于**食品/美妆类目**，且续营发生在 **2026-11-12 新规生效后**，系统通知补缴到 **8000 元**有规则依据；若店铺属于普通类目，对应应为 **3000 元**；若属于医疗器械/大家电类目，对应应为 **20000 元**。你提供的片段没有说明店铺具体类目，因此无法确定 8000 元是否一定适用。合同写 5000 元与旧规则一致，但旧《店铺保证金规则》第 5.1 条已被新规废止；是否构成合同争议，还需结合合同签署时间、条款和具体通知判断，现有片段不足以给出确定法律结论。\n\n**依据**\n- 2026-11-12《店铺保证金类目分级实施方案》生效，废止原《店铺保证金规则》第 5.1 条；改为按类目三级收取：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元；存量店铺续营时补齐差额。\n- 原第 5.1 条为“全类目店铺保证金统一为 5000 元，退店时在最后一笔订单完结满 30 天后无息退还”，但该条已被新规废止，不能直接作为当前退还依据。\n- 争议处理条款：对调整有异议的商家，可在生效日前通过商家后台提交异议工单；生效日起按新规则执行，旧条款停止适用。\n- 工单摘要显示，该争议根因是“保证金类目分级新规与商家入驻时的统一标准冲突”，处置口径为解释分级方案与合同条款依据、告知不补缴影响与退店退还路径，等待商家决策。\n- 另需注意：第 3.1 条“7 日内补缴、逾期限制提现”针对的是赔付代扣、违规罚款导致余额不足的情形，不等同于本次续营补差额，不能直接混用。\n\n**建议操作**\n1. 先核对店铺经营类目和续营通知时间：食品/美妆对应 8000 元；普通类目对应 3000 元；医疗器械/大家电对应 20000 元。若类目与 8000 元不匹配，要求平台更正。\n2. 向平台索取本次补缴的书面规则依据、类目认定和差额计算明细，并确认续营是否发生在 2026-11-12 之后。\n3. 若仍在生效日前，可按通知提交异议工单；若已生效，按新规执行，但仍可通过商家后台工单/客服核实类目和金额。\n4. 要求平台书面说明“不补缴的具体影响”和“退店退还路径”。现有片段只提到会告知，未给出具体后果和当前退还规则，无法确定；不要直接引用已废止的第 5.1 条。\n5. 若确认属于食品/美妆类目且金额无误，再在“补缴续营”与“退店”之间决策；退店前先确认保证金退还条件、时限和是否无息。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 962,
+      "budget": 962,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 56312.6,
+    "error": ""
+  }
+}

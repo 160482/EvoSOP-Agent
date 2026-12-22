@@ -1,0 +1,107 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:27:01.342030+00:00",
+  "finished_at": "2026-12-20T07:27:25.505321+00:00",
+  "result": {
+    "qid": "MH-07",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_lost_v1",
+        "sop_aftersales_freight_v1",
+        "TK-20261202-205"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9859228134155273,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 711,
+      "context_budget": 711,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 791,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖平台先行垫付退款、物流责任、商家发起理赔并申请责任外退货标记及3个工作日核定等要点，引用来源均见证据摘录，无编造内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n这单应按“退货包裹运输途中丢失、责任方为物流公司”的口径处理：**平台先行垫付买家退款**，商家对退货运单发起物流理赔并申请责任外退货标记，平台核定后向物流追偿。买家尚未拿到退款，不应等物流理赔完成后再退。\n\n## 依据\n- 工单摘要：买家退货包裹运输中丢失，责任归属物流公司；处置为**平台垫付买家退款**，商家对退货运单发起物流理赔并申请责任外退货标记。[TK-20261202-205#summary]\n- 认定标准：物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”。[sop_logistics_lost_v1#2.1]\n- 理赔申请：买家或商家可发起理赔，责任方为物流公司时由**平台先行垫付再向物流追偿**。[sop_logistics_lost_v1#3.1]\n- 处理流程：商家后台 → 物流管理 → 异常包裹 → 发起理赔 → 平台 **3 个工作日**核定。[sop_logistics_lost_v1#sec:3]\n\n## 建议操作\n1. **核对并固定物流证据**：确认“派送失败后无轨迹更新”的停滞状态；如平台核定需要，补充物流公司“丢失/破损无法投递”的明确答复，以满足丢失认定标准。[sop_logistics_lost_v1#2.1]\n2. **买家侧先退款**：按平台先行垫付口径处理买家退款，保留垫付记录，避免商家与买家互相推诿。[TK-20261202-205#summary][sop_logistics_lost_v1#3.1]\n3. **商家侧发起理赔**：商家后台 → 物流管理 → 异常包裹 → 发起理赔，对退货运单发起物流理赔；同时申请责任外退货标记。[sop_logistics_lost_v1#sec:3][TK-20261202-205#summary]\n4. **平台侧核定追偿**：平台在 3 个工作日内核定；责任方为物流公司的，由平台向物流追偿。[sop_logistics_lost_v1#sec:3][sop_logistics_lost_v1#3.1]\n\n补充：当前信息足以给出处理口径，但最终“丢失认定”仍应以物流轨迹/物流答复及平台核定结果为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 711,
+      "budget": 711,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 45519.4,
+    "error": ""
+  }
+}

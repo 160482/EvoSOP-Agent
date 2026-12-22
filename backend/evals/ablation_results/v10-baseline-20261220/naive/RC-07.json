@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:55:38.627680+00:00",
+  "finished_at": "2026-12-20T06:55:48.028889+00:00",
+  "result": {
+    "qid": "RC-07",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261110_withdraw",
+        "sop_payment_withdraw_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9995972514152527,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 988,
+      "context_budget": 988,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 533,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型依据 2026-11-10 生效公告，正确给出 5 次重试、间隔 10 分钟、T+2 到账，并说明该公告已修改旧条款、旧规则停止适用；同时正确引用银行卡信息错误不占用重试次数的细节，没有把已废止的 3 次重试和 T+1 到账当作现行规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n按现行规则（2026-11-10 起生效）：商家提现失败后，系统自动重试 **5 次**，每次间隔 **10 分钟**；资金到账时效为 **T+2**。若提现失败是因银行卡信息错误导致，则**不占用重试次数**，修正后可重新发起。\n\n**依据**\n- 《商家提现重试与到账时效调整公告》（2026-11-10）：修改《商家提现规则》第 2.3 条，自动重试次数由 3 次调整为 **5 次**（每次间隔 10 分钟），到账时效由 T+1 调整为 **T+2**，并明确旧条款停止适用。\n- 原《商家提现规则》第 2.3 条（2026-03-20）：提现失败自动重试 3 次、间隔 10 分钟、T+1 到账；该条款已被上述公告修改并留档。\n- 《商家提现规则》第 4 条失败处理：银行卡信息错误导致的失败不占用重试次数，修正后可重新发起。\n- 工单 TK-20261111-401、TK-20261208-405 也按新版规则（T+2、5 次）解释。\n\n**建议操作**\n- 若处理的是 **2026-11-10 及之后**的提现失败，按“5 次、间隔 10 分钟、T+2 到账”向商家解释。\n- 若涉及 **2026-11-10 之前**的历史提现，需按当时旧规则（3 次、T+1）核对，不能直接套用新规。\n- 先确认失败原因是否为银行卡信息错误；若是，引导商家修正银行卡信息后重新发起，不占用自动重试次数。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 988,
+      "budget": 988,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 16591.1,
+    "error": ""
+  }
+}

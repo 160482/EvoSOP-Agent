@@ -1,0 +1,152 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:07:41.219505+00:00",
+  "finished_at": "2026-12-20T09:08:04.755506+00:00",
+  "result": {
+    "qid": "OI-04",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 11,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_aftersales_resale_v1#3.1",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:TK-20261112-202#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9279073476791382,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8157,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 459,
+        "cold": 3214,
+        "history": 3470
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1261,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4444,
+      "session_prefix_ratio": 0.54480814024764,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2312.03,
+      "ttft_ms": 4766.15,
+      "prompt_tokens": 5752,
+      "completion_tokens": 1012,
+      "cached_tokens": 768,
+      "cache_miss_tokens": 4984,
+      "reasoning_tokens": 160,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库仅覆盖云溯商城规则、无抖音电商规则文本，拒绝编造对比条款，所列云溯条款数值与引用均与证据一致。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**知识库未覆盖该对比问题，无法给出“云溯商城与抖音电商仅退款仲裁标准的具体条款差异”。** 现有知识中只有云溯商城自身的《仅退款仲裁标准》（更新 2026-08-01），检索证据中也没有任何抖音电商的规则文本、条款编号或生效日期。任何“抖音如何规定”的表述都会是外部记忆编造，不符合本工作台的作答规范，因此不予输出。\n\n## 依据条款\n\n**1）云溯商城现行《仅退款仲裁标准》的完整条款清单（可作为对比基准）**\n\n- 适用范围：适用于买家申请“仅退款不退货”的争议仲裁 [Wiki:sop_aftersales_refund_only] [Doc:sop_aftersales_refund_only_v1#sec:2]\n- 支持仅退款的三类情形：\n  - 商品存在质量问题，凭照片/视频凭证支持 [Wiki:sop_aftersales_refund_only] [Doc:sop_aftersales_refund_only_v1#2.1]\n  - 商品金额 ≤ 10 元且退货成本高于商品价值，系统可自动支持 [Wiki:sop_aftersales_refund_only] [Doc:sop_aftersales_refund_only_v1#2.2]\n  - 生鲜商品签收后 24 小时内坏果率超 30% [Wiki:sop_aftersales_refund_only] [Doc:sop_aftersales_refund_only_v1#2.3]\n- 不支持仅退款的两类情形：\n  - 高价值商品（金额 ≥ 1000 元）原则上不支持，需走退货退款 [Wiki:sop_aftersales_refund_only] [Doc:sop_aftersales_refund_only_v1#3.1]\n  - 买家近 90 天内 ≥ 5 次仅退款申请被驳回，属历史滥用，进入人工审核 [Wiki:sop_aftersales_refund_only] [Doc:sop_aftersales_refund_only_v1#3.2]\n- 商家申诉：结果下发后 7 日内提交二次申诉，平台 3 个工作日内复核 [Wiki:sop_aftersales_refund_only] [Doc:sop_aftersales_refund_only_v1#sec:3]\n\n**2）关联但非本主题的证据（不可用于对比抖音）**\n\n- 影响二次销售的举证责任：商家主张影响二次销售需提供开箱视频或清晰对比照片；未提供有效举证的按不影响二次销售处理 [Doc:sop_aftersales_resale_v1#3.1] [Doc:sop_aftersales_resale_v1#3.2]\n- 仅退款仲裁误判后买家拒不退货的处置路径：引导商家提交欺诈投诉单，平台核实后限制买家账户并评估补偿 [Doc:TK-20261112-202#summary]\n\n以上均为云溯商城域内规则与工单，**不含任何竞品条款**。\n\n## 建议操作步骤\n\n1. **明确告知商家/提问方**：本工作台知识库仅收录云溯商城规则，不含抖音电商规则，无法出具条款级差异对照。\n2. **补齐对比所需信息**（缺一不可）：\n   - 抖音电商《仅退款/售后仲裁》相关规则的**原文条款**（含条款编号）；\n   - 该规则的**生效日期与版本**（用于判断是否为现行有效版本，避免拿已废止条款对比）；\n   - 对比维度确认：适用范围、支持/不支持情形、金额与时限阈值、举证要求、申诉时效。\n3. **若需内部口径**：可先以本回复第 1 部分的云溯条款清单作为我方基准表，待对方提供抖音规则原文后逐条比对。\n4. **对外表述红线**：在缺少对方规则文本前，不得向商家承诺或暗示“抖音标准更宽/更严”，也不得引用规则之外的时效或赔付口径。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "仅退款仲裁标准 条款细则 适用情形 举证要求 与抖音电商对比 差异",
+      "reason": "该问题既需要现行平台上仅退款仲裁的规则条款作为对照基准，又需要检索具体条款细节，以便逐条与抖音标准比较差异。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_aftersales_resale_v1#3.1",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:TK-20261112-202#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9279073476791382,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8157,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 459,
+        "cold": 3214,
+        "history": 3470
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28148,
+        "history": 67547
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4444,
+      "session_prefix_ratio": 0.54480814024764,
+      "session_prefix_sha": "46b55f82b21ed5ff",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 45144.0,
+    "error": ""
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:09:22.144683+00:00",
+  "finished_at": "2026-12-20T07:10:16.668080+00:00",
+  "result": {
+    "qid": "NZ-02",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "refuse",
+      "guard_reason": "伪造引用 ['Doc:notice_20261101_logistics_delay#body', 'Doc:sop_logistics_delay_v2#3.2', 'Doc:TK-20261103-102#summary', 'Doc:sop_logistics_force_v1#3.1', 'Doc:sop_logistics_force_v1#3.2', 'Doc:sop_logistics_force_v1#2.2'] 在 2 次生成后仍未消除，强制安全拒答",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 21147,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 980,
+        "cold": 0,
+        "history": 18994
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 185,
+      "history_input_tokens": 18033,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 1.0,
+      "fabrications": [],
+      "rationale": "回复未编造任何规则或来源，但它以“知识库无依据”为由拒答，而证据中 sopl logistics_delay 明确含分级赔付与500元上限、代扣不可协商及申诉条款，属漏答全部参考要点，故准确率仅1分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": false,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "很抱歉，当前知识库无法支持对该问题的可靠回答：\n- 未在已加载的 Wiki 词条与检索证据中找到充分依据（或回复引用未能通过确定性校验）。\n建议：\n1. 确认问题是否属于平台现行规则范围；\n2. 补充更多上下文（如报错截图、订单/工单信息）后重试；\n3. 该问题可转人工或提交工单，由平台规则方进一步确认。\n（本回复为引用校验守卫输出的安全拒答，不包含任何未经核实的结论。）",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货赔付标准 高客单订单 赔付金额计算 私下协商",
+      "reason": "问题核心是延迟发货赔付的现行标准与能否协商减免，属规则判定类，直接查延迟发货判定与赔付规则词条即可。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "refuse",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#3.2",
+        "Doc:sop_logistics_force_v1#2.2"
+      ],
+      "invalid_citations": [
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#3.2",
+        "Doc:sop_logistics_force_v1#2.2"
+      ],
+      "max_rerank_score": null,
+      "reason": "伪造引用 ['Doc:notice_20261101_logistics_delay#body', 'Doc:sop_logistics_delay_v2#3.2', 'Doc:TK-20261103-102#summary', 'Doc:sop_logistics_force_v1#3.1', 'Doc:sop_logistics_force_v1#3.2', 'Doc:sop_logistics_force_v1#2.2'] 在 2 次生成后仍未消除，强制安全拒答"
+    },
+    "context_audit": {
+      "total_tokens": 21147,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 980,
+        "cold": 0,
+        "history": 18994
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58990,
+        "history": 112980
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 106365.5,
+    "error": ""
+  }
+}

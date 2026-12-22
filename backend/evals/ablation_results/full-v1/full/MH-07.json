@@ -1,0 +1,113 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:22:04.112554+00:00",
+  "finished_at": "2026-12-18T03:22:42.417739+00:00",
+  "result": {
+    "qid": "MH-07",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#sec:2",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_freight_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9837852716445923,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3106,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1317,
+        "history": 1418
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1571,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "称申请「责任外退货标记」可“豁免商家退款责任”，证据仅支持该标记用于不计入店铺退货率考核，未支持豁免退款责任"
+      ],
+      "rationale": "主要处理口径正确且均引用了真实来源，但遗漏理赔所需材料（退货运单号、物流轨迹截图、商品价值凭证）及责任外退货标记不计入退货率的关键效果，并出现无依据的“豁免退款责任”转述。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n该单属于「退货包裹在运输环节丢失」，责任归属物流公司，**不由商家承担退款责任**：由平台先行垫付买家退款、再向物流公司追偿，商家则对退货运单发起物流理赔并申请责任外退货标记 [Doc:TK-20261202-205#summary][Doc:sop_logistics_lost_v1#3.1]。\n\n但**是否已构成\"丢失\"需先按认定标准核验**：你描述的\"派送失败后无轨迹\"目前只满足\"派送异常\"的部分特征，是否达到认定门槛取决于派送失败次数与物流公司答复，证据中未包含这些信息，需补充核实后才能确定走垫付流程 [Doc:sop_logistics_lost_v1#2.1][Doc:sop_logistics_lost_v1#2.2]。\n\n## 依据条款\n\n1. **适用范围**：本规则适用于物流轨迹长期停滞、派送异常最终认定丢失的包裹处理 [Doc:sop_logistics_lost_v1#sec:2]。\n2. **丢失认定标准（两条择一）**：\n   - 物流状态停滞且无任何轨迹更新，或物流公司明确答复\"包裹丢失/破损无法投递\" [Doc:sop_logistics_lost_v1#2.1]；\n   - 派送异常（派送失败 3 次以上且无买家自提记录）视同疑似丢失 [Doc:sop_logistics_lost_v1#2.2]。\n3. **理赔与垫付**：买家或商家均可发起理赔；责任方为物流公司时，由平台先行垫付再向物流追偿 [Doc:sop_logistics_lost_v1#3.1]。\n4. **责任划分与处置口径**：退货包裹在运输环节丢失，责任归属物流公司；处置为平台垫付买家退款，商家对退货运单发起物流理赔并申请责任外退货标记 [Doc:TK-20261202-205#summary]。\n5. **反欺诈提示**：虚报丢失（实际已签收）按平台欺诈处理，追回赔付并处罚 [Doc:sop_logistics_lost_v1#3.3]。\n6. **不适用条款说明**：《七天无理由退货执行细则》第4.1条\"商家收到退货后 48 小时内确认退款\"以\"商家收到退货\"为前提，本单商家并未收到退货，不能据此要求商家确认退款或触发自动退款 [Doc:sop_aftersales_7days_v1#4.1]。\n\n> 知识库未覆盖部分：Wiki 索引中 `sop_aftersales_freight`（运费险理赔与运费承担规则）与 `sop_logistics_delay`（延迟发货判定与赔付规则）仅有词条标题、无正文条款，因此**本单涉及的退货运费承担/运费险赔付问题无法给出确定口径**；`sop_logistics_delay` 针对发货延迟，与退货运输丢失无关。若需处理运费承担，请补充该词条正文。\n\n## 建议操作步骤\n\n1. **先做丢失认定核验**（补齐缺失信息）：\n   - 调取退货运单完整轨迹，确认派送失败次数是否 ≥3 次、是否存在买家自提记录 [Doc:sop_logistics_lost_v1#2.2]；\n   - 确认轨迹是否长期停滞无更新，或向物流公司取书面答复（\"包裹丢失/破损无法投递\"）[Doc:sop_logistics_lost_v1#2.1]；\n   - 同时核验是否实际已签收，排除虚报丢失风险 [Doc:sop_logistics_lost_v1#3.3]。\n2. **满足认定标准后**：按\"平台先行垫付买家退款 → 向物流公司追偿\"的口径处理，向买家说明责任归属物流公司、由平台垫付，避免商家与买家互相推诿 [Doc:TK-20261202-205#summary][Doc:sop_logistics_lost_v1#3.1]。\n3. **商家侧动作**：指导商家凭退货运单发起物流理赔，并在工单中申请责任外退货标记，以豁免商家退款责任 [Doc:TK-20261202-205#summary]。\n4. **不满足认定标准时**（如派送失败不足 3 次、物流未答复）：先向物流公司发起查询/催派并留痕，待满足 2.1 或 2.2 条件后再走垫付与理赔流程 [Doc:sop_logistics_lost_v1#2.1][Doc:sop_logistics_lost_v1#2.2]。\n5. **不要**以\"商家未收到退货\"为由要求商家在 48 小时内确认退款——该时效条款前提不成立 [Doc:sop_aftersales_7days_v1#4.1]；运费承担部分待补充 `sop_aftersales_freight` 正文后再定。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "退货包裹运输途中丢失 物流派送失败无轨迹 买家未收到退款 处理流程 退款与赔付责任",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#sec:2",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9837852716445923,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3106,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1317,
+        "history": 1418
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17391
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 67950.8,
+    "error": ""
+  }
+}

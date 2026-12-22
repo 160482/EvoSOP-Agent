@@ -1,0 +1,155 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:02:34.928192+00:00",
+  "finished_at": "2026-12-20T09:03:33.121190+00:00",
+  "result": {
+    "qid": "MH-10",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 13,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:TK-20261120-203#summary",
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9868836998939514,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8720,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 790,
+        "cold": 3100,
+        "history": 3816
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1976,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4768,
+      "session_prefix_ratio": 0.5467889908256881,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 7979.64,
+      "ttft_ms": 19180.35,
+      "prompt_tokens": 6029,
+      "completion_tokens": 2291,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5517,
+      "reasoning_tokens": 909,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": null,
+      "accuracy": null,
+      "fabrications": [],
+      "rationale": "",
+      "judge_model": "",
+      "degraded": true,
+      "degrade_reason": "LLM-as-a-Judge 调用失败，降级为仅确定性校验：LLM 返回空 content（reasoning 模型可能被 max_tokens 截断，finish_reason=length），请增大 max_tokens"
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true
+    },
+    "answer": "## 结论\n\n**1）超出保额部分（18 − 10 = 8 元）由谁承担，取决于退货责任归属：**\n- 运费险先自动理赔，额度以保单为准（默认首重 10 元）[Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.1]；\n- 超出保额的 8 元按责任划分：**认定为商家责任（质量问题）→ 商家承担；认定为买家责任 → 买家承担** [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.2]。\n- 本案买家以“质量问题”为由退货，若质量问题成立，则属商家责任，8 元由商家承担；若质量问题不成立（属买家原因），则 8 元由买家承担 [Doc:sop_aftersales_freight_v1#3.2]。\n\n**2）商家如何抗辩“质量问题”：知识库未覆盖“质量问题抗辩/举证责任分配”的专门规则**，无法给出确定结论。现有知识仅能提供以下间接依据：\n- 仅退款仲裁中，商品存在质量问题须“凭照片/视频凭证”支持 [Doc:sop_aftersales_refund_only_v1#2.1]；\n- 同类工单处置口径为“引导商家向买家索要质量凭证” [Doc:TK-20261120-203#summary]；\n- 若商家转而主张退回商品影响二次销售，须提供开箱视频或清晰对比照片，未提供有效举证的按不影响二次销售处理、需正常退款 [Wiki:sop_aftersales_resale]。\n\n**缺少的信息**：质量问题的举证责任归属、举证时限、凭证形式要求（如是否需第三方检测），以及运费险理赔与自寄全额报销的衔接规则，知识库均未覆盖。\n\n## 依据条款\n\n| 事项 | 条款 |\n|---|---|\n| 运费险自动理赔、额度以保单为准（默认首重 10 元） | [Wiki:sop_aftersales_freight] / [Doc:sop_aftersales_freight_v1#2.1] |\n| 超出保额部分按责任划分：商家责任商家承担、买家责任买家承担 | [Wiki:sop_aftersales_freight] / [Doc:sop_aftersales_freight_v1#2.2] |\n| 未投保订单属商家责任（质量、错发、漏发）的，退货运费全额由商家承担 | [Doc:sop_aftersales_freight_v1#3.1] |\n| 质量问题退货且未投保的，商家承担全部运费，不得以“未投保”抗辩 | [Doc:sop_aftersales_freight_v1#4.1] |\n| 未投保订单属买家原因（七天无理由、拍错）的，运费由买家承担 | [Doc:sop_aftersales_freight_v1#3.2] |\n| 买家原因退货由买家承担运费（有运费险的先走运费险） | [Doc:sop_logistics_return_v1#sec:3] |\n| 商家责任导致的退货，自寄运费全额报销（需提供运单与支付凭证） | [Doc:sop_logistics_return_v1#3.2] |\n| 平台补贴运费的退货，自寄报销上限为揽收运费的等值金额 | [Doc:sop_logistics_return_v1#3.1] |\n| 仅退款仲裁中质量问题须凭照片/视频凭证支持 | [Doc:sop_aftersales_refund_only_v1#2.1] |\n| 工单口径：引导商家向买家索要质量凭证 | [Doc:TK-20261120-203#summary] |\n| 主张影响二次销售须提供开箱视频或清晰对比照片，否则按不影响二次销售处理 | [Wiki:sop_aftersales_resale] |\n\n## 建议操作步骤\n\n1. **先走运费险**：确认退货已完成（商家签收），运费险自动理赔 10 元 [Doc:sop_aftersales_freight_v1#2.1]；若尚未到账，先核对是否处于正常理赔时效内，勿直接判定异常 [Doc:TK-20261120-203#summary]。\n2. **锁定责任归属再定 8 元**：向买家索要质量问题的照片/视频凭证 [Doc:TK-20261120-203#summary][Doc:sop_aftersales_refund_only_v1#2.1]。\n   - 凭证成立（确属质量问题）→ 商家承担超出保额的 8 元 [Doc:sop_aftersales_freight_v1#2.2]；\n   - 凭证不成立（属买家原因）→ 8 元由买家承担 [Doc:sop_aftersales_freight_v1#3.2]。\n3. **自寄运费报销**：本案为买家自寄（顺丰 18 元），若最终认定为商家责任，可依自寄规则主张全额报销，**须留存运单与支付凭证** [Doc:sop_logistics_return_v1#3.2]；若属平台补贴运费场景，报销上限为揽收运费的等值金额 [Doc:sop_logistics_return_v1#3.1]。运费险已赔部分与自寄报销的抵扣衔接，知识库未明确，建议以工单核实后再答复商家。\n4. **同步做开箱取证**：签收退货时录制开箱视频或拍摄清晰对比照片，用于后续主张“影响二次销售”（如吊牌缺失、明显使用痕迹、洗水标剪除、包装破损致无法作新品出售）[Wiki:sop_aftersales_resale]；未提供有效举证的将按不影响二次销售处理、需正常退款 [Wiki:sop_aftersales_resale]。\n5. **争议升级路径**：判定影响二次销售的可与买家协商折价退款；买家拒收退回货物的，货物由商家留置 [Wiki:sop_aftersales_resale]；协商不成走平台仲裁 [Doc:TK-20261128-204#summary]。\n6. **不要超规则承诺**：处理时效以规则明示的工作日数为准，不得向商家承诺规则之外的时效。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_freight",
+        "sop_aftersales_resale"
+      ],
+      "rag_query": "运费险保额不足超额运费由谁承担；买家以质量问题退货商家如何抗辩举证",
+      "reason": "运费险赔付与超额运费承担属售后规则，商家抗辩质量问题需结合具体举证与判定细节，故同时检索规则词条与操作细则。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:TK-20261120-203#summary",
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9868836998939514,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8720,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 790,
+        "cold": 3100,
+        "history": 3816
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27840,
+        "history": 67027
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4768,
+      "session_prefix_ratio": 0.5467889908256881,
+      "session_prefix_sha": "b7e4990a9f3212a6",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 96532.1,
+    "error": ""
+  }
+}

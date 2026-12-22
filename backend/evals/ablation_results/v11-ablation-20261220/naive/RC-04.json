@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:24:32.735360+00:00",
+  "finished_at": "2026-12-20T07:24:52.021345+00:00",
+  "result": {
+    "qid": "RC-04",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days",
+        "sop_aftersales_7days_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9968735575675964,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 957,
+      "context_budget": 957,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 928,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论与依据均正确复述新规并明确旧条款已废止，来源全部真实；仅建议操作第1条把“生效日”直接等同于“签收日”口径，属轻微无依据外推。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自 2026-11-05 起，七天无理由退货期限按**签收当日 24:00 起算**，不再按“签收次日”起算。也就是说，买家在签收当天 24:00 之后开始计算 7 天，到第 8 日 0 点前（含）仍可提交退货申请。旧规则“自签收次日起算、第 8 日 0 点起不再受理”已停止适用。\n\n## 依据\n\n- **《关于七天无理由退货起算时间的调整公告》（notice，2026-11-05，生效日期 2026-11-05）**：修改《七天无理由退货执行细则》第 2.1 条，变更后规则为“七天无理由退货期限改为自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请”；变更原因为原“签收次日”起算与买家直觉存在偏差、客诉率偏高；公告明确“生效日起按新规则执行，旧条款同时停止适用”。\n- **旧条款留档（同公告）**：原第 2.1 条“自买家签收商品的次日起算，第 8 日 0 点起不再受理退货申请”已被修改，仅作留档。\n- **《七天无理由退货执行细则》2.1（sop，2026-03-15）**：该条仍写“签收次日”起算，属于被上述公告修改前的旧口径，已被 2026-11-05 公告覆盖。\n- **工单 TK-20261106-201**：买家在签收第 7 天深夜提交退货，商家按旧口径拒绝引发投诉；根因认定为“起算时间规则已由‘签收次日’改为‘签收当日 24:00’，商家仍按旧口径拒绝退货”，处置为告知商家新规生效、引导同意期限内退货申请。\n- **《七天无理由退货执行细则》2.2（sop）**：商家承诺更长时效（如 15 天无理由）的，按商家承诺执行。\n\n## 建议操作\n\n1. 对 2026-11-05 及之后签收的订单，一律按“签收当日 24:00 起算、第 8 日 0 点前（含）可提交”判断是否在期限内，不再引用“签收次日”旧口径。\n2. 排查 2026-11-05 之后仍以“超过时效”为由拒绝退货的商家，参照 TK-20261106-201 的处置方式，告知新规并引导其同意期限内申请。\n3. 若商家在商品页或承诺中标注了更长无理由期限（如 15 天），按第 2.2 条以商家承诺为准。\n4. 对 2026-11-05 之前签收的订单是否适用旧口径，片段未作说明，无法确定，建议按具体订单时间向规则归口部门确认后再答复商家。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 957,
+      "budget": 957,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 34915.8,
+    "error": ""
+  }
+}

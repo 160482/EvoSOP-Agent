@@ -1,0 +1,146 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:32:15.557831+00:00",
+  "finished_at": "2026-12-20T08:32:46.298964+00:00",
+  "result": {
+    "qid": "MH-20",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_api_gateway",
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:TK-20261206-602#summary",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:TK-20261202-601#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9968915581703186,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9130,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 749,
+        "cold": 3428,
+        "history": 3939
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1504,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4898,
+      "session_prefix_ratio": 0.536473165388828,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1734.82,
+      "ttft_ms": 6296.84,
+      "prompt_tokens": 6779,
+      "completion_tokens": 1474,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 6267,
+      "reasoning_tokens": 305,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "覆盖60 QPS、Retry-After退避与工单配额提升（含业务说明和峰值预估），引用均有证据支持；但未按参考要点建议改用Webhook增量推送替代轮询拉单。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **当前常规阈值：单应用（app_key）60 QPS**，读接口与写接口共享该应用级配额；触发限流返回 429，且响应**必须携带 Retry-After 头（单位：秒）** [Wiki:sop_api_gateway][Doc:notice_20261201_apigateway#body]。\n2. **双 12 属于大促期间，阈值会按预案动态下调**，具体数值以提前 72 小时站内信公告为准——知识库未收录双 12 预案的具体下调数值，需查站内信确认，不能按 60 QPS 直接当作大促期实际阈值 [Wiki:sop_api_gateway][Doc:sop_api_gateway_v1#4.2]。\n3. **客户端重试逻辑**：读取 429 响应头 `Retry-After` 的值做退避重试，不要固定频率立即重试；若个别接口 429 未带该头（已知网关版本未全量发布的缺陷），临时用指数退避兜底 [Wiki:sop_api_gateway][Doc:TK-20261206-602#summary]。\n4. **配额提升**：通过工单提交业务说明申请 [Wiki:sop_api_gateway][Doc:sop_api_gateway_v1#sec:3]。\n\n⚠️ 注意：旧版《开放平台 API 网关限流规则》第 4.1 条（100 QPS、响应体不附加额外头信息）**已于 2026-12-01 废止**，仅作留档，不得作为现行依据 [Doc:notice_20261201_apigateway#body]。\n\n## 依据条款\n\n| 事项 | 现行规则 | 来源 |\n|---|---|---|\n| 限流维度 | 按应用（app_key）维度限流，不按接口细分（大促预案另有规定的除外） | [Wiki:sop_api_gateway][Doc:sop_api_gateway_v1#2.1] |\n| 配额共享 | 读接口与写接口共享应用级配额 | [Wiki:sop_api_gateway][Doc:sop_api_gateway_v1#3.1] |\n| 阈值与响应契约 | 自 2026-12-01 起单应用 60 QPS；429 必须携带 Retry-After（秒） | [Wiki:sop_api_gateway][Doc:notice_20261201_apigateway#body] |\n| 大促调整 | 按预案动态下调，提前 72 小时站内信公告 | [Wiki:sop_api_gateway][Doc:sop_api_gateway_v1#4.2] |\n| 处理建议 | 按 Retry-After 退避重试；持续触发可工单+业务说明申请配额提升 | [Wiki:sop_api_gateway][Doc:sop_api_gateway_v1#sec:3] |\n| 已知异常 | 部分接口 429 缺失 Retry-After，违反 12-01 响应契约，临时建议指数退避兜底 | [Doc:TK-20261206-602#summary] |\n| 同类工单处置口径 | 大促高频 429：告知新阈值与 Retry-After 契约，建议读取退避头 + 降频 + 申请配额提升 | [Doc:TK-20261202-601#summary] |\n\n## 建议操作步骤\n\n**第一步：确认大促期实际阈值**\n- 查收双 12 前 72 小时发出的站内信公告，确认预案下调后的实际 QPS 上限 [Wiki:sop_api_gateway][Doc:sop_api_gateway_v1#4.2]。\n- 若站内信未找到或数值不明，走工单向开放平台确认，不要按 60 QPS 自行假设。\n\n**第二步：改造客户端重试逻辑**\n1. 收到 429 时解析响应头 `Retry-After`（秒），按该值等待后再重试，禁止无等待立即重发 [Wiki:sop_api_gateway]。\n2. 若响应缺失 `Retry-After`，启用指数退避兜底（如逐次翻倍间隔），并保留日志便于向网关团队反馈 [Doc:TK-20261206-602#summary]。\n3. 同步做**降频**：ERP 轮询拉单改为按新阈值控制并发与轮询间隔，避免多线程叠加打满应用级配额（读写共享配额，需一并计入）[Doc:TK-20261202-601#summary][Wiki:sop_api_gateway]。\n\n**第三步：申请配额提升**\n- 通过开放平台提交工单，附**业务说明**（大促单量预估、当前调用峰值、轮询方式、已做的降频措施），申请配额提升 [Wiki:sop_api_gateway][Doc:sop_api_gateway_v1#sec:3]。\n- 若确认是 429 缺失 `Retry-After` 的网关缺陷，另开工单请网关团队核查版本发布情况 [Doc:TK-20261206-602#summary]。\n\n**知识库未覆盖的部分**：双 12 大促预案的具体下调阈值、配额提升的审批时限与上限，知识库均无记载，需以站内信公告或工单答复为准。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_api_gateway",
+        "sop_it_webhook"
+      ],
+      "rag_query": "开放平台 API 网关接口 429 限流阈值 客户端重试逻辑 配额提升申请",
+      "reason": "既要查现行网关限流阈值与重试/配额规则（宏观规则），也要对照 429 具体场景的操作细节，故同时走 Wiki 与 RAG。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_api_gateway",
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:TK-20261206-602#summary",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:TK-20261202-601#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9968915581703186,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9130,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 749,
+        "cold": 3428,
+        "history": 3939
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59229,
+        "history": 110152
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4898,
+      "session_prefix_ratio": 0.536473165388828,
+      "session_prefix_sha": "c569850994471252",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 54554.1,
+    "error": ""
+  }
+}

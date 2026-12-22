@@ -1,0 +1,146 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T11:49:21.655662+00:00",
+  "finished_at": "2026-12-20T11:50:10.548081+00:00",
+  "result": {
+    "qid": "NZ-13",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9725537896156311,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16907,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 399,
+        "cold": 3747,
+        "history": 11652
+      },
+      "saved_by_masking": 11840,
+      "masked_tool_obs": 6,
+      "truncated_count": 0,
+      "output_tokens": 1344,
+      "history_input_tokens": 19779,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 12716,
+      "session_prefix_ratio": 0.7521145087833442,
+      "mask_pending_tokens": 3273,
+      "first_token_ms": 7389.53,
+      "ttft_ms": 25960.82,
+      "prompt_tokens": 12447,
+      "completion_tokens": 2249,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 11935,
+      "reasoning_tokens": 1253,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "结论与主要路径正确且无虚构来源，但把最后一次重试说成发生在第16分钟（未给出总跨度31分钟），并遗漏了记忆层已有的“24小时时间窗”和“验签允许±5分钟”两项关键数值，准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **消息层面可以补救**：重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:3]。\n2. **重试策略已变更**：您提到的“5 分钟固定间隔重试 5 次”是已被废止的旧条款；现行规则为指数退避 1/2/4/8/16 分钟共 5 次 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。该公告载明生效日期为 2026-12-05，生效日起按新规则执行、旧条款同时停止适用 [Doc:notice_20261205_webhook#body]。\n3. **20 分钟抖动仍可能丢消息**：按公告载明的间隔，最后一次（第 5 次）重试发生在失败后第 16 分钟；若抖动持续 20 分钟，该次重试仍落在抖动期内，重试耗尽后消息被丢弃 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。因此补偿接口是必要兜底。\n4. **“售后超时”本身如何处理，知识库未覆盖**：现有证据中没有售后超时的判定口径、申诉或免责规则，无法给出确定结论。\n\n## 依据条款\n\n- 适用范围：订单、售后、物流消息通过 Webhook 推送至商家自建系统的失败重试 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:2]。\n- 推送要求：接收端须在 3 秒内返回 2xx，超时或非 2xx 视为推送失败 [Doc:sop_it_webhook_v1#2.1]；推送带签名头 X-Evosop-Signature，接收端应验签 [Doc:sop_it_webhook_v1#2.2]。\n- 重试策略：失败消息进入重试队列，按先进先出顺序重试 [Doc:sop_it_webhook_v1#3.1]；指数退避 1/2/4/8/16 分钟各一次、共 5 次，耗尽后丢弃 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。\n- 签名：每次重试均重新计算签名，签名时间戳同步更新 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。\n- 补偿：重试耗尽丢弃的消息可通过“消息补偿”接口按时间窗拉取 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:3]。\n- 同类工单处置口径：网络抖动时长超过旧固定间隔策略恢复能力导致消息丢弃，处置为同步指数退避新策略与消息补偿接口兜底方案 [Doc:TK-20261207-603#summary]。\n\n## 建议操作步骤\n\n1. **接入消息补偿接口**，按时间窗拉取本次抖动期间被丢弃的售后消息 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:3]。\n2. **核对验签逻辑**：确认接收端按 X-Evosop-Signature 验签，并允许重试场景下时间戳更新（每次重试重新计算签名）[Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#2.2]。\n3. **确认接收端响应**：保证 3 秒内返回 2xx，避免补偿拉取后再次被判为推送失败 [Doc:sop_it_webhook_v1#2.1]。\n4. **售后超时部分另行确认**：请补充售后超时的具体判定口径与诉求（是否要求免责/撤销超时判定），该部分知识库未覆盖，需由售后域规则确认后再答复。\n\n## 需要说明的信息缺口\n\n- 补偿接口的**时间窗长度上限、请求参数、返回示例、是否重新签名**等，本轮证据均未载明，仅有“按时间窗拉取”一句 [Doc:sop_it_webhook_v1#sec:3]。此前对话中提到的“单次最多 24 小时窗口、全量消息类型可拉取”在现有证据中查不到出处，请勿据此开发，建议以开放平台接口文档实际内容为准。\n- 售后超时的判定与豁免规则：知识库未覆盖。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_it_webhook"
+      ],
+      "rag_query": "Webhook 消息丢失 网络抖动 重试机制 售后消息超时 补救 补推 补偿 超时判定",
+      "reason": "需先看 Webhook 推送重试规则（现行规则），再检索消息丢失导致售后超时的具体补救操作与案例细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9725537896156311,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 16907,
+      "budget": 65536,
+      "saved_by_masking": 11840,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 399,
+        "cold": 3747,
+        "history": 11652
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28203,
+        "history": 60249
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 12716,
+      "session_prefix_ratio": 0.7521145087833442,
+      "session_prefix_sha": "5d0a42495ef1b49d",
+      "mask_pending_tokens": 3273,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 91175.0,
+    "error": ""
+  }
+}

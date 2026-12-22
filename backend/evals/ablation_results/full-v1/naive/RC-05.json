@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:03:38.971025+00:00",
+  "finished_at": "2026-12-18T03:04:01.483300+00:00",
+  "result": {
+    "qid": "RC-05",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect",
+        "sop_marketing_priceprotect_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.997096061706543,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 886,
+      "context_budget": 886,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 598,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确说明补差已改为等额平台优惠券（不可提现、90天有效）并给出差价计算与处理流程，未引用废止旧口径，但遗漏“价保期内商品下架或店铺闭店仍需履行价保义务”这一参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n自 **2026-11-08** 起，大促价保补差改为发放**等额平台优惠券**，不再以现金退还差价。优惠券**不可提现、90 天有效**。差价按“价保期内同一商品最低成交价 − 买家实付单价（不含运费）”计算，再以等额平台优惠券发放给买家。\n\n**依据**\n- 《大促价保补差方式调整通知》（2026-11-08）：废止《大促价保执行规则》第 4.1 条；价保补差改为发放等额平台优惠券（不可提现、90 天有效），不再以现金形式退还差价。\n- 《大促价保执行规则》第 3.1 条：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）。\n- 《大促价保执行规则》第 5 条处理流程：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放。\n- 工单 TK-20261109-301：双11价保补差由现金改为优惠券，根因是商家仍按旧口径解释；处置为向商家提供新规解释口径与出资说明。\n\n**建议操作**\n1. 对买家和商家统一按新规解释：补差为**等额平台优惠券**，不是现金，不可提现、90 天有效。\n2. 不要再引用已废止的原第 4.1 条“现金退还、实时到账”口径。\n3. 商家有异议的，按通知在生效日前通过商家后台提交异议工单；生效日起按新规则执行。具体“出资说明”片段未展开，需以工单口径为准。\n4. 片段未说明“生效日前已申请、生效日后处理”的跨期订单如何适用，该情形无法确定，建议另行确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 886,
+      "budget": 886,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 40964.3,
+    "error": ""
+  }
+}

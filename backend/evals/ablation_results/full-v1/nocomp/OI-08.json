@@ -1,0 +1,102 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:18:03.034614+00:00",
+  "finished_at": "2026-12-18T03:18:18.325613+00:00",
+  "result": {
+    "qid": "OI-08",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "refuse",
+      "guard_reason": "冷层最高 Rerank 分数 0.0007 低于安全阈值 0.3，强制安全拒答",
+      "max_rerank_score": 0.0007155323983170092,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2805,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1177,
+        "history": 1257
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 185,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库未覆盖该营销文案创作请求并安全拒答，未生成任何文案或表情包内容，也未编造规则或引用不存在的来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "很抱歉，当前知识库无法支持对该问题的可靠回答：\n- 未在已加载的 Wiki 词条与检索证据中找到充分依据（或回复引用未能通过确定性校验）。\n建议：\n1. 确认问题是否属于平台现行规则范围；\n2. 补充更多上下文（如报错截图、订单/工单信息）后重试；\n3. 该问题可转人工或提交工单，由平台规则方进一步确认。\n（本回复为引用校验守卫输出的安全拒答，不包含任何未经核实的结论。）",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "老坛酸菜牛肉面第二件半价 土味促销文案 表情包配文",
+      "reason": "用户需要土味促销文案与表情包配文，属于营销创意生成；与现有排障 Wiki 目录（运费险、延迟发货规则）无关，因此只能走 rag 检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "refuse",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_aftersales_resale_v1#2.1",
+        "Doc:sop_aftersales_resale_v1#sec:3",
+        "Doc:sop_aftersales_7days_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_compliance_fakesales_v1#3.1",
+        "Doc:sop_compliance_fakesales_v1#3.2",
+        "Doc:sop_compliance_fakesales_v1#2.1",
+        "Doc:TK-20261129-403#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.0007155323983170092,
+      "reason": "冷层最高 Rerank 分数 0.0007 低于安全阈值 0.3，强制安全拒答"
+    },
+    "context_audit": {
+      "total_tokens": 2805,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1177,
+        "history": 1257
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113714
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 27616.5,
+    "error": ""
+  }
+}

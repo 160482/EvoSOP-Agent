@@ -1,0 +1,105 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:20:45.464434+00:00",
+  "finished_at": "2026-12-20T07:21:36.650081+00:00",
+  "result": {
+    "qid": "NZ-13",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9734143018722534,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 15912,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 399,
+        "cold": 3344,
+        "history": 10996
+      },
+      "saved_by_masking": 12479,
+      "masked_tool_obs": 8,
+      "truncated_count": 0,
+      "output_tokens": 1236,
+      "history_input_tokens": 20007,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": null,
+      "accuracy": null,
+      "fabrications": [],
+      "rationale": "",
+      "judge_model": "",
+      "degraded": true,
+      "degrade_reason": "LLM-as-a-Judge 调用失败，降级为仅确定性校验：LLM 返回空 content（reasoning 模型可能被 max_tokens 截断，finish_reason=length），请增大 max_tokens"
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true
+    },
+    "answer": "## 结论\n\n1. **丢失的消息可以补拉**：重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取，这是当前唯一的兜底通道 [Wiki:sop_it_webhook][Doc:sop_it_webhook_v1#sec:3]。\n2. **需要纠正一个口径**：指数退避的重试时点是失败后第 1/2/4/8/16 分钟各一次，**最后一次重试发生在失败后第 16 分钟**，并非 31 分钟。因此 20 分钟的网络抖动仍可能耗尽全部 5 次重试导致消息丢弃 [Wiki:sop_it_webhook][Doc:notice_20261205_webhook#body]。\n3. **“售后超时”的免责/申诉处置，知识库未覆盖**：现有规则只覆盖 Webhook 重试与消息补偿，未规定因推送失败导致售后超时的责任认定、免责报备或申诉通道，无法给出确定结论。\n\n## 依据条款\n\n- 适用范围：订单、售后、物流消息推送至商家自建系统的失败重试 [Wiki:sop_it_webhook]。\n- 推送失败判定：接收端须在 3 秒内返回 2xx，超时或非 2xx 均视为失败 [Wiki:sop_it_webhook][Doc:sop_it_webhook_v1#2.1]。\n- 重试策略：失败消息进入重试队列按先进先出重试；按指数退避第 1/2/4/8/16 分钟各重试一次，共 5 次，耗尽后丢弃 [Wiki:sop_it_webhook][Doc:notice_20261205_webhook#body]。\n- 签名：推送带 X-Evosop-Signature 头，接收端应验签；每次重试重新计算签名、时间戳同步更新 [Wiki:sop_it_webhook][Doc:notice_20261205_webhook#body]。\n- 补偿：重试耗尽丢弃的消息可通过“消息补偿”接口按时间窗拉取 [Wiki:sop_it_webhook][Doc:sop_it_webhook_v1#sec:3]。\n- 旧条款（固定 5 分钟间隔重试 5 次）已于 2026-12-05 停止适用 [Doc:notice_20261205_webhook#body]；同类工单的处置口径也是“同步指数退避新策略与消息补偿接口兜底” [Doc:TK-20261207-603#summary]。\n\n## 建议操作步骤\n\n1. **立即补拉**：调用开放平台“消息补偿”接口，按 12 月 6 日晚抖动时段的时间窗拉取被丢弃的售后消息，逐条补处理，优先处理已临近售后时效的单据 [Wiki:sop_it_webhook]。\n2. **核对验签逻辑**：确认接收端验签允许时间戳随重试更新，避免补拉/重试消息因时间戳校验被拒 [Wiki:sop_it_webhook]。\n3. **核对失败判定**：确认抖动期间接收端是否在 3 秒内返回 2xx，排除“已收到但被判失败”的重复推送干扰 [Wiki:sop_it_webhook]。\n4. **售后超时部分**：知识库未覆盖该场景的免责或申诉规则，建议通过商家后台提交工单，说明“Webhook 推送失败导致售后超时”的事实与时间线，由平台人工核定；同时保留抖动时段的网络故障记录作为举证材料。\n5. **长期加固**：将“消息补偿”接口做成定时兜底任务（按时间窗周期拉取），弥补指数退避 16 分钟覆盖窗口的不足 [Wiki:sop_it_webhook]。\n\n> 说明：补偿接口的具体时间窗长度、字段含义与调用示例，知识库与检索证据中均未记载（仅写“按时间窗拉取”），需以开放平台接口文档为准；此前对话中提到的“24 小时窗口”在知识库中无依据，请勿据此配置。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_it_webhook"
+      ],
+      "rag_query": "Webhook 消息丢失 网络抖动 重试补推 售后超时 补救处理",
+      "reason": "需依据 Webhook 重试规则并检索消息丢失导致售后超时的具体补救操作。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9734143018722534,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 15912,
+      "budget": 16384,
+      "saved_by_masking": 12479,
+      "masked_tool_obs": 8,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 399,
+        "cold": 3344,
+        "history": 10996
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9395,
+        "history": 14758
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 82357.7,
+    "error": ""
+  }
+}

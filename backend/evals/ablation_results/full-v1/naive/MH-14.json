@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:05:58.253348+00:00",
+  "finished_at": "2026-12-18T03:06:10.680319+00:00",
+  "result": {
+    "qid": "MH-14",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_presale_v1",
+        "sop_compliance_deposit_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9686464667320251,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 597,
+      "context_budget": 597,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 487,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整复述了缺货违约的定金等额违约金与全额退还、保证金代扣后7日内补缴、逾期限制提现三个要点，来源均见于摘录，对未覆盖的膨胀金额与不可抗力情形明确存疑，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n1. 商家预售缺货导致无法发货的，应向买家支付**与定金等额的违约金**，并**全额退还定金**。  \n2. 若因赔付代扣导致店铺保证金余额不足，商家需在**7日内补缴**；逾期未补缴的，平台将**限制提现**。片段未提及其他影响，无法确定是否还有额外处罚。\n\n**依据**\n- 《预售定金与尾款规则》第4条“缺货违约”：商家预售缺货的，向买家支付定金等额违约金并全额退还定金。\n- 《店铺保证金规则》第3.1条：赔付代扣、违规罚款导致余额不足的，需在7日内补缴，逾期限制提现。\n- 该预售规则适用于预售模式商品（定金膨胀/定金立减）订单；但片段仅明确“定金等额违约金”，未说明是否按膨胀后金额计算，因此不能确定膨胀部分如何处理。\n\n**建议操作**\n1. 核实订单是否属于预售模式及定金金额，按规则向买家全额退还定金，并支付等额违约金。\n2. 检查保证金余额；如因赔付代扣导致不足，尽快在7日内补缴，避免逾期限制提现。\n3. 若涉及定金膨胀金额或不可抗力等例外情形，需另行核对对应规则后再处理；现有片段不足以判断。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 597,
+      "budget": 597,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 22761.8,
+    "error": ""
+  }
+}

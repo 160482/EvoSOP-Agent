@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:52:17.945772+00:00",
+  "finished_at": "2026-12-18T03:52:45.776232+00:00",
+  "result": {
+    "qid": "MH-17",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:sop_payment_withdraw_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.991978645324707,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5819,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2727,
+        "history": 2721
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1215,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复事实均有证据支撑、未编造，且正确覆盖风控冻结与1–3个工作日、现行5次/T+2重试口径，但遗漏了参考要点中“审核通过后按提现流程重新发起、失败才进入自动重试”的处理路径，反而称知识库未覆盖。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **审核期间资金是冻结的**：换绑银行卡会触发提现风控人工审核，审核期间资金冻结在平台账户，商户可见但不可提现 [Doc:sop_payment_withdraw_v1#3.1][Doc:sop_payment_withdraw_v1#3.2]。\n2. **审核时效为 1–3 个工作日**（非自然日），需以工作日口径核对是否超时 [Doc:sop_payment_withdraw_v1#3.1]。\n3. **关于\"审核完成后是否自动重试\"**：知识库未明确覆盖该问题。现有规则只规定了\"提现失败\"场景下的自动重试机制（现行 5 次、每次间隔 10 分钟、到账时效 T+2）[Doc:notice_20261110_withdraw#body]，但未说明风控人工审核通过后系统是否会自动重新发起提现。同类工单的处置口径为\"解释风控审核流程与新版重试/到账时效（T+2、5 次），等待审核结果\" [Doc:TK-20261111-401#summary]，即审核结果出来前不做自动重试承诺。\n\n## 依据条款\n\n- 触发风控（账号异动/换绑银行卡/交易异常）的提现进入人工审核，时效 1–3 个工作日 [Doc:sop_payment_withdraw_v1#3.1]。\n- 风控审核期间资金冻结在平台账户，商户可见不可提 [Doc:sop_payment_withdraw_v1#3.2]。\n- 自 2026-11-10 起，提现失败自动重试次数调整为 5 次（每次间隔 10 分钟），到账时效由 T+1 调整为 T+2（增加一道资金风控复核）[Doc:notice_20261110_withdraw#body]。\n- 原《商家提现规则》第 2.3 条\"自动重试 3 次、T+1 到账\"已被上述公告修改并停止适用，**不可再按旧口径（3 次/T+1）向商家解释** [Doc:notice_20261110_withdraw#body][Doc:sop_payment_withdraw_v1#2.3]。\n- 同类工单根因即为\"换绑银行卡触发提现风控人工审核，商家对审核时效与重试机制的叠加关系理解有误\"，处置为解释流程与新版时效、等待审核结果 [Doc:TK-20261111-401#summary]。\n- 补充：银行卡信息错误导致的失败不占用重试次数，修正后可重新发起 [Doc:sop_payment_withdraw_v1#sec:3]（与本次风控审核场景不同，仅作区分参考）。\n\n## 建议操作步骤\n\n1. **核对时长口径**：按\"工作日\"计算自进入风控审核起的时长，确认是否已超过 1–3 个工作日 [Doc:sop_payment_withdraw_v1#3.1]。\n2. **向商家说明资金状态**：审核期间资金冻结在平台账户、可见不可提，属正常流程，非资金丢失 [Doc:sop_payment_withdraw_v1#3.2]。\n3. **纠正时效口径**：如商家引用\"3 次重试/T+1 到账\"，需说明该旧条款已于 2026-11-10 起被修改，现行口径为 5 次重试、T+2 到账 [Doc:notice_20261110_withdraw#body]。\n4. **审核结果未出前**：按工单口径告知商家等待审核结果，不承诺审核通过后自动重试 [Doc:TK-20261111-401#summary]。\n5. **若已超 3 个工作日仍未出审核结果**：知识库未给出超时升级路径，建议转支付结算/风控条线人工核查工单进度（此步骤为流程建议，无对应条款支撑）。\n6. **若审核通过后资金仍未到账**：知识库未覆盖\"审核通过后是否自动重试\"的规则，需向支付结算条线确认后再答复商家，避免给出无依据承诺。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "商家换绑银行卡后提现进入风控审核，审核期间资金是否冻结，审核完成后是否自动重试提现",
+      "reason": "该问题属于提现风控审核的具体操作场景，Wiki 目录中仅有运费险与延迟发货两个主题，无相关内容，因此改用 RAG 检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:sop_payment_withdraw_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.991978645324707,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5819,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2727,
+        "history": 2721
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16012
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 50734.9,
+    "error": ""
+  }
+}

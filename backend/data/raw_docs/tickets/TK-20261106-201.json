@@ -1,0 +1,91 @@
+{
+  "doc_id": "TK-20261106-201",
+  "doc_type": "ticket",
+  "title": "第 7 天 23:50 申请七天无理由争议",
+  "category": "售后退款",
+  "channel": "在线客服",
+  "created_at": "2026-11-06 23:55",
+  "merchant_id": "M-90031",
+  "summary": "买家在签收第 7 天深夜提交退货，商家以超过时效拒绝引发投诉",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "23:55:17",
+      "text": "客服你好，买家 23:50 提交的退货申请，我按超时拒绝了，结果被投诉了。",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "23:55:57",
+      "text": "您好，请提供订单号与买家签收时间，我帮您核对时效。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "23:56:41",
+      "text": "订单号 2026103100456677，签收是 10 月 30 号。我记得是签收次日起算，第 8 天就不能退了。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "23:57:24",
+      "text": "旧规则确实是自签收次日起算。但请注意 11 月 5 日生效的调整公告：七天无理由期限改为自签收当日 24:00 起算，第 8 日 0 点前（含）仍可提交。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "23:57:53",
+      "text": "还有这种事？那 7 天 23:50 提交还在期限内？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "23:58:13",
+      "text": "是的，按新规则该申请在期限内，建议您主动同意退货避免投诉升级。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "23:59:00",
+      "text": "唉，那我同意吧。这些公告你们得让商家都能看到啊，我今天才知道。",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "23:59:33",
+      "text": "感谢反馈，我会向产品侧转达公告触达问题。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "00:00:29",
+      "text": "买家还在投诉页写了几百字小作文，看得我头都大了。",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "00:00:58",
+      "text": "行，那这单就同意了。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "起算时间规则已由“签收次日”改为“签收当日 24:00”，商家仍按旧口径拒绝退货。",
+    "action": "告知商家新规生效，引导同意在期限内的退货申请。",
+    "related_docs": [
+      "sop_aftersales_7days_v1",
+      "notice_20261105_aftersales_7days"
+    ]
+  }
+}

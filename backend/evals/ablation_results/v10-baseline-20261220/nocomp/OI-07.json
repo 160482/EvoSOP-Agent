@@ -1,0 +1,105 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:12:38.497904+00:00",
+  "finished_at": "2026-12-20T07:13:05.616933+00:00",
+  "result": {
+    "qid": "OI-07",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9419888854026794,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7797,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 2752,
+        "history": 3275
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1316,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库未覆盖淘宝规则、拒绝编造跨平台金额，仅将云溯商城现行类目分级标准作为明确标注的参照输出，且新旧条款切换、补缴/退还等细节均与证据一致，无虚构来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**知识库未覆盖淘宝平台的保证金缴纳标准**，无法给出淘宝最新金额，也不能据此做跨平台对齐。现有知识仅覆盖云溯商城自身的保证金规则；如需淘宝口径，请以淘宝官方规则页面/公告为准，或提供其规则原文后再做比对。\n\n作为参照，云溯商城现行标准（2026-11-12 起执行）为按经营类目三级收取：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元 [Wiki:sop_compliance_deposit]。原“全类目统一 5000 元”的旧标准已随新规生效停止适用 [Wiki:sop_compliance_deposit][Doc:notice_20261112_deposit#body]。\n\n## 依据条款\n\n1. **云溯商城按类目三级收取**：普通类目 3000 元；食品/美妆类目 8000 元；医疗器械/大家电类目 20000 元 [Wiki:sop_compliance_deposit]。\n2. **新入驻与存量店铺**：新入驻须在开店前按所属类目标准一次性足额缴纳；存量店铺在续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]。\n3. **新旧标准切换**：自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用 [Wiki:sop_compliance_deposit]；类目分级实施方案亦明确废止原第 5.1 条（全类目统一 5000 元、最后一笔订单完结满 30 天后无息退还）[Doc:notice_20261112_deposit#body]。检索命中的 5000 元条款为 2026-02-01 旧版留档，已不再适用 [Doc:sop_compliance_deposit_v1#5.1]。\n4. **补缴与扣罚**：赔付代扣、违规罚款导致余额不足的，须 7 日内补缴，逾期限制提现；扣罚前系统推送站内信与短信双重通知 [Wiki:sop_compliance_deposit]。\n5. **退店退还**：申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还；退还路径为原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit]。\n6. **异议渠道**：对类目分级调整有异议的，可在生效日前通过商家后台提交异议工单 [Wiki:sop_compliance_deposit]；该生效日（2026-11-12）已过，目前只能按新标准执行。\n\n## 建议操作步骤\n\n1. **明确平台边界**：向商家说明本工作台仅能依据云溯商城规则作答，淘宝标准需查淘宝官方规则中心，不做跨平台金额承诺。\n2. **补齐信息**：若确需对齐，请商家提供淘宝官方保证金规则截图/链接文本，或由内部补充淘宝规则知识条目后再比对。\n3. **核对云溯侧类目**：在商家后台确认店铺经营类目三级归属，据此确定应缴金额（3000/8000/20000 元）[Wiki:sop_compliance_deposit]。\n4. **存量店铺续营**：按所属类目标准计算差额并完成补缴；若因赔付代扣或罚款导致余额不足，务必在 7 日内补缴，避免触发提现限制 [Wiki:sop_compliance_deposit]。\n5. **合同金额争议处理**：若商家以入驻合同 5000 元为由拒补，参照同类工单处置口径——解释类目分级方案与合同条款依据，告知不补缴的影响与退店退还路径，等待商家决策 [Doc:TK-20261113-501#summary]。\n6. **退店诉求**：告知 30 天公示期、售后与赔付须完结、原支付账户 T+7 到账 [Wiki:sop_compliance_deposit]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "淘宝店铺保证金缴纳标准 最新 各类目金额 与另一平台对比",
+      "reason": "保证金缴纳规则可对照本站保证金词条，但用户问的淘宝最新标准需检索外部/最新资料。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9419888854026794,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7797,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 2752,
+        "history": 3275
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59365,
+        "history": 111124
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 50790.0,
+    "error": ""
+  }
+}

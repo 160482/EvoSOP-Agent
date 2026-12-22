@@ -1,0 +1,147 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:56:07.875688+00:00",
+  "finished_at": "2026-12-20T08:56:43.943647+00:00",
+  "result": {
+    "qid": "NZ-12",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_api_gateway",
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:TK-20261206-602#summary",
+        "Doc:TK-20261202-601#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9810361862182617,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 18330,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 422,
+        "cold": 4049,
+        "history": 12845
+      },
+      "saved_by_masking": 11875,
+      "masked_tool_obs": 7,
+      "truncated_count": 0,
+      "output_tokens": 1253,
+      "history_input_tokens": 20774,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 13821,
+      "session_prefix_ratio": 0.7540098199672668,
+      "mask_pending_tokens": 3432,
+      "first_token_ms": 9197.45,
+      "ttft_ms": 12613.84,
+      "prompt_tokens": 13646,
+      "completion_tokens": 1210,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 13134,
+      "reasoning_tokens": 255,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "Retry-After 缺失时的『1/2/4/8/16 秒』指数退避示例数值在证据中无依据（证据仅建议客户端指数退避兜底）"
+      ],
+      "rationale": "阈值60 QPS、Retry-After退避、工单提额、Webhook替代轮询等要点均正确且引用来源全部真实存在，但遗漏『轮询间隔5秒调到15秒』这一具体数值建议，并自拟了未见于证据的退避秒数示例；对Webhook工期未编造时效，处理得当。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n12 月 1 日起开放平台单应用限流阈值已由 100 QPS 下调为 **60 QPS**，这是全局调整，并非接口故障；你们峰值 90 QPS 必然触发 429。当前应按三步处理：**① 读取 429 响应头 Retry-After 按值退避（不要固定 1 秒硬重试）；② 降低轮询频率/改增量推送以压降 QPS；③ 提交工单 + 业务说明申请配额提升**。另需注意：部分接口 429 可能缺失 Retry-After 头（已知网关版本未全量发布问题），客户端需做指数退避兜底。\n\n## 依据条款\n\n- 自 2026-12-01 起，单应用限流阈值为 60 QPS；触发限流返回 429，且响应必须携带 Retry-After 头（单位为秒），客户端应按该值退避重试 [Wiki:sop_api_gateway] [Doc:notice_20261201_apigateway#body]\n- 原《开放平台 API 网关限流规则》第 4.1 条（100 QPS、响应不附加额外头信息）已被 12-01 公告废止，旧条款停止适用 [Doc:notice_20261201_apigateway#body]\n- 限流按应用（app_key）维度，不按接口细分；读接口与写接口共享应用级配额 [Wiki:sop_api_gateway] [Doc:sop_api_gateway_v1#2.1] [Doc:sop_api_gateway_v1#3.1]\n- 处理建议：客户端遇 429 应读取响应头限流提示字段并退避重试；持续触发限流的应用可申请配额提升（工单 + 业务说明）[Wiki:sop_api_gateway] [Doc:sop_api_gateway_v1#sec:3]\n- 大促期间阈值按预案动态下调，并提前 72 小时站内信公告——双12 期间可能进一步收紧，需关注站内信 [Wiki:sop_api_gateway] [Doc:sop_api_gateway_v1#4.2]\n- 已知风险：部分接口 429 响应缺失 Retry-After 头，违反 12-01 公告响应契约，网关团队在核查；临时建议客户端指数退避兜底 [Doc:TK-20261206-602#summary]\n- 同类工单处置口径：告知新阈值与 Retry-After 契约，建议读取退避头 + 降频 + 申请配额提升 [Doc:TK-20261202-601#summary]\n\n## 建议操作步骤\n\n1. **改重试逻辑**：解析 429 响应头 `Retry-After`（秒）并按该值退避；若该头缺失，改用指数退避兜底（如 1/2/4/8/16 秒），避免固定 1 秒重试造成重试风暴 [Doc:TK-20261206-602#summary]。\n2. **压降 QPS**：读接口与写接口共享同一 app_key 配额，需整体核算；把订单轮询间隔拉长、按订单状态过滤增量拉取，或接入 Webhook 增量推送替代轮询 [Doc:sop_api_gateway_v1#3.1] [Doc:sop_api_gateway_v1#2.1]。\n3. **申请配额提升**：通过工单提交业务说明与预估峰值（你们大促峰值 90 QPS），申请单应用配额提升 [Wiki:sop_api_gateway] [Doc:sop_api_gateway_v1#sec:3]。\n4. **关注大促预案公告**：双12 期间阈值可能按预案进一步下调，提前 72 小时站内信公告，请指定人盯站内信 [Doc:sop_api_gateway_v1#4.2]。\n5. **若仍遇 429 无 Retry-After 头**：保留请求时间与响应报文，提交工单给网关团队核查（已有同类工单在跟进）[Doc:TK-20261206-602#summary]。\n\n补充说明：Webhook 接入的具体改造工期，当前知识库未覆盖明确时效标准，建议向开放平台/对接人确认，不要对外承诺具体天数。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_api_gateway"
+      ],
+      "rag_query": "开放平台 API 网关 429 限流 QPS 配额 规则变更 同步订单接口 处理方式",
+      "reason": "需先查 API 网关限流规则确认 12 月生效的配额口径，同时检索 429 报错的具体应对与配额提升流程。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_api_gateway",
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:TK-20261206-602#summary",
+        "Doc:TK-20261202-601#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9810361862182617,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 18330,
+      "budget": 32768,
+      "saved_by_masking": 11875,
+      "masked_tool_obs": 7,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 422,
+        "cold": 4049,
+        "history": 12845
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16582,
+        "history": 32515
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 13821,
+      "session_prefix_ratio": 0.7540098199672668,
+      "session_prefix_sha": "d50da52b1a881305",
+      "mask_pending_tokens": 3432,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 63157.4,
+    "error": ""
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T04:00:09.468303+00:00",
+  "finished_at": "2026-12-18T04:00:56.422480+00:00",
+  "result": {
+    "qid": "MH-25",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:TK-20261204-503#summary",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_ads_v1#sec:2",
+        "Doc:sop_compliance_ads_v1#3.3",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:notice_20261112_deposit#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8805870413780212,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7105,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3419,
+        "history": 3315
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1531,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复忠实于证据且未编造，也正确提示正式流程和退款规则未覆盖，但遗漏了15日申诉时限、5个工作日复核及检测报告原始文件与机构官网可查编号等关键要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **认定与扣罚依据**：伪造检测报告属于虚假宣传的认定情形 [Doc:sop_compliance_ads_v1#2.3]；保证金扣罚 1000 元对应的是“重复违规”处罚梯度（商品下架 + 保证金扣罚 1000 元）[Doc:sop_compliance_ads_v1#3.2]。若商家主张报告真实，属于对认定结论的争议，可提交申诉转合规复核。\n2. **申诉流程**：现有知识中仅有同类工单的处置记录可参考——受理申诉材料后转合规复核，复核期间处罚维持但暂不升级 [Doc:TK-20261204-503#summary]。**正式的申诉入口、时限、材料清单等流程条款，知识库未覆盖。**\n3. **扣款能否退还**：**知识库未覆盖“复核通过后已扣保证金是否退还/撤销”的规则**。同类刷单误判工单提到“等待复核结论后解除降权与扣罚” [Doc:TK-20261210-504#summary]，但该工单属于刷单场景，不能直接套用于检测报告争议；本案需以合规复核结论为准。\n\n## 依据条款\n\n- 认定标准：虚构对比数据、伪造检测报告的，属于虚假宣传 [Doc:sop_compliance_ads_v1#2.3]；适用范围覆盖商品标题、主图、详情页、直播口播中的宣传内容 [Doc:sop_compliance_ads_v1#sec:2]。\n- 处罚梯度：重复违规为商品下架 + 保证金扣罚 1000 元 [Doc:sop_compliance_ads_v1#3.2]；情节严重（引发消费者群体投诉）为保证金扣罚 5000 元起并限流 [Doc:sop_compliance_ads_v1#3.3]。\n- 扣罚程序：保证金扣罚前系统推送站内信与短信双重通知 [Doc:sop_compliance_deposit_v1#3.2]。\n- 同类争议处置参考：商品被认定伪造检测报告扣罚 1000 元、商家坚称报告真实，处置为受理申诉材料转合规复核，告知复核期间处罚维持但暂不升级 [Doc:TK-20261204-503#summary]。\n- 保证金退还（仅退店场景）：申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]；退还路径为原支付账户，到账时效 T+7 [Doc:sop_compliance_deposit_v1#4.2]。注意：原“全类目统一 5000 元”条款已于 2026-11-12 被废止，保证金改为按经营类目三级收取（普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元）[Doc:notice_20261112_deposit#body]。\n\n## 建议操作步骤\n\n1. **核对处罚通知**：确认本次扣罚是否按“重复违规”梯度（1000 元）作出，并确认是否已收到扣罚前的站内信与短信双重通知 [Doc:sop_compliance_deposit_v1#3.2]。\n2. **准备申诉材料**：正规机构检测报告原件/扫描件、报告编号与机构资质证明、报告与涉案商品型号/批次的对应关系、详情页使用记录等，用于证明报告真实、非伪造。\n3. **提交申诉并转合规复核**：参照同类工单处置，由客服受理申诉材料后转合规复核；复核期间处罚维持但暂不升级 [Doc:TK-20261204-503#summary]。\n4. **等待复核结论**：若复核认定报告真实或属误判，再依据复核结论申请撤销处罚及处理已扣保证金——**具体退还规则知识库未覆盖，需向合规复核或平台确认**。\n5. **如涉及退店**：按退店流程申请，30 天公示期、处理完结全部售后与赔付后退还，原支付账户 T+7 到账 [Doc:sop_compliance_deposit_v1#4.1][Doc:sop_compliance_deposit_v1#4.2]。\n\n**知识库未覆盖、需补充确认的信息**：① 虚假宣传申诉的正式流程条款（申诉入口、时限、材料清单、复核时限）；② 复核通过后已扣保证金是否退还及退还路径；③ 首次违规的处罚梯度（现有证据仅列明重复违规 1000 元、情节严重 5000 元起）；④ 检测报告真实性的举证与复核判定标准。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "商品详情页检测报告被认定伪造 保证金扣款1000 申诉流程 保证金能否退还",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:TK-20261204-503#summary",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_ads_v1#sec:2",
+        "Doc:sop_compliance_ads_v1#3.3",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:notice_20261112_deposit#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8805870413780212,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7105,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3419,
+        "history": 3315
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 111465
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 80907.2,
+    "error": ""
+  }
+}

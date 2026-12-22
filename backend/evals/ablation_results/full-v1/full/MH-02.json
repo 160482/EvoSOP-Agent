@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:21:32.020230+00:00",
+  "finished_at": "2026-12-18T03:22:02.373040+00:00",
+  "result": {
+    "qid": "MH-02",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:TK-20261102-101#summary",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_force_v1#2.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.96311354637146,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5152,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1657,
+        "history": 2369
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1313,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖24小时内报备、报备起止时间内不纳入赔付及申诉后原路退回三个要点，所引条款与判例均能在证据摘录中找到依据，无虚构来源或规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **报备期间是否还要赔**：取决于报备是否在事件发生后 **24 小时内**完成，且报备的起止时间是否覆盖停工三天。若报备成功且覆盖该时段，报备起止时间内的发货延迟**不纳入赔付**，无需赔付 [Doc:sop_logistics_force_v1#3.1]；若未在 24 小时内报备，则延迟订单会进入赔付流程，需补报后走申诉 [Doc:TK-20261102-101#summary]。\n2. **之前被扣的赔付能否退**：可以争取退回——按实战判例，在商家后台**补报不可抗力并上传红色预警凭证**，审核通过后**赔付申诉原路退回** [Doc:TK-20261102-101#summary]。\n3. 需注意：现行赔付标准为分级标准（超时 48 小时内 3%、超 72 小时 10%、单笔上限 500 元），旧\"5% 无上限\"条款已于 2026-11-01 废止 [Doc:notice_20261101_logistics_delay#body]。\n\n## 依据条款\n\n- 不可抗力例外：因不可抗力导致的延迟，商家应在 **24 小时内**完成报备，处理标准参见《不可抗力报备与免责规则》[Wiki:sop_logistics_delay]。\n- 免责范围：报备成功后，**报备起止时间内的发货延迟不纳入赔付** [Doc:sop_logistics_force_v1#3.1]。\n- 报备材料要求：需上传官方证明材料——**气象部门红色预警截图**、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。您已上传气象预警截图，符合材料要求。\n- 判例参考：台风红色预警期间延迟发货申诉被驳回，根因是商家未在事件发生后 24 小时内完成报备；处置为在商家后台补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay] [Doc:TK-20261102-101#summary]。\n- 申诉通道：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 **3 个工作日内**反馈 [Wiki:sop_logistics_delay]。\n- 赔付标准（现行）：超时 48 小时以内按实付金额 3%，超 72 小时按 10%，单笔上限 500 元 [Wiki:sop_logistics_delay]；旧 5% 无上限条款已废止 [Doc:notice_20261101_logistics_delay#body]。\n\n## 建议操作步骤\n\n1. **核对报备时间**：确认报备提交时间是否在台风事件发生后 24 小时内，以及报备起止时间是否完整覆盖泉州仓库停工三天。若报备时段未覆盖全部停工期间，未覆盖部分的延迟仍可能被判定赔付 [Doc:sop_logistics_force_v1#3.1]。\n2. **未在 24 小时内报备的**：立即在商家后台补报不可抗力，上传气象部门红色预警截图（或政府红头文件、物流公司停运公告）[Doc:sop_logistics_force_v1#2.2]。\n3. **已被扣赔付的订单**：走申诉通道——商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]；审核通过后赔付原路退回 [Doc:TK-20261102-101#summary]。\n4. **核对扣款金额**：若扣款按旧\"5% 无上限\"执行，可对照现行分级标准（3%/10%、上限 500 元）核对是否多扣 [Doc:notice_20261101_logistics_delay#body]。\n\n**知识库未覆盖/需补充的信息**：您未说明报备是否在 24 小时内完成、报备起止时间是否覆盖停工三天、被扣赔付订单的具体超时时长与金额，这些信息会影响免责范围与退款金额的最终判定，建议提供后进一步核实。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "台风红色预警仓库停工已报备气象截图 延迟发货是否仍需赔付 已扣除赔付能否退还",
+      "reason": "需对照延迟发货判定与赔付规则，并检索已报备气象预警场景下赔付是否免除及已扣款项能否退回的具体处理。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:TK-20261102-101#summary",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_force_v1#2.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.96311354637146,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5152,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1657,
+        "history": 2369
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9045,
+        "history": 15712
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 52548.9,
+    "error": ""
+  }
+}

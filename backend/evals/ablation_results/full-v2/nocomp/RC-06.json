@@ -1,0 +1,115 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:38:24.801615+00:00",
+  "finished_at": "2026-12-18T03:39:04.329377+00:00",
+  "result": {
+    "qid": "RC-06",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:sop_marketing_priceprotect_v1#4.2",
+        "Doc:sop_marketing_priceprotect_v1#2.1",
+        "Doc:sop_marketing_priceprotect_v1#2.2",
+        "Doc:sop_marketing_priceprotect_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9824666976928711,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6478,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3035,
+        "history": 3072
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 2182,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型准确覆盖了发券新规（等额平台券、不可提现、90天有效）、生效日期与改用券的原因，并将旧第4.1条现金条款明确标注为已废止留档而非现行口径，所有引用均可在证据摘录中找到依据，对未覆盖内容也作了适当声明。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 一、结论\n\n1. **现行规则已改为发券，不再退现金**：自 **2026-11-08** 起，大促价保补差一律改为发放**等额平台优惠券（不可提现、90 天有效）**，不再以现金形式退还差价；原《大促价保执行规则》第 4.1 条（现金退还、实时到账）已被明文废止 [Doc:notice_20261108_priceprotect#body]。\n2. **改券的原因（平台已公开的说明）**：现金补差通道被**批量套利用于刷单回流**，因此改用定向券以保障真实消费者 [Doc:notice_20261108_priceprotect#body]。\n3. **商家不得再按旧口径承诺现金**：已有同类工单显示，争议根因正是“价保补差规则已由现金改为等额平台券，商家仍按旧口径向买家解释” [Doc:TK-20261109-301#summary]。旧第 4.1 条仅作为“被废止条款原文留档”存在，**不能作为现行解释依据** [Doc:sop_marketing_priceprotect_v1#4.1]。\n4. **知识库未覆盖的部分**（无法给出确定结论）：\n   - 平台**官方统一对外话术原文**（工单仅记载“提供新规解释口径”，未收录话术文本）[Doc:TK-20261109-301#summary]；\n   - 补差的**出资方与成本承担比例**（工单提到“出资说明”，但证据中无具体条款）[Doc:TK-20261109-301#summary]；\n   - **过渡期口径**：生效日（2026-11-08）前下单、生效日后提交价保申请的订单如何处理，通知未作规定 [Doc:notice_20261108_priceprotect#body]；\n   - 买家坚持要求现金时的**平台申诉/仲裁通道细节**。\n   - 另需说明：本系统 Wiki 索引仅含 `sop_aftersales_freight`、`sop_logistics_delay` 两个词条，**不含价保类词条**，故本答复全部依据检索证据，无 Wiki 条款可引。\n\n## 二、依据条款\n\n| 事项 | 条款/证据 |\n|---|---|\n| 生效日期 2026-11-08；废止《大促价保执行规则》第 4.1 条 | [Doc:notice_20261108_priceprotect#body] |\n| 变更后规则：等额平台优惠券、不可提现、90 天有效，不再现金退差 | [Doc:notice_20261108_priceprotect#body] |\n| 变更原因：现金通道被批量套利用于刷单回流 | [Doc:notice_20261108_priceprotect#body] |\n| 争议处理：异议须在生效日前提交工单；生效日起按新规执行、旧条款停止适用 | [Doc:notice_20261108_priceprotect#body] |\n| 旧第 4.1 条原文（已废止，仅留档） | [Doc:sop_marketing_priceprotect_v1#4.1] |\n| 同类争议根因与处置（商家仍按旧口径解释） | [Doc:TK-20261109-301#summary] |\n| 差价基准：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费） | [Doc:sop_marketing_priceprotect_v1#3.1] |\n| 新低价含跨店满减分摊的，差价基数需计入分摊优惠 | [Doc:TK-20261126-303#summary] |\n| 处理流程：买家一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 | [Doc:sop_marketing_priceprotect_v1#sec:3] |\n| 价保期内商品下架或店铺闭店，仍需履行价保义务 | [Doc:sop_marketing_priceprotect_v1#4.2] |\n| 价保期为活动结束后 15 天（商家可承诺更长）；以订单支付时间起算 | [Doc:sop_marketing_priceprotect_v1#2.1]、[Doc:sop_marketing_priceprotect_v1#2.2] |\n| 适用范围：大促（618/双11/双12）期间标有“价保”标识的商品 | [Doc:sop_marketing_priceprotect_v1#sec:2] |\n\n## 三、建议操作步骤\n\n1. **先统一内部口径**：立即更新客服话术，删除“现金退还、实时到账”等旧表述，避免再次出现“商家按旧口径解释”引发的争议 [Doc:TK-20261109-301#summary]。\n2. **向买家说明规则变更（可对外表述）**：\n   - 自 2026-11-08 起，价保补差形式为**等额平台优惠券**，**不可提现、90 天有效**，不再现金退还 [Doc:notice_20261108_priceprotect#body]；\n   - 变更原因是现金补差通道被批量套利用于刷单回流，改定向券是为保障真实消费者 [Doc:notice_20261108_priceprotect#body]；\n   - 明确告知**旧条款已停止适用**，商家无法再按现金方式操作 [Doc:notice_20261108_priceprotect#body]。\n3. **核对差价金额，避免二次争议**：按“价保期内同一商品最低成交价 − 买家实付单价（不含运费）”核算 [Doc:sop_marketing_priceprotect_v1#3.1]；若新低价使用了跨店满减分摊，差价基数应计入分摊优惠 [Doc:TK-20261126-303#summary]。\n4. **按流程限时处理**：买家一键申请 → 系统自动比价 → 商家在 **24 小时内确认** → 补差（券）发放 [Doc:sop_marketing_priceprotect_v1#sec:3]；商品已下架或店铺闭店的，仍须履行价保义务 [Doc:sop_marketing_priceprotect_v1#4.2]。\n5. **提醒买家券的使用期限**：券 90 天有效且不可提现，建议在解释时一并提示有效期，降低“券过期”类二次投诉 [Doc:notice_20261108_priceprotect#body]。\n6. **买家仍坚持现金时**：不得自行承诺现金补差（与现行规则冲突）[Doc:notice_20261108_priceprotect#body]；先按上述口径解释，仍不接受则升级至平台客服/工单处理。**具体升级通道与平台是否有个案处理空间，知识库未覆盖，需向平台运营确认。**\n7. **商家自身对调整有异议**：通知规定异议工单须在**生效日前**提交，生效日起按新规执行 [Doc:notice_20261108_priceprotect#body]；现已过生效日，只能按新规执行，如仍有疑问可另行咨询平台。\n8. **待补充确认的信息**（建议向平台索取）：官方统一话术文本、补差出资与成本承担说明、生效日前下单/生效日后申请的过渡处理口径 [Doc:TK-20261109-301#summary]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "价保差价退现金改为发券 平台价保规则 商家向买家解释话术",
+      "reason": "现有 Wiki 仅有运费险与延迟发货两个主题，均不涉及价保发券规则，故需走 RAG 检索价保政策与解释话术。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:sop_marketing_priceprotect_v1#4.2",
+        "Doc:sop_marketing_priceprotect_v1#2.1",
+        "Doc:sop_marketing_priceprotect_v1#2.2",
+        "Doc:sop_marketing_priceprotect_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9824666976928711,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6478,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3035,
+        "history": 3072
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 111862
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 76265.3,
+    "error": ""
+  }
+}

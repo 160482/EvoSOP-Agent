@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:59:06.378235+00:00",
+  "finished_at": "2026-12-20T06:59:20.257465+00:00",
+  "result": {
+    "qid": "MH-23",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_license_v1",
+        "TK-20261124-502"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9931948184967041,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 666,
+      "context_budget": 666,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 629,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖15天缓冲期、补传新证、2个工作日审核及自动恢复上架等核心要点，且未编造；但遗漏了临期30天提醒和平台不承担销量损失两个参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n可以恢复，但前提是：**在 15 天缓冲期内**完成新证上传并通过平台审核，商品会自动恢复上架。如果新证办下来的时间超过缓冲期剩余天数，则无法依据现有片段确认能否恢复；需要先核对证照过期日期，确认剩余缓冲天数。\n\n## 依据\n\n- 《资质证照核验与失效处理》第 3.1 条：证照过期未更新的，相关类目商品下架，**保留 15 天缓冲期**。\n- 同 SOP 第 3.2 条：**缓冲期内补传新证并通过审核的，商品自动恢复上架**。\n- 同 SOP 第 4 条处理流程：商家后台 → 店铺资质 → 上传新证 → 平台 **2 个工作日**审核 → 商品恢复。\n- 工单 TK-20261124-502（2026-11-24）：同类案例（食品经营许可证过期 3 天、类目商品下架）中，已向商家说明 15 天缓冲期与自动恢复机制，并登记了提醒触达问题的反馈。\n\n## 建议操作\n\n1. **先算清剩余缓冲天数**：用“证照过期日 + 15 天”减去今天，确认新证预计办下来的日期是否落在缓冲期内。\n2. **新证一到手立即上传**：路径为商家后台 → 店铺资质 → 上传新证，为平台 2 个工作日审核留出时间余量。\n3. **预留审核时间**：缓冲期截止前至少留出 2 个工作日提交，避免“证已办好但审核未完成”导致超期。\n4. **若预计超期**：现有片段未给出超期后的恢复规则，建议提前联系平台客服或提交工单确认处理方式，不要等到缓冲期结束再处理。\n5. 可参考工单 TK-20261124-502 的处置方式，同时反馈提醒触达问题，避免再次错过缓冲期提醒。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 666,
+      "budget": 666,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 24843.4,
+    "error": ""
+  }
+}

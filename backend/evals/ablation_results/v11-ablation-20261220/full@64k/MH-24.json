@@ -1,0 +1,146 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:04:37.704815+00:00",
+  "finished_at": "2026-12-20T09:05:21.126162+00:00",
+  "result": {
+    "qid": "MH-24",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_compliance_fakesales",
+        "Doc:sop_compliance_fakesales_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.2",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_fakesales_v1#3.1",
+        "Doc:sop_compliance_fakesales_v1#3.3",
+        "Doc:sop_compliance_fakesales_v1#2.1",
+        "Doc:sop_compliance_fakesales_v1#2.2",
+        "Doc:sop_compliance_fakesales_v1#2.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9764450192451477,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7536,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 518,
+        "cold": 2699,
+        "history": 3305
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1407,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4266,
+      "session_prefix_ratio": 0.5660828025477707,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2458.67,
+      "ttft_ms": 9194.66,
+      "prompt_tokens": 5274,
+      "completion_tokens": 1477,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 4762,
+      "reasoning_tokens": 433,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": null,
+      "accuracy": null,
+      "fabrications": [],
+      "rationale": "",
+      "judge_model": "",
+      "degraded": true,
+      "degrade_reason": "LLM-as-a-Judge 调用失败，降级为仅确定性校验：LLM 返回空 content（reasoning 模型可能被 max_tokens 截断，finish_reason=length），请增大 max_tokens"
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true
+    },
+    "answer": "## 结论\n\n1. **申诉材料**：误判申诉需提供**真实发货凭证**，包括**快递底单、称重记录、物流轨迹**三类 [Wiki:sop_compliance_fakesales][Doc:sop_compliance_fakesales_v1#sec:3]。\n2. **复核时效**：平台在 **7 个工作日内**完成复核 [Wiki:sop_compliance_fakesales][Doc:sop_compliance_fakesales_v1#sec:3]；这是规则明示的时效，不能向商家承诺更短时间。\n3. **本次处置定性**：62 单已达到“单量 ≥ 50 单”的情节严重门槛，对应处置为**店铺降权 30 天 + 扣罚保证金 3000 元** [Wiki:sop_compliance_fakesales][Doc:sop_compliance_fakesales_v1#3.2]；申诉复核通过后，可解除降权与扣罚（参考同类工单处置）[Doc:TK-20261210-504#summary]。\n\n## 依据条款\n\n| 事项 | 规则内容 | 来源 |\n|---|---|---|\n| 申诉材料 | 误判申诉需提供真实发货凭证（快递底单、称重记录、物流轨迹） | [Wiki:sop_compliance_fakesales] [Doc:sop_compliance_fakesales_v1#sec:3] |\n| 复核时效 | 平台在 7 个工作日内完成复核 | [Wiki:sop_compliance_fakesales] [Doc:sop_compliance_fakesales_v1#sec:3] |\n| 情节严重标准 | 单量 ≥ 50 单或涉案金额 ≥ 5 万：降权 30 天 + 保证金扣罚 3000 元 | [Wiki:sop_compliance_fakesales] [Doc:sop_compliance_fakesales_v1#3.2] |\n| 判定订单处置 | 判定为刷单的订单删除对应销量与评价，不计入活动门槛 | [Wiki:sop_compliance_fakesales] [Doc:sop_compliance_fakesales_v1#3.1] |\n| 多次违规风险 | 三次及以上违规：清退店铺并冻结未结算资金 90 天 | [Wiki:sop_compliance_fakesales] [Doc:sop_compliance_fakesales_v1#3.3] |\n| 判定维度（自查参考） | 设备指纹聚集（同设备/IP 大量账号下单）、行为异常（秒拍秒评、收货地址集中、物流空包）、资金回流（异常转账） | [Wiki:sop_compliance_fakesales] [Doc:sop_compliance_fakesales_v1#2.1] [Doc:sop_compliance_fakesales_v1#2.2] [Doc:sop_compliance_fakesales_v1#2.3] |\n| 同类工单参考 | 系统刷单判定疑似误伤真实订单，受理申诉后等待复核结论，复核后解除降权与扣罚 | [Doc:TK-20261210-504#summary] |\n\n## 建议操作步骤\n\n1. **按订单逐笔整理三类凭证**：62 单对应的快递底单（含单号、收寄信息）、称重记录、物流轨迹截图，确保单号与订单一一对应，形成可核验的凭证链 [Doc:sop_compliance_fakesales_v1#sec:3]。\n2. **提交误判申诉**：以“真实订单被系统误判”为由提交申诉，附上述凭证；可参照同类工单做法标记加急处理，但**对外仍按 7 个工作日口径告知复核时效**，不作额外时效承诺 [Doc:TK-20261210-504#summary] [Doc:sop_compliance_fakesales_v1#sec:3]。\n3. **等待复核结论**：复核期间降权与扣罚维持，结论下发后按结果解除或维持 [Doc:TK-20261210-504#summary]。\n4. **同步自查判定维度**：核对是否存在同设备/IP 多账号下单、收货地址集中、物流空包、与买家异常转账等特征，提前准备解释说明，避免同类情形再次触发 [Doc:sop_compliance_fakesales_v1#2.1] [Doc:sop_compliance_fakesales_v1#2.2] [Doc:sop_compliance_fakesales_v1#2.3]。\n5. **关注累计违规次数**：若此前已有违规记录，需注意三次及以上将触发清退店铺并冻结未结算资金 90 天 [Doc:sop_compliance_fakesales_v1#3.3]。\n\n> 说明：知识库未覆盖“申诉入口具体页面路径”“加急是否缩短复核时效”等细节，如需确认请以商家后台申诉入口或平台正式通知为准。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "compliance",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_compliance_fakesales"
+      ],
+      "rag_query": "刷单炒信判定 申诉材料 降权 申诉审核时效 真实订单",
+      "reason": "需先查刷单炒信判定与处置规则中的申诉材料与时限定义，同时检索具体降权申诉场景的操作细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_fakesales",
+        "Doc:sop_compliance_fakesales_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.2",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_fakesales_v1#3.1",
+        "Doc:sop_compliance_fakesales_v1#3.3",
+        "Doc:sop_compliance_fakesales_v1#2.1",
+        "Doc:sop_compliance_fakesales_v1#2.2",
+        "Doc:sop_compliance_fakesales_v1#2.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9764450192451477,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7536,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 518,
+        "cold": 2699,
+        "history": 3305
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28091,
+        "history": 67927
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4266,
+      "session_prefix_ratio": 0.5660828025477707,
+      "session_prefix_sha": "bf50a3519f98c4f4",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 68620.5,
+    "error": ""
+  }
+}

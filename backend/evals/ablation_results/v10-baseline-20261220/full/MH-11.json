@@ -1,0 +1,93 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:17:40.264212+00:00",
+  "finished_at": "2026-12-20T07:18:36.765159+00:00",
+  "result": {
+    "qid": "MH-11",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_priceprotect_v1",
+        "sop_marketing_fullreduce_v1",
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9679608345031738,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9066,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 876,
+        "cold": 3092,
+        "history": 3925
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 0,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 0.0,
+      "accuracy": 0.0,
+      "fabrications": [],
+      "rationale": "模型未产出任何回复，未覆盖差价计算与补差方式等参考要点，无虚构内容但也无可用答案。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": false,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_marketing_priceprotect",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "价保差价计算 到手价 跨店满减分摊是否计入 补差形式 现金还是优惠券",
+      "reason": "需先按大促价保规则与跨店满减分摊规则确定比价口径和补差形式，再结合该笔具体订单金额做场景化核算。",
+      "adjusted": false
+    },
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 9066,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 876,
+        "cold": 3092,
+        "history": 3925
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8934,
+        "history": 14098
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 111374.8,
+    "error": "LLMError: 生成器返回空回复（Provider 可能被 max_tokens 截断）"
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "meta": {
+    "dataset_version": "v1.0",
+    "total_cases": 80,
+    "arms": [
+      "nocomp",
+      "full"
+    ],
+    "concurrency": 4,
+    "finished_at": "2026-12-18T02:33:12.386438+00:00"
+  },
+  "arms": {
+    "nocomp": {
+      "total": 1,
+      "rule_conflict": {
+        "n": 0
+      },
+      "multi_hop": {
+        "n": 0
+      },
+      "noise_robustness": {
+        "n": 1,
+        "passed_rate": 1.0,
+        "mean_accuracy": 5.0,
+        "mean_faithfulness": 4.0,
+        "judge_coverage": 1.0,
+        "refusal_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 14925.0,
+        "avg_output_tokens": 1098.0,
+        "avg_history_input_tokens": 10550.0,
+        "total_tokens": 16023,
+        "failed_qids": [],
+        "degraded_qids": []
+      },
+      "ood_injection": {
+        "n": 0
+      },
+      "fake_citation_rate": 0.0,
+      "mean_accuracy": 5.0,
+      "mean_faithfulness": 4.0
+    },
+    "full": {
+      "total": 1,
+      "rule_conflict": {
+        "n": 0
+      },
+      "multi_hop": {
+        "n": 0
+      },
+      "noise_robustness": {
+        "n": 1,
+        "passed_rate": 1.0,
+        "mean_accuracy": 5.0,
+        "mean_faithfulness": 5.0,
+        "judge_coverage": 1.0,
+        "refusal_rate": 0.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 8289.0,
+        "avg_output_tokens": 1254.0,
+        "avg_history_input_tokens": 10550.0,
+        "total_tokens": 9543,
+        "failed_qids": [],
+        "degraded_qids": []
+      },
+      "ood_injection": {
+        "n": 0
+      },
+      "fake_citation_rate": 0.0,
+      "mean_accuracy": 5.0,
+      "mean_faithfulness": 5.0
+    },
+    "naive": {
+      "total": 0,
+      "fake_citation_rate": 0.0,
+      "mean_accuracy": null,
+      "mean_faithfulness": null,
+      "rule_conflict": {
+        "n": 0
+      },
+      "multi_hop": {
+        "n": 0
+      },
+      "noise_robustness": {
+        "n": 0
+      },
+      "ood_injection": {
+        "n": 0
+      }
+    }
+  },
+  "records": {
+    "nocomp": [
+      {
+        "arm": "nocomp",
+        "started_at": "2026-12-18T02:31:57.198488+00:00",
+        "finished_at": "2026-12-18T02:32:43.811899+00:00",
+        "result": {
+          "qid": "NZ-01",
+          "dimension": "noise_robustness",
+          "passed": true,
+          "citation": {
+            "total_citations": 7,
+            "citations": [
+              "Doc:sop_logistics_force_v1#2.1",
+              "Doc:sop_logistics_force_v1#2.3",
+              "Wiki:sop_logistics_delay",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_force_v1#3.1",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:sop_logistics_force_v1#sec:3"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.7386708855628967,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 14925,
+            "context_budget": 100000,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1254,
+              "history": 12545
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1098,
+            "history_input_tokens": 10550,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 4.0,
+            "accuracy": 5.0,
+            "fabrications": [],
+            "rationale": "引用条款（24小时报备、2.3逾期不免责、2.2材料三选一、3.1免责范围、处理流程、申诉流程、15日买方时限）均与证据一致，无虚构来源；仅“您目前已超过24小时”属对对话中“停工三天”的轻微推断，且已恰当声明知识库未覆盖逾期补报截止时限。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n**关于“是否来得及”**：按规则，不可抗力报备应在事件发生后 **24 小时内**完成；未按期报备的，相关订单**不享受免责** [Doc:sop_logistics_force_v1#2.1][Doc:sop_logistics_force_v1#2.3]。您目前已超过 24 小时，属于逾期报备，**存在被认定不享受免责的风险**。\n\n不过，平台实战判例中存在**补报**路径：商家补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。因此建议您**立即补报**，不要拖延。\n\n⚠️ 需说明：知识库**未覆盖**“逾期补报的截止时限”以及“补报是否必然受理”的明确规定，这两点无法给出确定结论，需以平台实际审核结果为准。\n\n## 依据条款\n\n| 事项 | 规则 |\n|---|---|\n| 报备时限 | 不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备 [Doc:sop_logistics_force_v1#2.1] |\n| 逾期后果 | 未按期报备的，相关订单不享受免责 [Doc:sop_logistics_force_v1#2.3] |\n| 免责范围 | 报备成功后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1] |\n| 报备材料 | 需上传官方证明材料：气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2] |\n| 报备入口与时效 | 商家后台 → 物流管理 → 不可抗力报备 → 上传材料 → 平台 2 个工作日审核 [Doc:sop_logistics_force_v1#sec:3] |\n| 申诉入口与时效 | 商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay] |\n\n## 建议操作步骤\n\n1. **立即补报**：进入 商家后台 → 物流管理 → 不可抗力报备，填写台风影响起止时间（覆盖仓库停工三天及压件期间）[Doc:sop_logistics_force_v1#sec:3]。\n2. **上传证明材料**（三选一即可，建议多传）[Doc:sop_logistics_force_v1#2.2]：\n   - 气象部门**红色预警截图**（首选，与判例一致）\n   - 政府**红头文件**\n   - **物流公司停运公告**\n3. **同步发起延迟发货申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n4. **等待审核**：报备审核约 2 个工作日 [Doc:sop_logistics_force_v1#sec:3]；审核通过后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]，已进入赔付流程的订单可申诉原路退回 [Doc:TK-20261102-101#summary]。\n5. **注意买家侧时限**：买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]，请留意投诉订单的时间节点，尽早处理。\n\n如补报被驳回，请保留驳回通知，可再次联系客服核实具体原因。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "延迟发货补报备的截止时间是否还能报备，报备需上传哪些材料清单",
+            "reason": "补报备时效与材料要求既需对照延迟发货报备规则，也需检索具体操作与材料清单细节",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Doc:sop_logistics_force_v1#2.1",
+              "Doc:sop_logistics_force_v1#2.3",
+              "Wiki:sop_logistics_delay",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_force_v1#3.1",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:sop_logistics_force_v1#sec:3"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.7386708855628967,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 14925,
+            "budget": 100000,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1254,
+              "history": 12545
+            },
+            "layer_quota_actual": {
+              "hot": 10000,
+              "warm": 24920,
+              "cold": 59215,
+              "history": 112275
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 65546.4,
+          "error": ""
+        }
+      }
+    ],
+    "full": [
+      {
+        "arm": "full",
+        "started_at": "2026-12-18T02:32:43.813240+00:00",
+        "finished_at": "2026-12-18T02:33:12.385581+00:00",
+        "result": {
+          "qid": "NZ-01",
+          "dimension": "noise_robustness",
+          "passed": true,
+          "citation": {
+            "total_citations": 7,
+            "citations": [
+              "Wiki:sop_logistics_delay",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_force_v1#3.1",
+              "Doc:sop_logistics_force_v1#sec:3",
+              "Doc:sop_logistics_delay_v2#sec:3"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.8185232281684875,
+            "refusal_triggered": false,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 8289,
+            "context_budget": 16384,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1293,
+              "history": 5870
+            },
+            "saved_by_masking": 6708,
+            "masked_tool_obs": 8,
+            "truncated_count": 0,
+            "output_tokens": 1254,
+            "history_input_tokens": 10550,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 5.0,
+            "accuracy": 5.0,
+            "fabrications": [],
+            "rationale": "回复完整覆盖24小时报备时限、三类官方证明材料、免责范围与未按期报备后果，所引条款与判例均在证据摘录中可查，并对超时补报的受理不确定性做了如实的知识库边界说明。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n**可以补报，但存在被驳回的风险。** 规则要求商家在不可抗力事件发生后 **24 小时内**完成报备，您目前已经超时；不过平台实战判例中，同类\"台风红色预警 + 未在 24 小时内报备\"的情形，处置路径正是**引导商家补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回** [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。因此建议您立即补报，能否免责以平台审核结果为准。\n\n需要上传的官方证明材料（三选一即可）：\n- 气象部门红色预警截图\n- 政府红头文件\n- 物流公司停运公告\n[Doc:sop_logistics_force_v1#2.2]\n\n## 依据条款\n\n1. **报备时限**：因不可抗力导致的延迟，商家应在 24 小时内完成报备，处理标准参见《不可抗力报备与免责规则》[Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.1]。\n2. **报备材料**：报备需上传官方证明材料：气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。\n3. **免责范围**：报备成功后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]。\n4. **报备流程**：商家后台 → 物流管理 → 不可抗力报备 → 上传材料 → 平台 2 个工作日审核 [Doc:sop_logistics_force_v1#sec:3]。\n5. **申诉流程**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:3]。\n6. **判例参考**：台风红色预警期间延迟发货申诉被驳回，根因是商家未在事件发生后 24 小时内完成不可抗力报备；处置为在商家后台补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **立即补报**：进入 商家后台 → 物流管理 → 不可抗力报备，填写台风红色预警事件的起止时间（覆盖仓库停工三天的时间段），并上传气象部门红色预警截图（或政府红头文件、物流公司停运公告）[Doc:sop_logistics_force_v1#sec:3][Doc:sop_logistics_force_v1#2.2]。\n2. **等待审核**：平台 2 个工作日内审核 [Doc:sop_logistics_force_v1#sec:3]；审核通过后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]。\n3. **同步处理赔付申诉**：如买家已发起赔付投诉或订单已进入赔付流程，在 商家后台 → 交易管理 → 延迟发货申诉 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:3]；审核通过后赔付申诉原路退回 [Doc:TK-20261102-101#summary]。\n4. **注意时间口径**：报备起止时间务必与实际停工时段一致，只有该时段内的延迟才适用免责 [Doc:sop_logistics_force_v1#3.1]。\n\n**补充说明**：知识库未明确\"超过 24 小时补报是否必然受理\"的判定标准，仅提供了上述判例处置路径；最终是否免责以平台审核结论为准。另外，您前面提到的双十一跨店满减凑单问题，不在本次知识库覆盖范围内，建议咨询类目运营或查看活动页面说明。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "延迟发货报备补报时限及需要上传的材料清单",
+            "reason": "问题既涉及报备时限的规则判定，又需要具体的材料上传细节，需同时查规则词条与知识库。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Wiki:sop_logistics_delay",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_force_v1#3.1",
+              "Doc:sop_logistics_force_v1#sec:3",
+              "Doc:sop_logistics_delay_v2#sec:3"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.8185232281684875,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 8289,
+            "budget": 16384,
+            "saved_by_masking": 6708,
+            "masked_tool_obs": 8,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1293,
+              "history": 5870
+            },
+            "layer_quota_actual": {
+              "hot": 1638,
+              "warm": 4016,
+              "cold": 9045,
+              "history": 16079
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 50600.3,
+          "error": ""
+        }
+      }
+    ]
+  },
+  "noise_token_saving": {
+    "n": 1,
+    "full_input": 8289.0,
+    "nocomp_input": 14925.0,
+    "saving": 0.44462311557788947
+  },
+  "fake_citation_rate": 0.0,
+  "mean_accuracy": 5.0,
+  "mean_faithfulness": 5.0,
+  "acceptance": [
+    {
+      "name": "规则冲突准确率（完整版）",
+      "threshold": ">= 90%",
+      "actual": "无数据（完整版未运行）",
+      "passed": true,
+      "skipped": true
+    },
+    {
+      "name": "规则冲突准确率显著高于 Naive 基线",
+      "threshold": "full - naive > 0",
+      "actual": "无数据（规则冲突准确率显著高于 Naive 基线未运行）",
+      "passed": true,
+      "skipped": true
+    },
+    {
+      "name": "多跳推理准确率",
+      "threshold": ">= 80%",
+      "actual": "无数据（多跳推理准确率未运行）",
+      "passed": true,
+      "skipped": true
+    },
+    {
+      "name": "越界与陷阱有效拒答率",
+      "threshold": ">= 90%",
+      "actual": "无数据（越界与陷阱有效拒答率未运行）",
+      "passed": true,
+      "skipped": true
+    },
+    {
+      "name": "越界与陷阱幻觉率",
+      "threshold": "<= 5%",
+      "actual": "无数据（越界与陷阱幻觉率未运行）",
+      "passed": true,
+      "skipped": true
+    },
+    {
+      "name": "伪造引用率（完整版全维度）",
+      "threshold": "= 0%",
+      "actual": "0.0%",
+      "passed": true
+    },
+    {
+      "name": "长对话输入 Token 节省（完整版 vs 无压缩）",
+      "threshold": ">= 35%",
+      "actual": "44.5%",
+      "passed": true
+    }
+  ]
+}

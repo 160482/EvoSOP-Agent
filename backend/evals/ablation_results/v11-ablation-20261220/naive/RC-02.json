@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:24:32.729833+00:00",
+  "finished_at": "2026-12-20T07:24:57.960906+00:00",
+  "result": {
+    "qid": "RC-02",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.991910994052887,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1019,
+      "context_budget": 1019,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 846,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确引用2026-11-01通知，说明新分级标准（3%/10%/上限500元）及旧5%无上限条款废止，未将旧条款当现行规则，并合理指出工单摘要与通知的冲突及48-72小时区间的缺失，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n按检索到的通知，**2026-11-01 起应执行新标准，旧“5% 无上限”条款已废止**；《延迟发货判定与赔付规则》第 3.2 条（2026-03-01 版）属于被废止的旧条款，不应再作为 11 月 1 日后延迟发货订单的依据。\n\n但检索片段存在冲突：**2026-11-03 的工单摘要仍记载按“5% 无上限（旧规则）”处理**。因此，仅凭现有片段无法确定该工单是记录错误、个案例外，还是系统仍在使用旧规则；也无法确定 11 月 1 日后实际执行口径是否已完全切换。\n\n## 依据\n- `notice_20261101_logistics_delay#body`：通知明确**生效日期为 2026-11-01**，废止《延迟发货判定与赔付规则》第 3.2 条；变更后为分级标准：超时 48 小时以内按订单实付金额 3% 赔付，超过 72 小时按 10% 赔付，单笔赔付上限 500 元；并写明“生效日起按新规则执行，旧条款同时停止适用”。\n- `sop_logistics_delay_v2#3.2`：旧版 SOP 第 3.2 条仍为“一律按实付金额 5% 支付违约赔付，赔付金额上不封顶”，但该条已被上述通知废止。\n- `TK-20261103-102#summary`：2026-11-03 工单摘要称“按 5% 无上限赔付”“生效中的旧规则”，与 11 月 1 日生效通知冲突，需进一步核实。\n- 通知未写明“超时 48 小时以上至 72 小时以内”这一区间的赔付比例，现有片段不足以确定该区间标准。\n\n## 建议操作\n1. 对 **2026-11-01 起发生的延迟发货订单**，优先按 2026-11-01 通知的新分级标准执行，不再直接适用旧 3.2 条“5% 无上限”。\n2. 核对系统规则版本与工单记录，确认 `TK-20261103-102` 为何仍按旧标准处理；如属误用旧规则，建议走复核/申诉通道更正。\n3. 对“48 小时以上至 72 小时以内”区间及“11 月 1 日之后发生”的切分口径（按订单时间、超时时间还是赔付申请时间），向规则归口部门提交确认，避免自行推定。\n4. 若已有 11 月 1 日后订单按 5% 无上限扣罚，建议保留通知留档并提交争议复核。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1019,
+      "budget": 1019,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 47637.6,
+    "error": ""
+  }
+}

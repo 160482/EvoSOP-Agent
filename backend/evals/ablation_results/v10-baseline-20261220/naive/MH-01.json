@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:57:04.928746+00:00",
+  "finished_at": "2026-12-20T06:57:24.917431+00:00",
+  "result": {
+    "qid": "MH-01",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_delay_v2",
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9985122084617615,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 915,
+      "context_budget": 915,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 682,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确判定虚假发货视同延迟发货，正确引用新规分级赔付（48小时内3%、超72小时10%、上限500元）并说明旧5%不封顶条款已废止，未编造来源，对48—72小时区间证据缺口的提示合理。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：算延迟发货。该订单“有快递单号但 48 小时内无物流轨迹”，按规则视同延迟发货。但具体赔付比例目前不能直接确定，需要先确认订单适用新规还是旧规，以及订单实际超时时长。\n\n**依据**：\n- 《延迟发货判定与赔付规则》第 2.2 条：虚假发货（有单号但 48 小时内无物流轨迹）视同延迟发货。\n- 原第 3.2 条曾规定按实付金额 5% 赔付、上不封顶，但 2026-11-01 生效的通知已废止该条。\n- 新规改为分级赔付：超时 48 小时以内按实付金额 3%；超过 72 小时按 10%；单笔赔付上限 500 元。\n- 第 3.1 条：赔付对象为买家，平台从商家保证金中代扣。\n- 第 3.3 条：买家需在订单超时后 15 日内发起赔付申请。\n\n**无法确定的部分**：片段未明确“超时 48—72 小时”区间的赔付比例，也未给出该订单的发货时间、物流轨迹时间、订单超时总时长及是否在 2026-11-01 后适用新规，因此不能直接算出具体赔付金额。\n\n**建议操作**：\n1. 核实订单发货时间、快递单号、48 小时内无物流轨迹的记录，以及订单实际超时时长。\n2. 确认该订单赔付适用日期：2026-11-01 起按新分级标准，旧 5% 不封顶条款已停止适用。\n3. 核对买家是否在订单超时后 15 日内发起申请。\n4. 若超时在 48 小时以内，可按新规 3% 且单笔不超过 500 元处理；若超过 72 小时，按 10% 且不超过 500 元处理；若落在 48—72 小时区间，片段不足以确定比例，建议向平台规则部门确认后再赔付。\n5. 保留物流轨迹截图、发货记录和沟通记录，避免后续争议。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 915,
+      "budget": 915,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 37423.9,
+    "error": ""
+  }
+}

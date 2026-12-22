@@ -1,0 +1,101 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:06:57.588022+00:00",
+  "finished_at": "2026-12-20T07:07:28.596174+00:00",
+  "result": {
+    "qid": "MH-09",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2069,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 459,
+        "cold": 0,
+        "history": 437
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1283,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 2.0,
+      "fabrications": [],
+      "rationale": "回复引用证据准确且无编造，但明确将商家举证方式与举证失败后果列为知识库未覆盖，遗漏了参考要点中的开箱视频/对比照片举证及按不影响二次销售正常退款的结论。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n知识库中与本次咨询直接相关的只有《仅退款仲裁标准》[Wiki:sop_aftersales_refund_only]，该规则**只规定了买家一侧的举证要求与仲裁条件，未规定商家针对“质量问题”抗辩时的举证清单、举证时限与举证标准**，因此“商家如何举证抗辩”缺少可依据的细则，无法给出确定结论。\n\n可以确定的是：\n1. 买家以质量问题申请仅退款，需凭照片、视频凭证，凭证成立即支持仅退款 [Wiki:sop_aftersales_refund_only]；\n2. 若仲裁结果对商家不利，商家可在结果下发后 7 日内提交二次申诉，平台在收到申诉后 3 个工作日内完成复核 [Wiki:sop_aftersales_refund_only]；\n3. 若商品金额 ≥ 1000 元，原则上不适用仅退款，应走退货退款流程 [Wiki:sop_aftersales_refund_only]。\n\n## 依据条款\n\n- **买家举证要求**：商品存在质量问题的，凭照片、视频凭证支持仅退款 [Wiki:sop_aftersales_refund_only]。\n- **金额门槛**：商品金额 ≤ 10 元且退货成本高于商品价值的，系统可自动支持仅退款 [Wiki:sop_aftersales_refund_only]；生鲜商品签收后 24 小时内坏果率超过 30% 的支持仅退款 [Wiki:sop_aftersales_refund_only]。\n- **高价值例外**：金额 ≥ 1000 元的商品原则上不支持仅退款，需走退货退款 [Wiki:sop_aftersales_refund_only]。\n- **历史滥用**：买家近 90 天内有 ≥ 5 次仅退款申请被驳回的，该申请进入人工审核 [Wiki:sop_aftersales_refund_only]。\n- **商家救济路径**：结果下发后 7 日内可提交二次申诉，平台 3 个工作日内完成复核 [Wiki:sop_aftersales_refund_only]。\n\n**知识库未覆盖的部分（缺少以下信息）**：\n- 商家反驳“质量问题”时可提交的证据类型与形式要求（如质检报告、出库/发货前验货记录、开箱视频、同批次抽检记录等）；\n- 商家提交抗辩材料的时限、入口与是否可与买家凭证对质；\n- “举证失败”的具体后果认定标准（例如是否直接按买家凭证支持仅退款、是否影响店铺考核指标）；\n- 质量问题的认定主体与判定口径（知识库无对应词条）。\n\n## 建议操作步骤\n\n1. **先核对是否落入规则明确情形**：确认订单金额是否 ≥ 1000 元（若是，可主张应走退货退款流程）、是否属于 ≤ 10 元自动支持区间、是否生鲜坏果率情形 [Wiki:sop_aftersales_refund_only]。\n2. **核查买家历史**：查看买家近 90 天仅退款驳回次数是否 ≥ 5 次，若达到，可主张该申请应进入人工审核 [Wiki:sop_aftersales_refund_only]。\n3. **准备抗辩材料并留痕**：虽然规则未列明商家举证清单，建议按“商品无质量问题”方向准备发货前验货记录、同批次质检报告、打包/出库影像等，并在仲裁环节提交（具体清单与时限请以工单/仲裁页面提示或平台补充规则为准，知识库未覆盖）。\n4. **关注结果与时限**：若仲裁结果不利，务必在结果下发后 7 日内提交二次申诉，平台将在 3 个工作日内复核 [Wiki:sop_aftersales_refund_only]。\n5. **补充规则查询**：如需明确商家举证标准与举证失败后果，请向平台规则中心确认是否存在“质量问题认定/商家举证”专项规则——当前知识库 25 个词条中无对应条目，无法据此作答。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "",
+      "reason": "问题属于仅退款场景下质量争议的仲裁标准与举证责任规则，应查阅仅退款仲裁标准。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2069,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 459,
+        "cold": 0,
+        "history": 437
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59510,
+        "history": 114020
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 51771.7,
+    "error": ""
+  }
+}

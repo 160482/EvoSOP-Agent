@@ -1,0 +1,152 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:02:47.242186+00:00",
+  "finished_at": "2026-12-20T09:03:22.445043+00:00",
+  "result": {
+    "qid": "MH-11",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 11,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:TK-20261126-303#summary",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:notice_20261120_coupon#body",
+        "Doc:sop_marketing_coupon_v2#3.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9704390168190002,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8706,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 876,
+        "cold": 2989,
+        "history": 3827
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1208,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4767,
+      "session_prefix_ratio": 0.5475534114403859,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 4186.27,
+      "ttft_ms": 14548.25,
+      "prompt_tokens": 6352,
+      "completion_tokens": 1711,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5840,
+      "reasoning_tokens": 783,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复正确按最低成交价 228-15=213 元计算，差价 37 元由买家获得；说明满减按实付占比分摊；补差自 2026-11-08 起改为等额平台券（不可提现、90 天有效）。所引来源均存在于证据中；原第4.1条已被明确标注为已废止、仅作留档；附带提示的满减与优惠券互斥新规有依据，且未用于本单一算，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**应补差价 37 元，以等额平台优惠券形式发放（不可提现、有效期 90 天），不再以现金退还。**\n\n计算口径：新低价需计入跨店满减分摊优惠，即最低成交价 = 228 − 15 = **213 元**；差价 = 213 − 250 = **−37 元**，即向买家补 37 元。\n\n## 依据条款\n\n1. **差价基准**：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）[Wiki:sop_marketing_priceprotect]（第 3.1 条 [Doc:sop_marketing_priceprotect_v1#3.1]）。\n2. **满减分摊计入**：因叠加跨店满减产生的优惠，按分摊价计算，分摊方式参见《跨店满减退款分摊规则》[Wiki:sop_marketing_priceprotect]（第 3.2 条 [Doc:sop_marketing_priceprotect_v1#3.2]）；满减优惠按各商品实付金额占比分摊到单品 [Doc:sop_marketing_fullreduce_v1#2.1]。同类争议工单已确认：价保差价基数需计入跨店满减分摊优惠，买家按“到手价 213 元”比价的口径正确 [Doc:TK-20261126-303#summary]。\n3. **补差形式**：自 2026-11-08 起，大促价保补差一律以等额平台优惠券形式发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价 [Wiki:sop_marketing_priceprotect]（[Doc:notice_20261108_priceprotect#body]）。原第 4.1 条“现金退还至原支付账户”已被 2026-11-08 通知废止，仅作留档，不得作为现行口径依据 [Doc:sop_marketing_priceprotect_v1#4.1]；商家仍按旧口径解释属于话术未同步 [Doc:TK-20261109-301#summary]。\n4. **处理时效**：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Doc:sop_marketing_priceprotect_v1#sec:3]。\n\n## 建议操作步骤\n\n1. **先核验适用性**：确认该商品标有“价保”标识，且订单仍在价保期内（价保期为活动结束后 15 天，自订单支付时间起算）[Wiki:sop_marketing_priceprotect]。10 月支付订单需核对对应大促活动结束日，若已超期则不适用价保。\n2. **对齐比价口径**：确认 250 元为不含运费的实付单价；若该实付价本身也含跨店满减分摊，需按同一分摊口径对齐后再比价 [Doc:sop_marketing_priceprotect_v1#3.2]。\n3. **按 37 元确认补差**：在系统自动比价结果基础上，24 小时内完成商家确认 [Doc:sop_marketing_priceprotect_v1#sec:3]。\n4. **按新规口径向买家解释**：补差以等额平台优惠券发放（不可提现、90 天有效），并说明 2026-11-08 起现金通道已废止 [Doc:notice_20261108_priceprotect#body]；如商家对调整有异议，仅可在 2026-11-08 生效日前提交的异议工单范围内处理，生效日起一律按新规执行 [Wiki:sop_marketing_priceprotect]。\n5. **补充提示**：若新低价的形成涉及“店铺优惠券与跨店满减叠加”，需注意 2026-11-20 起二者已改为互斥、结算二选一 [Doc:notice_20261120_coupon#body]，比价时应以买家实际可成交的到手价为准，不得按已失效的“先满减后核券”旧口径推算 [Doc:sop_marketing_coupon_v2#3.3]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_marketing_priceprotect",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "价保申请 差价计算 跨店满减分摊是否计入 到手价对比 补差形式 现金还是优惠券",
+      "reason": "需依据现行大促价保执行规则确定补差计算基准与补差形式，同时对照跨店满减分摊规则处理满减分摊 15 元的计入方式，属规则+具体场景对照的多跳问题。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:TK-20261126-303#summary",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:notice_20261120_coupon#body",
+        "Doc:sop_marketing_coupon_v2#3.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9704390168190002,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8706,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 876,
+        "cold": 2989,
+        "history": 3827
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27742,
+        "history": 66926
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4767,
+      "session_prefix_ratio": 0.5475534114403859,
+      "session_prefix_sha": "6e01871fd0f0438d",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 66170.2,
+    "error": ""
+  }
+}

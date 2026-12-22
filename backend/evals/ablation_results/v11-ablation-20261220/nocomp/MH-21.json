@@ -1,0 +1,134 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:32:36.402752+00:00",
+  "finished_at": "2026-12-20T08:32:55.874387+00:00",
+  "result": {
+    "qid": "MH-21",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_it_webhook"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2482,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 749,
+        "cold": 0,
+        "history": 719
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 872,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1687,
+      "session_prefix_ratio": 0.6796937953263498,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2361.15,
+      "ttft_ms": 7308.73,
+      "prompt_tokens": 1767,
+      "completion_tokens": 1031,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 1255,
+      "reasoning_tokens": 369,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "硬性要求、重试节奏、签名重算与补偿路径全部覆盖且与证据逐条对应，未编造规则，并正确标注知识库未覆盖的细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\nWebhook 接入有两条硬性要求：**接收端须在 3 秒内返回 2xx**、**须对 `X-Evosop-Signature` 签名头验签**。推送失败后进入重试队列，按指数退避重试 5 次（第 1/2/4/8/16 分钟），耗尽即丢弃；**每次重试都会重新计算签名并同步更新时间戳**，因此验签必须使用当次请求携带的签名与时间戳，不能缓存首次签名。丢弃的消息可通过开放平台“消息补偿”接口按时间窗拉取。\n\n## 依据条款\n\n**接入硬性要求**\n- 接收端须在 3 秒内返回 2xx；超时或返回非 2xx 均视为推送失败 [Wiki:sop_it_webhook]（2.1）\n- 推送消息带签名头（`X-Evosop-Signature`），接收端应进行验签 [Wiki:sop_it_webhook]（2.2）\n\n**失败重试机制**\n- 推送失败的消息进入重试队列，按先进先出（FIFO）顺序重试 [Wiki:sop_it_webhook]（3.1）\n- 按指数退避重试：第 1/2/4/8/16 分钟各重试一次，共 5 次，重试耗尽后丢弃该消息 [Wiki:sop_it_webhook]（3.2）\n\n**重试时的签名处理**\n- 每次重试均重新计算签名，签名时间戳同步更新 [Wiki:sop_it_webhook]（3.3）\n\n**兜底补偿**\n- 重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取 [Wiki:sop_it_webhook]（4）\n\n## 建议操作步骤\n\n1. **接收端性能保障**：确保消息处理链路在 3 秒内完成并返回 2xx，避免因超时或非 2xx 触发重试 [Wiki:sop_it_webhook]。\n2. **验签实现**：对每次请求的 `X-Evosop-Signature` 验签；由于重试会重新计算签名并更新时间戳，验签逻辑须读取当次请求的签名头与时间戳，不要复用首次推送的签名缓存 [Wiki:sop_it_webhook]。\n3. **重试窗口监控**：按 1/2/4/8/16 分钟的重试节奏设置告警，若 5 次重试全部失败，消息将被丢弃，需及时介入 [Wiki:sop_it_webhook]。\n4. **补偿拉取**：对已丢弃的消息，调用开放平台“消息补偿”接口按时间窗拉取补齐 [Wiki:sop_it_webhook]。\n\n**知识库未覆盖的细节**：签名算法与密钥获取方式、消息补偿接口的具体时间窗长度与调用参数，上述规则中均未说明，需另行查阅开放平台接口文档或提交工单确认。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_it_webhook",
+        "sop_api_gateway"
+      ],
+      "rag_query": "",
+      "reason": "问题问了 Webhook 接入的硬性要求、失败重试机制和重试时的签名处理，属于开放平台规则定义类，因此直接查阅开放平台域中关于 Webhook 重试和 API 网关的现行词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2482,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 749,
+        "cold": 0,
+        "history": 719
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59229,
+        "history": 113458
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1687,
+      "session_prefix_ratio": 0.6796937953263498,
+      "session_prefix_sha": "bf8d7c260d4e7818",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 37020.0,
+    "error": ""
+  }
+}

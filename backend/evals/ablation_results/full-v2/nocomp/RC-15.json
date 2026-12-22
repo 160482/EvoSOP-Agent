@@ -1,0 +1,111 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:39:18.086939+00:00",
+  "finished_at": "2026-12-18T03:40:10.431664+00:00",
+  "result": {
+    "qid": "RC-15",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261120_coupon#body",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.1",
+        "Doc:sop_marketing_coupon_v2#3.2",
+        "Doc:sop_marketing_coupon_v2#3.4",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_priceprotect_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9971379041671753,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5411,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2495,
+        "history": 2545
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1423,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确复述2026-11-20新规（互斥、结算二选一、不再先满减后核券），明确将旧第3.3条标注为已废止留档，所有引用来源均可在证据摘录中对应，且对结算页展示等未收录细则诚实说明，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能同时叠加。** 自 **2026-11-20** 起，跨店满减与店铺优惠券的关系已由“可叠加、先满减后核券”改为**互斥，买家结算时须二选一**，不再存在“先计算满减再核销优惠券”的结算顺序 [Doc:notice_20261120_coupon#body]。原《优惠券叠加与核销规则》第 3.3 条（可叠加、先满减后核券）已被修改并停止适用 [Doc:notice_20261120_coupon#body]。\n\n## 依据条款\n\n1. **变更后规则（现行有效）**：跨店满减与店铺优惠券改为互斥，买家结算时须二选一，不再先满减后核券；变更原因为叠加折上折导致到手价异常击穿成本，改为互斥以保护价格体系 [Doc:notice_20261120_coupon#body]。\n2. **旧条款已废止**：原第 3.3 条“跨店满减活动与单张店铺优惠券可同时叠加使用，结算时先计算满减再核销优惠券”仅作为原文留档，自生效日起停止适用 [Doc:notice_20261120_coupon#body]。\n3. **争议处理口径**：对调整有异议的商家，可在**生效日前**通过商家后台提交异议工单；生效日起一律按新规则执行 [Doc:notice_20261120_coupon#body]。\n4. **同类工单佐证**：2026-11-21 的《满减与优惠券叠加失效争议》工单根因即为“叠加关系已改为互斥、商家话术未同步更新”，处置为提供新规生效时间与话术口径，并提示页面明示义务 [Doc:TK-20261121-302#summary]。\n5. **仍有效的其他叠加限制**（与本次变更不冲突，继续适用）：\n   - 同一订单最多使用 1 张平台券 + 1 张店铺券 [Doc:sop_marketing_coupon_v2#3.1]；\n   - 店铺券与商品券互斥，不可同时使用 [Doc:sop_marketing_coupon_v2#3.2]；\n   - 券不可抵扣运费 [Doc:sop_marketing_coupon_v2#3.4]。\n6. **结算/退款计算口径**：若订单使用了跨店满减并发生退款，单品退款金额 = 单品实付价 − 该单品分摊的满减优惠 [Doc:sop_marketing_fullreduce_v1#3.1]；退款导致满减门槛不再满足的，其余商品仍按原分摊执行、不追回 [Doc:sop_marketing_fullreduce_v1#3.2]。价保补差中，叠加跨店满减产生的优惠按分摊价计算 [Doc:sop_marketing_priceprotect_v1#3.2]。\n\n> 说明：知识库中未收录“互斥后系统在结算页的具体展示/默认勾选逻辑”以及“买家在生效日前下单、生效日后结算”的过渡期处理细则，如需该口径请另行确认。\n\n## 建议操作步骤\n\n1. **统一对外话术**：明确告知买家“跨店满减与店铺优惠券自 2026-11-20 起互斥，结算时二选一”，不再使用“先满减后用券”的旧口径 [Doc:notice_20261120_coupon#body][Doc:TK-20261121-302#summary]。\n2. **页面明示**：在活动页/结算页显著位置明示互斥规则与生效时间，履行提示义务，减少买家按旧规则预期产生的争议 [Doc:TK-20261121-302#summary]。\n3. **同步商家话术与培训**：排查客服话术库、活动说明、详情页文案中仍引用旧第 3.3 条的内容并更新 [Doc:notice_20261120_coupon#body][Doc:TK-20261121-302#summary]。\n4. **异议处理**：若商家对调整有异议，须在生效日前通过商家后台提交异议工单；生效日后的争议按新规则解释 [Doc:notice_20261120_coupon#body]。\n5. **退款/价保核算**：涉及满减订单退款按分摊口径计算单品退款金额，门槛不满足时不追回其余商品分摊；价保补差按分摊价计入满减优惠 [Doc:sop_marketing_fullreduce_v1#3.1][Doc:sop_marketing_fullreduce_v1#3.2][Doc:sop_marketing_priceprotect_v1#3.2]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "跨店满减与店铺优惠券叠加使用规则 结算叠加顺序与计算方式",
+      "reason": "Wiki 目录仅有运费险与延迟发货两个主题，未覆盖优惠叠加规则，需走 RAG 检索具体规则与计算方式。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:notice_20261120_coupon#body",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.1",
+        "Doc:sop_marketing_coupon_v2#3.2",
+        "Doc:sop_marketing_coupon_v2#3.4",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_priceprotect_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9971379041671753,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5411,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2495,
+        "history": 2545
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112409
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 102210.4,
+    "error": ""
+  }
+}

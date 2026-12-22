@@ -1,0 +1,109 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:44:53.970906+00:00",
+  "finished_at": "2026-12-18T03:45:59.717669+00:00",
+  "result": {
+    "qid": "NZ-11",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_2fa_v1#sec:1",
+        "Doc:sop_account_subaccount_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.7857946753501892,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 19246,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2376,
+        "history": 16499
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1161,
+      "history_input_tokens": 14121,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复引用条款基本均有证据支撑（仅 sec:1 与 sec:2 引用条号错配），无编造；但遗漏「法人身份证+营业执照+近30天提现流水」佐证清单及「履约不受影响/子账号顶部分权限」要点，且断言「加急无知识库依据」与工单「人工通道加急换绑」相悖，属明显扣分项。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n您的账号锁定属于\"连续 5 次二次验证失败\"触发的临时锁定，规则上锁定 2 小时后自动解锁、解锁后重新计数 [Doc:sop_account_2fa_v1#3.1]。但由于绑定手机已注销，默认短信验证码方式无法完成验证 [Doc:sop_account_2fa_v1#2.1]，因此解锁后仍需走\"实名信息 + 佐证材料\"人工通道完成换绑，该通道时效为 1 个工作日 [Doc:sop_account_2fa_v1#2.2]。同类工单的处置口径也是走该人工通道换绑，并同步说明锁定影响范围 [Doc:TK-20261209-506#summary]。\n\n需要说明：**知识库未覆盖**以下内容——① 佐证材料的具体清单（如是否需身份证、营业执照、流水等）；② 是否存在加急通道或可缩短 1 个工作日时效；③ 锁定期间是否可由子账号代为执行备货类操作的具体授权口径。此前对话中给出的材料清单与\"加急优先处理\"说法无知识库依据，请以人工通道实际要求为准。\n\n## 依据条款\n\n- 连续 5 次验证失败锁定 2 小时，解锁后重新计数 [Doc:sop_account_2fa_v1#3.1]\n- 锁定期间资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]\n- 默认验证方式为短信验证码，发送至主账号绑定手机 [Doc:sop_account_2fa_v1#2.1]\n- 绑定手机不可用的，走\"实名信息 + 佐证材料\"人工通道，时效 1 个工作日 [Doc:sop_account_2fa_v1#2.2]\n- 二次验证适用于主账号异地登录、敏感操作（改绑手机/银行卡/提现）[Doc:sop_account_2fa_v1#sec:1]\n- 同类工单处置：走实名信息 + 佐证材料人工通道换绑，并说明锁定影响范围 [Doc:TK-20261209-506#summary]\n- 资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Doc:sop_account_subaccount_v1#3.2]\n\n## 建议操作步骤\n\n1. **确认锁定状态**：若距第 5 次失败已满 2 小时，锁定应已自动解除；未满则等待解锁，解锁后重新计数 [Doc:sop_account_2fa_v1#3.1]。\n2. **不要继续尝试短信验证**：绑定手机已注销，短信验证码无法送达，重复尝试只会再次触发锁定 [Doc:sop_account_2fa_v1#2.1][Doc:sop_account_2fa_v1#3.1]。\n3. **提交人工通道申请**：以主账号实名信息 + 佐证材料提交换绑申请，时效 1 个工作日 [Doc:sop_account_2fa_v1#2.2]；材料具体清单请向受理通道确认（知识库未覆盖）。\n4. **同步说明影响范围**：在申请中说明双 12 备货受阻的业务影响，参照同类工单处置口径 [Doc:TK-20261209-506#summary]。\n5. **规避资金操作**：锁定期间提现、保证金等资金操作全部冻结，请勿在此期间安排资金类事项 [Doc:sop_account_2fa_v1#3.2]；资金操作仅主账号可用，子账号无法代办 [Doc:sop_account_subaccount_v1#3.2]。\n6. **后续预防**：手机号变更前先在后台完成换绑，避免再次出现验证码不可达 [Doc:sop_account_2fa_v1#2.2]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "绑定手机注销收不到验证码 账号被锁 五次 无法登录后台 解锁账号 换绑手机 备货操作",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_2fa_v1#sec:1",
+        "Doc:sop_account_subaccount_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.7857946753501892,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 19246,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2376,
+        "history": 16499
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112530
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 126153.9,
+    "error": ""
+  }
+}

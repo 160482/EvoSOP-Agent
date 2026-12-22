@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:59:11.069571+00:00",
+  "finished_at": "2026-12-20T06:59:32.252058+00:00",
+  "result": {
+    "qid": "MH-25",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_ads_v1",
+        "TK-20261204-503"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9859811067581177,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 685,
+      "context_budget": 685,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 684,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖了15日申诉期、5个工作日复核、复核期间处罚维持不升级以及提交报告原件与可查编号等要点，并对退款问题如实说明证据未载明退款规则而不作承诺，引用来源均可在证据摘录中对应，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n- **申诉流程**：商家应在处罚通知后 **15 日内**提交申诉材料，平台在 **5 个工作日内**复核。当前工单显示：申诉材料已受理并转合规复核，复核期间处罚维持但暂不升级。\n- **1000 元能否退**：**无法确定**。现有片段只说明处罚维持、等待复核结论，未载明“复核撤销后保证金退还”的规则；能否退取决于合规复核结论及平台后续处理，不能仅凭“报告来自正规机构”断言可退。\n\n## 依据\n- 《虚假宣传认定与处罚》第2.3条：**虚构对比数据、伪造检测报告**属于认定标准。\n- 《虚假宣传认定与处罚》申诉条款：商家可在处罚通知后 **15 日内**提交申诉材料，平台 **5 个工作日**复核。\n- 工单 TK-20261204-503：商品被认定伪造检测报告扣罚 **1000 元**，商家主张报告真实；已受理申诉材料转合规复核，**复核期间处罚维持但暂不升级**。\n- 处罚梯度第3.2条：重复违规为商品下架 + 保证金扣罚 **1000 元**；但片段未说明本案是否按“重复违规”认定，不能据此推定。\n\n## 建议操作\n1. 核对处罚通知日期，确保在 **15 日内**提交/补齐申诉材料。\n2. 提交能证明报告真实性的材料：检测报告原件或编号、检测机构资质、报告查询/验真结果、商品详情页展示截图、与处罚认定相关的说明。\n3. 保留提交回执，跟进平台 **5 个工作日**复核进度；当前阶段处罚维持，先不要按“已可退款”处理。\n4. 收到复核结论后，再依据结论申请撤销处罚或退还/冲抵保证金；具体退款规则需以平台复核通知为准，现有片段不足以给出确定承诺。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 685,
+      "budget": 685,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 39377.5,
+    "error": ""
+  }
+}

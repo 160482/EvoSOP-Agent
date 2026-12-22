@@ -1,0 +1,134 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:48:33.032607+00:00",
+  "finished_at": "2026-12-20T08:48:59.236104+00:00",
+  "result": {
+    "qid": "RC-02",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2951,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 957
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1192,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6502880379532362,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2618.07,
+      "ttft_ms": 9070.0,
+      "prompt_tokens": 1921,
+      "completion_tokens": 1263,
+      "cached_tokens": 1792,
+      "cache_miss_tokens": 129,
+      "reasoning_tokens": 432,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖了 2026-11-01 生效的分级赔付标准并明确旧 5% 无上限条款已废止，同时正确提示 48–72 小时区间无条款可依，未编造来源或规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n11 月 1 日之后（含 2026-11-01 生效日）发生的延迟发货订单，**一律按新分级标准执行，不再适用旧的“实付金额 5%、上不封顶”标准**。旧标准已废止，仅作留档，不得作为现行规则依据 [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n1. **旧标准已废止**：《延迟发货判定与赔付规则》（更新 2026-11-01）第 5 条明确，原“一律按实付金额 5% 赔付、上不封顶”的标准已废止，不再适用 [Wiki:sop_logistics_delay]。\n2. **现行分级赔付标准**（第 5 条）[Wiki:sop_logistics_delay]：\n   - 超时 48 小时以内：按该笔订单实付金额的 **3%** 赔付；\n   - 超时超过 72 小时：按该笔订单实付金额的 **10%** 赔付；\n   - 单笔赔付金额上限为 **500 元**。\n3. **冲突时以生效日期最新者为准**：第 10 条规定，自生效日起一律按现行分级赔付标准执行，旧标准同时停止适用；对费率调整有异议的，须在调整生效日前通过商家后台提交异议工单 [Wiki:sop_logistics_delay]。全局红线也明确：已废止条款只作留档，不得作为现行规则依据；规则冲突时以生效日期最新者为准。\n4. **48–72 小时区间无条款**：规则仅定义“48 小时以内 3%”与“超 72 小时 10%”，超时 60 小时等落在 48–72 小时区间的，**不推定适用比例**，仅可答复单笔上限 500 元并提示等待规则补充 [Wiki:sop_logistics_delay]。\n5. **赔付对象与代扣**：赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **先确认订单超时口径**：以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间计算超时时长；有物流单号但 48 小时内无轨迹的，认定为虚假发货、视同延迟发货 [Wiki:sop_logistics_delay]。\n2. **按区间套用现行标准**：≤48 小时按 3%；>72 小时按 10%；两者均受单笔 500 元上限约束 [Wiki:sop_logistics_delay]。\n3. **落在 48–72 小时区间的订单**：不要自行推定比例，向商家说明该区间暂无条款，仅告知单笔上限 500 元，并提示等待规则补充 [Wiki:sop_logistics_delay]。\n4. **商家主张按旧 5% 标准的**：告知旧标准已于 2026-11-01 废止、不再适用；异议工单须在生效日前提交，现已过生效日，一律按现行分级标准执行 [Wiki:sop_logistics_delay]。\n5. **商家有异议走申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n6. **涉及不可抗力**：须在事件发生后 24 小时内完成报备方可主张免责，逾期订单不享受免责；未按时报备被驳回的，可在商家后台补报并上传凭证，审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]。\n7. **保证金扣款提醒**：赔付从保证金代扣，余额不足须 7 日内补缴，逾期限制提现（全局红线）。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货赔付比例 新老标准 规则冲突 生效日期",
+      "reason": "问的是延迟发货赔付标准的新旧规则冲突与适用版本，属于规则定义类问题，查最新生效的延迟发货判定与赔付规则即可。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2951,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 957
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16028,
+        "history": 35333
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6502880379532362,
+      "session_prefix_sha": "2fcf805714fe4d53",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 48898.6,
+    "error": ""
+  }
+}

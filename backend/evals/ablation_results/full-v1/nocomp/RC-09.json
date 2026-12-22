@@ -1,0 +1,105 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:10:45.312054+00:00",
+  "finished_at": "2026-12-18T03:11:10.135972+00:00",
+  "result": {
+    "qid": "RC-09",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:sop_compliance_deposit_v1#sec:2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9468297958374023,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3389,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1545,
+        "history": 1473
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1214,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确以现行分级方案答复食品类目8000元并说明开店前一次性足额缴纳、旧5000元统一标准已废止，引用来源均与证据一致，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n食品类目店铺入驻开店，保证金应按 **8000 元** 缴纳，且须在**开店前一次性足额缴纳**。原“全类目统一 5000 元”的标准已被废止，不再适用。[Doc:notice_20261112_deposit#body] [Doc:sop_compliance_deposit_v1#2.1]\n\n> 说明：本问题属于店铺保证金规则，当前 Wiki 索引（仅含运费险、延迟发货两个词条）未覆盖，以下结论仅依据检索证据给出。\n\n## 依据条款\n\n1. **类目分级标准（现行）**：《店铺保证金类目分级实施方案》自 2026-11-12 生效，保证金按经营类目三级收取——普通类目 3000 元、**食品/美妆类目 8000 元**、医疗器械/大家电类目 20000 元；存量店铺在续营时补齐差额。[Doc:notice_20261112_deposit#body]\n2. **旧标准已废止**：该方案明确废止《店铺保证金规则》第 5.1 条（原“全类目店铺保证金统一为 5000 元”），生效日起按新规则执行，旧条款停止适用。[Doc:notice_20261112_deposit#body]\n3. **缴纳时点**：新入驻店铺须在开店前一次性足额缴纳保证金。[Doc:sop_compliance_deposit_v1#2.1]\n4. **适用范围**：保证金规则适用于店铺入驻、续营与退店全流程的保证金管理。[Doc:sop_compliance_deposit_v1#sec:2]\n5. **退还路径**：申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还。[Doc:sop_compliance_deposit_v1#4.1]\n6. **同类争议参考**：已有工单显示“入驻合同写 5000 元、续营被通知补缴至 8000 元”的争议，处置口径为解释分级方案与合同条款依据、告知不补缴的影响与退店退还路径。[Doc:TK-20261113-501#summary]\n\n## 建议操作步骤\n\n1. **确认类目归属**：核对店铺经营类目是否为“食品/美妆”档，对应标准 8000 元；若为普通类目则 3000 元，医疗器械/大家电则 20000 元。[Doc:notice_20261112_deposit#body]\n2. **开店前足额缴纳**：在开店前一次性缴纳 8000 元，避免因未足额缴纳影响开店。[Doc:sop_compliance_deposit_v1#2.1]\n3. **合同金额与现行标准不一致时**：若入驻合同或系统仍显示 5000 元，按现行分级方案执行；可参照既有工单口径向商家解释分级方案与合同条款依据，并告知不补缴的影响及退店退还路径。[Doc:notice_20261112_deposit#body] [Doc:TK-20261113-501#summary]\n4. **异议渠道**：对分级调整有异议的，可在生效日前通过商家后台提交异议工单；生效日起一律按新规则执行（当前已过生效日，异议窗口已关闭）。[Doc:notice_20261112_deposit#body]\n5. **退店预期管理**：如商家关注退还，告知其申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还。[Doc:sop_compliance_deposit_v1#4.1]\n\n**知识未覆盖项**：多类目混合经营（如同时经营食品与普通类目）时保证金如何计取、是否就高收取，知识库未给出规则；如需确定，请补充该类目组合的官方计费口径或咨询类目运营负责人。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "食品类目店铺入驻开店保证金缴纳金额标准",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:sop_compliance_deposit_v1#sec:2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9468297958374023,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3389,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1545,
+        "history": 1473
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113313
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 46532.8,
+    "error": ""
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:15:36.217728+00:00",
+  "finished_at": "2026-12-20T07:15:50.154280+00:00",
+  "result": {
+    "qid": "RC-19",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_it_webhook"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1930,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 399,
+        "cold": 0,
+        "history": 358
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 809,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整准确覆盖指数退避 1/2/4/8/16 分钟共 5 次、每次重算签名、FIFO 队列及消息补偿等要点，所有引用均出自 sop_it_webhook，未使用已废止的固定 5 分钟间隔旧口径，且对未覆盖细节如实说明。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\nWebhook 推送失败后，平台会将该消息放入重试队列，按**先进先出**顺序进行**指数退避重试**：在第 **1、2、4、8、16 分钟**各重试一次，**共 5 次**；若 5 次重试全部失败，则**丢弃该消息**。被丢弃的消息仍可通过开放平台“消息补偿”接口按时间窗拉取补回。[Wiki:sop_it_webhook]\n\n## 依据条款\n\n- **失败判定**：接收端须在 3 秒内返回 2xx；超时或返回非 2xx 均视为推送失败。[Wiki:sop_it_webhook]（第 2.1 条）\n- **重试队列顺序**：推送失败的消息进入重试队列，按先进先出顺序重试。[Wiki:sop_it_webhook]（第 3.1 条）\n- **重试间隔与次数**：推送失败后按指数退避重试，第 1/2/4/8/16 分钟各重试一次，共 5 次，重试耗尽后丢弃该消息。[Wiki:sop_it_webhook]（第 3.2 条）\n- **签名处理**：每次重试均重新计算签名，签名时间戳同步更新。[Wiki:sop_it_webhook]（第 3.3 条）\n- **消息补偿**：重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取。[Wiki:sop_it_webhook]（第 4 条）\n\n## 建议操作步骤\n\n1. **排查接收端响应**：确认接收端能在 3 秒内返回 2xx，避免因超时或非 2xx 触发重试。[Wiki:sop_it_webhook]\n2. **核对验签逻辑**：接收端应使用 `X-Evosop-Signature` 验签；由于每次重试都会重新计算签名并更新时间戳，验签实现不能缓存旧签名或旧时间戳。[Wiki:sop_it_webhook]\n3. **监控重试窗口**：重点关注失败后 1、2、4、8、16 分钟这 5 个重试点，若全部失败消息将被丢弃。[Wiki:sop_it_webhook]\n4. **兜底补偿**：对已丢弃的消息，调用开放平台“消息补偿”接口按时间窗拉取，避免订单、售后、物流消息遗漏。[Wiki:sop_it_webhook]\n\n> 说明：知识库仅覆盖上述重试与补偿规则；关于“消息补偿”接口的具体时间窗长度、调用频率限制等细节，当前知识库未覆盖，需查阅开放平台接口文档或补充相关规则。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_it_webhook"
+      ],
+      "rag_query": "Webhook 消息推送失败重试策略 重试间隔 重试次数",
+      "reason": "问题询问平台 Webhook 推送失败的重试规则与间隔次数，属于现行规则类，Wiki 中存在专门词条 sop_it_webhook。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1930,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 399,
+        "cold": 0,
+        "history": 358
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9395,
+        "history": 17971
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 26331.4,
+    "error": ""
+  }
+}

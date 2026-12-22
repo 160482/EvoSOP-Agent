@@ -1,0 +1,91 @@
+{
+  "doc_id": "TK-20261116-104",
+  "doc_type": "ticket",
+  "title": "包裹停滞 12 天申请丢失理赔被拒",
+  "category": "物流履约",
+  "channel": "工单系统",
+  "created_at": "2026-11-16 11:05",
+  "merchant_id": "M-33458",
+  "summary": "包裹无轨迹 12 天，商家提交丢失理赔被系统驳回，质疑时效口径",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "11:05:48",
+      "text": "我有个包裹从 11 月 4 号开始就没有物流轨迹了，今天 12 天了，我提交理赔被驳回说时效不足，什么意思？",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "11:06:43",
+      "text": "您好，理赔申请需要物流状态停滞满 15 天，您目前停滞 12 天尚未达到时效。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "11:07:08",
+      "text": "15 天？谁定的？客户天天催我发货，我天天看这个包裹，12 天还不够吗？",
+      "noise": true
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "11:07:59",
+      "text": "理解您和买家的焦急。现行为《包裹丢失认定与理赔规则》第 3.4 条：包裹丢失理赔申请时效为物流状态停滞满 15 天，逾期不予受理。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "11:08:08",
+      "text": "那满 15 天之后我再申请是吧？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "11:08:50",
+      "text": "是的。另外提示您：11 月 15 日起生效的最新公告已将理赔申请时效调整为停滞满 10 天即可申请，您这单 11 月 14 日停滞已满 10 天，可依据新公告重新提交。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "11:09:02",
+      "text": "诶？还能这么操作？那我马上去重新提交！",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "11:09:23",
+      "text": "是的，请引用公告编号 notice_20261115_logistics_lost 作为依据提交，平台会按新时效受理。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "11:10:03",
+      "text": "太好了，谢了！前两天我还跟同行吐槽这事，说你们效率低，看来是我错怪了哈哈。",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "ts": "11:10:49",
+      "text": "感谢理解，稍后为您优先处理。",
+      "noise": true
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "商家按旧规则（停滞满 15 天）判断未达时效，未注意到 11-15 公告已将时效缩短为 10 天。",
+    "action": "依据新公告重新受理理赔申请，按停滞满 10 天口径核定。",
+    "related_docs": [
+      "sop_logistics_lost_v1",
+      "notice_20261115_logistics_lost"
+    ]
+  }
+}

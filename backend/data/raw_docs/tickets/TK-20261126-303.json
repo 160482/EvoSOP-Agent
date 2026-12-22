@@ -1,0 +1,92 @@
+{
+  "doc_id": "TK-20261126-303",
+  "doc_type": "ticket",
+  "title": "价保期叠满减差价计算争议",
+  "category": "营销活动",
+  "channel": "在线客服",
+  "created_at": "2026-11-26 13:07",
+  "merchant_id": "M-77310",
+  "summary": "买家价保申请差价口径争议：新低价使用了跨店满减分摊",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "13:07:17",
+      "text": "买家 10 月付了 250 买的空气炸锅，现在活动价 228 还叠了满减分摊 15，实际到手 213，买家要按 37 补差。",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "13:07:50",
+      "text": "您好，按价保口径，叠加跨店满减产生的优惠按分摊价计入最低成交价，所以差价应为 250 - 213 = 37 元，买家算法正确。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "13:08:20",
+      "text": "分摊怎么算的？教教我，不然我算不明白以后还得来问。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "13:08:41",
+      "text": "跨店满减按各商品实付金额占比分摊到单品，例示可参考《跨店满减退款分摊规则》第 4 节的算例。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "13:09:00",
+      "text": "行，我自己去看。那补差现在是现金还是券来着？我怕再说错挨骂。",
+      "noise": true
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "13:09:26",
+      "text": "11 月 8 日起为等额平台优惠券，90 天有效，不可提现。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "13:09:51",
+      "text": "记住了：券！90 天！不提现！谢谢啊。",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "merchant",
+      "ts": "13:10:13",
+      "text": "这个买家可较真了，一分钱都要算清楚，跟审计似的。",
+      "noise": true
+    },
+    {
+      "turn": 9,
+      "speaker": "agent",
+      "ts": "13:10:22",
+      "text": "不客气，请问还有其他问题吗？",
+      "noise": false
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "13:11:22",
+      "text": "没了。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "价保差价基数需计入跨店满减分摊优惠，商家计算口径不清。",
+    "action": "确认买家差价算法正确，并同步补差方式为新规口径（平台券）。",
+    "related_docs": [
+      "sop_marketing_priceprotect_v1",
+      "sop_marketing_fullreduce_v1",
+      "notice_20261108_priceprotect"
+    ]
+  }
+}

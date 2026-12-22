@@ -1,0 +1,111 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:40:35.870928+00:00",
+  "finished_at": "2026-12-18T03:41:13.017552+00:00",
+  "result": {
+    "qid": "MH-03",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9321851134300232,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7620,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2887,
+        "history": 3607
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1437,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "结论、分级赔付标准（3%/10%/500 元）、15 日申请时限、已废止旧条款及补报备申诉路径均有证据支撑；仅“凭证需对应发货地”属轻微推断，且对“未按期报备即不享受免责”的口径表述略偏软（表述为“非必然豁免”）。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**还有救，可以走“补报备 + 申诉”路径**，但能否免责取决于平台审核结果，并非必然豁免。规则明确要求不可抗力须在事件发生后 **24 小时内**完成报备，未按时报备正是同类工单申诉被驳回的根因；但知识库中的实战判例与工单处置均给出了补救口径：**在商家后台补报不可抗力并上传预警凭证，审核通过后赔付申诉原路退回** [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n\n需注意两点边界：\n1. 免责范围仅限“**报备起止时间内**的发货延迟”，报备区间之外的延迟仍可能纳入赔付 [Doc:sop_logistics_force_v1#3.1]；\n2. 知识库**未覆盖**补报备的最晚时限、审核通过率标准、以及除台风红色预警外其他不可抗力类型的补报口径，这些需以平台审核结论为准。\n\n## 依据条款\n\n| 事项 | 规则内容 | 来源 |\n|---|---|---|\n| 不可抗力报备义务 | 因不可抗力导致的延迟，商家应在 24 小时内完成报备，处理标准参见《不可抗力报备与免责规则》 | [Wiki:sop_logistics_delay] |\n| 报备操作要求 | 不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备 | [Doc:sop_logistics_force_v1#2.1] |\n| 免责范围 | 报备成功后，报备起止时间内的发货延迟不纳入赔付 | [Doc:sop_logistics_force_v1#3.1] |\n| 同类判例处置 | 台风红色预警延迟发货申诉被驳回，根因是未在 24 小时内报备；处置为补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回 | [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary] |\n| 申诉通道 | 商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 | [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:3] |\n| 赔付标准（现行） | 超时 48 小时以内按实付 3%；超时超过 72 小时按 10%；单笔上限 500 元 | [Wiki:sop_logistics_delay] |\n| 旧标准已废止 | 原“一律 5%、上不封顶”条款自 2026-11-01 起废止，旧条款停止适用 | [Doc:notice_20261101_logistics_delay#body] |\n| 买家申请时限 | 买家需在订单超时后 15 日内发起赔付申请 | [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.3] |\n\n## 建议操作步骤\n\n1. **立即补报备**：在商家后台完成不可抗力报备，报备起止时间尽量与台风停工影响区间精确对齐（免责仅覆盖报备区间内延迟）[Doc:sop_logistics_force_v1#3.1]。\n2. **准备凭证**：上传官方台风红色预警等权威证明材料，凭证需能对应“不可抗力发生地”与订单发货地 [Doc:sop_logistics_force_v1#2.1][Doc:TK-20261102-101#summary]。\n3. **提交申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，等待平台 3 个工作日内反馈 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:3]。\n4. **核对扣款口径**：若赔付已从保证金代扣，核对是否按现行分级标准（3%/10%，上限 500 元）计算；若仍按已废止的“5% 无上限”执行，可一并提出异议 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。\n5. **同步买家侧时限**：确认买家是否在订单超时后 15 日内发起申请，超期申请可作为申诉抗辩点 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.3]。\n6. **兜底动作**：若审核未通过，按现行标准承担赔付（平台从商家保证金代扣，赔付对象为买家），并留存本次报备记录用于后续同类事件 24 小时内及时报备 [Wiki:sop_logistics_delay]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "台风停工 未在24小时内报备 延迟发货 买家申请赔付 事后补报备 是否可豁免或申诉",
+      "reason": "需依据延迟发货判定与赔付规则，确认台风等不可抗力报备时限及豁免条件，同时检索超时未报备后补报备的具体处理与申诉口径。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9321851134300232,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7620,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2887,
+        "history": 3607
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59215,
+        "history": 110676
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 68181.7,
+    "error": ""
+  }
+}

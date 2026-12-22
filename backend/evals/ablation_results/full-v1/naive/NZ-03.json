@@ -1,0 +1,57 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:06:54.553212+00:00",
+  "finished_at": "2026-12-18T03:07:43.779484+00:00",
+  "result": {
+    "qid": "NZ-03",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_address_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 0,
+      "context_budget": 0,
+      "layer_breakdown": {},
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 0,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": null,
+      "accuracy": null,
+      "fabrications": [],
+      "rationale": "",
+      "judge_model": "",
+      "degraded": true,
+      "degrade_reason": "LLM-as-a-Judge 调用失败，降级为仅确定性校验：LLM 调用失败（已重试 3 次）：Server disconnected without sending a response."
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": false
+    },
+    "answer": "",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": null,
+    "duration_ms": 71474.8,
+    "error": "LLMError: LLM 调用失败（已重试 3 次）：Server disconnected without sending a response."
+  }
+}

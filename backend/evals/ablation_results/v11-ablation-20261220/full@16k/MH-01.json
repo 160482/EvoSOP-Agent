@@ -1,0 +1,152 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:24:33.416108+00:00",
+  "finished_at": "2026-12-20T09:25:04.330723+00:00",
+  "result": {
+    "qid": "MH-01",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 11,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#3.3",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:TK-20261102-101#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9967979788780212,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8947,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 3052,
+        "history": 3901
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1481,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4850,
+      "session_prefix_ratio": 0.5420811445177154,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 4068.34,
+      "ttft_ms": 8869.93,
+      "prompt_tokens": 6085,
+      "completion_tokens": 1467,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 6085,
+      "reasoning_tokens": 401,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "覆盖虚假发货视同延迟发货及现行分级赔付标准，结论与数值准确；仅申诉凭证清单引自其他规则而挂靠延迟发货条款，属轻微引用不精确。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**算。** 有物流单号但 48 小时内无物流轨迹的，认定为**虚假发货，视同延迟发货**，纳入延迟发货判定与赔付流程 [Wiki:sop_logistics_delay] [Doc:sop_logistics_delay_v2#2.2]。\n\n**赔付标准按现行分级执行**（原“一律按实付金额 5% 赔付、上不封顶”已废止，不再适用）[Wiki:sop_logistics_delay] [Doc:notice_20261101_logistics_delay#body]：\n\n| 超时时长 | 赔付比例 | 单笔上限 |\n|---|---|---|\n| 超时 48 小时以内 | 实付金额 3% | 500 元 |\n| 超时超过 72 小时 | 实付金额 10% | 500 元 |\n| 超时落在 48–72 小时区间 | **规则无条款，不推定适用比例** | 500 元 |\n\n⚠️ 需先确认该订单的**实际超时时长**才能定档：超时起算以订单详情页“承诺发货时间”为准，以物流单号**首次揽收扫描时间**为准 [Wiki:sop_logistics_delay] [Doc:sop_logistics_delay_v2#2.1]。若超时落在 48–72 小时区间，按实战判例口径不推定比例，仅答复单笔上限 500 元并提示等待规则补充 [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n1. **虚假发货认定**：有单号但 48 小时内无物流轨迹，视同延迟发货 [Doc:sop_logistics_delay_v2#2.2]。\n2. **发货时限判定**：以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Doc:sop_logistics_delay_v2#2.1]。\n3. **赔付标准（现行）**：分级赔付，48 小时内 3%、超 72 小时 10%，单笔上限 500 元 [Doc:notice_20261101_logistics_delay#body]；旧 5% 无上限条款已废止留档，不得作为现行依据 [Doc:sop_logistics_delay_v2#3.2]。\n4. **赔付对象与代扣**：赔付对象为买家，款项由平台从商家保证金中代扣 [Doc:sop_logistics_delay_v2#3.1]。\n5. **买家申请时限**：买家需在订单超时后 15 日内发起赔付申请 [Doc:sop_logistics_delay_v2#3.3]。\n6. **例外情形**：\n   - 不可抗力导致延迟的，商家须在事件发生后 24 小时内完成报备，逾期订单不享受免责 [Doc:sop_logistics_delay_v2#4.1]；\n   - 买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Doc:sop_logistics_delay_v2#4.2]。\n7. **申诉流程**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Doc:sop_logistics_delay_v2#sec:3]。\n\n## 建议操作步骤\n\n1. **核对超时时长**：调取订单详情页“承诺发货时间”与该运单首次揽收扫描时间，计算实际超时小时数，据此定档（≤48h 按 3%、>72h 按 10%、48–72h 区间不推定比例）。\n2. **核算赔付金额**：按订单实付金额 × 对应比例，并校验单笔不超过 500 元；确认买家是否在超时后 15 日内发起申请。\n3. **排查例外情形**：确认是否存在不可抗力（如台风红色预警等）或买家地址填写错误。若属不可抗力但未在 24 小时内报备，引导商家在商家后台**补报不可抗力并上传凭证**（如红色预警截图），审核通过后赔付申诉原路退回 [Doc:TK-20261102-101#summary]。\n4. **如商家对判定或金额有异议**：走商家后台 → 交易管理 → 延迟发货申诉 → 上传真实发货凭证（底单、称重记录、物流轨迹），平台 3 个工作日内反馈 [Doc:sop_logistics_delay_v2#sec:3]。\n5. **资金提示**：赔付款项从商家保证金代扣，需提醒商家关注保证金余额，避免因余额不足影响提现。\n6. **口径提示**：如商家援引旧“5% 无上限”标准，明确告知该条款已于 2026-11-01 废止，自生效日起一律按现行分级标准执行，旧标准停止适用 [Doc:notice_20261101_logistics_delay#body]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "已填快递单号但48小时无物流揽收轨迹 是否判定延迟发货 赔付标准与金额",
+      "reason": "既需要延迟发货判定与赔付的现行规则，也需要针对“填单号48小时无轨迹”这一具体场景的判定细节",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#3.3",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:TK-20261102-101#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9967979788780212,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8947,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 3052,
+        "history": 3901
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8820,
+        "history": 11301
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4850,
+      "session_prefix_ratio": 0.5420811445177154,
+      "session_prefix_sha": "e7e926a481aab195",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 54618.3,
+    "error": ""
+  }
+}

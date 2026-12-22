@@ -1,0 +1,150 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:32:46.852882+00:00",
+  "finished_at": "2026-12-20T08:33:33.197501+00:00",
+  "result": {
+    "qid": "MH-24",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 11,
+      "citations": [
+        "Wiki:sop_compliance_fakesales",
+        "Doc:sop_compliance_fakesales_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.2",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_ads_v1#sec:3",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.1",
+        "Doc:sop_compliance_fakesales_v1#3.3",
+        "Doc:sop_compliance_fakesales_v1#2.1",
+        "Doc:sop_compliance_fakesales_v1#2.2",
+        "Doc:sop_compliance_fakesales_v1#2.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9843422770500183,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7520,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 518,
+        "cold": 2687,
+        "history": 3301
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1483,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4262,
+      "session_prefix_ratio": 0.5667553191489362,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3480.79,
+      "ttft_ms": 12638.42,
+      "prompt_tokens": 5219,
+      "completion_tokens": 1808,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 5219,
+      "reasoning_tokens": 708,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": null,
+      "accuracy": null,
+      "fabrications": [],
+      "rationale": "",
+      "judge_model": "",
+      "degraded": true,
+      "degrade_reason": "LLM-as-a-Judge 调用失败，降级为仅确定性校验：LLM 返回空 content（reasoning 模型可能被 max_tokens 截断，finish_reason=length），请增大 max_tokens"
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true
+    },
+    "answer": "## 结论\n\n1. **申诉材料**：误判申诉需提供**真实发货凭证**，规则明确列举三类：**快递底单、称重记录、物流轨迹** [Wiki:sop_compliance_fakesales] [Doc:sop_compliance_fakesales_v1#sec:3]。\n2. **复核时限**：平台在 **7 个工作日内**完成复核 [Wiki:sop_compliance_fakesales] [Doc:sop_compliance_fakesales_v1#sec:3]。\n3. **本次处罚的量级**：62 单已满足“单量 ≥ 50 单”的情节严重标准，对应**店铺降权 30 天 + 保证金扣罚 3000 元** [Doc:sop_compliance_fakesales_v1#3.2]；若复核认定误判，降权与扣罚可解除（参考同类工单处置：受理申诉后等待复核结论再解除降权与扣罚 [Doc:TK-20261210-504#summary]）。\n4. **知识库未覆盖**：刷单申诉的**提交截止时限**在现行规则中未明示（对比：虚假宣传申诉为处罚通知后 15 日内 [Doc:sop_compliance_ads_v1#sec:3]，仅退款二次申诉为结果下发后 7 日内 [Doc:sop_aftersales_refund_only_v1#sec:3]），因此不能向商家承诺刷单申诉的提交期限，需以处罚通知载明为准或另行确认。\n\n## 依据条款\n\n| 事项 | 条款 | 引用 |\n|---|---|---|\n| 申诉材料（底单/称重记录/物流轨迹） | 《刷单炒信判定与处置规则》4. 申诉 | [Wiki:sop_compliance_fakesales] [Doc:sop_compliance_fakesales_v1#sec:3] |\n| 复核时限 7 个工作日 | 同上 | [Wiki:sop_compliance_fakesales] [Doc:sop_compliance_fakesales_v1#sec:3] |\n| 情节严重：≥50 单或 ≥5 万 → 降权 30 天 + 扣罚保证金 3000 元 | 第 3.2 条 | [Doc:sop_compliance_fakesales_v1#3.2] |\n| 判定刷单订单：删除销量与评价、不计入活动门槛 | 第 3.1 条 | [Doc:sop_compliance_fakesales_v1#3.1] |\n| 三次及以上违规：清退店铺并冻结未结算资金 90 天 | 第 3.3 条 | [Doc:sop_compliance_fakesales_v1#3.3] |\n| 判定维度（用于针对性举证）：设备指纹聚集 / 行为异常（秒拍秒评、收货地址集中、物流空包）/ 资金回流 | 第 2.1–2.3 条 | [Doc:sop_compliance_fakesales_v1#2.1] [Doc:sop_compliance_fakesales_v1#2.2] [Doc:sop_compliance_fakesales_v1#2.3] |\n\n## 建议操作步骤\n\n1. **先定位命中维度**：对照第 2.1–2.3 条自查（是否同设备/IP 多账号下单、是否秒拍秒评/地址集中/空包、是否存在异常转账），确定申诉举证重点 [Doc:sop_compliance_fakesales_v1#2.1] [Doc:sop_compliance_fakesales_v1#2.2] [Doc:sop_compliance_fakesales_v1#2.3]。\n2. **按 62 单逐单归集三类凭证**：快递底单（含单号与收件信息）、称重记录、物流轨迹截图，确保与订单号一一对应，形成可核验的“真实发货”证据链 [Doc:sop_compliance_fakesales_v1#sec:3]。\n3. **提交误判申诉**：以真实发货凭证为核心材料提交，说明系统判定疑似误伤真实订单 [Doc:TK-20261210-504#summary]。\n4. **告知时限口径**：仅承诺“平台 7 个工作日内完成复核”，不得承诺规则之外的时效 [Doc:sop_compliance_fakesales_v1#sec:3]。\n5. **同步处理保证金**：本次扣罚 3000 元从保证金代扣，需确认保证金余额充足；余额不足须 7 日内补缴，逾期将限制提现（平台红线提示，非规则引用项）。\n6. **复核结论跟进**：复核通过后申请解除降权与扣罚；若被认定维持，注意累计违规次数——三次及以上将触发清退并冻结未结算资金 90 天 [Doc:sop_compliance_fakesales_v1#3.3]。\n7. **申诉提交截止日**：知识库未覆盖刷单申诉的提交时限，请以处罚通知载明日期为准，或向合规复核侧确认后再答复商家。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "compliance",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_compliance_fakesales"
+      ],
+      "rag_query": "刷单炒信判定降权 申诉所需材料 申诉审核时限 真实订单举证",
+      "reason": "问题既需刷单炒信申诉材料与审核时效的现行规则，又需结合62单降权30天这一具体场景举证细节",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_fakesales",
+        "Doc:sop_compliance_fakesales_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.2",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_ads_v1#sec:3",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.1",
+        "Doc:sop_compliance_fakesales_v1#3.3",
+        "Doc:sop_compliance_fakesales_v1#2.1",
+        "Doc:sop_compliance_fakesales_v1#2.2",
+        "Doc:sop_compliance_fakesales_v1#2.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9843422770500183,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7520,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 518,
+        "cold": 2687,
+        "history": 3301
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59453,
+        "history": 111381
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4262,
+      "session_prefix_ratio": 0.5667553191489362,
+      "session_prefix_sha": "78ffbc3829a49398",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 76124.5,
+    "error": ""
+  }
+}

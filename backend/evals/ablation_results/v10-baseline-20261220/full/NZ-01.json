@@ -1,0 +1,117 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:19:27.360124+00:00",
+  "finished_at": "2026-12-20T07:19:51.264628+00:00",
+  "result": {
+    "qid": "NZ-01",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Wiki:sop_logistics_force",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_force_v1#2.3",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#3.2",
+        "Doc:sop_logistics_force_v1#sec:2",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9615423679351807,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 13854,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 436,
+        "cold": 2495,
+        "history": 9750
+      },
+      "saved_by_masking": 8493,
+      "masked_tool_obs": 8,
+      "truncated_count": 0,
+      "output_tokens": 1224,
+      "history_input_tokens": 15291,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心规则与材料要求均准确覆盖且有据可查，仅“工单案例中即以此凭证通过”及额外准备停工时间证明等属轻微推断，不影响整体准确性。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **材料要求是明确的**：报备时需上传官方证明材料，**气象部门红色预警截图、政府红头文件或物流公司停运公告三者之一**即可 [Wiki:sop_logistics_force] [Doc:sop_logistics_force_v1#2.2]。\n2. **关于\"现在补报是否来得及\"**：规则明确要求应在**事件发生后 24 小时内**完成报备，**未按期报备的相关订单不享受免责** [Wiki:sop_logistics_force] [Doc:sop_logistics_force_v1#2.1] [Doc:sop_logistics_force_v1#2.3]。但同类工单的处置实践显示，台风红色预警属不可抗力，客服会**引导商家补报并上传红色预警凭证，审核通过后已产生的赔付可经申诉原路退回** [Doc:TK-20261102-101#summary] [Doc:sop_logistics_force_v1#3.2]。\n3. **知识库未覆盖的部分**：规则文本本身没有写明\"逾期补报是否必然受理、受理后能否追溯免责\"的判定标准。因此能否免责取决于平台审核结论，我不能向您承诺一定通过。\n\n## 依据条款\n\n- 适用范围：地震、台风、洪涝、疫情管控等不可抗力事件期间的发货、履约免责处理 [Wiki:sop_logistics_force] [Doc:sop_logistics_force_v1#sec:2]。\n- 报备时限：不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备 [Doc:sop_logistics_force_v1#2.1]。\n- 报备材料：气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。\n- 逾期后果：未按期报备的，相关订单不享受免责 [Doc:sop_logistics_force_v1#2.3]。\n- 免责范围：报备成功后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]。\n- 已产生赔付：待商家申诉后原路退回 [Doc:sop_logistics_force_v1#3.2]。\n- 延迟发货例外情形：因不可抗力导致的延迟，商家应在 24 小时内完成报备，处理标准参见《不可抗力报备与免责规则》 [Doc:sop_logistics_delay_v2#4.1]。\n- 处理流程：商家后台 → 物流管理 → 不可抗力报备 → 上传材料，平台在 2 个工作日内完成审核 [Wiki:sop_logistics_force] [Doc:sop_logistics_force_v1#sec:3]。\n\n## 建议操作步骤\n\n1. **立即补报**：商家后台 → 物流管理 → 不可抗力报备，尽快提交（越早越好，避免更多订单进入赔付流程）[Doc:sop_logistics_force_v1#sec:3]。\n2. **上传材料**：优先上传气象部门台风红色预警截图（工单案例中即以此凭证通过），也可用政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2] [Doc:TK-20261102-101#summary]。\n3. **等待审核**：平台 2 个工作日内完成审核 [Doc:sop_logistics_force_v1#sec:3]。\n4. **已产生赔付的订单**：审核通过后提交申诉，赔付原路退回 [Doc:sop_logistics_force_v1#3.2]。\n5. **同步准备**：整理受影响的订单清单与停工时间证明，便于审核时说明报备起止时间（免责仅覆盖报备起止时间内的延迟）[Doc:sop_logistics_force_v1#3.1]。\n\n如需我进一步判断您的具体情况，请告知：**台风预警发布的具体时间**（用于核算是否已超 24 小时）、**目前是否已有订单产生赔付**。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_force"
+      ],
+      "rag_query": "不可抗力报备 补报备时限 逾期是否可补 需上传的证明材料清单",
+      "reason": "问题涉及不可抗力报备的现行规则（是否可补报、时限）与具体操作材料清单，需规则与细节对照。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_force",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_force_v1#2.3",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#3.2",
+        "Doc:sop_logistics_force_v1#sec:2",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9615423679351807,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 13854,
+      "budget": 16384,
+      "saved_by_masking": 8493,
+      "masked_tool_obs": 8,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 436,
+        "cold": 2495,
+        "history": 9750
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9361,
+        "history": 15550
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 42762.5,
+    "error": ""
+  }
+}

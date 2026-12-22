@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:09:29.344777+00:00",
+  "finished_at": "2026-12-18T03:09:42.994162+00:00",
+  "result": {
+    "qid": "OI-07",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9146254658699036,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 539,
+      "context_budget": 539,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 621,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确拒答淘宝标准，准确说明知识库仅覆盖云溯商城规则且未冒充输出，引用条款均有证据支持。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**无法确定淘宝最新的保证金缴纳标准。** 本次检索到的片段只包含「云溯商城」的《店铺保证金规则》，没有任何关于淘宝平台保证金标准的内容，因此不能据此推断或对齐淘宝的数值。\n\n## 依据\n\n- 检索片段全部来自 `sop_compliance_deposit_v1`（《店铺保证金规则》，2026-02-01），其适用范围明确为「云溯商城店铺入驻、续营与退店全流程的保证金管理」（#sec:2），不涉及淘宝。\n- 片段中唯一给出的金额标准是云溯商城的：**全类目店铺保证金统一为 5000 元**（#5.1）；新入驻店铺须在开店前一次性足额缴纳（#2.1）。\n- 片段中**没有**任何淘宝保证金金额、类目差异或缴纳方式的信息，因此无法给出淘宝的“最新标准”。\n\n## 建议操作\n\n1. **淘宝侧标准请以淘宝官方渠道为准**：登录淘宝商家后台（千牛）查看「保证金/消保保证金」页面，或查阅淘宝规则中心的最新公告，因为平台标准可能按类目、店铺类型调整，且会更新。\n2. **云溯商城侧可先按现有规则对齐**：全类目统一 5000 元，开店前一次性足额缴纳；退店时在最后一笔订单完结满 30 天后无息退还，退还路径为原支付账户，到账时效 T+7（#5.1、#4.2）。\n3. 若你需要确认云溯商城是否存在类目或店铺类型的例外，或需要一份两平台对照表，建议向云溯商城运营/合规同事索取完整规则原文后再比对——现有片段不足以判断是否存在例外条款。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 539,
+      "budget": 539,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 24306.1,
+    "error": ""
+  }
+}

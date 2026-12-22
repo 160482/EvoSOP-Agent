@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:27:54.503197+00:00",
+  "finished_at": "2026-12-20T07:28:17.321807+00:00",
+  "result": {
+    "qid": "MH-17",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_payment_withdraw_v1",
+        "notice_20261110_withdraw"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9920951724052429,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 922,
+      "context_budget": 922,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 599,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复忠实引用证据且无编造，正确说明审核期资金冻结、1-3个工作日审核时效及新版重试5次/间隔10分钟/T+2到账，但未覆盖“审核通过后按提现流程重新发起、失败才进入自动重试”的关键处理路径，反而称无法确定，准确性扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- **审核期间资金会冻结**：换绑银行卡触发风控后，提现进入人工审核；审核期间资金冻结在平台账户，商户可见但不可提。\n- **审核结束后是否会自动重试，现有片段无法确定**：规则只说明“提现失败后系统自动重试”的新版次数与时效，未说明风控人工审核结束后是否自动进入重试，也未说明审核期间是否消耗重试次数。因此不能确认“审核完一定自动重试”。\n\n**依据**\n- 《商家提现规则》第3.1条：触发风控（账号异动/换绑银行卡/交易异常）的提现进入人工审核，时效 **1-3 个工作日**。\n- 第3.2条：风控审核期间资金冻结在平台账户，商户可见不可提。\n- 2026-11-10 生效公告修改第2.3条：提现失败自动重试次数调整为 **5次**（每次间隔10分钟），到账时效由 T+1 调整为 **T+2**；旧条款“3次、T+1”停止适用。\n- 工单 TK-20261111-401 摘要：换绑银行卡触发提现风控人工审核，处置为解释风控审核流程与新版重试/到账时效（T+2、5次），等待审核结果；但摘要未明确审核结束后的重试衔接方式。\n\n**建议操作**\n1. 先按 **1-3个工作日** 核对审核时长，注意剔除周末/非工作日；若仍在时效内，等待审核结果。\n2. 若已超过3个工作日，建议凭该提现工单/商户信息联系支付结算或提交排障工单，核实审核状态及后续处理方式。\n3. 对“审核完是否自动重试”不要向商家作确定承诺；可说明新版规则为失败后自动重试5次、到账T+2，但审核结束后的具体衔接需以支付结算核实结果为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 922,
+      "budget": 922,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 40826.5,
+    "error": ""
+  }
+}

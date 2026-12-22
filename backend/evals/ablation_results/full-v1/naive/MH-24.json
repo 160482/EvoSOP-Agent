@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:06:42.349014+00:00",
+  "finished_at": "2026-12-18T03:07:01.699193+00:00",
+  "result": {
+    "qid": "MH-24",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_fakesales_v1",
+        "TK-20261210-504"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9928408861160278,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 703,
+      "context_budget": 703,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 604,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复事实均有证据支持且无编造，但遗漏了“三选二以上且覆盖80%订单”的材料要求及双12加急约3个工作日的参考要点，准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 误判申诉需提供**真实发货凭证**：底单、称重记录、物流轨迹。\n- 平台复核时限为**7 个工作日**；工单已标记“双12加急”，但片段未说明加急会缩短至多少天，因此无法确定具体出结论日期。\n- 复核结论出来后，若确认误判，再解除降权与扣罚；当前仍处于“材料待复核”状态。\n\n**依据**\n- 《刷单炒信判定与处置》第4条：误判申诉需提供真实发货凭证（底单、称重记录、物流轨迹），平台 7 个工作日复核。\n- 工单 TK-20261210-504：店铺被判定刷单降权，商家提交真实底单申诉；根因是“系统刷单判定疑似误伤真实订单，商家申诉材料待复核”；处置为“受理申诉并标记双12加急，等待复核结论后解除降权与扣罚”。\n- 第3.2条：情节严重（单量 ≥ 50 单或涉案金额 ≥ 5 万）对应店铺降权 30 天 + 保证金扣罚 3000 元；你所述 62 单已落入该档，但是否最终维持或解除，取决于复核结论。\n\n**建议操作**\n1. 围绕被判定为刷单的订单，整理并提交**底单、称重记录、物流轨迹**三类真实发货凭证，确保可核验。\n2. 在工单中确认已受理及“双12加急”标记，按 7 个工作日复核时限跟进；不要将“加急”理解为已承诺更短时限。\n3. 复核结论出具后，再依据结论申请解除降权与扣罚；若材料不足，按平台复核反馈补充。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 703,
+      "budget": 703,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 32826.9,
+    "error": ""
+  }
+}

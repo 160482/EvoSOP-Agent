@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:31:58.236625+00:00",
+  "finished_at": "2026-12-18T03:32:12.706428+00:00",
+  "result": {
+    "qid": "RC-18",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway",
+        "sop_api_gateway_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9955079555511475,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1071,
+      "context_budget": 1071,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 654,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确覆盖 60 QPS、Retry-After 退避及旧条款废止，仅随机抖动、记录请求标识等操作建议在证据中未明确，属轻微无依据补充。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n按 2026-12-01 生效的新规则处理：收到 429 后，优先读取响应头 `Retry-After`（单位：秒），按该值退避后再重试；若响应未携带 `Retry-After`，不要立即重试或固定短间隔重试，应使用指数退避（建议加随机抖动）兜底，并降低调用频率。持续触发限流可申请配额提升。\n\n**依据**\n- 《开放平台网关限流阈值与响应调整通知》（2026-12-01）废止原《开放平台 API 网关限流规则》第 4.1 条；新规则为：单应用限流阈值下调为 **60 QPS**；**429 响应必须携带 `Retry-After` 头（秒）**，客户端应按该值退避重试。\n- 原 SOP 第 4.1 条“100 QPS、429 不附加额外头信息”已被上述通知废止，不应再作为当前处理依据。\n- 工单 TK-20261206-602 显示：部分接口 429 响应缺失 `Retry-After`，与公告契约不符，疑似网关版本未全量发布；临时建议客户端指数退避兜底。\n- 工单 TK-20261202-601 的处置建议为：读取退避头 + 降频 + 申请配额提升。\n\n**建议操作**\n1. 收到 429 时先检查响应头 `Retry-After`；存在则等待对应秒数后再重试。\n2. 若缺失 `Retry-After`，采用指数退避 + 随机抖动，避免重试风暴；同时记录接口、时间、请求标识，反馈网关团队核查。\n3. 检查并降低轮询/拉单频率，确认未超过当前 **60 QPS** 单应用阈值。\n4. 若降频后仍持续限流，通过工单提交业务说明申请配额提升。\n5. 具体最大重试次数、退避上限等片段未给出，无法确定；请按自身业务幂等与超时策略设定，避免无限重试。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1071,
+      "budget": 1071,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 26083.5,
+    "error": ""
+  }
+}

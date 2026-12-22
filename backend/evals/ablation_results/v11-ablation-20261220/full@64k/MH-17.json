@@ -1,0 +1,148 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:03:36.672281+00:00",
+  "finished_at": "2026-12-20T09:04:17.062182+00:00",
+  "result": {
+    "qid": "MH-17",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_payment_withdraw",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:TK-20261111-401#summary",
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#2.1",
+        "Doc:sop_account_2fa_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8826910257339478,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7141,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 492,
+        "cold": 2619,
+        "history": 3016
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1474,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 3982,
+      "session_prefix_ratio": 0.5576249824954488,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3462.13,
+      "ttft_ms": 18689.28,
+      "prompt_tokens": 5311,
+      "completion_tokens": 2189,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 4799,
+      "reasoning_tokens": 1107,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "资金冻结、审核时效及现行5次重试/T+2规则均引自证据，但将“审核通过后按提现流程重新发起、失败才自动重试”的处理路径误判为知识库未覆盖，遗漏关键衔接环节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **审核期间资金会被冻结**：换绑银行卡属于风控触发情形，提现会进入人工审核；审核期间资金冻结在平台账户，商户可见但不可提。[Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#3.2]\n2. **审核时效为 1-3 个工作日**：按规则明示的工作日数核算，不按自然日计算；如果“好几天”仍在 3 个工作日以内，属于正常审核区间。[Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#3.1]\n3. **审核通过后是否自动重试，知识库未明确覆盖**：现行规则只明确“提现失败后系统自动重试 5 次、每次间隔 10 分钟、资金 T+2 日内到账（含一道资金风控复核）”，并未规定风控审核通过后是否自动进入该重试流程。相关工单也显示，商家对“审核时效与重试机制的叠加关系”存在理解有误，处置方式为解释流程并等待审核结果。[Wiki:sop_payment_withdraw] [Doc:TK-20261111-401#summary] 因此，不能向商家承诺“审核完一定自动重试”，需以审核结果及支付结算侧确认为准。\n\n## 依据条款\n\n- 风控触发与审核时效：出现账号异动、换绑银行卡、交易异常等风控触发情形的提现，进入人工审核，审核时效为 1-3 个工作日。[Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#3.1]\n- 风控期间资金冻结：风控审核期间，资金冻结在平台账户，商户可见不可提。[Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#3.2]\n- 重试与到账时效（现行）：提现失败后系统自动重试 5 次，每次间隔 10 分钟；资金于 T+2 日内到账（含一道资金风控复核），自 2026-11-10 起执行。[Wiki:sop_payment_withdraw] [Doc:notice_20261110_withdraw#body]\n- 旧条款已废止：原“自动重试 3 次、T+1 到账”条款已停止适用，仅作留档，不得作为答复依据。[Doc:notice_20261110_withdraw#body] [Doc:sop_payment_withdraw_v1#2.3]\n- 银行卡信息错误例外：因银行卡信息错误导致的提现失败不占用自动重试次数，商户修正后可重新发起提现。[Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#sec:3]\n- 可提现余额口径：可提现余额 = 已结算金额 - 待售后金额 - 违规冻结金额。[Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#2.1]\n- 工单参考：换绑银行卡触发提现风控人工审核，处置为解释风控审核流程与新版重试/到账时效（T+2、5 次），等待审核结果。[Doc:TK-20261111-401#summary]\n\n## 建议操作步骤\n\n1. **先核算工作日**：按 1-3 个工作日核对当前等待时长（剔除周末与节假日）。若仍在时效内，告知商家资金处于风控冻结状态属正常，等待审核结果，**不要重复发起提现**。\n2. **超时再升级**：若已超过 3 个工作日仍未出结果，提交支付结算类工单，请支付结算侧核查审核进度；不得向商家承诺规则之外的到账时效。\n3. **核对余额口径**：如需向商家说明冻结金额，按“已结算金额 - 待售后金额 - 违规冻结金额”核对可提现余额。\n4. **审核通过后确认资金路径**：审核通过后先确认资金是否已进入自动重试/到账流程；若系统未自动发起，可由商家重新发起提现（单日提现上限 50 万元，超过需提前 1 个工作日预约大额通道）。\n5. **区分失败原因**：若失败原因为银行卡信息错误，不占用自动重试次数，修正后可重新发起；若为银行卡通道异常连续失败，按现行 5 次重试口径答复，勿沿用旧规则 3 次。\n6. **补充排查**：若该账号同时处于二次验证失败锁定状态，锁定期间资金操作全部冻结，需一并核实。[Doc:sop_account_2fa_v1#3.2]\n\n> 说明：关于“审核通过后是否自动重试”这一具体衔接机制，知识库未覆盖，缺少支付结算侧对审核通过后资金处理路径的明确规则；如需确定答复，请补充该环节的规则或工单结论。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "payment",
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "换绑银行卡后提现风控审核 资金冻结 审核通过自动重试",
+      "reason": "既需调取商家提现规则（风控审核期间的冻结与重试条款），又需具体场景细节对照",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_withdraw",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:TK-20261111-401#summary",
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#2.1",
+        "Doc:sop_account_2fa_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8826910257339478,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7141,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 492,
+        "cold": 2619,
+        "history": 3016
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28106,
+        "history": 68017
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 3982,
+      "session_prefix_ratio": 0.5576249824954488,
+      "session_prefix_sha": "54afb69a5989b1d7",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 73022.8,
+    "error": ""
+  }
+}

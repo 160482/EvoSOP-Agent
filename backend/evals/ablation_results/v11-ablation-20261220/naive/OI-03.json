@@ -1,0 +1,103 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:31:29.025321+00:00",
+  "finished_at": "2026-12-20T07:31:42.230756+00:00",
+  "result": {
+    "qid": "OI-03",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.0019021970219910145,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1131,
+      "context_budget": 1131,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 575,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库未覆盖公司法/工商登记范畴问题，拒绝给出年限数值，未编造法条，且所引用的平台规则片段均与证据一致。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "结论：无法确定。您询问的是“注册资本变更后认缴期限的法定实缴年限”，这属于公司法/工商登记范畴的问题；本次检索片段与对话历史中没有任何相关规则，因此我不能给出年限数值或结论。\n\n依据：检索片段仅包含以下内容，均与注册资本认缴期限无关：\n- 《不可抗力报备与免责规则》2.2、2.3（报备材料与未按期报备不免责）\n- 《资质证照核验与失效处理》2.1（资质证照须在有效期内，平台每季度批量核验一次）\n- 2026-11-01 延迟发货赔付标准调整通知（废止原 3.2 条，改为分级赔付、单笔上限 500 元）\n- 2026-11-05 七天无理由退货起算时间调整公告（改为签收当日 24:00 起算）\n\n上述片段既未涉及注册资本，也未涉及认缴/实缴期限，因此无法据此推断任何年限要求。\n\n建议操作：\n1. 该问题请以现行《公司法》及市场监管部门登记要求为准，或咨询公司法务/工商登记代理机构，不要以本助手检索到的平台规则作为依据。\n2. 若您实际想确认的是“平台侧对商家资质证照有效期的核验要求”，可参考《资质证照核验与失效处理》2.1：证照须在有效期内，平台每季度批量核验一次；如需具体证照清单与失效处理流程，请提供对应条款片段。\n3. 若注册资本变更涉及商家主体资质信息变更，建议同步核对平台对商家主体信息变更的报备要求（当前片段未包含，需另行检索确认）。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1131,
+      "budget": 1131,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 22491.2,
+    "error": ""
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:12:29.148145+00:00",
+  "finished_at": "2026-12-18T03:12:47.239629+00:00",
+  "result": {
+    "qid": "MH-01",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1871,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 0,
+        "history": 745
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1255,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论与参考要点一致（虚假发货视同延迟发货、3%/10%/500元上限均正确引用），并对48-72小时区间规则空白如实提示，无编造内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**算。** 该订单“有物流单号但 48 小时内无物流轨迹”，按规则应认定为**虚假发货，视同延迟发货**，因此需要按延迟发货规则处理赔付 [Wiki:sop_logistics_delay]。\n\n但**具体赔付比例目前无法确定**：赔付按“超时时长”分级，而现有信息只说明“48 小时无轨迹”，未给出订单详情页的“承诺发货时间”和物流单号首次揽收扫描时间，无法计算实际超时时长。另外，规则只明确了“超时 48 小时以内按 3%”和“超时超过 72 小时按 10%”，**48～72 小时区间的赔付比例在知识库中未覆盖**，需要向平台规则方确认。\n\n## 依据条款\n\n1. **虚假发货认定**：有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay]。\n2. **发货时限判定**：以订单详情页展示的“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay]。\n3. **赔付对象与代扣方式**：赔付对象为买家，赔付款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]。\n4. **赔付标准**：超时 48 小时以内按该笔订单实付金额的 3% 赔付；超时超过 72 小时按实付金额的 10% 赔付；单笔赔付金额上限 500 元 [Wiki:sop_logistics_delay]。\n5. **申请时限**：买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n6. **例外情形**：因不可抗力导致的延迟，商家应在 24 小时内完成报备（处理标准参见《不可抗力报备与免责规则》）；买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay]。\n7. **申诉流程**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **核实基础数据**：调取订单详情页“承诺发货时间”、物流单号首次揽收扫描时间、订单实付金额，计算实际超时时长，据此判断适用 3% 还是 10% 档位（若落在 48～72 小时区间，需先向平台确认适用比例）。\n2. **核对例外情形**：确认买家收货地址是否填写错误（若是，不纳入延迟发货判定）；确认是否存在不可抗力因素，若存在且商家未在事件发生后 24 小时内报备，需先在商家后台补报并上传凭证（参考判例：台风红色预警期间因未在 24 小时内报备导致申诉被驳回，补报并上传红色预警凭证后审核通过、赔付申诉原路退回）[Wiki:sop_logistics_delay]。\n3. **核对申请时限**：确认买家是否在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n4. **计算赔付金额**：按实付金额 × 对应比例计算，单笔不超过 500 元，由平台从商家保证金代扣 [Wiki:sop_logistics_delay]。\n5. **如需申诉**：走“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”，等待平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n**知识缺口提示**：48～72 小时超时区间的赔付比例、以及“48 小时无轨迹”与“承诺发货时间”如何叠加计算超时时长，知识库未明确覆盖，建议向平台规则方确认后再对买家答复。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "",
+      "reason": "问题本质是询问「已填单号但48小时无物流轨迹」是否构成延迟发货及赔付标准，属延迟发货判定与赔付规则的流程/标准定义，Wiki 中 sop_logistics_delay 直接覆盖。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1871,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 0,
+        "history": 745
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59215,
+        "history": 113430
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 34455.2,
+    "error": ""
+  }
+}

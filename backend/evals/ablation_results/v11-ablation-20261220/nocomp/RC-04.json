@@ -1,0 +1,134 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:27:33.647196+00:00",
+  "finished_at": "2026-12-20T08:27:50.267319+00:00",
+  "result": {
+    "qid": "RC-04",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1778,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 401,
+        "cold": 0,
+        "history": 363
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 676,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1341,
+      "session_prefix_ratio": 0.7542182227221598,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1594.79,
+      "ttft_ms": 5839.24,
+      "prompt_tokens": 1200,
+      "completion_tokens": 826,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 1200,
+      "reasoning_tokens": 339,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖“自签收当日24:00起算、第8日0点前（含）仍可申请”现行口径及商家承诺更长时效、特殊类目豁免等要点，未采用已废止的次日起算旧条款，引用来源与证据摘录一致，并主动说明知识库未覆盖签收时间争议细则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n七天无理由退货期限**从买家签收商品当日 24:00 起算**，并非从签收次日开始计算；在“第 8 日 0 点前（含）”仍可提交退货申请 [Wiki:sop_aftersales_7days]。若商家承诺了更长时效（如 15 天无理由），则按商家承诺执行 [Wiki:sop_aftersales_7days]。\n\n## 依据条款\n\n- 《七天无理由退货执行规则》2.1：七天无理由退货期限自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请 [Wiki:sop_aftersales_7days]。\n- 同规则 2.2：商家承诺更长时效（如 15 天无理由）的，按商家承诺执行 [Wiki:sop_aftersales_7days]。\n- 同规则 1：特殊类目（生鲜、定制、贴身衣物等）不适用七天无理由退货，需先确认商品是否属于适用范围 [Wiki:sop_aftersales_7days]。\n\n## 建议操作步骤\n\n1. **确认签收时间**：以订单物流签收记录为准，起算点是签收当日 24:00，而不是签收次日 0 点 [Wiki:sop_aftersales_7days]。\n2. **确认商品类目**：核对是否属于生鲜、定制、贴身衣物等不适用七天无理由的特殊类目 [Wiki:sop_aftersales_7days]。\n3. **确认商家是否承诺更长时效**：若商品页或商家承诺 15 天无理由等更长时效，按承诺时效判定，不按默认七天 [Wiki:sop_aftersales_7days]。\n4. **以系统显示的截止时间为准**：具体到某一订单的申请截止日期，建议直接查看订单售后入口显示的截止时间，避免手工换算“第 8 日 0 点”产生歧义。\n\n> 说明：知识库未覆盖“签收时间以物流首次签收还是代签收为准”等细则；如遇签收时间争议，需补充该场景的规则依据。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "aftersales",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_7days"
+      ],
+      "rag_query": "七天无理由退货 期限 起算 签收次日 签收当天",
+      "reason": "询问七天无理由退货期限的起算规则，属宏观规则类问题，应查售后域对应词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1778,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 401,
+        "cold": 0,
+        "history": 363
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59568,
+        "history": 114136
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1341,
+      "session_prefix_ratio": 0.7542182227221598,
+      "session_prefix_sha": "85b6b3bd590556f6",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 30259.2,
+    "error": ""
+  }
+}

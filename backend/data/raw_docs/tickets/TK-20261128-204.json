@@ -1,0 +1,90 @@
+{
+  "doc_id": "TK-20261128-204",
+  "doc_type": "ticket",
+  "title": "退货商品吊牌剪除影响二次销售争议",
+  "category": "售后退款",
+  "channel": "在线客服",
+  "created_at": "2026-11-28 19:22",
+  "merchant_id": "M-73144",
+  "summary": "买家退回商品吊牌剪除，商家要求折价退款，买家不接受",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "19:22:44",
+      "text": "你好，买家退回来的连衣裙吊牌剪了，防尘袋也没了，这怎么二次销售？",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "19:23:07",
+      "text": "您好，吊牌缺失属于影响二次销售的情形，但商家需提供举证。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "19:24:07",
+      "text": "举证？我有开箱视频！要不要我现在就发给你？发你私人微信行不行？",
+      "noise": true
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "19:24:51",
+      "text": "请通过工单系统上传，不要添加私人联系方式，以保障双方权益。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "19:25:39",
+      "text": "哦哦好。那视频传了之后能全款退给买家还是折价？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "19:26:38",
+      "text": "举证有效的情况下，可与买家协商折价退款；买家不接受折价且拒收退回货物的，货物留置商家并按争议流程处理。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "19:27:31",
+      "text": "那买家要是胡搅蛮缠不接受呢？",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "19:28:20",
+      "text": "若协商不成，可申请平台介入仲裁，以您提交的有效开箱视频作为关键证据。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "19:28:47",
+      "text": "行，我马上传视频。哎现在买家是真难伺候，前天还有个买家问我会不会修打印机……",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "ts": "19:29:45",
+      "text": "哈哈，我们会记录您的反馈。祝顺利！",
+      "noise": true
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "退货商品吊牌缺失影响二次销售，争议焦点为举证与折价协商。",
+    "action": "指引商家通过工单上传开箱视频举证，说明折价协商与平台仲裁路径。",
+    "related_docs": [
+      "sop_aftersales_resale_v1"
+    ]
+  }
+}

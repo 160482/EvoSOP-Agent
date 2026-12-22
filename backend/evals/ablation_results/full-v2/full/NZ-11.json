@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:54:28.373963+00:00",
+  "finished_at": "2026-12-18T03:55:23.717954+00:00",
+  "result": {
+    "qid": "NZ-11",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.836592435836792,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 11052,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2336,
+        "history": 8345
+      },
+      "saved_by_masking": 8115,
+      "masked_tool_obs": 6,
+      "truncated_count": 0,
+      "output_tokens": 1315,
+      "history_input_tokens": 14121,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "核心条款（失败5次锁定2小时、锁定期间资金冻结、人工通道1个工作日、默认短信验证）引用准确无虚构，但错误地声称佐证材料清单、加急通道和子账号资金权限分级「知识库未覆盖」，而这些在先例工单与工单摘要中均有记载，遗漏了关键办理要素并漏答「商品订单履约不受影响」，导致准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n您的账号锁定是“绑定手机已注销 → 收不到短信验证码 → 连续 5 次验证失败”导致的，属于规则内的失败锁定，并非永久封禁。处理路径有两条：**等 2 小时自动解锁**（但手机仍收不到码，解锁后仍无法完成异地登录验证），或**走“实名信息 + 佐证材料”人工通道换绑手机**，规则时效为 1 个工作日 [Doc:sop_account_2fa_v1#3.1][Doc:sop_account_2fa_v1#2.2]。锁定期间资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]。双12 备货可由已配置权限的子账号协助，但主账号锁定状态下能否新开子账号、子账号具体权限分级，本次知识库未覆盖（见下方说明）。\n\n## 依据条款\n\n1. **验证方式**：默认短信验证码发送至主账号绑定手机 [Doc:sop_account_2fa_v1#2.1]。您的手机已注销，因此该路径不可用。\n2. **失败锁定**：连续 5 次验证失败锁定 2 小时，解锁后重新计数 [Doc:sop_account_2fa_v1#3.1]。\n3. **锁定影响**：锁定期间资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]。\n4. **替代通道**：绑定手机不可用的，走“实名信息 + 佐证材料”人工通道，时效 1 个工作日 [Doc:sop_account_2fa_v1#2.2]。\n5. **同类工单处置先例**：绑定手机注销导致二次验证失败 5 次触发账号锁定，处置为走实名信息 + 佐证材料人工通道换绑，并向商家说明锁定影响范围 [Doc:TK-20261209-506#summary]。\n6. **子账号**：子账号须实名（手机号 + 员工真实姓名）[Doc:sop_account_subaccount_v1#2.1]；开设流程为主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 [Doc:sop_account_subaccount_v1#sec:3]。\n\n**知识库未覆盖的部分（需补充确认）**：\n- 人工通道**具体佐证材料清单**（是否需身份证、营业执照、流水等）——本次检索片段未包含，无法确认；\n- 是否存在**加急/优先处理通道**——规则时效为 1 个工作日 [Doc:sop_account_2fa_v1#2.2]，无加急优先的规则依据；\n- **子账号权限分级**（哪些操作子账号可做、资金类操作是否仅主账号）——本次上下文未加载该条款，无法给出确定结论；\n- **主账号锁定期间能否开设/激活子账号**——未覆盖。\n\n## 建议操作步骤\n\n1. **立即提交人工通道申请**：以主账号实名信息 + 佐证材料提交换绑手机申请，时效 1 个工作日 [Doc:sop_account_2fa_v1#2.2]；材料清单请向受理渠道确认（知识库未列明）。\n2. **同步说明业务影响**：在申请中注明双12 备货受阻、锁定影响范围（资金操作冻结 [Doc:sop_account_2fa_v1#3.2]），参照同类工单处置方式 [Doc:TK-20261209-506#summary]。\n3. **不要继续尝试验证码**：解锁后重新计数 [Doc:sop_account_2fa_v1#3.1]，手机已注销情况下重复尝试只会再次触发 5 次锁定。\n4. **备货应急**：让运营用其子账号承接订单/商品等日常操作（子账号须实名 [Doc:sop_account_subaccount_v1#2.1]，权限按流程配置 [Doc:sop_account_subaccount_v1#sec:3]）；涉及资金的操作需等主账号解锁或换绑完成，具体权限边界请以商家后台实际配置为准（该分级条款本次未检索到）。\n5. **后续预防**：换绑完成后再停用旧号，避免再次出现“绑定手机不可用 + 异地登录”的组合。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "绑定手机号已注销收不到验证码 账号多次验证失败被锁定 无法登录后台 账号解锁与换绑手机流程 2FA",
+      "reason": "属于具体账号锁定与验证码收不到的操作排障，Wiki目录仅有运费险/延迟发货主题，需走RAG检索账号安全与换绑流程。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.836592435836792,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 11052,
+      "budget": 16384,
+      "saved_by_masking": 8115,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2336,
+        "history": 8345
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16418
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 105291.1,
+    "error": ""
+  }
+}

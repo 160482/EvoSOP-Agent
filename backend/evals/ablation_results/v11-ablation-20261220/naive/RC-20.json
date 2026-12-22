@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:25:54.315778+00:00",
+  "finished_at": "2026-12-20T07:26:12.446035+00:00",
+  "result": {
+    "qid": "RC-20",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook",
+        "sop_it_webhook_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9823164343833923,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 797,
+      "context_budget": 797,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 571,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确引用2026-12-05新规的指数退避与每次重试重新计算签名（时间戳更新），明确将旧固定间隔条款标注为已废止而非现行规则，并对时间戳验签失败的具体处理明确说明知识库未覆盖、未编造流程。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 按 2026-12-05 生效的新规，Webhook 失败重试时会**重新计算签名并更新时间戳**，因此不能沿用首次推送的签名/时间戳来验签；每次重试都应按该次请求携带的 `X-Evosop-Signature` 验签。\n- 至于“时间戳变了导致验签失败”的具体处理方式（如时间戳容忍窗口、失败后是否告警/重推/人工介入），检索片段**没有给出规则，无法确定**。\n\n**依据**\n- `notice_20261205_webhook#body`：2026-12-05 起修改《消息推送 Webhook 重试规则》第 3.2 条，重试改为指数退避 1/2/4/8/16 分钟共 5 次，且“每次重试重新计算签名（时间戳更新）”。\n- `sop_it_webhook_v1#2.2`：推送消息带签名头 `X-Evosop-Signature`，接收端应验签。\n- `sop_it_webhook_v1#3.2` 为旧条款：固定间隔 5 分钟、最多 5 次后丢弃；该旧条款已被公告修改，且旧条款未说明重试时重新签名。\n- 片段未包含验签失败的处理流程或时间戳校验容差规则。\n\n**建议操作**\n1. 接收端每次收到重试请求时，使用**本次请求的签名头和时间戳**重新验签，不要缓存或复用首次推送的签名/时间戳。\n2. 检查验签逻辑是否错误地使用了首次请求时间戳，或是否对时间戳做了过严校验。\n3. 若按当前请求验签仍失败，先按内部告警排查签名算法、密钥和请求体是否一致；具体平台侧处理规则需查阅完整《消息推送 Webhook 重试规则》或联系平台确认，片段不足以给出确定流程。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 797,
+      "budget": 797,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 33914.9,
+    "error": ""
+  }
+}

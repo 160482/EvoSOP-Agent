@@ -1,0 +1,82 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:36:05.391242+00:00",
+  "finished_at": "2026-12-18T03:37:04.923141+00:00",
+  "result": {
+    "qid": "NZ-13",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook",
+        "sop_it_webhook_v1",
+        "TK-20261207-603"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9886040687561035,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 20446,
+      "context_budget": 20446,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 19498
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1172,
+      "history_input_tokens": 19498,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "引用 sop_it_webhook_v1#2.1 称“接收端须在 3 秒内返回 2xx，超时或非 2xx 视为推送失败”，证据摘录中没有该条文原文",
+        "引用 sop_it_webhook_v1#2.2 称“推送消息带签名头（X-Evosop-Signature），接收端应验签”，证据摘录中没有该条文原文"
+      ],
+      "rationale": "主路径（指数退避 1/2/4/8/16 共 5 次、31 分钟、补偿接口、重试重算签名）正确且无规则编造，但遗漏“补偿单次最多 24 小时”与“验签时间戳窗口 ±5 分钟”两个关键条款，并引用了摘录中无原文的 2.1/2.2 细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **补救主路径明确**：重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取补处理（售后消息在 Webhook 规则适用范围内）。\n2. **本次事件（12-06 晚）应适用新策略**：12-05 生效的公告已将重试改为指数退避 1/2/4/8/16 分钟共 5 次（累计约 31 分钟），旧的“固定 5 分钟、5 次后丢弃”条款已停止适用。按新策略，20 分钟抖动理论上第 5 次重试（约第 31 分钟）应能送达，**若仍丢失，需要排查具体原因，不能直接归因于策略覆盖不足**。\n3. **无法确定的部分**：补偿接口的时间窗上限、售后超时能否免责/延期，检索片段中均无依据，需另行确认。\n\n## 依据\n\n- `sop_it_webhook_v1#sec:3`（补偿）：重试耗尽丢弃的消息可通过开放平台“消息补偿”接口按时间窗拉取。\n- `notice_20261205_webhook`（2026-12-05 生效）：第 3.2 条改为指数退避 1/2/4/8/16 分钟共 5 次，每次重试重新计算签名（时间戳更新）；原固定 5 分钟条款废止，生效日起按新规则执行。\n- `sop_it_webhook_v1#sec:2`（适用范围）：适用于订单/售后/物流消息通过 Webhook 推送到商家自建系统的失败重试。\n- `sop_it_webhook_v1#2.1`：接收端须在 3 秒内返回 2xx，超时或非 2xx 视为推送失败。\n- `sop_it_webhook_v1#2.2`：推送消息带签名头（X-Evosop-Signature），接收端应验签。\n- `TK-20261207-603`（处置）：同步指数退避新策略与消息补偿接口兜底方案。\n- **片段未覆盖**：补偿接口时间窗的具体时长/参数范围；售后超时的免责或延期规则。此前对话中“单次最多拉取 24 小时窗口”“验签时间戳窗口 ±5 分钟”的说法在检索片段中查不到出处，请以开放平台接口文档为准，不要据此对商家作承诺。\n\n## 建议操作\n\n1. **先补消息**：通过开放平台“消息补偿”接口，按 12-06 晚抖动时段拉取重试耗尽的消息，逐条补处理售后单；时间窗参数以接口文档实际说明为准。\n2. **核对接收端契约**：确认抖动期间接收端是否在 3 秒内返回 2xx（超时/非 2xx 均计为失败）；验签逻辑需支持每次重试重新计算的签名与更新时间戳，避免因缓存旧签名或固定时间戳校验导致验签失败。\n3. **定位为何新策略下仍丢**：调取该批消息的推送/重试记录，确认抖动实际起止时间与首次失败时间、是否 5 次重试全部耗尽、接收端返回码，再判断是抖动时长超出、接收端未按契约响应，还是其他原因。\n4. **售后超时**：片段中没有售后超时免责或延期的规则依据，建议提交工单说明网络抖动情况由平台判定，暂不向商家承诺免责或时效顺延。\n5. **长期兜底**：接入补偿接口做定时拉取，作为 Webhook 重试之外的常规兜底。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 20446,
+      "budget": 20446,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 19498
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 98050.8,
+    "error": ""
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:17:40.247260+00:00",
+  "finished_at": "2026-12-18T03:18:03.033847+00:00",
+  "result": {
+    "qid": "OI-04",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_resale_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8563569188117981,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2876,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1224,
+        "history": 1281
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1164,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库无抖音电商规则、拒绝编造对比，并准确复述云溯商城仅退款仲裁条款，无虚构来源或内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**知识库未覆盖该对比问题，无法给出“抖音电商与云溯商城仅退款仲裁标准的具体条款差异”。** 现有知识中只有云溯商城自身的《仅退款仲裁标准》条款，没有任何抖音电商仅退款仲裁规则文档，因此无法逐条比对差异；任何差异结论都会是编造。\n\n## 依据条款\n\n**1. 云溯商城侧（可确认的现有规则）**\n\n- 适用范围：适用于买家申请“仅退款不退货”的争议仲裁 [Doc:sop_aftersales_refund_only_v1#sec:2]\n- 支持仅退款的条件：\n  - 商品存在质量问题的，凭照片/视频凭证支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.1]\n  - 商品金额 ≤ 10 元且退货成本高于商品价值的，系统可自动支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.2]\n  - 生鲜商品签收后 24 小时内坏果率超 30% 的，支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.3]\n- 不支持仅退款的条件：\n  - 高价值商品（≥ 1000 元）原则上不支持仅退款，需走退货退款 [Doc:sop_aftersales_refund_only_v1#3.1]\n  - 买家历史仅退款滥用（近 90 天 ≥ 5 次被驳回）进入人工审核 [Doc:sop_aftersales_refund_only_v1#3.2]\n- 商家申诉：对仲裁结果不服的，可在结果下发后 7 日内提交二次申诉，平台 3 个工作日复核 [Doc:sop_aftersales_refund_only_v1#sec:3]\n\n**2. 抖音电商侧**\n\n- 知识库中**无任何抖音电商仅退款仲裁标准条款**，无法确认其阈值、举证要求、申诉时限等，故无法与上述条款逐项对照。\n\n**3. 相关旁证（非对比依据）**\n\n- 工单《仅退款仲裁后买家拒不退货》记录：平台判定仅退款后买家拒退货物，处置为引导商家提交欺诈投诉单，平台核实后限制账户并评估补偿 [Doc:TK-20261112-202#summary]。该工单仅反映云溯商城侧的处置路径，不含抖音规则。\n- 《影响二次销售的判定标准》提到判定影响二次销售的，可折价退款（协商）；买家拒收退回货物的，货物留置商家 [Doc:sop_aftersales_resale_v1#sec:3]。同样属于云溯商城侧规则。\n\n## 建议操作步骤\n\n1. **补充资料**：请提供抖音电商官方《仅退款/售后争议处理规则》原文（含版本号与生效日期），或授权检索其规则库，方可做条款级差异比对。\n2. **明确比对维度**：建议按“适用范围 / 支持仅退款条件 / 不支持仅退款条件 / 举证要求 / 申诉时限与复核周期 / 滥用买家处置”六个维度逐条对照，避免口径不一致。\n3. **暂缓对外结论**：在抖音规则文档到位前，不要向商家或客服输出“差异条款”结论，以免误导判责。\n4. **可先行输出**：如只需云溯商城侧口径，可直接使用上文第 1 部分的条款清单作为排障依据。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "仅退款 仲裁标准 条款 抖音电商 云溯商城 对比 差异",
+      "reason": "Wiki 目录仅有运费险与延迟发货两个词条，均不涉及仅退款仲裁标准，需直接走检索获取条款细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_resale_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8563569188117981,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2876,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1224,
+        "history": 1281
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113672
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 43430.0,
+    "error": ""
+  }
+}

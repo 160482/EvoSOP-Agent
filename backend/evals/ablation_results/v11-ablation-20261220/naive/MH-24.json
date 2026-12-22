@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:28:32.443295+00:00",
+  "finished_at": "2026-12-20T07:28:55.672004+00:00",
+  "result": {
+    "qid": "MH-24",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_fakesales_v1",
+        "TK-20261210-504"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9928832054138184,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 707,
+      "context_budget": 707,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 946,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复事实均有证据支撑且主动标注无法确定项，无编造；但遗漏“三选二以上、覆盖被判定订单80%以上”和双12加急约3个工作日的关键要点，复核条件表述也略弱于“复核通过后解除降权并退还扣罚”。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **申诉材料**：需提供真实发货凭证，包括**底单、称重记录、物流轨迹**三类。\n2. **复核时限**：平台在 **7 个工作日**内复核；复核结论出来后，才会解除降权与扣罚。\n3. **需注意的连带处置**：62 单已达到“情节严重”标准（单量 ≥ 50 单），按规则除降权 30 天外，还应**扣罚保证金 3000 元**；被判定刷单的订单会**删除销量与评价，且不计入活动门槛**。你只提到降权 30 天，建议同时确认保证金扣罚情况。\n4. **无法确定的部分**：检索片段中未给出刷单误判申诉的**提交截止期限**（仅“虚假宣传”类申诉有“处罚通知后 15 日内”的规定，不可套用）；也未查到“双12加急”属于通用规则，仅见单条工单中的个案标记，因此不能承诺你的申诉一定能加急。\n\n## 依据\n\n- 《刷单炒信判定与处置》4. 申诉（sop_compliance_fakesales_v1#sec:3，2026-08-15）：误判申诉需提供真实发货凭证（底单、称重记录、物流轨迹），平台 7 个工作日复核。\n- 同 SOP 第 3.2 条：情节严重（单量 ≥ 50 单或涉案金额 ≥ 5 万）：店铺降权 30 天 + 保证金扣罚 3000 元。\n- 同 SOP 第 3.1 条：判定刷单的订单：删除销量与评价，订单不计入活动门槛。\n- 工单 TK-20261210-504（2026-12-10）：同类“真实底单申诉”案例，处置为受理申诉并标记双12加急，等待复核结论后解除降权与扣罚。\n\n## 建议操作\n\n1. **按三类凭证打包提交**：真实发货底单、称重记录、物流轨迹，尽量做到订单号与凭证一一对应，便于复核比对。\n2. **尽快提交**：材料齐备后立即提交，避免因时限不明而错过申诉窗口；提交时说明 62 单均为真实订单，并附凭证清单。\n3. **同步确认处置明细**：向平台核实是否已触发 3000 元保证金扣罚，以及被删销量、评价和活动门槛不计入的影响范围，一并纳入申诉诉求。\n4. **申请加急（可选）**：可参照工单 TK-20261210-504 的做法申请加急标记，但能否获批需以平台答复为准。\n5. **跟进节点**：以 7 个工作日为复核时限跟进结论；结论出来后确认降权解除与扣罚撤销是否同步执行。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 707,
+      "budget": 707,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 41073.8,
+    "error": ""
+  }
+}

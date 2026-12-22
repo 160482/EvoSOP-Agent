@@ -1,0 +1,81 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:34:28.412229+00:00",
+  "finished_at": "2026-12-18T03:35:53.317471+00:00",
+  "result": {
+    "qid": "NZ-04",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days",
+        "sop_aftersales_7days_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9981024861335754,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 21049,
+      "context_budget": 21049,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 19962
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 462,
+      "history_input_tokens": 19962,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 1.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "“商家收到退货后48小时内确认退款，逾期系统自动退款”的售后时限与自动退款流程无证据支持",
+        "“七天无理由属买家原因，未投保订单由买家承担；超出保额部分按责任划分”的运费承担细则在证据摘录中无依据"
+      ],
+      "rationale": "核心结论、新规起算时间及同意退货建议均正确，但额外编造了48小时确认退款/自动退款流程和运费承担细则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "**结论：应该同意。** 该退货申请按现行规则仍在七天无理由期限内，继续拒绝容易使投诉升级。\n\n**依据**\n- 2026-11-05 生效的《关于七天无理由退货起算时间的调整公告》已将规则改为：**自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请**；旧“签收次日”条款同时停止适用。\n- 同类工单 TK-20261106-201 的处置口径也是：告知商家新规生效，**引导同意在期限内的退货申请**。\n- 对话中订单签收时间为 10 月 30 日，买家在第 7 天 23:50 提交；按新规该申请在期限内，客服也已确认“按新规则该申请在期限内”。\n\n**建议操作**\n1. 在售后单中**同意该退货申请**，纠正此前按旧口径作出的超时拒绝。\n2. 如投诉仍在处理中，主动向买家/平台说明已按 11 月 5 日新规重新处理，避免投诉升级。\n3. 后续按售后流程处理：商家收到退货后 **48 小时内确认退款**，逾期系统自动退款。\n4. 运费按规则处理：七天无理由属买家原因，未投保订单由买家承担；有运费险的先走运费险，超出保额部分按责任划分。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 21049,
+      "budget": 21049,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 19962
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 143309.8,
+    "error": ""
+  }
+}

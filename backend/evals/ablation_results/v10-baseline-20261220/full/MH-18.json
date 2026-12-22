@@ -1,0 +1,119 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:18:35.535173+00:00",
+  "finished_at": "2026-12-20T07:19:13.039687+00:00",
+  "result": {
+    "qid": "MH-18",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Wiki:sop_payment_withdraw",
+        "Doc:TK-20261209-506#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9589067101478577,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9091,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1161,
+        "cold": 2918,
+        "history": 3839
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1722,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "覆盖锁定规则、资金冻结、子账号权限范围及人工通道等全部参考要点，引用来源均真实存在且内容与规则一致，仅有少量已明确标注的知识库未覆盖推断，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **子账号可以顶替的操作**：在主账号被锁定期间，子账号可在其**已获授权的四类权限范围内**继续处理业务，即订单管理、商品管理、营销管理、售后处理 [Wiki:sop_account_subaccount]（权限分级 5.1）。子账号权限由主账号独立勾选授予，与主账号二次验证状态无关（知识库未规定主账号锁定会连带停用子账号）。\n2. **资金操作：双重不可行**。一方面，资金操作（提现、保证金）**仅主账号可用，子账号一律无权限** [Wiki:sop_account_subaccount][Doc:sop_account_subaccount_v1#3.2]；另一方面，主账号处于验证失败锁定期间，**资金操作全部冻结** [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#3.2]。因此锁定期间提现、保证金等资金动作既不能由子账号代办，主账号自身也无法执行。\n3. **锁定本身**：连续 5 次验证失败锁定 2 小时，解锁后失败次数重新计数 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#3.1]。\n4. **知识库未覆盖的部分**：现有规则未明确说明「主账号锁定期间子账号登录是否需额外验证」「子账号能否代为发起主账号二次验证」——二次验证默认短信发至**主账号绑定手机** [Wiki:sop_account_2fa]，故子账号无法代收验证码；如需进一步确认子账号登录是否受限，需补充账号安全侧规则或咨询账号与权限支持。\n\n## 依据条款\n\n| 事项 | 规则内容 | 引用 |\n|---|---|---|\n| 锁定触发与时长 | 连续 5 次验证失败，账号锁定 2 小时；解锁后失败次数重新计数 | [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#3.1] |\n| 锁定期间资金 | 账号处于验证失败锁定期间，资金操作全部冻结 | [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#3.2] |\n| 二次验证适用范围 | 主账号异地登录，以及改绑手机、改绑银行卡、提现等敏感操作 | [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#sec:2] |\n| 默认验证方式 | 短信验证码发送至主账号绑定手机 | [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#2.1] |\n| 人工通道 | 绑定手机不可用的，提供实名信息 + 佐证材料走人工通道，时效 1 个工作日 | [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#2.2] |\n| 子账号可授权限 | 订单管理、商品管理、营销管理、售后处理四类可独立勾选授予 | [Wiki:sop_account_subaccount] |\n| 子账号资金红线 | 资金操作（提现、保证金）仅主账号可用，子账号一律无权限 | [Wiki:sop_account_subaccount][Doc:sop_account_subaccount_v1#3.2] |\n| 提现风控 | 账号异动、换绑银行卡、交易异常等触发情形的提现进入人工审核，时效 1-3 个工作日；审核期间资金冻结在平台账户，可见不可提 | [Wiki:sop_payment_withdraw] |\n| 同类工单处置参考 | 绑定手机停机导致二次验证失败 5 次锁定，走实名信息 + 佐证材料人工通道加急换绑，并说明锁定影响范围 | [Doc:TK-20261209-506#summary] |\n\n## 建议操作步骤\n\n1. **先确认锁定状态与剩余时长**：核对是否已连续失败 5 次、锁定起始时间，按 2 小时计算自动解锁时间；解锁后失败次数重新计数 [Wiki:sop_account_2fa]。\n2. **锁定期间分流业务**：将订单发货/改址、商品上下架、营销活动、售后处理等非资金类工作，交由已获对应权限的子账号处理 [Wiki:sop_account_subaccount]；明确告知商家**资金类操作（提现、保证金）子账号无权限、且锁定期间全部冻结**，不要尝试反复提交 [Wiki:sop_account_2fa]。\n3. **解决验证码收不到的问题**：若因绑定手机停机/注销导致无法收码，走人工通道——提交实名信息与佐证材料，时效 1 个工作日；紧急场景可参照工单做法申请加急换绑 [Wiki:sop_account_2fa][Doc:TK-20261209-506#summary]。\n4. **解锁后处理资金**：解锁后由主账号发起提现；因本次属异地登录/账号异动，提现可能进入人工风控审核（1-3 个工作日），审核期间资金冻结在平台账户、可见不可提，需提前告知商家时效 [Wiki:sop_payment_withdraw]。\n5. **提现失败重试口径**：按现行规则为自动重试 5 次、每次间隔 10 分钟，到账 T+2（含一道资金风控复核）；因银行卡信息错误导致的失败不占用重试次数，修正后可重新发起 [Wiki:sop_payment_withdraw]。\n6. **安全提醒**：异地登录成功后系统会向原绑定手机推送安全提醒短信；若原手机已停用，建议尽快完成换绑，避免后续敏感操作再次受阻 [Wiki:sop_account_2fa]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_account_2fa",
+        "sop_account_subaccount",
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "主账号异地登录二次验证连续失败5次被锁定2小时 子账号可代为执行的操作范围 资金类操作提现权限",
+      "reason": "既需查二次验证锁定规则与子账号权限边界，又需结合该具体锁定场景确认资金类操作可否顶替。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Wiki:sop_payment_withdraw",
+        "Doc:TK-20261209-506#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9589067101478577,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9091,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1161,
+        "cold": 2918,
+        "history": 3839
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8652,
+        "history": 13708
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 69080.8,
+    "error": ""
+  }
+}

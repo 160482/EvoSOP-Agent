@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:48:28.550788+00:00",
+  "finished_at": "2026-12-18T03:49:06.119723+00:00",
+  "result": {
+    "qid": "RC-10",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#sec:2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_compliance_deposit_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9809269905090332,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5756,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2746,
+        "history": 2639
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1721,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖类目分级保证金标准、存量续营补齐差额及旧5000元条款已废止等要点，并按类目分情况判断8000元是否合理，未编造来源或规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**是否合理取决于店铺实际经营类目，不能一概而论。** 自 2026-11-12 起，原“全类目统一 5000 元”的保证金标准已被废止，改为按经营类目三级收取，存量店铺在续营时补齐差额 [Doc:notice_20261112_deposit#body]。因此：\n\n- 若店铺经营**食品/美妆类目**，续营补缴至 8000 元符合现行规则，属正常执行 [Doc:notice_20261112_deposit#body]；\n- 若店铺经营**普通类目**，标准应为 3000 元，通知补缴至 8000 元与规则不符，需先核实类目归属再答复；\n- 若经营**医疗器械/大家电类目**，标准为 20000 元，8000 元亦不足 [Doc:notice_20261112_deposit#body]。\n\n另需注意时间点：新规生效日为 2026-11-12，异议工单须在**生效日前**通过商家后台提交；生效日起按新规则执行、旧条款停止适用 [Doc:notice_20261112_deposit#body]。当前已过生效日，异议窗口已关闭。\n\n## 依据条款\n\n1. **新规内容与生效时间**：2026-11-12 生效的《店铺保证金类目分级实施方案》废止《店铺保证金规则》第 5.1 条，保证金按经营类目三级收取——普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元；存量店铺在续营时补齐差额 [Doc:notice_20261112_deposit#body]。\n2. **旧标准已失效**：原第 5.1 条“全类目店铺保证金统一为 5000 元，退店时在最后一笔订单完结满 30 天后无息退还”仅作为被废止条款留档，不再适用 [Doc:notice_20261112_deposit#body]（原文见 [Doc:sop_compliance_deposit_v1#5.1]）。\n3. **适用范围**：《店铺保证金规则》适用于店铺入驻、续营与退店全流程的保证金管理，续营补缴属于其管理范围 [Doc:sop_compliance_deposit_v1#sec:2]。\n4. **退店退还路径**：申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]。\n5. **同类工单处置口径**：已有同类工单（商家入驻合同写 5000 元、续营被通知补缴至 8000 元），根因为分级新规与入驻时统一标准冲突，处置方式为“解释分级方案与合同条款依据，告知不补缴的影响与退店退还路径，等待商家决策” [Doc:TK-20261113-501#summary]。\n\n**知识库未覆盖的部分**：续营时**拒不补缴差额**的具体后果（如是否限制续营、限流、冻结提现等），现有材料仅在工单中提及“告知不补缴的影响”，未给出明确条款；《店铺保证金规则》第 3.1 条的“7 日内补缴、逾期限制提现”针对的是赔付代扣、违规罚款导致余额不足的情形 [Doc:sop_compliance_deposit_v1#3.1]，不能直接套用于续营补差额。如需向商家明确该后果，需另行向合规/商家运营条线确认口径。\n\n## 建议操作步骤\n\n1. **先核实类目，再定性**：查询该店铺的入驻经营类目，对照三级标准（3000/8000/20000）确认应缴金额 [Doc:notice_20261112_deposit#body]。\n   - 类目为食品/美妆 → 8000 元合规，按新规解释；\n   - 类目为普通类目 → 通知金额有误，走工单核实更正；\n   - 类目为医疗器械/大家电 → 应补至 20000 元，需重新告知。\n2. **解释规则依据**：向商家说明 2026-11-12 起原第 5.1 条统一 5000 元标准已废止，改为类目分级收取，存量店铺续营补齐差额；合同签订时的统一标准与现行分级规则冲突，以现行规则为准 [Doc:notice_20261112_deposit#body][Doc:TK-20261113-501#summary]。\n3. **说明异议渠道与时效**：告知异议工单须在生效日（2026-11-12）前提交，现已过窗口期，按新规执行 [Doc:notice_20261112_deposit#body]；如商家主张合同约定，记录其诉求并转合规条线评估，不在线承诺减免。\n4. **告知退店路径**：如商家不接受补缴，可说明退店流程——申请退店后 30 天公示期，处理完结全部售后与赔付后退还保证金 [Doc:sop_compliance_deposit_v1#4.1]。\n5. **情绪安抚与留痕**：参照同类工单处置口径，先共情再讲规则，明确“等待商家决策”，全程工单留痕，避免对不补缴后果作超出知识库的口头承诺 [Doc:TK-20261113-501#summary]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "商家保证金从5000上调至8000 续营补缴规则与处理方式",
+      "reason": "保证金缴存与续营补缴规则在 Wiki 目录中无对应词条，需直接检索具体规则与处理流程。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#sec:2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_compliance_deposit_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9809269905090332,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5756,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2746,
+        "history": 2639
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 15995
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 72215.7,
+    "error": ""
+  }
+}

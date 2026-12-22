@@ -1,0 +1,149 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:32:08.782055+00:00",
+  "finished_at": "2026-12-20T08:32:46.850649+00:00",
+  "result": {
+    "qid": "MH-18",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_subaccount_v1#3.1",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:notice_20261110_withdraw#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.929056704044342,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8132,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 741,
+        "cold": 2938,
+        "history": 3439
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1479,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4401,
+      "session_prefix_ratio": 0.5411952779144122,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3205.48,
+      "ttft_ms": 15111.91,
+      "prompt_tokens": 6028,
+      "completion_tokens": 1853,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5516,
+      "reasoning_tokens": 800,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "四个参考要点（锁定2小时重计数、锁定期间资金全冻结、人工通道1个工作日、子账号四类可勾选权限与资金仅主账号）均准确覆盖且引用可溯源；仅第6条“锁定期间主账号敏感操作受限”缺乏规则明示依据（二次验证适用范围仅列改绑手机/银行卡/提现），属轻微无依据推断，另提现重试5次/T+2与本题关系不大但数据本身正确。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **子账号可继续执行其已被授权的非资金类操作**：订单管理、商品管理、营销管理、售后处理这四类权限可独立勾选授予子账号，主账号因二次验证失败被锁定，规则只规定“资金操作全部冻结”，并未规定子账号的上述四类操作随主账号锁定而中止 [Wiki:sop_account_subaccount] [Wiki:sop_account_2fa]。\n2. **资金操作在锁定期间完全不可用**：一方面，资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Wiki:sop_account_subaccount]；另一方面，主账号处于验证失败锁定期间，资金操作全部冻结 [Wiki:sop_account_2fa]。因此，提现、保证金等资金类操作在锁定期间**没有任何可替代路径**，子账号不能代为操作。\n3. 锁定为**连续 5 次验证失败后锁定 2 小时，解锁后失败次数重新计数** [Wiki:sop_account_2fa]；若绑定手机不可用，需走“实名信息 + 佐证材料”人工通道，时效为 **1 个工作日** [Wiki:sop_account_2fa]。\n\n> 说明：知识库未明确规定“主账号锁定期间子账号登录与操作是否受连带限制”，上述第 1 点依据的是规则仅对资金操作设定了冻结，且未对子账号非资金权限设限；若需 100% 确认，建议以商家后台实际权限校验结果为准。\n\n## 依据条款\n\n| 事项 | 规则内容 | 引用 |\n|---|---|---|\n| 子账号可授权范围 | 订单管理、商品管理、营销管理、售后处理四类权限可独立勾选授予子账号 | [Wiki:sop_account_subaccount] / [Doc:sop_account_subaccount_v1#3.1] |\n| 资金权限红线 | 资金操作（提现、保证金）仅主账号可用，子账号一律无权限 | [Wiki:sop_account_subaccount] / [Doc:sop_account_subaccount_v1#3.2] |\n| 锁定期间资金冻结 | 账号处于验证失败锁定期间，资金操作全部冻结 | [Wiki:sop_account_2fa] / [Doc:sop_account_2fa_v1#3.2] |\n| 锁定触发与解除 | 连续 5 次验证失败锁定 2 小时，解锁后失败次数重新计数 | [Wiki:sop_account_2fa] / [Doc:sop_account_2fa_v1#3.1] |\n| 绑定手机不可用 | 走“实名信息 + 佐证材料”人工通道，时效 1 个工作日 | [Wiki:sop_account_2fa] / [Doc:sop_account_2fa_v1#2.2] |\n| 同类工单处置参考 | 绑定手机停机导致 5 次失败锁定，处置为走实名信息 + 佐证材料人工通道加急换绑，并向商家说明锁定影响范围 | [Doc:TK-20261209-506#summary] |\n\n## 建议操作步骤\n\n1. **先向商家说明影响范围**：锁定 2 小时内，主账号资金类操作（提现、保证金）全部冻结；子账号本身无资金权限，因此不存在“子账号顶替提现”的方案 [Wiki:sop_account_2fa] [Wiki:sop_account_subaccount]。\n2. **用子账号承接非资金业务**：确认该子账号已被勾选授予订单管理、商品管理、营销管理、售后处理中所需的权限项，由子账号处理发货、售后、活动配置等日常业务，避免锁定期间业务停摆 [Wiki:sop_account_subaccount]。\n3. **等待 2 小时自动解锁**：解锁后失败次数重新计数，请商家核对绑定手机是否可正常接收短信后再重试，避免再次触发 5 次失败 [Wiki:sop_account_2fa]。\n4. **绑定手机不可用时走人工通道**：提交实名信息与佐证材料申请换绑，人工通道处理时效为 1 个工作日，**不得向商家承诺规则之外的更快时效** [Wiki:sop_account_2fa]。\n5. **资金类需求顺延处理**：提现等资金操作待主账号解锁后由主账号发起；如涉及提现失败重试与到账时效，按现行规则为自动重试 5 次（间隔 10 分钟）、到账 T+2 [Doc:notice_20261110_withdraw#body]。\n6. **不建议在锁定期间新开子账号**：开设流程需由主账号在“店员管理”中操作（主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活），锁定期间主账号敏感操作受限，建议解锁后再办理 [Wiki:sop_account_subaccount]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "account",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_account_2fa",
+        "sop_account_subaccount"
+      ],
+      "rag_query": "主账号二次验证连续失败被锁定期间 子账号可执行哪些操作 资金操作 提现 权限",
+      "reason": "需依据二次验证与子账号权限规则判断锁定期间可替代操作，并补充检索资金类操作的具体限制。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_subaccount_v1#3.1",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:notice_20261110_withdraw#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.929056704044342,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8132,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 741,
+        "cold": 2938,
+        "history": 3439
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59234,
+        "history": 110675
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4401,
+      "session_prefix_ratio": 0.5411952779144122,
+      "session_prefix_sha": "cb5183183a1290ce",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 71315.8,
+    "error": ""
+  }
+}

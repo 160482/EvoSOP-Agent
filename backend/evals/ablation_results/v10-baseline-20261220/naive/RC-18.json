@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:56:25.469657+00:00",
+  "finished_at": "2026-12-20T06:56:42.974628+00:00",
+  "result": {
+    "qid": "RC-18",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway",
+        "sop_api_gateway_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9955255389213562,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1071,
+      "context_budget": 1071,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 679,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖新阈值60 QPS、Retry-After退避重试及旧条款废止，并正确引用证据，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：按 2026-12-01 生效的新规则处理：单应用限流阈值为 **60 QPS**；收到 429 时，客户端应读取响应头 **Retry-After（秒）** 并按该值退避重试。若个别接口 429 未带 Retry-After，属于已知的响应契约缺失问题，临时可用指数退避兜底，并反馈网关团队核查。旧规则中“100 QPS、429 不附加额外头信息”已被废止，不能作为处理依据。\n\n**依据**：\n- `notice_20261201_apigateway`：2026-12-01 起废止《开放平台 API 网关限流规则》第 4.1 条；单应用限流阈值下调为 60 QPS；429 响应必须携带 Retry-After 头（秒），客户端应按该值退避重试。\n- `TK-20261202-601`：大促期间高频 429 的根因是网关阈值由 100→60 QPS 全局下调；处置建议为读取退避头、降频、申请配额提升。\n- `TK-20261206-602`：部分接口 429 响应缺失 Retry-After，违反 12-01 公告的响应契约，疑似网关版本未全量发布；临时建议客户端指数退避兜底。\n- `sop_api_gateway_v1#4.1`：原“100 QPS、响应体不附加额外头信息”条款已被上述公告废止。\n\n**建议操作**：\n1. 收到 429 时优先读取 `Retry-After`，按其秒数等待后再重试，不要立即重试。\n2. 若响应缺少 `Retry-After`，临时采用指数退避兜底，并记录接口、时间、请求信息，向网关团队/工单反馈核查。\n3. 降低轮询拉单频率，避免在新阈值下持续触发限流。\n4. 若持续触发限流，按公告建议提交工单并附业务说明，申请配额提升。\n5. 不要按旧规则把“429 无额外头信息”视为正常；具体重试次数和退避参数片段未给出，需由客户端策略确定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1071,
+      "budget": 1071,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 32308.7,
+    "error": ""
+  }
+}

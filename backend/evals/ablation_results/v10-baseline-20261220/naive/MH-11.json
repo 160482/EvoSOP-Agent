@@ -1,0 +1,79 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:57:50.889267+00:00",
+  "finished_at": "2026-12-20T06:58:21.154037+00:00",
+  "result": {
+    "qid": "MH-11",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_priceprotect_v1",
+        "sop_marketing_fullreduce_v1",
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9136337041854858,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 789,
+      "context_budget": 789,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 507,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "核心差价37元与平台券口径正确，引用来源均有依据且未编造；但遗漏了参考要点中的2026-11-08生效时间及平台券不可提现、90天有效等限制。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：按跨店满减分摊计入新低价后，新低价为 **228 - 15 = 213 元**，价保补差金额应为 **250 - 213 = 37 元**；补差方式按新规口径应为 **等额平台券**，不是现金。\n\n**依据**：\n- `sop_marketing_priceprotect_v1#3.2`：叠加跨店满减产生的优惠按分摊价计算，因此新低价应计入15元分摊优惠，即213元。\n- `TK-20261126-303#summary`：价保差价基数需计入跨店满减分摊优惠，并同步补差方式为新规口径（平台券）。\n- `TK-20261109-301#summary`：价保补差规则已由现金改为等额平台券，商家仍按旧口径解释。\n- 注意：`sop_marketing_priceprotect_v1#4.1`仍写“现金退还”，与后续工单的新规口径冲突；按最新工单口径应以平台券为准。另`3.1`原文公式写作“最低成交价 - 买家实付单价”，字面会得出负数，与补差语义方向不一致，建议复核公式表述。\n\n**建议操作**：\n1. 按新低价 **213元** 核算，补差 **37元**。\n2. 以 **等额平台券** 形式补差，不按现金处理。\n3. 若商家仍按228元计算或仍解释为现金，按新规口径纠正并同步解释。\n4. 平台券具体发放路径/有效期片段未载明，无法确定，需按平台新规流程执行。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 789,
+      "budget": 789,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 53478.5,
+    "error": ""
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:20:26.746085+00:00",
+  "finished_at": "2026-12-18T03:20:57.266092+00:00",
+  "result": {
+    "qid": "RC-16",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:sop_marketing_coupon_v2#3.2",
+        "Doc:sop_marketing_fullreduce_v1#sec:2",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9958628416061401,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2829,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1196,
+        "history": 1262
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1651,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 1.0,
+      "accuracy": 1.0,
+      "fabrications": [
+        "将已废止的《优惠券叠加与核销规则》第3.3条“跨店满减与单张店铺券可同时叠加、先满减后核销”当作现行规则作答，并据此得出“店铺券核销基数是满减后金额”的结论"
+      ],
+      "rationale": "模型把已废止的旧叠加条款当作现行规则，结论与“跨店满减与店铺券互斥二选一”的参考要点相反，且遗漏退款按实付比例退回、已核销券不返还等关键要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **跨店满减部分可以按现有规则确定**：满减优惠按各商品实付金额占比分摊到单品；单品退款金额 = 单品实付价 − 该单品分摊的满减优惠；部分退款时仅退还该单品分摊的优惠部分；即使退款导致满减门槛不再满足，其余商品仍按原分摊执行、不追回。[Doc:sop_marketing_fullreduce_v1#2.1][Doc:sop_marketing_fullreduce_v1#3.1][Doc:sop_marketing_fullreduce_v1#2.2][Doc:sop_marketing_fullreduce_v1#3.2]\n2. **叠加顺序可以确定**：跨店满减活动与单张店铺优惠券可同时叠加使用，结算时**先计算满减、再核销优惠券**，即店铺券的核销基数是满减后的金额。[Doc:sop_marketing_coupon_v2#3.3]（另：店铺券与商品券互斥，不可同时使用。[Doc:sop_marketing_coupon_v2#3.2]）\n3. **店铺券在退款时如何分摊/退还，知识库未覆盖**：现有检索证据只规定了跨店满减的分摊与退款计算，未给出店铺券在部分/全部退款时的分摊算法、是否按比例退还、券是否退回或补发等规则；Wiki 索引中仅有的两个词条（运费险理赔与运费承担、延迟发货判定与赔付）也不涉及该问题。因此**店铺券部分的退款金额无法依据现有知识给出确定结论**。\n\n## 依据条款\n\n- 《跨店满减退款分摊规则》1. 适用范围：适用于使用跨店满减优惠的订单发生部分/全部退款时的优惠分摊。[Doc:sop_marketing_fullreduce_v1#sec:2]\n- 《跨店满减退款分摊规则》2.1：满减优惠按各商品实付金额占比分摊到单品。[Doc:sop_marketing_fullreduce_v1#2.1]\n- 《跨店满减退款分摊规则》2.2：部分退款时，仅退还该单品分摊的优惠部分。[Doc:sop_marketing_fullreduce_v1#2.2]\n- 《跨店满减退款分摊规则》3.1：单品退款金额 = 单品实付价 − 该单品分摊的满减优惠。[Doc:sop_marketing_fullreduce_v1#3.1]\n- 《跨店满减退款分摊规则》3.2：退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回。[Doc:sop_marketing_fullreduce_v1#3.2]\n- 《优惠券叠加与核销规则》3.3：跨店满减活动与单张店铺优惠券可同时叠加使用，结算时先计算满减再核销优惠券。[Doc:sop_marketing_coupon_v2#3.3]\n- 《优惠券叠加与核销规则》3.2：店铺券与商品券互斥，不可同时使用。[Doc:sop_marketing_coupon_v2#3.2]\n- 参考（**非退款场景，不可直接套用**）：《价保期叠满减差价计算争议》工单中，价保差价基数需计入跨店满减分摊优惠，补差以平台券方式执行。[Doc:TK-20261126-303#summary]\n\n## 建议操作步骤\n\n1. **先算满减**：按各商品实付金额占比，计算该订单的满减分摊明细，得到每个单品的分摊满减额与满减后金额（即店铺券核销基数）。[Doc:sop_marketing_fullreduce_v1#2.1][Doc:sop_marketing_coupon_v2#3.3]\n2. **按单品出退款额（满减部分）**：单品退款金额 = 单品实付价 − 该单品分摊的满减优惠；部分退款只退该单品分摊的优惠部分；门槛不再满足时不向其余商品追回。[Doc:sop_marketing_fullreduce_v1#3.1][Doc:sop_marketing_fullreduce_v1#2.2][Doc:sop_marketing_fullreduce_v1#3.2]\n3. **店铺券部分暂不自行推算**：不要按比例臆测店铺券的退款分摊或退券方式，需向营销/优惠券规则归口确认后再答复买家。\n4. **补齐以下信息后提交规则咨询/工单**：\n   - 订单商品实付明细、满减分摊明细；\n   - 店铺券面额、使用门槛、核销时间、是否仍在有效期内；\n   - 退款类型（部分退款/全部退款）及涉及单品；\n   - 买家诉求（退差价 / 退券 / 重新下单享受优惠）。\n5. **口径提示**：若买家诉求实质是价保差价而非退款，可参考工单 TK-20261126-303 的处置思路（差价基数计入跨店满减分摊、以平台券补差），但该工单属价保场景，退款场景仍需以正式规则为准。[Doc:TK-20261126-303#summary]",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "退款时跨店满减与店铺券优惠分摊计算规则",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:sop_marketing_coupon_v2#3.2",
+        "Doc:sop_marketing_fullreduce_v1#sec:2",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9958628416061401,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2829,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1196,
+        "history": 1262
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17513
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 56109.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:32:11.164626+00:00",
+  "finished_at": "2026-12-20T08:32:46.365970+00:00",
+  "result": {
+    "qid": "MH-19",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:TK-20261209-604#summary",
+        "Wiki:sop_it_dashboard",
+        "Doc:sop_it_dashboard_v1#2.1",
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9850014448165894,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7639,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 443,
+        "cold": 2891,
+        "history": 3291
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1254,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4249,
+      "session_prefix_ratio": 0.5562246367325566,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 4901.11,
+      "ttft_ms": 8354.72,
+      "prompt_tokens": 5462,
+      "completion_tokens": 1308,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 5462,
+      "reasoning_tokens": 413,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "引用来源均真实，延迟标准、大促放宽、先查公告再提工单及CSV临时对账均正确；但遗漏“积压一般自动追平并回补”和“明细数据准时”，且“对账差异最终以IT工单结论为准”缺少直接证据支持。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n双12 预热期交易看板延迟 40 分钟，**已超出大促期间放宽后的 ≤15 分钟标准**，属于延迟超标异常，应按“先查公告 → 再提 IT 值班加急工单”的路径处理；对账方面，知识库中**没有正式规则条款规定“临时对账口径”**，仅有同类工单的处置经验：临时改用**订单明细 CSV** 对账，同时按统一支付/退款口径核对 [Doc:TK-20261209-604#summary]。\n\n## 依据条款\n\n1. **延迟标准**：实时看板数据延迟应 ≤ 5 分钟；离线报表应于 T+1 上午 10:00 前产出 [Wiki:sop_it_dashboard]（[Doc:sop_it_dashboard_v1#2.1]）。\n2. **大促放宽**：大促期间实时看板延迟标准放宽至 ≤ 15 分钟，且平台应提前公告 [Wiki:sop_it_dashboard]（[Doc:sop_it_dashboard_v1#2.2]）。\n3. **超标判定**：40 分钟 > 15 分钟放宽口径，即使按大促放宽标准仍属超标 [Doc:TK-20261209-604#summary]。\n4. **异常处理流程**：看板延迟超标的，商家应先查看系统公告，确认是否属于大促期间放宽情形；确认不属于公告放宽情形的，提交工单，IT 值班应在 30 分钟内响应 [Wiki:sop_it_dashboard]（[Doc:sop_it_dashboard_v1#sec:3]）。\n5. **同类工单处置经验**：大促预热期数据链路积压导致看板延迟超标时，处置为提交 IT 值班加急工单，并建议临时使用订单明细 CSV 对账 [Doc:TK-20261209-604#summary]。\n6. **对账可用的统一口径**：\n   - 支付口径：以支付成功时间为准，不含风控拦截订单 [Doc:sop_it_dashboard_v1#3.1]；\n   - 退款口径：退款成功当日从当日交易中扣减，不追溯调整历史数据 [Doc:sop_it_dashboard_v1#3.2]。\n\n## 建议操作步骤\n\n1. **先查系统公告**：确认双12 预热期是否已发布大促放宽公告（放宽至 ≤15 分钟）。若已公告，则 40 分钟仍超标，进入下一步；若未公告，则直接按 ≤5 分钟标准判定超标 [Wiki:sop_it_dashboard]。\n2. **提交 IT 值班加急工单**：说明“双12 预热期交易看板延迟 40 分钟，超出大促放宽口径 15 分钟”，按规则 IT 值班应在 30 分钟内响应 [Wiki:sop_it_dashboard]（[Doc:sop_it_dashboard_v1#sec:3]）。\n3. **临时对账方式**：在工单响应前，可参照同类工单处置经验，临时使用**订单明细 CSV** 进行对账，避免依赖延迟的看板数据 [Doc:TK-20261209-604#summary]。\n4. **对账口径核对要点**：\n   - 支付数据按支付成功时间归集，剔除风控拦截订单 [Doc:sop_it_dashboard_v1#3.1]；\n   - 退款数据在退款成功当日从当日交易中扣减，不追溯调整历史数据 [Doc:sop_it_dashboard_v1#3.2]。\n5. **向商家说明边界**：临时 CSV 对账属于工单处置建议，**并非正式规则条款**；对账差异的最终认定应以 IT 工单核查结论为准，且不得向商家承诺规则明示之外的响应或修复时效。\n\n**知识缺口提示**：知识库未覆盖“临时对账口径”的正式规则定义（如 CSV 导出范围、字段、截止时点、差异容忍度等），也未覆盖看板延迟的赔付/补偿规则；如需这些内容，需补充相应规则文档或由 IT 工单给出结论。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_it_dashboard"
+      ],
+      "rag_query": "双12预热 数据看板延迟 40分钟未更新 对账临时口径 处理方式",
+      "reason": "需要对照数据看板延迟与口径规则确认是否超标及官方口径，同时检索具体延迟场景下的临时对账操作细节",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:TK-20261209-604#summary",
+        "Wiki:sop_it_dashboard",
+        "Doc:sop_it_dashboard_v1#2.1",
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9850014448165894,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7639,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 443,
+        "cold": 2891,
+        "history": 3291
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59522,
+        "history": 111282
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4249,
+      "session_prefix_ratio": 0.5562246367325566,
+      "session_prefix_sha": "249b5702558df083",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 58998.8,
+    "error": ""
+  }
+}

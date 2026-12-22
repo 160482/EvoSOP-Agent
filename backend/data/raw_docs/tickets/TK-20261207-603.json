@@ -1,0 +1,98 @@
+{
+  "doc_id": "TK-20261207-603",
+  "doc_type": "ticket",
+  "title": "Webhook 固定间隔重试错过时效",
+  "category": "IT 运维",
+  "channel": "工单系统",
+  "created_at": "2026-12-07 09:33",
+  "merchant_id": "M-50771",
+  "summary": "商家自建系统网络抖动 20 分钟，Webhook 按 5 分钟间隔重试丢消息",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "09:33:17",
+      "text": "工单内容：12 月 6 日晚我们系统网络抖了 20 分钟，webhook 全挂，按你们 5 分钟重试 5 次的策略，好几条售后消息直接丢了，售后超时了！",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "09:34:11",
+      "text": "您好，12 月 5 日生效的重试策略升级公告：重试改为指数退避 1/2/4/8/16 分钟共 5 次，恢复能力已明显提升。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "09:35:00",
+      "text": "那我 20 分钟抖动还是可能丢？指数退避总共 31 分钟，应该能覆盖大部分了。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "09:35:12",
+      "text": "是的，指数退避总跨度 31 分钟；仍丢失的消息可通过“消息补偿”接口按时间窗拉取，建议您接入该接口做兜底。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "09:36:10",
+      "text": "补偿接口支持多长时间窗？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "09:36:18",
+      "text": "单次最多拉取 24 小时窗口，全量消息类型均可拉取。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "09:37:05",
+      "text": "好，我接入一下。还有个事，重试的时候签名要不要重新算？时间戳变了验签会挂。",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "09:38:00",
+      "text": "12 月 5 日公告已说明：每次重试重新计算签名（时间戳更新），请确认验签逻辑允许时间戳窗口 ±5 分钟。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "09:38:35",
+      "text": "OK，记下了。谢谢，这个回复很清楚。",
+      "noise": false
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "09:39:31",
+      "text": "你们补偿接口的文档我看了半天，写得跟天书一样。",
+      "noise": true
+    },
+    {
+      "turn": 11,
+      "speaker": "agent",
+      "ts": "09:39:59",
+      "text": "感谢您的认可，祝双12顺利！",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "网络抖动时长超过旧固定间隔重试策略的恢复能力，消息重试耗尽被丢弃。",
+    "action": "同步指数退避新策略与消息补偿接口兜底方案。",
+    "related_docs": [
+      "sop_it_webhook_v1",
+      "notice_20261205_webhook"
+    ]
+  }
+}

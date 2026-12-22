@@ -1,0 +1,138 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T11:48:48.072952+00:00",
+  "finished_at": "2026-12-20T11:49:32.445206+00:00",
+  "result": {
+    "qid": "NZ-10",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_account_2fa"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261118_subaccount"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 10304,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 1161,
+        "cold": 0,
+        "history": 8034
+      },
+      "saved_by_masking": 10708,
+      "masked_tool_obs": 7,
+      "truncated_count": 0,
+      "output_tokens": 959,
+      "history_input_tokens": 17609,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 9093,
+      "session_prefix_ratio": 0.8824728260869565,
+      "mask_pending_tokens": 2398,
+      "first_token_ms": 1692.33,
+      "ttft_ms": 4902.75,
+      "prompt_tokens": 7797,
+      "completion_tokens": 916,
+      "cached_tokens": 7424,
+      "cache_miss_tokens": 373,
+      "reasoning_tokens": 220,
+      "attempts": 2
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "子账号 20/50 上限和资金操作仅主账号可用、二次验证等均依据充分且无编造，但遗漏企业认证免费、需提交营业执照与对公账户信息、1 个工作日审核、通过后上限自动提升等参考要点（对话历史中已有答复），故准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **子账号开满 20 个**：当前规则下，未完成企业认证的店铺上限为 20 个；**已完成企业认证的店铺上限为 50 个**，该条自 2026-11-18 起执行 [Wiki:sop_account_subaccount]。因此，若您的店铺尚未完成企业认证，可先完成认证，再按 50 个上限开设子账号。\n2. **财务子账号代提现**：**不可以**。资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Wiki:sop_account_subaccount]；并且提现属于敏感操作，需由主账号完成二次验证，验证码发送至主账号绑定手机 [Wiki:sop_account_2fa]。\n\n## 依据条款\n\n- 数量上限：已完成企业认证的店铺每家最多 50 个子账号；未完成企业认证的店铺每家最多 20 个子账号；本条自 2026-11-18 起执行 [Wiki:sop_account_subaccount]。\n- 权限分级：订单管理、商品管理、营销管理、售后处理四类权限可独立勾选授予子账号；资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Wiki:sop_account_subaccount]。\n- 二次验证适用范围：主账号异地登录，以及发起改绑手机、改绑银行卡、提现等敏感操作时需二次验证；默认短信验证码发送至主账号绑定手机 [Wiki:sop_account_2fa]。\n- 实名要求：子账号须实名开设，登记员工手机号与员工真实姓名 [Wiki:sop_account_subaccount]。\n\n## 建议操作步骤\n\n**扩容子账号：**\n1. 确认店铺是否已完成企业认证（认证通过后上限为 50 个）[Wiki:sop_account_subaccount]。\n2. 开设流程：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 [Wiki:sop_account_subaccount]。\n3. 按岗位勾选订单管理、商品管理、营销管理、售后处理四类权限 [Wiki:sop_account_subaccount]；子账号须登记员工手机号与真实姓名 [Wiki:sop_account_subaccount]。\n\n**出差期间提现：**\n1. 提现只能由主账号发起，无法授权给财务子账号 [Wiki:sop_account_subaccount]。\n2. 主账号异地登录或发起提现时，需完成二次验证，验证码发送至主账号绑定手机 [Wiki:sop_account_2fa]；请确保主账号绑定手机可正常接收短信。\n3. 若绑定手机不可用，可通过人工通道完成验证：提供实名信息并提交佐证材料，人工通道处理时效为 1 个工作日 [Wiki:sop_account_2fa]。\n4. 注意：连续 5 次验证失败将锁定账号 2 小时，锁定期间资金操作全部冻结 [Wiki:sop_account_2fa]。\n\n## 知识库未覆盖的部分\n\n- **企业认证的具体办理入口、所需材料、审核时长及是否收费**：本轮加载的知识库未包含相关规则，无法给出确定答复，建议以商家后台认证页面或商务经理告知为准。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "account",
+        "payment"
+      ],
+      "wiki_topics": [
+        "sop_account_subaccount",
+        "sop_payment_withdraw",
+        "sop_account_2fa"
+      ],
+      "rag_query": "",
+      "reason": "问题问的是子账号数量上限与子账号提现权限的现行规则，属于跨账号与支付两域的规则定义类问题，已加载的域子索引中有直接对应词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_account_2fa"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 10304,
+      "budget": 65536,
+      "saved_by_masking": 10708,
+      "masked_tool_obs": 7,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 1161,
+        "cold": 0,
+        "history": 8034
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27460,
+        "history": 63119
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 9093,
+      "session_prefix_ratio": 0.8824728260869565,
+      "session_prefix_sha": "27af7705228220e4",
+      "mask_pending_tokens": 2398,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 80779.4,
+    "error": ""
+  }
+}

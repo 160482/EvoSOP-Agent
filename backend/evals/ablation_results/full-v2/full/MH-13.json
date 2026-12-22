@@ -1,0 +1,121 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:51:49.546192+00:00",
+  "finished_at": "2026-12-18T03:52:17.944935+00:00",
+  "result": {
+    "qid": "MH-13",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 13,
+      "citations": [
+        "Doc:sop_marketing_presale_v1#3.2",
+        "Doc:sop_marketing_presale_v1#2.1",
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Doc:sop_marketing_presale_v1#3.1",
+        "Doc:sop_marketing_presale_v1#3.3",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#sec:2",
+        "Doc:sop_marketing_presale_v1#2.2",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#4.2",
+        "Doc:TK-20261203-304#summary",
+        "Doc:TK-20261109-301#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9875439405441284,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5896,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2740,
+        "history": 2785
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1818,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖定金不退、缺货例外、价保补差及现行等额平台优惠券规则，引用来源均可在证据中找到依据，并对知识库未覆盖情形作了明确说明。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**问题一：定金能否退还**\n- 买家已付定金但未按时支付尾款的，**定金不退**，且商家不得追讨差价 [Doc:sop_marketing_presale_v1#3.2]；定金支付后本身即不支持退款，7 天无理由规则不适用于定金 [Doc:sop_marketing_presale_v1#2.1]。\n- **唯一例外**：商家预售缺货的，应向买家支付定金等额违约金并全额退还定金 [Doc:sop_marketing_presale_v1#sec:3]。\n- 前提是该订单属于预售模式商品（定金膨胀/定金立减）[Doc:sop_marketing_presale_v1#sec:2]，且尾款支付期为定金支付成功后第 2 天 0 点起 72 小时 [Doc:sop_marketing_presale_v1#3.1]。\n\n**问题二：尾款期内商品降价**\n- 尾款支付期内商品降价的，**按价保规则补差** [Doc:sop_marketing_presale_v1#3.3]。\n- 补差方式需注意规则已更新：原《大促价保执行规则》第 4.1 条“现金退还差价”已于 2026-11-08 废止，**现改为发放等额平台优惠券（不可提现、90 天有效）** [Doc:notice_20261108_priceprotect#body]。\n- 但价保规则的适用范围为**大促（618/双11/双12）期间标有“价保”标识的商品** [Doc:sop_marketing_priceprotect_v1#sec:2]；若该预售商品不属于大促价保标识商品，则价保补差是否适用，知识库未覆盖，需另行确认。\n\n## 依据条款\n\n| 事项 | 条款 | 引用 |\n|---|---|---|\n| 预售适用范围 | 适用于预售模式商品（定金膨胀/定金立减）的订单处理 | [Doc:sop_marketing_presale_v1#sec:2] |\n| 定金不退 | 定金支付后不支持退款（7 天无理由不适用定金） | [Doc:sop_marketing_presale_v1#2.1] |\n| 未付尾款后果 | 未按时支付尾款的，定金不退，商家不得追讨差价 | [Doc:sop_marketing_presale_v1#3.2] |\n| 尾款支付期 | 定金支付成功后第 2 天 0 点起 72 小时 | [Doc:sop_marketing_presale_v1#3.1] |\n| 定金膨胀 | 膨胀比例以商品详情页明示为准（如 100 抵 200） | [Doc:sop_marketing_presale_v1#2.2] |\n| 缺货例外 | 商家预售缺货的，支付定金等额违约金并全额退还定金 | [Doc:sop_marketing_presale_v1#sec:3] |\n| 尾款期降价 | 尾款支付期内商品降价的，按价保规则补差 | [Doc:sop_marketing_presale_v1#3.3] |\n| 价保适用范围 | 大促（618/双11/双12）期间标有“价保”标识的商品 | [Doc:sop_marketing_priceprotect_v1#sec:2] |\n| 差价基准 | 差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费） | [Doc:sop_marketing_priceprotect_v1#3.1] |\n| 补差方式（现行） | 2026-11-08 起改为等额平台优惠券（不可提现、90 天有效），不再现金退还 | [Doc:notice_20261108_priceprotect#body] |\n| 下架/闭店 | 价保期内商品下架或店铺闭店的，仍需履行价保义务 | [Doc:sop_marketing_priceprotect_v1#4.2] |\n\n## 建议操作步骤\n\n**针对定金不退场景**\n1. 核对订单是否属于预售模式商品，并确认定金支付时间与尾款支付期（定金支付成功后第 2 天 0 点起 72 小时）[Doc:sop_marketing_presale_v1#sec:2][Doc:sop_marketing_presale_v1#3.1]。\n2. 确认买家是否在支付期内未付尾款；若是，按“定金不退、商家不得追讨差价”口径答复 [Doc:sop_marketing_presale_v1#3.2]。\n3. 核查是否存在商家缺货情形；若缺货，须支付定金等额违约金并全额退还定金 [Doc:sop_marketing_presale_v1#sec:3]。\n4. 若买家情绪升级（如扬言举报），可参考同类工单处置经验：确认页面明示有效后，建议商家提供小额柔性补偿化解升级 [Doc:TK-20261203-304#summary]。\n\n**针对尾款期降价场景**\n1. 先确认商品是否为大促期间标有“价保”标识的商品；若不是，价保补差规则是否适用知识库未覆盖，需向平台进一步确认 [Doc:sop_marketing_priceprotect_v1#sec:2]。\n2. 若适用，按“价保期内同一商品最低成交价 − 买家实付单价（不含运费）”计算差价 [Doc:sop_marketing_priceprotect_v1#3.1]。\n3. 补差一律以**等额平台优惠券（不可提现、90 天有效）**形式发放，**不得再按旧口径以现金退还** [Doc:notice_20261108_priceprotect#body]；同类工单亦提示商家常因沿用旧口径解释引发争议，需同步新规解释口径 [Doc:TK-20261109-301#summary]。\n4. 若价保期内商品已下架或店铺闭店，仍需履行价保义务 [Doc:sop_marketing_priceprotect_v1#4.2]。\n\n**知识库未覆盖部分**：非大促“价保”标识的预售商品在尾款期内降价是否补差、以及补差券的具体发放入口与操作路径，现有知识未涉及，需补充确认。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "预售商品 定金未付尾款 定金能否退还 尾款期商品降价 价保 处理规则",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_marketing_presale_v1#3.2",
+        "Doc:sop_marketing_presale_v1#2.1",
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Doc:sop_marketing_presale_v1#3.1",
+        "Doc:sop_marketing_presale_v1#3.3",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#sec:2",
+        "Doc:sop_marketing_presale_v1#2.2",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#4.2",
+        "Doc:TK-20261203-304#summary",
+        "Doc:TK-20261109-301#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9875439405441284,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5896,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2740,
+        "history": 2785
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16007
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 54279.4,
+    "error": ""
+  }
+}

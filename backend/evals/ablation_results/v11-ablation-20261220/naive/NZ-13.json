@@ -1,0 +1,105 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:30:45.036842+00:00",
+  "finished_at": "2026-12-20T07:31:40.347156+00:00",
+  "result": {
+    "qid": "NZ-13",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook",
+        "sop_it_webhook_v1",
+        "TK-20261207-603"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9887335300445557,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 21048,
+      "context_budget": 21048,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 20100
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1103,
+      "history_input_tokens": 20100,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": null,
+      "accuracy": null,
+      "fabrications": [],
+      "rationale": "",
+      "judge_model": "",
+      "degraded": true,
+      "degrade_reason": "LLM-as-a-Judge 调用失败，降级为仅确定性校验：LLM 返回空 content（reasoning 模型可能被 max_tokens 截断，finish_reason=length），请增大 max_tokens"
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true
+    },
+    "answer": "## 结论\n\n12 月 6 日晚的抖动发生在 12-05 新规生效之后，因此**不再适用“固定 5 分钟重试 5 次”的旧策略**，而应按指数退避（1/2/4/8/16 分钟共 5 次，总跨度 31 分钟）执行。对于已经重试耗尽并被丢弃的售后消息，**补救路径是开放平台“消息补偿”接口按时间窗拉取**。但**补偿接口的具体时间窗时长，现有片段未载明，无法确定**；历史对话中“单次最多 24 小时”的说法在检索片段中找不到依据，不能作为承诺口径。\n\n## 依据\n\n- **旧条款已废止**：`notice_20261205_webhook#body`（生效 2026-12-05）修改《消息推送 Webhook 重试规则》第 3.2 条，原“固定间隔 5 分钟、最多 5 次”条款留档并停止适用；生效日起按新规则执行。\n- **新重试策略**：`sop_it_webhook_v1#3.2`（更新版）——失败后按 1/2/4/8/16 分钟各重试一次，共 5 次，耗尽后丢弃；`#3.3` 每次重试重新计算签名、时间戳同步更新。\n- **补偿兜底**：`sop_it_webhook_v1#sec:3`——重试耗尽丢弃的消息可通过开放平台“消息补偿”接口按时间窗拉取。\n- **同类工单处置口径**：`TK-20261207-603#summary`（2026-12-07）——20 分钟网络抖动丢消息，根因为抖动时长超过旧固定间隔策略恢复能力，处置为“同步指数退避新策略与消息补偿接口兜底方案”。\n- **适用范围**：`sop_it_webhook_v1#sec:2`——订单/售后/物流消息的 Webhook 失败重试均适用，售后消息在范围内。\n- **无法确定的部分**：片段仅写“按时间窗拉取”，未给出时间窗长度、可拉取消息类型范围、单次拉取上限等参数。\n\n## 建议操作\n\n1. **先走补偿接口拉取丢失消息**：按抖动发生时段（12 月 6 日晚约 20 分钟窗口，建议前后各留缓冲）调用“消息补偿”接口补拉售后消息，优先处理已临近售后时效的工单。\n2. **时间窗参数以接口文档/开放平台实际返回为准**：不要向商家承诺“24 小时”等具体数值，需先核实文档或提工单确认。\n3. **核对重试日志**：确认这些消息是否确实走完 1/2/4/8/16 分钟 5 次重试后丢弃；若抖动 20 分钟而总跨度 31 分钟，理论上应能覆盖，需排查是否存在接收端 3 秒内未返回 2xx（`#2.1`）或验签失败（时间戳窗口）导致的额外失败。\n4. **验签侧自查**：确认接收端验签逻辑允许重试时更新后的时间戳，避免重试消息被误判为验签失败。\n5. **售后超时部分**：片段中没有关于 Webhook 丢消息导致售后超时的免责/申诉规则，**无法给出确定结论**；建议就具体超时订单提工单，由平台按个案核定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 21048,
+      "budget": 21048,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 20100
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 73259.5,
+    "error": ""
+  }
+}

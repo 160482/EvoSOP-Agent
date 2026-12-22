@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:07:43.786932+00:00",
+  "finished_at": "2026-12-18T03:08:31.297778+00:00",
+  "result": {
+    "qid": "NZ-06",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_freight_v1",
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9487130641937256,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 10324,
+      "context_budget": 10324,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 9563
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 919,
+      "history_input_tokens": 9563,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "引用条款、工单摘要与历史客服口径均有依据，无编造；但把“无法提供凭证”直接推为买家承担责任，并将异常升级核查流程作为建议，属轻度无依据推断，且对“3天属正常时效”和“1-3个工作日”的表述偏保守、未作为明确结论给出。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **运费险三天未到账**：退货完成（商家签收）后运费险会自动理赔，额度以保单为准（默认首重 10 元）。现有工单摘要显示“到账延迟处于正常时效内”，但**检索片段中没有明确的到账时效条款**，无法据此判定三天是否已超时；历史对话中客服口径为“一般 1-3 个工作日到账”，仅供参考。\n\n2. **超出保额的 8 元由谁承担**：按责任划分——**商家责任由商家承担，买家责任由买家承担**。本次退货的责任归属目前**尚未确定**：买家主张质量问题但未提供凭证，因此不能直接断定由商家承担，也不能直接断定由买家承担。\n\n## 依据\n\n- 《运费险理赔与运费承担规则》第 2.1 条：退货完成（商家签收）后，运费险自动理赔，额度以保单为准（默认首重 10 元）。\n- 同规则第 2.2 条：超出保额部分按责任划分：商家责任商家承担，买家责任买家承担。\n- 工单 TK-20261120-203 摘要：根因是“运费险到账延迟处于正常时效内；超出保额部分责任需按退货原因划分”；处置是“说明理赔时效与超保额责任划分，引导商家向买家索要质量凭证”。\n- 《退货上门揽收与自寄规则》第 4 条：买家原因退货由买家承担运费（有运费险的先走运费险）。\n- 历史对话中客服曾回复“一般 1-3 个工作日到账”，但该数值未出现在本次检索的规则片段中，**不能作为规则依据**。\n\n## 建议操作\n\n1. **核实理赔状态**：在商家后台查看该笔订单的运费险保单及理赔进度，确认是否已进入自动理赔流程；若超过历史口径的 1-3 个工作日仍未到账，再按异常件升级核查。\n2. **先定责任再定 8 元归属**：向买家索要质量问题的照片/视频凭证。\n   - 凭证能证明质量问题 → 属商家责任，超出的 8 元由商家承担；\n   - 无法提供凭证或属七天无理由、拍错等买家原因 → 属买家责任，超出的 8 元由买家承担；\n   - 凭证不足且争议较大 → 建议协商折中处理，避免升级投诉。\n3. **不要以“保额只有 10 元”为由拒付**：保额只决定保险赔付上限，超出部分仍须按上述责任划分处理。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 10324,
+      "budget": 10324,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 9563
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 72197.8,
+    "error": ""
+  }
+}

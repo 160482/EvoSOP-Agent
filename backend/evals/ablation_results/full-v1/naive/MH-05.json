@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:05:21.839871+00:00",
+  "finished_at": "2026-12-18T03:05:44.889181+00:00",
+  "result": {
+    "qid": "MH-05",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_return_v1",
+        "sop_aftersales_freight_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9901110529899597,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 668,
+      "context_budget": 668,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 692,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复引用规则准确、未编造，覆盖揽收失败转自寄及买家原因运费承担，但遗漏平台补贴下自寄报销上限及商家责任全额报销与凭证要求，准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 买家退货上门揽收连续两次失败，属于规则中“揽收失败（地址超区/两次无人）可转自寄”的情形，可以引导买家转自寄。\n- 转自寄运费由谁承担，不能仅凭“两次没来”确定，需看退货原因及是否投保运费险：若属买家原因，有运费险的先走运费险；未投保的买家原因退货由买家承担。若属商家原因/商品质量问题，当前片段未提供对应承担规则，无法确定。\n- 片段提到需说明“报销上限与凭证要求”，但未给出具体上限金额和凭证清单，无法确定具体口径。\n\n**依据**\n- `sop_logistics_return_v1#2.2`：揽收失败（地址超区/两次无人）可转自寄。\n- `sop_logistics_return_v1#sec:3`：买家原因退货由买家承担运费，有运费险的先走运费险。\n- `sop_aftersales_freight_v1#3.2`：未投保订单，买家原因（七天无理由、拍错）运费由买家承担。\n- `TK-20261125-105#summary`：该工单处置为引导买家转自寄退货，并说明报销上限与凭证要求。\n\n**建议操作**\n1. 先安抚买家情绪，承认两次上门未履约的体验问题，避免与买家争辩；同时说明可转自寄继续退货。\n2. 核实退货原因及订单是否投保运费险：买家原因且有运费险→先走运费险；买家原因且未投保→按规则由买家承担；非买家原因→因片段无规则，先不要承诺承担口径，升级/补充查询后再答复。\n3. 引导买家按自寄方式寄回，并留存寄件凭证、运费凭证等；具体报销上限和凭证要求需按工单/规则原文确认后再告知，不要编造金额。\n4. 在工单中记录“两次上门揽收失败”、转自寄引导、退货原因、运费险状态及凭证留存情况。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 668,
+      "budget": 668,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 39093.9,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:55:41.214638+00:00",
+  "finished_at": "2026-12-20T06:55:51.398086+00:00",
+  "result": {
+    "qid": "RC-08",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261110_withdraw",
+        "sop_payment_withdraw_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9952924251556396,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 964,
+      "context_budget": 964,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 602,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖新规则（5次、10分钟、T+2及资金风控复核）与变更原因，明确区分已废止的3次/T+1旧条款，引用来源均见于证据摘录，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 到账时效由 T+1 调整为 T+2，是因为银行通道升级后 T+1 达成率下降，平台延长到账时效并增加重试次数，以提升提现成功率。\n- 自动重试已不是“老规矩 3 次”，自 2026-11-10 起调整为 **5 次**，每次间隔仍为 **10 分钟**。\n\n**依据**\n- 《商家提现重试与到账时效调整公告》（2026-11-10 生效）修改《商家提现规则》第 2.3 条：提现失败自动重试次数调整为 5 次（每次间隔 10 分钟）；到账时效由 T+1 调整为 T+2（增加一道资金风控复核）。\n- 变更原因：银行通道升级后 T+1 达成率下降，延长到账时效并增加重试次数以提升成功率。\n- 被废止/修改的旧条款原文为：“提现失败后系统自动重试 3 次，每次间隔 10 分钟，资金于 T+1 日内到账。”该旧条款自生效日起停止适用。\n- 工单 TK-20261117-402 也显示：商家按旧规则预期 T+1 到账、实际第 2 天未到账来电催办，根因是到账时效已调整为 T+2，商家仍按旧规则判断异常。\n\n**建议操作**\n- 按新规则向商家解释：到账时效为 T+2，失败自动重试 5 次、间隔 10 分钟；不要再用“3 次、T+1”口径答复。\n- 若商家在 2026-11-10 生效日前对调整有异议，可引导其通过商家后台提交异议工单；生效日起按新规则执行。\n- 若提现失败进入风控人工审核，需说明风控审核与重试/到账时效的叠加关系，等待审核结果（参考工单 TK-20261111-401）。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 964,
+      "budget": 964,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 19044.4,
+    "error": ""
+  }
+}

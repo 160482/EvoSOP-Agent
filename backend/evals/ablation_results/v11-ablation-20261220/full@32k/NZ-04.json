@@ -1,0 +1,141 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:54:50.210571+00:00",
+  "finished_at": "2026-12-20T08:55:29.058485+00:00",
+  "result": {
+    "qid": "NZ-04",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9955671429634094,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 18583,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 788,
+        "cold": 4337,
+        "history": 12444
+      },
+      "saved_by_masking": 12638,
+      "masked_tool_obs": 6,
+      "truncated_count": 0,
+      "output_tokens": 1124,
+      "history_input_tokens": 20408,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 13412,
+      "session_prefix_ratio": 0.7217349190120003,
+      "mask_pending_tokens": 3126,
+      "first_token_ms": 8769.98,
+      "ttft_ms": 25069.22,
+      "prompt_tokens": 13389,
+      "completion_tokens": 1948,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 12877,
+      "reasoning_tokens": 1159,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "完整覆盖参考要点：自签收当日24:00起算、第7天23:50在期限内、旧口径已废止、建议主动同意避免投诉升级，并正确说明投诉文案处理规范知识库未覆盖。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**应当同意这笔退货申请。** 买家在签收第 7 天 23:50 提交，按现行规则仍在七天无理由期限内，您按“超时”拒绝属于适用已废止的旧口径，投诉成立风险高；建议立即在售后工单中改为同意，避免投诉升级。\n\n## 依据条款\n\n1. **现行起算口径（新规）**：七天无理由退货期限自买家**签收商品当日 24:00 起算**，第 8 日 0 点前（含）仍可提交退货申请 [Wiki:sop_aftersales_7days]。本单签收 10-30，第 7 天 23:50 提交，早于第 8 日 0 点，**在期限内**。\n2. **旧口径已停止适用**：原“自签收次日起算、第 8 日 0 点起不再受理”的条款已被 2026-11-05 生效的调整公告修改，公告明确“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261105_aftersales_7days#body]。旧条文仅作留档，不得作为现行拒绝依据 [Doc:sop_aftersales_7days_v1#2.1]。\n3. **同类工单处置口径一致**：同类争议工单根因认定为“起算时间规则已由‘签收次日’改为‘签收当日 24:00’，商家仍按旧口径拒绝退货”，处置为“告知商家新规生效，引导同意在期限内的退货申请” [Doc:TK-20261106-201#summary]。\n4. **同意后的退款时效**：商家收到退货后 **48 小时内**确认退款，逾期系统自动退款 [Wiki:sop_aftersales_7days]（同 [Doc:sop_aftersales_7days_v1#4.1]）。\n5. **退货条件仍需核验**：商品应完好、不影响二次销售；赠品需一并退回，赠品缺失可按赠品成本扣减退款 [Wiki:sop_aftersales_7days]。\n6. 若您店铺曾承诺更长无理由时效（如 15 天），按承诺执行 [Wiki:sop_aftersales_7days]。\n\n## 建议操作步骤\n\n1. **撤回超时拒绝**：在售后工单中将该笔申请改为“同意退货”，并按平台要求填写退货地址。\n2. **同步投诉单说明**：在投诉处理页说明已按 2026-11-05 生效的新起算口径（签收当日 24:00 起算）重新审核并同意退货，附工单处理截图，争取投诉撤诉/关闭。\n3. **告知买家**：说明退货寄回方式与时限，减少对抗情绪。\n4. **收货后 48 小时内确认退款**：收到退货后及时验货（完好、不影响二次销售、赠品是否齐全），在 48 小时内确认退款，避免系统自动退款造成被动。\n5. **内部纠偏**：将“签收当日 24:00 起算、第 8 日 0 点前（含）可提交”更新到客服/售后话术与审核清单，避免再次按旧口径拒单。\n\n补充说明：您提到的“投诉页长篇文字如何应对”的具体处理规范，知识库未覆盖；目前可依据的仅是上述时效规则与同类工单处置口径。如需针对投诉文案的举证或答复模板，请提供投诉单号，我再核对是否有对应工单记录。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_7days",
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "七天无理由退货 第7天23:50提交 是否在时效内 商家超时拒绝被投诉 是否应同意 售后仲裁",
+      "reason": "需先核对七天无理由的时限计算规则，再结合买家卡点提交、商家拒绝被投诉的具体场景判断是否同意。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9955671429634094,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 18583,
+      "budget": 32768,
+      "saved_by_masking": 12638,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 788,
+        "cold": 4337,
+        "history": 12444
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16236,
+        "history": 31572
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 13412,
+      "session_prefix_ratio": 0.7217349190120003,
+      "session_prefix_sha": "1b734680f29127f0",
+      "mask_pending_tokens": 3126,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 75892.5,
+    "error": ""
+  }
+}

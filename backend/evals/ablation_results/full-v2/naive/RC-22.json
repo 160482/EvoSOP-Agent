@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:32:14.150657+00:00",
+  "finished_at": "2026-12-18T03:32:40.676958+00:00",
+  "result": {
+    "qid": "RC-22",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_deposit_v1",
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9948496222496033,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 958,
+      "context_budget": 958,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 688,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 2.0,
+      "fabrications": [],
+      "rationale": "回复严格依据证据且正确指出旧5000元条款已废止，无编造；但未覆盖不补缴导致限流与限制提现、不影响已售订单履约，以及退店30天公示、原路退回T+7等核心处理路径，两个问题均答为无法确定。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- **不补缴的具体后果**：检索片段无法确定。新方案只规定“存量店铺在续营时补齐差额”，未写明不补缴会怎样；工单摘要也只说“告知不补缴的影响”，没有给出具体影响。\n- **以后退店怎么退**：检索片段无法确定新方案下的具体退还时限和流程。旧《店铺保证金规则》第5.1条“最后一笔订单完结满30天后无息退还”已被新方案废止，而新方案未载明退店退还规则。\n\n**依据**\n- `notice_20261112_deposit#body`：2026-11-12生效，废止《店铺保证金规则》第5.1条；保证金按类目分级收取，存量店铺续营时补齐差额；争议处理为生效日前可提交异议工单，生效日起按新规则执行、旧条款停止适用。\n- `sop_compliance_deposit_v1#5.1`：旧条款为“全类目统一5000元，退店时在最后一笔订单完结满30天后无息退还”，但已被上述新方案废止。\n- `sop_compliance_deposit_v1#3.1`：仅规定“赔付代扣、违规罚款导致余额不足的，需在7日内补缴，逾期限制提现”。这是余额不足场景，不能直接等同于“续营补差额不补缴”的后果。\n- `TK-20261113-501#summary`：工单摘要提到已“告知不补缴的影响与退店退还路径”，但未记录具体内容。\n\n**建议操作**\n1. 查看续营补缴通知原文，确认是否写明补缴截止时间、逾期处理及退店退还路径。\n2. 通过商家后台提交工单，要求平台书面明确：续营补差额不补缴的具体后果；新方案下退店保证金的退还条件、时限和流程。\n3. 保留入驻合同、补缴通知和工单回复；如对本次调整有异议，注意新方案载明的异议渠道为“生效日前通过商家后台提交异议工单”，生效后按新规则执行。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 958,
+      "budget": 958,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 42252.3,
+    "error": ""
+  }
+}

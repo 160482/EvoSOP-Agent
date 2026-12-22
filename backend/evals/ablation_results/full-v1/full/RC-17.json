@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:20:30.628534+00:00",
+  "finished_at": "2026-12-18T03:20:50.293916+00:00",
+  "result": {
+    "qid": "RC-17",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:TK-20261202-601#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9961524605751038,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3413,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1549,
+        "history": 1493
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1151,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确说明单应用限流阈值已下调为60 QPS、429必须携带Retry-After头并按秒退避，同时明确旧100 QPS条款已废止，所有引用均可在证据摘录中找到依据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n截至 2026-12-01 起，开放平台**单应用限流阈值为 60 QPS**（原 100 QPS 条款已废止）；触发限流时返回 **HTTP 429 状态码，且响应必须携带 `Retry-After` 头（单位：秒）**，客户端应按该值退避重试 [Doc:notice_20261201_apigateway#body]。\n\n> 注意：检索命中的《开放平台 API 网关限流规则》第 4.1 条（“100 QPS、响应体不附加额外头信息”）已被 2026-12-01 生效的调整通知**明文废止**，不可再作为现行规则引用 [Doc:notice_20261201_apigateway#body]。\n\n## 依据条款\n\n1. **现行阈值与响应契约**：单应用限流阈值下调为 60 QPS；429 响应必须携带 `Retry-After` 头（秒），客户端应按该值退避重试 [Doc:notice_20261201_apigateway#body]。\n2. **旧条款废止**：该通知废止《开放平台 API 网关限流规则》第 4.1 条，自生效日起按新规则执行、旧条款停止适用 [Doc:notice_20261201_apigateway#body]。\n3. **限流维度**：按应用（app_key）维度限流，不按接口细分（大促预案除外）[Doc:sop_api_gateway_v1#2.1]。\n4. **配额共享**：读接口与写接口共享应用级配额 [Doc:sop_api_gateway_v1#3.1]。\n5. **大促动态调整**：大促期间按预案动态下调，提前 72 小时站内信公告 [Doc:sop_api_gateway_v1#4.2]。\n6. **处理建议**：客户端遇到 429 应读取响应头中的限流提示字段并退避重试；持续触发限流的应用可申请配额提升（工单 + 业务说明）[Doc:sop_api_gateway_v1#sec:3]。\n7. **同类工单佐证**：大促期间高频 429 的根因为网关阈值 100→60 QPS 全局下调，处置口径为告知新阈值与 Retry-After 契约，建议读取退避头 + 降频 + 申请配额提升 [Doc:TK-20261202-601#summary]。\n\n## 建议操作步骤\n\n1. **核对客户端逻辑**：确认 429 分支已改为解析 `Retry-After` 响应头并按秒数退避重试，而非固定间隔重试或直接忽略响应头 [Doc:notice_20261201_apigateway#body]。\n2. **按新阈值评估容量**：以 60 QPS 为应用级上限重新核算轮询/批量拉单频率，注意读写接口共用同一配额 [Doc:sop_api_gateway_v1#3.1]；高频轮询类任务建议降频或改为增量拉取 [Doc:TK-20261202-601#summary]。\n3. **确认限流维度**：排查是否因多接口并发叠加打满 app_key 级配额（非按接口细分）[Doc:sop_api_gateway_v1#2.1]。\n4. **关注大促预案**：大促前留意站内信公告，预案会提前 72 小时通知阈值动态下调安排 [Doc:sop_api_gateway_v1#4.2]。\n5. **仍不足则申请提额**：持续触发限流的应用，通过工单提交业务说明申请配额提升 [Doc:sop_api_gateway_v1#sec:3]。\n6. **口径同步**：若内部文档/监控告警仍写“100 QPS、无附加头信息”，需同步更新为 60 QPS + `Retry-After` 契约，避免误判 [Doc:notice_20261201_apigateway#body]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "开放平台 单应用 限流阈值 触发限流 返回错误码",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:TK-20261202-601#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9961524605751038,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3413,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1549,
+        "history": 1493
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17145
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 37649.3,
+    "error": ""
+  }
+}

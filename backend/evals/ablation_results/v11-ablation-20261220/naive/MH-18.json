@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:27:54.906323+00:00",
+  "finished_at": "2026-12-20T07:28:08.336092+00:00",
+  "result": {
+    "qid": "MH-18",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_account_2fa_v1",
+        "sop_account_subaccount_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9915021657943726,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 628,
+      "context_budget": 628,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 462,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确引用3.1/3.2与子账号3.2条，无编造，且对证据未覆盖的子账号非资金操作范围明确说明无法确定，但遗漏了人工通道时效「1个工作日」及子账号按勾选权限范围行事这一要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 主账号因二次验证连续失败 5 次被锁定 2 小时；锁定期间**资金操作全部冻结**。\n- 子账号**不能顶替任何资金操作**（提现、保证金等），因为资金操作仅主账号可用，子账号一律无权限。\n- 子账号能否顶替其他非资金操作，现有片段**未列明可顶替范围，无法确定**。\n\n**依据**\n- 《商家账号二次验证规则》第3.1条：连续 5 次验证失败锁定 2 小时，解锁后重新计数。\n- 同规则第3.2条：锁定期间资金操作全部冻结。\n- 《子账号开设与权限规则》第3.2条：资金操作（提现、保证金）仅主账号可用，子账号一律无权限。\n- 工单摘要显示该场景为绑定手机注销导致二次验证失败 5 次触发锁定，处置为走实名信息+佐证材料人工通道加急换绑。\n\n**建议操作**\n1. 资金操作不要尝试由子账号顶替，锁定期间也无法进行。\n2. 等待 2 小时自动解锁，或按工单处置走实名信息+佐证材料人工通道加急换绑手机。\n3. 若需确认子账号在锁定期间可做哪些非资金操作，需另行核对子账号权限规则或联系平台支持确认；现有片段不足以给出确定清单。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 628,
+      "budget": 628,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 23749.9,
+    "error": ""
+  }
+}

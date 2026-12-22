@@ -1,0 +1,146 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:31:42.851467+00:00",
+  "finished_at": "2026-12-20T08:32:11.162901+00:00",
+  "result": {
+    "qid": "MH-15",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_payment_invoice",
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:sop_payment_invoice_v1#4.1",
+        "Doc:TK-20261129-403#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9886005520820618,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7105,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 352,
+        "cold": 2675,
+        "history": 3064
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1272,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4031,
+      "session_prefix_ratio": 0.5673469387755102,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2750.09,
+      "ttft_ms": 6271.26,
+      "prompt_tokens": 5099,
+      "completion_tokens": 1296,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 4587,
+      "reasoning_tokens": 265,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复事实均有证据支持且引用来源真实，覆盖换开流程、两类发票时效及退款限制，但遗漏了参考要点中电子发票无需寄回、红冲即失效的表述。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **换开**：发票抬头（或税号）填写错误的，支持 **1 次免费换开**，但换开前必须**先红冲原发票**；红冲后原发票失效，新发票以**邮件与站内信双通道**发送 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.1][Doc:sop_payment_invoice_v1#3.2]。\n2. **开票时效**（两类发票不同，请勿混用）：\n   - 平台服务费发票：**月结后 5 个工作日内**可开具 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.1]；\n   - 买家订单商品发票（商家自营部分）：**买家申请后 48 小时内**开具 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.2]。\n\n## 依据条款\n\n| 事项 | 规则内容 | 来源 |\n|---|---|---|\n| 适用范围 | 本规则适用于平台服务费发票与买家订单商品发票的开具 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#sec:2] |\n| 换开条件 | 抬头/税号错误的，支持 1 次免费换开，需先红冲原票 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.1] |\n| 红冲与送达 | 红冲后原票失效，新票以邮件与站内信双通道发送 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.2] |\n| 服务费发票时效 | 月结后 5 个工作日内可开具 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.1] |\n| 买家订单发票时效 | 买家申请后 48 小时内开具（商家自营部分） | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.2] |\n| 开票限制 | 已全额退款的订单不可开票；部分退款的按实付金额开票 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#4.1] |\n\n同类历史工单可作口径参照：平台服务费发票抬头开错，根因为发票抬头录入错误，需走红冲换开流程，处置口径为说明红冲换开流程、时效与两类发票的时效差异 [Doc:TK-20261129-403#summary]。\n\n## 建议操作步骤\n\n1. **确认可换开性**：核对错误项为抬头或税号，且该发票此前未使用过换开次数（仅 1 次免费换开）[Doc:sop_payment_invoice_v1#3.1]。\n2. **先红冲原发票**：在红冲完成、原发票失效后，再发起换开，避免出现原票未红冲导致换开失败 [Doc:sop_payment_invoice_v1#3.1][Doc:sop_payment_invoice_v1#3.2]。\n3. **提交正确的抬头/税号信息**，完成换开申请。\n4. **告知商家查收方式**：新发票通过邮件 + 站内信双通道发送，请商家同时检查邮箱与站内信 [Doc:sop_payment_invoice_v1#3.2]。\n5. **时效口径回复**：服务费发票按\"月结后 5 个工作日内可开具\"回复；买家订单发票按\"买家申请后 48 小时内开具（商家自营部分）\"回复，不要向商家承诺规则之外的时效 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.1][Doc:sop_payment_invoice_v1#2.2]。\n\n## 知识库未覆盖的信息\n\n- 换开/红冲的**具体后台操作路径（菜单入口）**：现有知识仅给出\"需先红冲原票\"的流程要求，未提供后台菜单级操作指引 [Doc:sop_payment_invoice_v1#3.1]。\n- **换开后的新发票开具时限**：规则只规定了首次开具时效（服务费发票月结后 5 个工作日、买家订单发票 48 小时），未规定红冲换开新票的单独时限，建议按首次开具时效口径沟通，不作额外承诺。\n- 若该发票对应订单**已全额退款**，则不可开票，需先核实订单退款状态 [Doc:sop_payment_invoice_v1#4.1]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "payment",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_payment_invoice"
+      ],
+      "rag_query": "服务费发票抬头写错 换开 红冲重开 流程；买家订单发票与平台服务费发票开票时效",
+      "reason": "问题同时涉及发票开具规则与时效（wiki 词条）及抬头写错后换开的具体操作细节，需规则与场景对照。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_invoice",
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:sop_payment_invoice_v1#4.1",
+        "Doc:TK-20261129-403#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9886005520820618,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7105,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 352,
+        "cold": 2675,
+        "history": 3064
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59609,
+        "history": 111671
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4031,
+      "session_prefix_ratio": 0.5673469387755102,
+      "session_prefix_sha": "c76b89c8b6b842a3",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 48603.6,
+    "error": ""
+  }
+}

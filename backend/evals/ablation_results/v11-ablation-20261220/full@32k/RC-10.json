@@ -1,0 +1,134 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:49:16.335926+00:00",
+  "finished_at": "2026-12-20T08:49:40.794893+00:00",
+  "result": {
+    "qid": "RC-10",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2180,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 0,
+        "history": 569
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1123,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1537,
+      "session_prefix_ratio": 0.705045871559633,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1397.31,
+      "ttft_ms": 7168.07,
+      "prompt_tokens": 1473,
+      "completion_tokens": 1200,
+      "cached_tokens": 1280,
+      "cache_miss_tokens": 193,
+      "reasoning_tokens": 395,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖三级类目保证金标准（3000/8000/20000）、存量店铺续营补差额、旧5000元标准已废止及异议渠道，条款引用与证据一致，并明确标注知识库未覆盖部分，无虚构来源或数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**是否合理取决于店铺所属经营类目。** 若你的店铺属于**食品/美妆类目**，系统要求续营时从原 5000 元补缴至 8000 元，符合现行规则，属于合理要求；若店铺属于**普通类目**，标准应为 3000 元，通知补缴至 8000 元则与规则不符，需先核对类目归属。[Wiki:sop_compliance_deposit]\n\n关键前提：自 2026-11-12 起，原统一 5000 元标准已**停止适用**，改为按经营类目三级收取，因此“原来交 5000”不构成拒绝补缴的依据。[Wiki:sop_compliance_deposit]\n\n## 依据条款\n\n1. **类目分级标准**：普通类目 3000 元；食品/美妆类目 8000 元；医疗器械/大家电类目 20000 元。[Wiki:sop_compliance_deposit]（第 2.1–2.3 条）\n2. **存量店铺补差额义务**：存量店铺在续营时须按所属类目标准补齐差额。[Wiki:sop_compliance_deposit]（第 2.5 条）\n3. **旧标准废止**：自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用。[Wiki:sop_compliance_deposit]（第 5.2 条）\n4. **异议渠道**：对类目分级调整有异议的商家，可在**生效日前**通过商家后台提交异议工单。[Wiki:sop_compliance_deposit]（第 5.1 条）\n\n## 建议操作步骤\n\n1. **先核对类目归属**：在商家后台确认店铺当前经营类目，对照第 2 条标准判断应缴金额（3000 / 8000 / 20000 元）。[Wiki:sop_compliance_deposit]\n2. **类目为食品/美妆**：按 8000 元标准补缴 3000 元差额，属规则内正常续营要求，建议按要求完成补缴以保障续营。[Wiki:sop_compliance_deposit]\n3. **类目为普通类目**：通知金额与第 2.1 条不符，建议保留系统通知截图，通过商家后台提交工单核实类目与应缴金额。\n4. **对类目分级本身有异议**：规则给出的异议窗口是**生效日前**通过商家后台提交异议工单；若已过 2026-11-12 生效日，知识库未覆盖生效日后的异议处理方式，需向平台客服/工单渠道确认。[Wiki:sop_compliance_deposit]\n5. **注意扣罚与提现关联**：若因赔付代扣、违规罚款导致保证金余额不足，须在 7 日内补缴，逾期限制提现；扣罚前系统会推送站内信与短信双重通知。[Wiki:sop_compliance_deposit]（第 3.1、3.2 条）\n\n## 知识库未覆盖的部分\n\n- 若店铺实际为普通类目却被要求补至 8000 元，**多缴部分的退还路径与时限**在知识库中无对应条款，需另行向平台确认。\n- 续营补缴差额的**具体截止时限**，规则仅表述为“续营时”，未明示天数，无法给出确定时效承诺。\n- 生效日（2026-11-12）**之后**才提出类目异议的处理方式，知识库未覆盖。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "compliance",
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "店铺保证金补缴 5000 涨到 8000 续营要求",
+      "reason": "用户问保证金标准调整是否合规及处理方式，属政策规则类问题，命中合规域保证金规则词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2180,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 0,
+        "history": 569
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16403,
+        "history": 36083
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1537,
+      "session_prefix_ratio": 0.705045871559633,
+      "session_prefix_sha": "1225026fc026d940",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 46791.9,
+    "error": ""
+  }
+}

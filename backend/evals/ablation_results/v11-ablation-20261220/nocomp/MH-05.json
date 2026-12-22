@@ -1,0 +1,153 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:30:23.178189+00:00",
+  "finished_at": "2026-12-20T08:31:07.362436+00:00",
+  "result": {
+    "qid": "MH-05",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 11,
+      "citations": [
+        "Wiki:sop_logistics_return",
+        "Doc:notice_20261218_return_pickup#body",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:TK-20261125-105#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9676406979560852,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8157,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 786,
+        "cold": 2806,
+        "history": 3551
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1799,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4511,
+      "session_prefix_ratio": 0.5530219443422827,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2683.29,
+      "ttft_ms": 17654.26,
+      "prompt_tokens": 5747,
+      "completion_tokens": 2472,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 5747,
+      "reasoning_tokens": 1168,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "处置路径、24小时现行时效与48小时旧条款废止、自寄报销上限及商家/买家责任与运费险承担均准确覆盖参考要点，未编造知识库外规则，并明确标注退货原因与投保状态待核实及辱骂投诉规则未覆盖。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **处置路径**：买家两次预约上门揽收、快递员均未上门，属于**揽收超时**（服务方未在承诺时限内上门），不是“两次上门无人”（买家不在家）。按现行规则，买家可在订单页**一键转为自寄，并保留原报销权益**，无需按买家原因处理。[Wiki:sop_logistics_return] [Doc:notice_20261218_return_pickup#body]\n2. **时效口径**：现行上门时效为**预约后 24 小时内上门**；检索到的“48 小时内上门”条款（sop_logistics_return_v1#2.1）已被 2026-12-18 通知废止，**不得再作为答复依据**。[Wiki:sop_logistics_return] [Doc:notice_20261218_return_pickup#body]\n3. **转自寄运费由谁承担**：**不因“揽收超时”本身改变责任划分**，仍按“退货原因归属 + 是否投保运费险”判定。知识库未给出本单的退货原因与保单状态，因此**无法直接给出唯一结论**，需先补齐这两项信息：\n   - 商家责任（质量、错发、漏发）→ 自寄运费**全额报销**，需提供运单与支付凭证；[Wiki:sop_logistics_return] [Doc:sop_logistics_return_v1#3.2]\n   - 平台补贴运费的退货 → 自寄报销**上限为揽收运费的等值金额**；[Wiki:sop_logistics_return] [Doc:sop_logistics_return_v1#3.1]\n   - 已投保运费险 → 先走运费险，退货完成（商家签收）后自动理赔，额度以保单为准（默认首重 10 元），**超出保额部分**按责任划分（商家责任商家承担、买家责任买家承担）；[Wiki:sop_aftersales_freight] [Doc:sop_aftersales_freight_v1#2.1] [Doc:sop_aftersales_freight_v1#2.2]\n   - 未投保 + 买家原因（七天无理由、拍错）→ 运费由买家承担；[Wiki:sop_aftersales_freight] [Doc:sop_aftersales_freight_v1#3.2]\n   - 未投保 + 质量问题 → 商家承担全部运费，**不得以“未投保”抗辩**。[Wiki:sop_aftersales_freight] [Doc:sop_aftersales_freight_v1#4.1]\n\n## 依据条款\n\n| 事项 | 条款 | 来源 |\n|---|---|---|\n| 上门时效 24 小时（现行） | 《退货上门揽收时效规则》2.1 | [Wiki:sop_logistics_return] |\n| 揽收超时可一键转自寄、保留原报销权益 | 同上 2.2；《关于退货上门揽收时效提速的通知》 | [Wiki:sop_logistics_return] [Doc:notice_20261218_return_pickup#body] |\n| 揽收失败（地址超区/两次上门无人）可转自寄 | 同上 2.3 | [Wiki:sop_logistics_return] |\n| 自寄报销上限＝揽收运费等值金额 | 同上 3.1 | [Doc:sop_logistics_return_v1#3.1] |\n| 商家责任自寄全额报销（需运单+支付凭证） | 同上 3.2 | [Doc:sop_logistics_return_v1#3.2] |\n| 买家原因退货由买家承担运费，有运费险先走运费险 | 同上 4 | [Wiki:sop_logistics_return] [Doc:sop_logistics_return_v1#sec:3] |\n| 运费险自动理赔、超保额按责任划分、未投保责任划分 | 《运费险理赔与运费承担规则》2/3/4/5/6 | [Wiki:sop_aftersales_freight] |\n| 同类工单处置口径（两次失败转自寄、说明报销上限与凭证） | 工单 TK-20261125-105 | [Doc:TK-20261125-105#summary] |\n\n## 建议操作步骤\n\n1. **先核实三项事实**（决定运费归属的关键）：① 订单号与两次预约记录，确认是否已超过“预约后 24 小时未上门”；② 退货原因（质量/错发/漏发，还是七天无理由/拍错）；③ 该单是否投保运费险。\n2. **安抚买家**：就揽收超时致歉（属服务方未按 24 小时时效履约），明确告知可在订单页**一键转自寄**，且**原报销权益保留**，不因转自寄而降级。[Doc:notice_20261218_return_pickup#body]\n3. **按责任归属答复运费**：商家责任→自寄运费全额报销，提醒买家保留**运单与支付凭证**；平台补贴运费→说明报销上限为揽收运费等值金额；已投保→说明签收后运费险自动理赔、超保额部分按责任划分。\n4. **不要引用已废止的 48 小时条款**，也不要向买家承诺规则之外的处理时效或赔付金额（全局红线）。\n5. **工单留档**：按 TK-20261125-105 的处置口径记录“揽收超时→引导转自寄→说明报销上限与凭证要求”，便于后续核查。\n\n## 知识库未覆盖的部分\n\n- **买家辱骂/投诉升级的处理规则**（如是否构成异常投诉、是否可申请平台介入）知识库未覆盖，无法给出确定结论；\n- **揽收超时对快递服务商的追责/赔付口径**知识库未覆盖；\n- 本单的**退货原因与运费险投保状态**未知，需补充后才能确定最终运费承担方。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_return",
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "退货上门揽收两次未按时上门 买家投诉处理 改自寄运费由谁承担",
+      "reason": "需查揽收时效规则的违约认定与运费险承担规则，同时检索快递员未上门场景的处理与运费归属细节",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_return",
+        "Doc:notice_20261218_return_pickup#body",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:TK-20261125-105#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9676406979560852,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8157,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 786,
+        "cold": 2806,
+        "history": 3551
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59200,
+        "history": 110750
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4511,
+      "session_prefix_ratio": 0.5530219443422827,
+      "session_prefix_sha": "984f3a0039168aaa",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 78113.5,
+    "error": ""
+  }
+}

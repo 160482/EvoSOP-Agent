@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:04:47.006306+00:00",
+  "finished_at": "2026-12-18T03:05:13.749424+00:00",
+  "result": {
+    "qid": "RC-22",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_deposit_v1",
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9948214292526245,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 958,
+      "context_budget": 958,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 783,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复严格依据证据，未编造或误引已废止条款，但漏掉了不补缴导致限流/限制提现及退店公示30天、原路退回T+7等关键处理路径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n1. **“续营补差额不补缴”的直接后果，检索片段没有明确写**，无法确定是否限制续营、提现或清退。  \n2. **退店时保证金怎么退，新方案下也无法确定**：旧规则“最后一笔订单完结满30天后无息退还”已被废止，新方案片段未给出退店退还条件、时限或利息规则。  \n3. 仅能确定：若余额不足是**赔付代扣、违规罚款**导致，则需7日内补缴，逾期限制提现；这与“续营补差额”不是同一情形，不能直接套用。\n\n**依据**\n- 《店铺保证金类目分级实施方案》（2026-11-12生效）：废止原《店铺保证金规则》第5.1条；改为普通类目3000元、食品/美妆类目8000元、医疗器械/大家电类目20000元；**存量店铺在续营时补齐差额**；生效日起按新规则执行，旧条款停止适用。\n- 原第5.1条曾规定“全类目统一5000元，退店时最后一笔订单完结满30天后无息退还”，但该条已废止，不能作为现行退店退还依据。\n- 《店铺保证金规则》第3.1条：赔付代扣、违规罚款导致余额不足的，需7日内补缴，逾期限制提现。\n- 工单摘要显示已“告知不补缴的影响与退店退还路径”，但摘要未记录具体内容，因此无法据此确定后果和退还流程。\n\n**建议操作**\n- 先向平台商家后台/客服确认两件事：①续营补差额未缴的具体处理措施；②新方案下退店保证金的退还条件、时限和是否计息。\n- 核对店铺是否属于食品/美妆类目（对应8000元档），并保留入驻合同、续营补缴通知和工单记录。\n- 不要直接引用已废止的第5.1条主张“满30天无息退还”；如对调整有异议，通知规定的是生效日前提交异议工单，现已生效，是否仍有其他申诉入口需向平台确认。\n- 若同时存在赔付代扣或违规罚款导致余额不足，按第3.1条应在7日内补缴，避免逾期限制提现。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 958,
+      "budget": 958,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 48454.4,
+    "error": ""
+  }
+}

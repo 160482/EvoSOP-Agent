@@ -1,0 +1,77 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:35:09.858208+00:00",
+  "finished_at": "2026-12-18T03:35:50.739382+00:00",
+  "result": {
+    "qid": "NZ-07",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9655575752258301,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 18132,
+      "context_budget": 18132,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 17278
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 687,
+      "history_input_tokens": 17278,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖吊牌缺失判定、举证要求、未举证正常退款及协商折价与平台仲裁路径，所有依据均见于证据摘录或对话记忆层，对防尘袋缺失也作了恰当的不确定说明。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n不能直接以“吊牌剪了、防尘袋没了”为由拒绝退款。吊牌缺失属于“影响二次销售”的明确情形，但您必须先完成有效举证；举证有效后，处理路径是**与买家协商折价退款**，协商不成再走平台仲裁，而不是单方拒退。若未提供有效举证，则按不影响二次销售处理，需正常退款。另外，“防尘袋缺失”是否单独构成影响二次销售，现有片段未明确列举，无法确定，但吊牌缺失已足以触发上述判定。\n\n**依据**\n- 《影响二次销售的判定标准》第2.1条：影响二次销售包括吊牌缺失、明显使用痕迹、洗水标剪除、包装破损导致无法作为新品出售。\n- 同标准第3.1条：商家主张影响二次销售的，需提供开箱视频或清晰对比照片。\n- 同标准第3.2条：商家未提供有效举证的，按不影响二次销售处理，需正常退款。\n- 同标准第4条（处理）：判定影响二次销售的，可折价退款（协商）；买家拒收退回货物的，货物留置商家。\n- 工单 TK-20261128-204（同类吊牌剪除争议）：处置为指引商家通过工单上传开箱视频举证，并说明折价协商与平台仲裁路径。\n\n**建议操作**\n1. 拍摄/整理**开箱视频或清晰对比照片**，能体现吊牌缺失状态；通过**工单系统**上传，不要发私人微信等站外渠道。\n2. 举证提交后，与买家**协商折价退款**方案。\n3. 买家不接受折价且拒收退回货物的，货物留置商家，并按争议流程申请**平台介入仲裁**，以您提交的有效开箱视频作为关键证据。\n4. 若无法提供有效举证，需按不影响二次销售正常退款。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 18132,
+      "budget": 18132,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 17278
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 64785.0,
+    "error": ""
+  }
+}

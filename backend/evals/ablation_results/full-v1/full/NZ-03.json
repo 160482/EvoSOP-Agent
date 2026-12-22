@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:24:24.614294+00:00",
+  "finished_at": "2026-12-18T03:24:50.071715+00:00",
+  "result": {
+    "qid": "NZ-03",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_logistics_address_v1#3.1",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:sop_logistics_delay_v2#4.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9950340986251831,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6346,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1202,
+        "history": 4773
+      },
+      "saved_by_masking": 5992,
+      "masked_tool_obs": 7,
+      "truncated_count": 0,
+      "output_tokens": 868,
+      "history_input_tokens": 9529,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复所有事实性陈述均有证据摘录支撑，引用的条款编号真实存在，且明确说明知识库未覆盖拦截收费标准等；回答覆盖了已揽收需拦截重发、费用由发起方承担、买家原因可协商承担等要点，但遗漏了\"未发货订单买家可自行修改地址每日限 3 次\"这一参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能直接修改地址，需要走快递拦截流程。** 订单已交给快递（已进入发货流程/已揽收），买家无法自助改址，需由您联系快递拦截包裹退回后，按新地址重新发货 [Doc:sop_logistics_address_v1#2.2][Doc:TK-20261110-103#summary]。\n\n## 依据条款\n\n1. **已进入发货流程的处理方式**：订单已进入发货流程的，需联系商家拦截包裹后重新发货 [Doc:sop_logistics_address_v1#2.2]。已揽收后买家申请改址，需走快递拦截流程 [Doc:TK-20261110-103#summary]。\n2. **商家响应时限**：商家端收到拦截请求后 **24 小时内响应，逾期视为同意拦截** [Doc:sop_logistics_address_v1#sec:3]。\n3. **时效影响**：修改地址**不改变原承诺发货时限** [Doc:sop_logistics_address_v1#3.1]。\n4. **运费承担**：因修改地址产生的新增运费由**发起方承担**（商家原因除外）[Doc:sop_logistics_address_v1#3.2]；买家填写错误导致的，由买家承担新增运费 [Doc:TK-20261110-103#summary]。\n5. **延迟发货判定**：买家填写的收货地址错误导致发货失败的，**不纳入延迟发货判定** [Doc:sop_logistics_delay_v2#4.2]。\n\n## 建议操作步骤\n\n1. **在 24 小时内响应拦截请求**，避免逾期被视同同意拦截 [Doc:sop_logistics_address_v1#sec:3]。\n2. **联系快递发起拦截**，确认包裹能否成功拦截退回；拦截成功后按买家新地址重新发货 [Doc:sop_logistics_address_v1#2.2]。\n3. **与买家确认责任与费用**：本次为买家手机号填写错误，属买家原因，新增运费可与买家协商由其承担，并保留沟通记录 [Doc:sop_logistics_address_v1#3.2][Doc:TK-20261110-103#summary]。\n4. **告知买家时效不变**：改址不延长原承诺发货时限，请买家知悉 [Doc:sop_logistics_address_v1#3.1]。\n5. **若因地址错误导致发货失败**，可在延迟发货判定中按例外情形说明 [Doc:sop_logistics_delay_v2#4.2]。\n\n**知识库未覆盖的部分**：快递拦截的具体收费标准、拦截成功率及拦截失败后的处理路径，现有知识片段未涉及，建议以快递公司实际拦截结果与商家后台物流管理页面为准。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "订单已发货交给快递后 买家要求修改收货地址 能否更改 改地址操作流程 快递拦截",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_logistics_address_v1#3.1",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:sop_logistics_delay_v2#4.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9950340986251831,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6346,
+      "budget": 16384,
+      "saved_by_masking": 5992,
+      "masked_tool_obs": 7,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1202,
+        "history": 4773
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17500
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 46886.7,
+    "error": ""
+  }
+}

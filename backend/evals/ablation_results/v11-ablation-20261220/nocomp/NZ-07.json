@@ -1,0 +1,144 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:34:27.129866+00:00",
+  "finished_at": "2026-12-20T08:35:03.746588+00:00",
+  "result": {
+    "qid": "NZ-07",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_resale_v1#2.1",
+        "Doc:sop_aftersales_resale_v1#2.2",
+        "Doc:sop_aftersales_resale_v1#3.1",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:sop_aftersales_resale_v1#sec:3",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9914864301681519,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 21631,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 432,
+        "cold": 3420,
+        "history": 16765
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1147,
+      "history_input_tokens": 13136,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 17731,
+      "session_prefix_ratio": 0.8197032037353797,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1905.04,
+      "ttft_ms": 5758.22,
+      "prompt_tokens": 14829,
+      "completion_tokens": 1091,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 14317,
+      "reasoning_tokens": 357,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖吊牌缺失属影响二次销售、开箱视频/对比照片举证、未举证需正常退款、协商折价及平台仲裁等要点，均以证据条款和工单摘要为依据；对防尘袋缺失明确说明知识库未列举、待平台认定，未编造规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能直接拒绝退款。** 吊牌缺失属于“影响二次销售”情形，但规则给出的处理方式是**与买家协商折价退款**，并非拒退；且商家必须先完成有效举证，否则按不影响二次销售处理、需正常退款。至于“防尘袋缺失”是否构成影响二次销售，知识库未明确列举，无法给出确定结论。\n\n## 依据条款\n\n1. **吊牌缺失属于影响二次销售**：判定标准明确列举“吊牌缺失、有明显使用痕迹、洗水标被剪除、包装破损导致商品无法作为新品出售”属于影响二次销售 [Wiki:sop_aftersales_resale] [Doc:sop_aftersales_resale_v1#2.1]。\n2. **防尘袋缺失未在判定标准中列举**：2.1 条列举情形中不含“防尘袋缺失”，2.2 条仅排除“合理试穿（无污渍、无异味）、外包装轻微挤压（不影响内容物）” [Doc:sop_aftersales_resale_v1#2.2]。防尘袋缺失是否可归入“包装破损导致商品无法作为新品出售”，知识库未覆盖，需以平台仲裁认定为准。\n3. **举证责任在商家**：商家主张商品影响二次销售的，需提供**开箱视频或清晰对比照片** [Wiki:sop_aftersales_resale] [Doc:sop_aftersales_resale_v1#3.1]；**未提供有效举证的，按不影响二次销售处理，需正常退款** [Doc:sop_aftersales_resale_v1#3.2]。\n4. **处理方式为协商折价，而非拒退**：判定影响二次销售的，可与买家协商折价退款；买家拒收退回货物的，该货物由商家留置 [Wiki:sop_aftersales_resale] [Doc:sop_aftersales_resale_v1#sec:3]。\n5. **举证渠道与后续路径**：同类工单处置口径为“指引商家通过工单上传开箱视频举证，说明折价协商与平台仲裁路径” [Doc:TK-20261128-204#summary]。\n\n## 建议操作步骤\n\n1. **固定证据**：拍摄/整理开箱视频或清晰对比照片，需能体现吊牌缺失（及防尘袋缺失的实际情况），建议同时保留退货包裹面单与拆包连续画面。\n2. **通过工单上传举证**：在售后工单中提交上述材料，不要通过私人渠道发送。\n3. **与买家协商折价退款**：以吊牌缺失为影响二次销售的主张依据，提出折价方案 [Doc:sop_aftersales_resale_v1#sec:3]。\n4. **协商不成走平台仲裁**：买家不接受折价的，按工单口径申请平台仲裁介入 [Doc:TK-20261128-204#summary]；若买家拒收退回货物，货物由商家留置 [Doc:sop_aftersales_resale_v1#sec:3]。\n5. **注意风险点**：若未能提供有效开箱视频/对比照片，将按不影响二次销售处理并需正常退款 [Doc:sop_aftersales_resale_v1#3.2]；防尘袋缺失部分因知识库未明确，建议在举证材料中一并呈现，由平台仲裁认定。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_resale"
+      ],
+      "rag_query": "退货商品吊牌剪除、防尘袋缺失 影响二次销售 拒绝退款 举证要求 开箱视频",
+      "reason": "需依据二次销售判定规则判断能否拒绝退款，同时检索具体举证与操作细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_resale_v1#2.1",
+        "Doc:sop_aftersales_resale_v1#2.2",
+        "Doc:sop_aftersales_resale_v1#3.1",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:sop_aftersales_resale_v1#sec:3",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9914864301681519,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 21631,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 432,
+        "cold": 3420,
+        "history": 16765
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59539,
+        "history": 110831
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 17731,
+      "session_prefix_ratio": 0.8197032037353797,
+      "session_prefix_sha": "c5e4d56c978959eb",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 53076.8,
+    "error": ""
+  }
+}

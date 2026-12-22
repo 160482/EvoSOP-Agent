@@ -1,0 +1,146 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:33:20.786523+00:00",
+  "finished_at": "2026-12-20T08:34:26.491664+00:00",
+  "result": {
+    "qid": "NZ-02",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_aftersales_resale_v1#sec:3",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:TK-20261103-102#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8759150505065918,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 27230,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 2816,
+        "history": 22420
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1688,
+      "history_input_tokens": 18640,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 23374,
+      "session_prefix_ratio": 0.8583914799853103,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 5612.4,
+      "ttft_ms": 20778.74,
+      "prompt_tokens": 18494,
+      "completion_tokens": 2319,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 17982,
+      "reasoning_tokens": 1142,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "申诉材料中“政府红头文件、物流公司停运公告”两项具体示例在证据摘录中无依据（证据仅提到红色预警凭证）"
+      ],
+      "rationale": "结论与数值全部正确（3%≈594但受500元上限约束、旧5%条款已废止、不可私下协商、可走不可抗力申诉），仅个别佐证示例属自拟且实战判例的引用出处标注略不精确。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **先更正我上一轮的口径**：我此前引用的“按实付金额 5%、上不封顶”是 **2026-11-01 已废止的旧条款**，不能作为现行依据。按现行分级标准，19800 元订单延迟两天，**单笔赔付上限为 500 元**，而不是 990 元。您被扣的 990 元正好是 19800×5%，属于旧标准算法。\n2. **能否与买家私下协商少赔**：知识库未覆盖“延迟发货赔付可私下协商减免”的规则，**没有任何条款支持通过私下协商降低平台代扣的赔付金额**；赔付对象为买家、由平台从保证金代扣，商家与买家私下约定不改变代扣结果。可走的路径只有申诉（例外情形）或异议工单（已过时效）。\n\n## 依据条款\n\n**关于应扣金额**\n\n- 现行赔付标准按超时时长分级：超时 48 小时以内按实付金额 3% 赔付；超时超过 72 小时按 10% 赔付；**单笔赔付金额上限 500 元** [Wiki:sop_logistics_delay]。\n- 原“一律按实付金额 5% 赔付、上不封顶”条款已于 2026-11-01 废止，旧条款同时停止适用 [Doc:notice_20261101_logistics_delay#body]；被废止的旧条文原文为“延迟发货订单一律按该笔订单实付金额的 5% 支付违约赔付，赔付金额上不封顶” [Doc:sop_logistics_delay_v2#3.2]。\n- 按 3% 计算为 19800×3% = 594 元，但受单笔 500 元上限约束，**实际应赔付 500 元** [Wiki:sop_logistics_delay]。\n- 若您的超时时长落在 **48–72 小时区间**，规则仅定义了“48 小时以内 3%”与“超 72 小时 10%”，该区间无条款；按实战判例口径，**不推定适用比例，答复单笔上限 500 元并提示等待规则补充** [Wiki:sop_logistics_delay]。\n- 赔付对象为买家，赔付款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]。\n- 发货时限以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay]；买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n\n**关于私下协商**\n\n- 知识库中唯一的“协商”机制是**影响二次销售场景下的折价退款协商** [Doc:sop_aftersales_resale_v1#sec:3]，与延迟发货赔付无关，不适用于本单。\n- 延迟发货赔付的减免路径仅限规则明示的例外与申诉：不可抗力（须在事件发生后 24 小时内报备，报备起止时间内的发货延迟不纳入赔付）[Wiki:sop_logistics_delay][Doc:sop_logistics_force_v1#3.1]；买家填写收货地址错误导致发货失败的不纳入判定 [Wiki:sop_logistics_delay]。\n- 对赔付标准调整有异议的，须在**调整生效日前**提交异议工单；自 2026-11-01 生效日起一律按现行分级标准执行 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]，该通道现已关闭。\n\n## 建议操作步骤\n\n1. **核对扣款发生时间**：确认该笔赔付代扣是在 2026-11-01 之前还是之后。若在生效日之后仍按 5% 扣了 990 元，属适用已废止条款，应走申诉要求按现行标准（上限 500 元）重新核定。\n2. **提交延迟发货申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。申诉时明确写出：订单实付 19800 元、超时时长、现行分级标准与 500 元上限条款。\n3. **若存在例外情形**：如属不可抗力，在商家后台补报并上传官方证明材料（气象部门红色预警截图、政府红头文件或物流公司停运公告）[Doc:sop_logistics_force_v1#3.1]；审核通过后赔付申诉原路退回。注意报备须在事件发生后 24 小时内完成，逾期不享受免责 [Wiki:sop_logistics_delay]。\n4. **不要与买家私下约定少赔**：代扣由平台执行，私下约定无法减少代扣金额，且知识库无此通道；如需减免只能通过上述申诉路径。\n5. **后续预防**：高客单订单优先保障发货，避免触发赔付 [Doc:TK-20261103-102#summary]。\n\n**信息缺口提示**：本单的**实际超时时长（是否超过 48 小时）**与**扣款发生日期**两项信息缺失，直接影响适用条款与申诉理由的表述，建议在提交申诉前先核实。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "高客单订单 19800 元 延迟发货两天 赔付扣款标准 能否与买家私下协商少赔 减免",
+      "reason": "需依据现行延迟发货赔付规则计算扣款，并结合高客单具体场景确认能否协商减免。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_aftersales_resale_v1#sec:3",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:TK-20261103-102#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8759150505065918,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 27230,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 2816,
+        "history": 22420
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58990,
+        "history": 110305
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 23374,
+      "session_prefix_ratio": 0.8583914799853103,
+      "session_prefix_sha": "10ec54220f4967ab",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 104617.0,
+    "error": ""
+  }
+}

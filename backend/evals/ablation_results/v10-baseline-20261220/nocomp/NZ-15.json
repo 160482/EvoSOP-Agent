@@ -1,0 +1,109 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:11:54.359586+00:00",
+  "finished_at": "2026-12-20T07:12:24.674537+00:00",
+  "result": {
+    "qid": "NZ-15",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9059913158416748,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 25901,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 2751,
+        "history": 21380
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1523,
+      "history_input_tokens": 18121,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 2.0,
+      "fabrications": [],
+      "rationale": "分级标准和退店退还（30天公示+T+7）表述准确，但明确否认并回避了参考要点要求的“不按期补缴进入限流与限制提现、不影响已售订单履约”这一关键处置后果，称其无依据，导致核心问题回答缺失、结论与参考要点不符。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **补缴到 8000 元的要求有规则依据**：自 2026-11-12 起，保证金按经营类目三级收取，食品/美妆类目为 8000 元；存量店铺在续营时须按所属类目标准补齐差额。原“全类目统一 5000 元”标准自同日起停止适用 [Wiki:sop_compliance_deposit] [Doc:notice_20261112_deposit#body]。\n2. **“不补缴会怎样”知识库仅部分覆盖**：规则中明确写出的逾期后果，只针对“赔付代扣、违规罚款导致保证金余额不足”的情形，即须 7 日内补缴、逾期限制提现 [Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#3.1]。**对于“续营补差额逾期未补缴”的具体处置（是否限流、限制提现或清退），知识库未覆盖**，我无法给出确定结论。此前对话中“会进入限流与限制提现状态”的说法超出了知识库依据，请以商家后台实际通知为准。\n3. **退店退还**：申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还；退还路径为原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#4.1] [Doc:sop_compliance_deposit_v1#4.2]。旧条款中“最后一笔订单完结满 30 天后无息退还”的表述已随 5.1 条停止适用 [Wiki:sop_compliance_deposit] [Doc:notice_20261112_deposit#body]。\n4. **合同约定 5000 与平台规则的冲突如何裁断，知识库未覆盖**：知识库中没有“合同条款与平台规则冲突时以何者为准”的规则条文，也没有入驻合同的具体条款内容。此前对话中提到的“合同含以平台最新公示规则为准条款”无知识库依据，特此更正。同类工单的处置口径为“解释分级方案与合同条款依据，告知不补缴的影响与退店退还路径，等待商家决策” [Doc:TK-20261113-501#summary]。\n\n## 依据条款\n\n- 类目分级标准：普通类目 3000 元、食品/美妆 8000 元、医疗器械/大家电 20000 元 [Wiki:sop_compliance_deposit] [Doc:notice_20261112_deposit#body]\n- 存量店铺续营补齐差额 [Wiki:sop_compliance_deposit] [Doc:notice_20261112_deposit#body]\n- 原统一 5000 元标准及对应退还时限条款自 2026-11-12 停止适用 [Wiki:sop_compliance_deposit] [Doc:notice_20261112_deposit#body]\n- 余额不足 7 日内补缴、逾期限制提现 [Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#3.1]\n- 退店 30 天公示期 + 售后赔付完结 + 原路退还 T+7 [Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#4.1] [Doc:sop_compliance_deposit_v1#4.2]\n- 异议渠道：可在生效日前通过商家后台提交异议工单 [Wiki:sop_compliance_deposit] [Doc:notice_20261112_deposit#body]（生效日 2026-11-12 已过，生效后是否仍受理异议，知识库未覆盖）\n\n## 建议操作步骤\n\n1. **确认自身类目档位**：在商家后台核对店铺经营类目对应的保证金标准（普通 3000 / 食品美妆 8000 / 医疗器械大家电 20000），确认补缴金额 3000 元是否与类目档位一致。\n2. **就合同条款提出书面异议**：通过商家后台提交工单，附入驻合同保证金条款页，要求平台就“合同 5000 与分级新规 8000 的适用关系”给出书面答复（知识库未覆盖合同效力裁断规则，需由合规/法务口径回复）。\n3. **向合规线确认不补缴的具体后果**：请平台明确“续营差额逾期未补缴”的处置措施与时限（知识库未覆盖，勿以“限制提现”条款直接套用）。\n4. **二选一决策**：\n   - 补缴：按类目标准补齐差额后继续经营；\n   - 退店：提交退店申请 → 30 天公示期 → 处理完结全部售后与赔付 → 保证金原路退回，到账 T+7。\n5. **退店前自查**：确认无未完结售后、赔付与在途扣罚，避免公示期满仍无法退还。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "保证金补缴差额 逾期未补缴的店铺处置 退店后保证金退还时间与条件",
+      "reason": "既需保证金规则标准（补缴、退还），也需不补缴的具体处置细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9059913158416748,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 25901,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 2751,
+        "history": 21380
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59365,
+        "history": 111115
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 54299.8,
+    "error": ""
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:11:05.074119+00:00",
+  "finished_at": "2026-12-18T03:11:23.824801+00:00",
+  "result": {
+    "qid": "RC-12",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9906614422798157,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 4341,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1579,
+        "history": 1961
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1125,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、数值（满10天可申请、满20天不受理）与新旧条款区分均准确且引用证据可查，仅“以物流轨迹最后更新时间起算”这一计算起点在证据摘录中无明文依据，属个别细节推断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n当前包裹丢失理赔的申请时效为：**物流状态停滞满 10 天即可申请；停滞满 20 天不再受理**。原“停滞满 15 天”的旧口径已于 2026-11-15 起停止适用 [Doc:notice_20261115_logistics_lost#body]。因此，超过时效（停滞满 20 天）将不再受理；停滞 10 天至 20 天之间属于可受理窗口 [Doc:notice_20261115_logistics_lost#body]。\n\n## 依据条款\n\n1. **现行规则（2026-11-15 生效）**：《包裹丢失理赔申请时效调整公告》修改了《包裹丢失认定与理赔规则》第 3.4 条，将时效调整为“物流状态停滞满 10 天即可申请，停滞满 20 天不再受理”；公告明确“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261115_logistics_lost#body]。\n2. **旧条款（已废止，仅留档）**：原第 3.4 条规定“包裹丢失理赔申请时效为物流状态停滞满 15 天，逾期不予受理” [Doc:sop_logistics_lost_v1#3.4]，该条已被上述公告修改并停止适用 [Doc:notice_20261115_logistics_lost#body]。\n3. **同类工单佐证**：2026-11-16 工单中，包裹无轨迹 12 天提交理赔被系统驳回，根因是商家仍按旧规则（满 15 天）判断未达时效；处置为“依据新公告重新受理理赔申请，按停滞满 10 天口径核定” [Doc:TK-20261116-104#summary]。\n\n> 说明：知识库中的《运费险理赔与运费承担规则》[Wiki:sop_aftersales_freight] 适用于退货理赔与运费承担划分，与包裹丢失理赔时效无关，不适用于本问题。\n\n## 建议操作步骤\n\n1. **核对停滞天数**：以物流轨迹最后更新时间起算，确认是否已满 10 天；满 10 天即可提交理赔申请 [Doc:notice_20261115_logistics_lost#body]。\n2. **确认是否仍在受理窗口**：若停滞已满 20 天，系统将不再受理，需向商家说明时效已过 [Doc:notice_20261115_logistics_lost#body]。\n3. **纠正旧口径误判**：若此前因按“满 15 天”判断而被驳回（如停滞 10–14 天被拒），应依据 2026-11-15 公告重新受理，按“停滞满 10 天”口径核定 [Doc:TK-20261116-104#summary]。\n4. **认定标准与赔付口径**：认定标准为物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递” [Doc:sop_logistics_lost_v1#2.1]；理赔金额按订单实付金额全额赔付（含运费）[Doc:sop_logistics_lost_v1#3.2]；买家或商家均可发起，责任方为物流公司时由平台先行垫付再向物流追偿 [Doc:sop_logistics_lost_v1#3.1]。\n5. **风险提示**：虚报丢失（实际已签收）按平台欺诈处理，追回赔付并处罚 [Doc:sop_logistics_lost_v1#3.3]，受理前应核实签收状态。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "包裹丢失理赔 申请时效 天数 超时是否受理",
+      "reason": "问题属于规则时效类，但目录中无直接对应“包裹丢失理赔时效”的词条，仅售后运费险理赔主题最接近，需同时查规则并结合具体场景检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9906614422798157,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 4341,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1579,
+        "history": 1961
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59543,
+        "history": 112606
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 34715.8,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:32:36.330793+00:00",
+  "finished_at": "2026-12-18T03:33:03.816260+00:00",
+  "result": {
+    "qid": "MH-01",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_delay_v2",
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9984904527664185,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 915,
+      "context_budget": 915,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 844,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确认定虚假发货视同延迟发货，并正确区分旧3.2已废止与新分级标准（3%/10%/上限500元），对48–72小时空档如实说明证据不足，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **算延迟发货**：该订单“填了快递单号但 48 小时内无物流轨迹”，属于“虚假发货”，按规则**视同延迟发货**。\n2. **赔付标准不能仅凭当前描述给出唯一金额**：需确认该赔付适用的是旧规则还是 2026-11-01 生效的新规则，以及实际超时时长。\n   - **2026-11-01 前适用旧规则**：按订单实付金额 **5%** 赔付，**上不封顶**。\n   - **2026-11-01 起按新通知执行**：超时 **48 小时以内按 3%**；**超过 72 小时按 10%**；**单笔赔付上限 500 元**。\n   - 若实际超时落在 **48—72 小时之间**，现有片段未给出对应档位，**无法确定**具体比例。\n3. 赔付对象为**买家**，平台从**商家保证金中代扣**；买家需在订单超时后 **15 日内**发起赔付申请。\n\n## 依据\n\n- `sop_logistics_delay_v2#2.2`：虚假发货（有单号但 48 小时内无物流轨迹）视同延迟发货。\n- `sop_logistics_delay_v2#3.2`：旧规则为实付金额 5%，上不封顶。\n- `notice_20261101_logistics_delay#body`：2026-11-01 起废止旧 3.2，改为分级赔付：48 小时以内 3%、超过 72 小时 10%、单笔上限 500 元。\n- `sop_logistics_delay_v2#3.1`：赔付对象为买家，平台从商家保证金代扣。\n- `sop_logistics_delay_v2#3.3`：买家需在订单超时后 15 日内发起赔付申请。\n\n## 建议操作\n\n1. 核对订单**实付金额**、快递单号填写时间、**首次物流轨迹时间**，确认实际超时时长。\n2. 确认该赔付的**适用/处理时点**：2026-11-01 前按旧 5% 无上限；2026-11-01 起按新分级标准。\n3. 核对买家是否在**订单超时后 15 日内**发起赔付申请；仅“投诉”是否构成正式赔付申请，片段不足以判断，需按后台申请记录核实。\n4. 若实际超时落在 **48—72 小时区间**，或适用日期不明确，建议人工复核/按最新规则确认后再计算赔付金额。\n5. 确认后按规则由平台从商家保证金代扣赔付买家，并留存物流轨迹与申请时间证据。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 915,
+      "budget": 915,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 49909.1,
+    "error": ""
+  }
+}

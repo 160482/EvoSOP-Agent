@@ -1,0 +1,105 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:20:53.988342+00:00",
+  "finished_at": "2026-12-18T03:21:32.078186+00:00",
+  "result": {
+    "qid": "RC-22",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9462178349494934,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3170,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1425,
+        "history": 1374
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1645,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复准确说明新分级标准、旧5000元条款废止及退店30天公示后退还，未编造来源；但未覆盖“续营补差额逾期不补将限流/限制提现且不影响已售订单履约”以及“保证金原路退回、到账T+7”等关键处理路径，准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **是否要补到 8000 元**：按 2026-11-12 生效的《店铺保证金类目分级实施方案》，保证金改为按经营类目三级收取（普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元），**存量店铺在续营时补齐差额**；原“全类目统一 5000 元”的旧条款（第 5.1 条）已废止，自生效日起停止适用 [Doc:notice_20261112_deposit#body]。因此若该店铺属食品/美妆类目，续营补缴至 8000 元是新规要求；合同写 5000 元属于新旧标准冲突，与本工单情形一致 [Doc:TK-20261113-501#summary]。\n2. **不补缴的后果**：**知识库未覆盖“续营补差额逾期不补”的直接后果条款**。现有规则中仅有“赔付代扣、违规罚款导致余额不足的，需在 7 日内补缴，逾期限制提现” [Doc:sop_compliance_deposit_v1#3.1]，但其适用前提是**余额不足**，与“续营补差额”场景不同，不能直接套用；工单摘要也仅记录“告知不补缴的影响与退店退还路径，等待商家决策”，未载明具体影响内容 [Doc:TK-20261113-501#summary]。因此无法给出确定的不补缴处罚结论。\n3. **退店怎么退**：申请退店后进入 **30 天公示期**，处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]。原第 5.1 条中“退店时在最后一笔订单完结满 30 天后无息退还”的表述**已随该条废止** [Doc:notice_20261112_deposit#body]，新方案未规定退还的具体时点与是否计息，**该细节知识库未覆盖**；补缴后的差额是否并入退还基数亦无条款明确。\n\n## 依据条款\n\n| 事项 | 条款 | 引用 |\n|---|---|---|\n| 类目分级标准与存量店铺续营补差额 | 《店铺保证金类目分级实施方案》，生效 2026-11-12 | [Doc:notice_20261112_deposit#body] |\n| 旧统一 5000 元标准废止 | 同上（废止《店铺保证金规则》第 5.1 条） | [Doc:notice_20261112_deposit#body] |\n| 异议渠道与时限 | 生效日前经商家后台提交异议工单；生效日起按新规则执行 | [Doc:notice_20261112_deposit#body] |\n| 余额不足的补缴与逾期限制提现 | 《店铺保证金规则》第 3.1 条（场景不同，仅供参考） | [Doc:sop_compliance_deposit_v1#3.1] |\n| 扣罚前双重通知 | 《店铺保证金规则》第 3.2 条 | [Doc:sop_compliance_deposit_v1#3.2] |\n| 退店公示期与退还前提 | 《店铺保证金规则》第 4.1 条 | [Doc:sop_compliance_deposit_v1#4.1] |\n| 同类争议处置口径 | 工单 TK-20261113-501 | [Doc:TK-20261113-501#summary] |\n\n> 说明：本问题在 Wiki 词条索引中无对应条目（现有词条仅覆盖运费险理赔与延迟发货），以上均取自检索证据。\n\n## 建议操作步骤\n\n1. **先确认类目与差额**：核对店铺经营类目，按三级标准确认应缴金额（食品/美妆 8000 元）与差额，向商家出示分级方案原文与合同条款依据 [Doc:notice_20261112_deposit#body]。\n2. **核对异议时限**：异议须在生效日（2026-11-12）前提交；该工单为 2026-11-13，已过时限，按新规则执行，不再受理旧标准主张 [Doc:notice_20261112_deposit#body][Doc:TK-20261113-501#summary]。\n3. **不补缴后果的答复口径**：不要引用第 3.1 条作为续营补差额的处罚依据；按工单处置口径说明“不补缴的影响”并等待商家决策，同时将“续营补差额逾期后果”作为规则缺口上报，请合规/规则团队补充明确条款 [Doc:TK-20261113-501#summary]。\n4. **退店路径告知**：申请退店 → 30 天公示期 → 处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]；对“退还时点、是否计息、补缴差额是否退还”三项，明确告知需以最新规则/后台页面为准，勿沿用已废止的第 5.1 条表述 [Doc:notice_20261112_deposit#body]。\n5. **留痕**：全程记录类目认定、金额核算、告知内容与商家决策，便于后续争议回溯 [Doc:TK-20261113-501#summary]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "店铺保证金未补齐8000元的后果 保证金不补缴处罚 退店后保证金退还流程与时间",
+      "reason": "问题涉及保证金补缴后果与退店退还流程，Wiki 目录两个词条（运费险、延迟发货）均不相关，需走检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9462178349494934,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3170,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1425,
+        "history": 1374
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17274
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 68816.7,
+    "error": ""
+  }
+}

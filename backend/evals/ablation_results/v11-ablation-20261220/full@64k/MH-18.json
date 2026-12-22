@@ -1,0 +1,151 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:03:43.166512+00:00",
+  "finished_at": "2026-12-20T09:04:13.593822+00:00",
+  "result": {
+    "qid": "MH-18",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Wiki:sop_account_subaccount",
+        "Doc:sop_account_subaccount_v1#3.1",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.920082151889801,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8129,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 741,
+        "cold": 2938,
+        "history": 3436
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1196,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4398,
+      "session_prefix_ratio": 0.5410259564522082,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2537.87,
+      "ttft_ms": 8554.11,
+      "prompt_tokens": 6026,
+      "completion_tokens": 1308,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5514,
+      "reasoning_tokens": 478,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "锁定期间无法新配（子账号权限）——知识库只明确锁定期间资金操作全部冻结，未规定权限配置是否可操作"
+      ],
+      "rationale": "覆盖了全部参考要点且结论正确，仅对“锁定期间无法新配权限”做了无证据支持的推断，属于轻微不忠实。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **子账号可顶替的操作**：子账号只能执行其已被主账号勾选授予的四类非资金权限——**订单管理、商品管理、营销管理、售后处理**；未授予的权限不能操作。\n2. **资金操作**：**子账号一律无权限**（提现、保证金均仅主账号可用）；同时主账号处于验证失败锁定期间，**资金操作全部冻结**。因此锁定期间资金类操作**无人可做**——子账号不能顶替，主账号也做不了，需等锁定解除。\n3. **锁定本身**：连续 5 次验证失败锁定 2 小时，解锁后失败次数重新计数。\n4. **知识库未覆盖之处**：现有条款只明确\"锁定期间资金操作全部冻结\"，**未明确说明主账号锁定是否连带限制子账号的非资金操作**（如子账号能否正常登录、接单）。若需确认子账号在锁定窗口内是否可正常登录作业，需另行核实，知识库缺少该信息。\n\n## 依据条款\n\n- 连续 5 次验证失败锁定 2 小时，解锁后重新计数：[Wiki:sop_account_2fa]（第 4 条）、[Doc:sop_account_2fa_v1#3.1]\n- 账号处于验证失败锁定期间，资金操作全部冻结：[Wiki:sop_account_2fa]（第 5 条）、[Doc:sop_account_2fa_v1#3.2]\n- 订单管理、商品管理、营销管理、售后处理四类权限可独立勾选授予子账号：[Wiki:sop_account_subaccount]（5.1）、[Doc:sop_account_subaccount_v1#3.1]\n- 资金操作（提现、保证金）仅主账号可用，子账号一律无权限：[Wiki:sop_account_subaccount]（5.2）、[Doc:sop_account_subaccount_v1#3.2]\n- 二次验证适用于主账号异地登录及改绑手机/银行卡、提现等敏感操作：[Wiki:sop_account_2fa]（第 1 条）、[Doc:sop_account_2fa_v1#sec:2]\n- 绑定手机不可用的，可走\"实名信息 + 佐证材料\"人工通道，时效 1 个工作日：[Wiki:sop_account_2fa]（第 3 条）、[Doc:sop_account_2fa_v1#2.2]\n\n## 建议操作步骤\n\n1. **先分流非资金业务**：核对子账号已勾选的权限项，将订单处理、商品维护、营销配置、售后处理等非资金事务交由具备对应权限的子账号承接（权限未勾选的先由主账号在解锁后补授，锁定期间无法新配）。\n2. **资金类操作暂停并告知**：向商家明确提现、保证金等资金操作在锁定期间全部冻结，且子账号本身无资金权限，不存在\"子账号代提\"的路径；待 2 小时锁定自动解除、失败次数重新计数后再由主账号发起。\n3. **避免二次触发锁定**：解锁后由主账号在绑定手机可用的情况下按短信验证码方式完成验证，注意不要再次连续失败 5 次。\n4. **绑定手机不可用时的处置**：若锁定源于绑定手机停机/注销（参见同类工单处置口径 [Doc:TK-20261209-506#summary]），走\"实名信息 + 佐证材料\"人工通道办理换绑，人工通道处理时效为 1 个工作日，不得向商家承诺该时效之外的时限。\n5. **锁定影响范围说明**：向商家说明锁定期间资金操作冻结、子账号资金权限为零；对子账号非资金操作是否受主账号锁定影响，知识库无明确规定，需另行核实后再答复，勿自行推断承诺。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "account",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_account_2fa",
+        "sop_account_subaccount"
+      ],
+      "rag_query": "主账号二次验证连续失败被锁定期间 子账号可执行操作范围 提现等资金权限",
+      "reason": "问题既涉及二次验证锁定规则与子账号权限的现行规定，又需对照锁定期间具体可操作范围（含资金操作），故同时检索词条与细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Wiki:sop_account_subaccount",
+        "Doc:sop_account_subaccount_v1#3.1",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.920082151889801,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8129,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 741,
+        "cold": 2938,
+        "history": 3436
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27872,
+        "history": 67238
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4398,
+      "session_prefix_ratio": 0.5410259564522082,
+      "session_prefix_sha": "77feec21488e6cc8",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 53075.6,
+    "error": ""
+  }
+}

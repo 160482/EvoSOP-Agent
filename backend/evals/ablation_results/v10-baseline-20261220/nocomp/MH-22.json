@@ -1,0 +1,105 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:08:39.365930+00:00",
+  "finished_at": "2026-12-20T07:09:22.143021+00:00",
+  "result": {
+    "qid": "MH-22",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon",
+        "TK-20261121-302"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2683,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 765,
+        "cold": 0,
+        "history": 745
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1386,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖互斥、二选一、券数量上限及店铺券与商品券互斥等要点，未编造纠纷判责；仅遗漏“2026-11-20 起”生效时间，故准确率扣1分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**跨店满减与店铺优惠券不能一起使用，买家结算时须二选一。** 客服话术应明确告知买家“二者互斥、不可叠加”，不要承诺可以同时使用，也不要按“先算满减再核销店铺券”的方式向买家解释。[Wiki:sop_marketing_coupon]\n\n至于“页面未写清楚导致纠纷如何判定”，**知识库未覆盖该问题**，无法给出确定的判责结论（详见下文“知识缺口”）。\n\n## 依据条款\n\n1. **跨店满减与店铺券互斥**：跨店满减活动与店铺优惠券互斥，买家结算时须二选一，不可叠加使用；并且不再采用先计算满减后核销优惠券的方式。[Wiki:sop_marketing_coupon]（第 3.3 条）\n2. **同单券数量上限**：同一订单最多使用 1 张平台券 + 1 张店铺券。[Wiki:sop_marketing_coupon]（第 3.1 条）\n3. **店铺券与商品券互斥**：店铺券与商品券不可同时使用。[Wiki:sop_marketing_coupon]（第 3.2 条）\n4. **券不抵运费**：券不可抵扣运费。[Wiki:sop_marketing_coupon]（第 3.4 条）\n5. **券的出资方**：平台券由平台出资；店铺券、商品券仅限本店使用，由商家出资（平台补贴活动除外）。[Wiki:sop_marketing_coupon]（第 2.1、2.2 条）\n6. **若买家选了满减后发生退款**：满减优惠按各商品实付金额占比分摊到单品；部分退款时仅退还该单品分摊的优惠部分，单品退款金额 = 单品实付价 − 该单品分摊的满减优惠；退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回。[Wiki:sop_marketing_fullreduce]（第 2.1、2.2、3.1、3.2 条）\n\n## 建议操作步骤\n\n**一、客服话术（拍前咨询）**\n\n1. 直接给出结论式答复，例如：\n   > “亲，跨店满减和店铺优惠券是互斥的，结算时只能二选一，不能叠加使用哦。系统也不会按‘先满减再核销店铺券’的方式计算。”\n2. 补充说明可叠加范围，避免买家误解：\n   > “同一订单最多可用 1 张平台券 + 1 张店铺券；店铺券和商品券也不能同时用；优惠券不能抵扣运费。”\n3. 主动给出选择建议：可提示买家在结算页分别试算“用满减”和“用店铺券”两种方案，按实付更低者下单（此为操作建议，非规则条款）。\n4. 若买家已下单且选了满减、后续要部分退款，可提前说明退款按分摊计算：单品退款金额 = 单品实付价 − 该单品分摊的满减优惠，且门槛不再满足时其余商品不追回。[Wiki:sop_marketing_fullreduce]\n\n**二、页面与留证（降低纠纷风险）**\n\n1. 在商品详情页/活动页显著位置标注“跨店满减与店铺券互斥，二选一”，与规则表述保持一致。[Wiki:sop_marketing_coupon]\n2. 客服会话中避免出现“可以一起用”“帮你叠加”等与规则相反的表述，并保留会话记录。\n\n**三、知识缺口（需另行确认）**\n\n以下内容在本次知识库中**没有对应规则**，无法给出判定结论，建议向平台规则/法务口径确认后再答复买家：\n\n- 页面未写清楚时纠纷的**判责主体与判定标准**（如是否按规则原文执行、是否认定商家信息披露不全）；\n- 客服口头承诺与页面/规则不一致时的**效力优先级**；\n- 此类纠纷对应的**赔付或处罚条款**。\n\n缺少的信息包括：纠纷仲裁/判责类规则、商品信息展示与披露规范、客服承诺效力相关规则。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_marketing_coupon",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "",
+      "reason": "问题涉及优惠券叠加核销与跨店满减规则，属于宏观规则类，应查对应 Wiki 词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2683,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 765,
+        "cold": 0,
+        "history": 745
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59220,
+        "history": 113440
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 79663.3,
+    "error": ""
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "doc_id": "TK-20261209-506",
+  "doc_type": "ticket",
+  "title": "二次验证手机号失效账号锁定",
+  "category": "账号与权限",
+  "channel": "电话",
+  "created_at": "2026-12-09 08:55",
+  "merchant_id": "M-84126",
+  "summary": "主账号绑定手机停机，异地登录触发二次验证失败 5 次锁定",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "08:55:17",
+      "text": "我手机号上个月注销了！现在异地登录要验证码，收不到，试了五次账号锁了！今天双12备货我进不了后台！",
+      "noise": true
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "08:55:31",
+      "text": "您好，请提供店铺 ID 与主账号实名信息，走“实名信息 + 佐证材料”人工通道换绑手机。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "08:56:19",
+      "text": "佐证材料要什么？身份证吗？",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "08:57:14",
+      "text": "需要：法人身份证正反面、营业执照照片、近 30 天一笔提现流水截图。人工时效 1 个工作日。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "08:58:03",
+      "text": "1 个工作日？今天都9号了，双12就剩三天！等不了！",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "08:58:36",
+      "text": "已为您加急标记双12影响，人工通道会优先处理；锁定期间资金操作冻结，商品与订单履约不受影响。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "08:59:24",
+      "text": "那我先让运营顶一下，他有子账号权限吗？",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "08:59:36",
+      "text": "子账号具备您勾选的权限范围，资金操作仍需主账号。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "09:00:12",
+      "text": "行吧，材料我马上发。以后换号记得先换绑……唉。",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "ts": "09:00:51",
+      "text": "是的，建议先在后台换绑再注销旧号。材料收到后优先处理，请稍候。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "绑定手机注销导致二次验证失败 5 次触发账号锁定。",
+    "action": "走实名信息 + 佐证材料人工通道加急换绑，说明锁定影响范围。",
+    "related_docs": [
+      "sop_account_2fa_v1"
+    ]
+  }
+}

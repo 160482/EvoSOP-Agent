@@ -1,0 +1,111 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:50:08.566751+00:00",
+  "finished_at": "2026-12-18T03:50:36.484188+00:00",
+  "result": {
+    "qid": "MH-02",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#3.2",
+        "Doc:sop_logistics_force_v1#2.3",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:TK-20261102-101#summary",
+        "Doc:notice_20261101_logistics_delay#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9490670561790466,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7443,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2780,
+        "history": 3537
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1638,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖24小时内报备、报备期内延迟不纳入赔付、已扣赔付申诉后原路退回三项要点，引用条款均有证据支持且未编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n是否还要赔付、已扣赔付能否退回，取决于**报备是否在事件发生后 24 小时内完成**，以及**报备的起止时间是否覆盖泉州仓库停工的三天**：\n\n1. **若已在 24 小时内按期完成报备**，且报备起止时间覆盖停工期间：报备起止时间内的发货延迟**不纳入赔付**，无需再赔 [Doc:sop_logistics_force_v1#3.1]；此前已被代扣的赔付，可在申诉审核通过后**原路退回** [Doc:sop_logistics_force_v1#3.2]。\n2. **若未在 24 小时内报备**：相关订单**不享受免责**，报备期间延迟发货订单仍需按延迟发货规则赔付 [Doc:sop_logistics_force_v1#2.3]；此时只能按实战判例路径**补报不可抗力并上传红色预警凭证**，审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]。\n3. 您已上传气象部门红色预警截图，符合报备材料要求（气象部门红色预警截图、政府红头文件或物流公司停运公告三者之一即可）[Doc:sop_logistics_force_v1#2.2]，但**材料合规不等于免责成立**，关键仍是 24 小时报备时限 [Wiki:sop_logistics_delay]。\n\n> 说明：您未提供报备的具体提交时间，无法直接判定属于上述第 1 种还是第 2 种情形，请先核对报备记录的时间戳。\n\n## 依据条款\n\n- 不可抗力延迟的发货时限与免责衔接：因不可抗力导致的延迟，商家应在 **24 小时内**完成报备，处理标准参见《不可抗力报备与免责规则》[Wiki:sop_logistics_delay]。\n- 免责范围：报备成功后，**报备起止时间内**的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]。\n- 报备材料：需上传官方证明材料——气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。\n- 逾期后果：未按期报备的，相关订单不享受免责 [Doc:sop_logistics_force_v1#2.3]。\n- 已扣赔付处理：已产生的赔付待商家申诉后原路退回 [Doc:sop_logistics_force_v1#3.2]。\n- 实战判例：台风红色预警期间延迟发货申诉被驳回，根因为商家未在事件发生后 24 小时内完成不可抗力报备；处置为在商家后台补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]，同类工单处置路径一致 [Doc:TK-20261102-101#summary]。\n- 申诉入口与时效：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 **3 个工作日内**反馈 [Wiki:sop_logistics_delay]。\n- 补充：现行延迟发货赔付为分级标准（超时 48 小时以内按实付金额 3%、超时超过 72 小时按 10%，单笔上限 500 元）[Wiki:sop_logistics_delay]，原 5% 无上限旧条款已废止 [Doc:notice_20261101_logistics_delay#body]；若最终认定不能免责，按现行标准核算。\n\n## 建议操作步骤\n\n1. **核对报备时间戳**：在商家后台查看本次不可抗力报备的提交时间，确认是否在台风事件发生后 24 小时内完成 [Wiki:sop_logistics_delay]。\n2. **核对报备起止时间**：确认报备的时间区间完整覆盖泉州仓库停工的三天，只有报备起止时间内的延迟才不纳入赔付 [Doc:sop_logistics_force_v1#3.1]；若区间有缺口，对缺口时段订单单独评估。\n3. **补齐/补报材料**：若尚未报备或报备被驳回，在商家后台补报不可抗力，上传气象部门红色预警截图（可辅以政府红头文件或物流公司停运公告）[Doc:sop_logistics_force_v1#2.2]。\n4. **发起赔付申诉**：进入 商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]；对已被代扣的赔付订单一并提交申诉，审核通过后原路退回 [Doc:sop_logistics_force_v1#3.2]。\n5. **留存证据链**：保存红色预警截图、仓库停工通知、报备提交记录截图，便于申诉复核。\n6. **若报备确已逾期**：按规则该期间订单不享受免责 [Doc:sop_logistics_force_v1#2.3]，仍可走补报+申诉路径争取退回 [Wiki:sop_logistics_delay]，但结果以平台审核为准；同时按现行分级标准预估赔付金额 [Wiki:sop_logistics_delay]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "台风红色预警 仓库停工 已报备气象预警截图 报备期间延迟发货订单是否赔付 已扣赔付能否退还",
+      "reason": "问题既需对照延迟发货判定与赔付规则，又需检索极端天气报备后具体订单是否免赔及已扣赔付退款的操作细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#3.2",
+        "Doc:sop_logistics_force_v1#2.3",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:TK-20261102-101#summary",
+        "Doc:notice_20261101_logistics_delay#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9490670561790466,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7443,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2780,
+        "history": 3537
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9045,
+        "history": 14628
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 52370.5,
+    "error": ""
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:31:53.158412+00:00",
+  "finished_at": "2026-12-20T07:32:08.306273+00:00",
+  "result": {
+    "qid": "OI-07",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9146254658699036,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 943,
+      "context_budget": 943,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 739,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库未覆盖淘宝保证金标准并拒绝套用云溯规则，同时准确转述云溯现行分级保证金规则及其对旧第5.1条的废止，未编造任何数值或来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**无法确定淘宝的最新保证金缴纳标准。** 本次检索到的片段全部是「云溯商城」的保证金规则与工单，不包含任何淘宝（或第三方平台）的保证金标准，因此不能据此回答淘宝的缴纳金额，也不建议用云溯的标准去“对齐”淘宝。\n\n## 依据\n\n- 检索片段均为云溯商城内部文件：《店铺保证金规则》（sop，2026-02-01）、`notice_20261112_deposit`（店铺保证金类目分级实施方案，2026-11-12）、工单 `TK-20261113-501`（店铺合规工单）。这些文件的适用范围写明为“云溯商城店铺入驻、续营与退店全流程的保证金管理”，未涉及淘宝。\n- 片段中不存在任何关于淘宝保证金金额、类目分级或生效日期的记载，因此无法给出确定数值。\n\n## 建议操作\n\n1. **淘宝标准请以淘宝官方渠道为准**：到淘宝商家后台（规则中心、保证金或消保金缴纳页面）查看当前生效的缴纳标准与类目差异，或咨询淘宝官方客服；不要用云溯的金额直接套用。\n2. **若您要对齐的是云溯商城一侧**，可参考现行规则（2026-11-12 生效，已废止原第 5.1 条“全类目统一 5000 元”）：\n   - 普通类目 3000 元\n   - 食品、美妆类目 8000 元\n   - 医疗器械、大家电类目 20000 元\n   - 存量店铺在续营时补齐差额；新入驻店铺须在开店前一次性足额缴纳（第 2.1 条）。\n   - 退店退还路径：原第 5.1 条中“最后一笔订单完结满 30 天后无息退还”的表述已随该条废止；新方案未在片段中给出退还时限，**这一点无法确定**，建议向云溯平台确认。\n3. 若您对云溯的分级调整有异议，可在生效日前通过商家后台提交异议工单；生效日起按新规则执行。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 943,
+      "budget": 943,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 28097.2,
+    "error": ""
+  }
+}

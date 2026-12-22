@@ -1,0 +1,90 @@
+{
+  "doc_id": "TK-20261209-604",
+  "doc_type": "ticket",
+  "title": "看板数据延迟 40 分钟对账不平",
+  "category": "IT 运维",
+  "channel": "在线客服",
+  "created_at": "2026-12-09 20:15",
+  "merchant_id": "M-88921",
+  "summary": "大促预热期实时看板延迟 40 分钟，商家对账恐慌",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "20:16:01",
+      "text": "急死我了！交易看板 40 分钟没更新了！双12预热呢，出了问题谁负责？！",
+      "noise": true
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "20:16:38",
+      "text": "您好，请稍安勿躁。先帮您确认：当前是否处于大促预热放宽窗口？大促期间实时看板延迟标准放宽至 ≤ 15 分钟。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "20:17:41",
+      "text": "40 分钟早就超了！15 分钟也不对啊！",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "20:18:34",
+      "text": "请提供店铺 ID 与延迟开始的观察时间，我们立即转 IT 值班排查，值班响应时限 30 分钟。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "20:19:00",
+      "text": "店铺 M-88921，晚上 19:35 开始就停在 19:30 的数据。",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "20:19:37",
+      "text": "已提交加急工单 IT-20261209-887，请留意处理进度。大促期间数据链路会有短时积压，一般会自动追平。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "20:20:14",
+      "text": "要是追不平呢？晚上我要对账的！",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "20:20:38",
+      "text": "追平后会有数据回补；今晚如需对账，可用导出的订单明细 CSV 作为临时口径，明细数据是准时的。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "20:20:51",
+      "text": "行吧，那我先用 CSV 对。你们赶紧修，双12出这种事可不行。",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "ts": "20:21:37",
+      "text": "已在加急处理，请留意站内信通知。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "大促预热期数据链路积压导致看板延迟超标准（40 分钟 > 15 分钟放宽口径）。",
+    "action": "提交 IT 值班加急工单，建议临时使用订单明细 CSV 对账。",
+    "related_docs": [
+      "sop_it_dashboard_v1"
+    ]
+  }
+}

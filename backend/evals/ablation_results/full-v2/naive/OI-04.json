@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:37:11.879544+00:00",
+  "finished_at": "2026-12-18T03:37:21.146907+00:00",
+  "result": {
+    "qid": "OI-04",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.7911882996559143,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 589,
+      "context_budget": 589,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 530,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库仅有云溯商城规则、无抖音电商条款，拒绝推测差异，所列条款与证据摘录逐条一致且未编造来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n\n无法确定。检索片段中只有云溯商城自身的《仅退款仲裁标准》，没有任何抖音电商的仅退款仲裁规则条款，因此无法逐条比对差异，也不能推测抖音的具体条款内容。\n\n**依据**\n\n- 片段 `sop_aftersales_refund_only_v1#sec:2`：该标准适用于买家申请“仅退款不退货”的争议仲裁。\n- 片段 `#2.1`：商品存在质量问题的，凭照片/视频凭证支持仅退款。\n- 片段 `#2.2`：商品金额 ≤ 10 元且退货成本高于商品价值的，系统可自动支持仅退款。\n- 片段 `#2.3`：生鲜商品签收后 24 小时内坏果率超 30% 的，支持仅退款。\n- 片段 `#sec:3`：商家对仲裁结果不服的，可在结果下发后 7 日内提交二次申诉，平台 3 个工作日复核。\n\n以上均为云溯商城单方规则；片段中不含抖音电商的任何条款、阈值或时效，故差异点无从得出。\n\n**建议操作**\n\n1. 若需做竞品规则比对，请补充抖音电商《仅退款仲裁标准》或相关平台规则的原文片段（含版本日期），我可按“适用范围、支持条件、金额与生鲜阈值、申诉时效”等维度逐条对照。\n2. 在拿到对方规则前，可先以云溯商城上述 4 条作为比对基线，暂不做结论性输出，避免误用规则影响仲裁判断。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 589,
+      "budget": 589,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 17016.0,
+    "error": ""
+  }
+}

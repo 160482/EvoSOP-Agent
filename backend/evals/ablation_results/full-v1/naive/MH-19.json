@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:06:16.698317+00:00",
+  "finished_at": "2026-12-18T03:06:54.551922+00:00",
+  "result": {
+    "qid": "MH-19",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_it_dashboard_v1",
+        "TK-20261209-604"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9969226717948914,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 684,
+      "context_budget": 684,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 782,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "规则数值、超标的判断与处理路径均有依据且准确，但遗漏了大促积压一般自动追平回补、明细数据准时两点，且称具体根因无法确定与证据摘要中的根因说明略有出入。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n- **40 分钟未更新已超出标准**：常规实时看板延迟标准为 **≤5 分钟**；大促期间可放宽至 **≤15 分钟**，且需提前公告。**40 分钟 > 15 分钟**，即使按大促放宽口径也属于超标异常。\n- **处理路径**：先查系统公告确认是否属于大促放宽/是否提前公告 → 提交 IT 值班加急工单 → IT 值班 **30 分钟内响应**。当前具体根因片段无法确定，不能承诺恢复时间。\n- **临时对账**：片段中给出的临时措施是 **“使用订单明细 CSV 对账”**；但具体对账口径、字段和截止时点未在片段中说明，**无法确定**，需向 IT/数据侧确认或按系统公告执行。\n\n## 依据\n- 《数据看板延迟与口径规则》2.1：实时看板延迟标准 **≤5 分钟**；离线报表 T+1 上午 10 点前产出。\n- 同规则 2.2：大促期间实时看板延迟标准放宽至 **≤15 分钟**，提前公告。\n- 同规则异常处理：看板延迟超标的，**先查系统公告（是否大促放宽），再提工单，IT 值班 30 分钟内响应**。\n- 适用范围：商家端数据看板（交易/流量/售后）的数据延迟与统计口径问题。\n- 同类工单摘要：大促预热期实时看板延迟 40 分钟，根因为数据链路积压导致延迟超标准；处置为提交 IT 值班加急工单，并建议临时使用订单明细 CSV 对账。\n\n## 建议操作\n1. **立即查系统公告**：确认双12预热是否已提前公告大促放宽口径；无论是否公告，40 分钟均已超标。\n2. **提交 IT 值班加急工单**：注明“交易看板延迟 40 分钟、商家紧急对账、已查公告情况”，按 SOP 要求 IT 值班 30 分钟内响应。\n3. **对商家临时对账**：先按片段建议使用**订单明细 CSV** 对账；具体口径需向 IT/数据侧确认后再告知商家，避免自行定义口径。\n4. **留痕**：记录工单号、公告截图、CSV 导出时间，便于后续核对差异；不要向商家承诺具体恢复时间。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 684,
+      "budget": 684,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 63638.6,
+    "error": ""
+  }
+}

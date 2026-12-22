@@ -1,0 +1,133 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:49:13.216070+00:00",
+  "finished_at": "2026-12-20T08:49:24.826216+00:00",
+  "result": {
+    "qid": "RC-09",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2161,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 0,
+        "history": 550
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 535,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1537,
+      "session_prefix_ratio": 0.7112447940768163,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2236.82,
+      "ttft_ms": 3411.03,
+      "prompt_tokens": 1457,
+      "completion_tokens": 454,
+      "cached_tokens": 1280,
+      "cache_miss_tokens": 177,
+      "reasoning_tokens": 81,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确指出食品类目保证金为 8000 元，并引用了 2.2、2.4、5.2 等现行条款，没有把已废止的 5000 元统一标准当作现行规则，只是对存量补差额稍作推断，表达准确，也没有虚构来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n食品类目店铺入驻开店需缴纳保证金 **8000 元**，且须在开店前一次性足额缴纳。[Wiki:sop_compliance_deposit]\n\n## 依据条款\n\n- 《店铺保证金规则》2.2：食品/美妆类目店铺保证金为 8000 元。[Wiki:sop_compliance_deposit]\n- 《店铺保证金规则》2.4：新入驻店铺须在开店前按所属类目标准一次性足额缴纳保证金。[Wiki:sop_compliance_deposit]\n- 《店铺保证金规则》5.2：自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准已停止适用，因此不能按 5000 元缴纳。[Wiki:sop_compliance_deposit]\n\n## 建议操作步骤\n\n1. 确认店铺经营类目为食品类目（若同时经营美妆，同样适用 8000 元标准）。[Wiki:sop_compliance_deposit]\n2. 在开店前按 8000 元标准一次性足额缴纳保证金，缴纳完成后再提交开店申请。[Wiki:sop_compliance_deposit]\n3. 若为存量店铺续营，需按所属类目标准补齐差额（原按 5000 元缴纳的需补至 8000 元）。[Wiki:sop_compliance_deposit]\n4. 如对类目分级调整有异议，可在生效日前通过商家后台提交异议工单。[Wiki:sop_compliance_deposit]\n\n补充提示：后续若因赔付代扣、违规罚款导致保证金余额不足，须在 7 日内补缴，逾期将限制提现。[Wiki:sop_compliance_deposit]",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "食品类目店铺入驻保证金金额标准",
+      "reason": "问题为入驻保证金缴纳标准的规则类咨询，直接对应合规经营域下的店铺保证金规则词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2161,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 0,
+        "history": 550
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16403,
+        "history": 36083
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1537,
+      "session_prefix_ratio": 0.7112447940768163,
+      "session_prefix_sha": "1225026fc026d940",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 19986.4,
+    "error": ""
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:16:25.425637+00:00",
+  "finished_at": "2026-12-20T07:16:57.779463+00:00",
+  "result": {
+    "qid": "MH-02",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_logistics_force",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#3.2",
+        "Doc:TK-20261102-101#summary",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_delay_v2#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9798546433448792,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9623,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1344,
+        "cold": 2881,
+        "history": 4225
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1703,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖24小时内报备、报备起止时间免责、已产生赔付申诉退回三个参考要点，并正确补充现行分级赔付与48–72小时不推定的边界，引用均有证据支持，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **报备成功的前提下，报备起止时间内的延迟发货订单不需要赔付**——报备成功后，报备起止时间内发生的发货延迟不纳入赔付 [Wiki:sop_logistics_force][Doc:sop_logistics_force_v1#3.1]。\n2. **之前已被代扣的赔付可以退回**——已产生的赔付，待商家申诉后原路退回 [Wiki:sop_logistics_force][Doc:sop_logistics_force_v1#3.2]；同类台风红色预警工单的处置路径也是\"补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回\" [Doc:TK-20261102-101#summary]。\n3. **但有一个前置条件必须先确认**：报备是否在事件发生后 **24 小时内**完成。未按期完成报备的，相关订单不享受免责 [Wiki:sop_logistics_force]。您提到\"已报备气象预警截图\"，但未说明报备时点，这是能否免责的关键。\n\n## 依据条款\n\n| 事项 | 规则依据 |\n|---|---|\n| 报备时限：事件发生后 24 小时内于商家后台完成报备 | [Wiki:sop_logistics_force] 第2条 |\n| 报备材料：气象部门红色预警截图、政府红头文件或物流公司停运公告之一即可 | [Wiki:sop_logistics_force] 第3条 |\n| 逾期未报备：相关订单不享受免责 | [Wiki:sop_logistics_force] 第4条 |\n| 免责范围：报备成功后，报备起止时间内的发货延迟不纳入赔付 | [Wiki:sop_logistics_force] 第5条；[Doc:sop_logistics_force_v1#3.1] |\n| 已产生赔付：待商家申诉后原路退回 | [Wiki:sop_logistics_force] 第6条；[Doc:sop_logistics_force_v1#3.2] |\n| 不可抗力例外衔接：因不可抗力导致的延迟，商家应在 24 小时内完成报备，处理标准参见《不可抗力报备与免责规则》 | [Wiki:sop_logistics_delay] 第7条；[Doc:sop_logistics_delay_v2#4.1] |\n| 不可抗力报备流程：商家后台 → 物流管理 → 不可抗力报备 → 上传材料，平台 2 个工作日内审核 | [Wiki:sop_logistics_force] 第7条 |\n| 延迟发货申诉流程：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 | [Wiki:sop_logistics_delay] 第9条；[Doc:sop_logistics_delay_v2#sec:3] |\n\n**两点边界提示：**\n\n- **免责仅覆盖\"报备起止时间\"内**的延迟 [Doc:sop_logistics_force_v1#3.1]。泉州仓库停工三天，请确保报备的起止时间与实际停工区间一致；落在报备区间之外的延迟，仍按延迟发货规则判定与赔付（现行分级标准：超时 48 小时以内按实付金额 3%、超 72 小时按 10%、单笔上限 500 元，原 5% 无上限标准已废止）[Wiki:sop_logistics_delay]。\n- 若延迟超时落在 **48–72 小时区间**，现行规则未定义该区间赔付比例，知识库明确不推定适用比例，仅可答复单笔上限 500 元 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **核对报备时点**：确认不可抗力报备是否在台风事件发生后 24 小时内提交。若在 24 小时内且审核通过，报备起止时间内的延迟订单不纳入赔付 [Wiki:sop_logistics_force]；若已逾期，则该批订单不享受免责，需按现行分级标准处理。\n2. **核对报备起止时间**：在商家后台查看报备记录的起止时间是否覆盖泉州仓库实际停工的三天，避免区间外订单被误纳入或漏报。\n3. **补报/补传材料（如尚未完成）**：商家后台 → 物流管理 → 不可抗力报备 → 上传气象部门红色预警截图，平台 2 个工作日内完成审核 [Wiki:sop_logistics_force]。参考同类工单处置：补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回 [Doc:TK-20261102-101#summary]。\n4. **对已扣赔付发起申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证（含不可抗力报备审核通过凭证），平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]；审核通过后已产生的赔付原路退回 [Wiki:sop_logistics_force][Doc:sop_logistics_force_v1#3.2]。\n5. **对报备区间外的订单单独核算**：按现行分级标准（48 小时内 3%、超 72 小时 10%、单笔上限 500 元）核对扣罚金额；48–72 小时区间的订单不推定比例，按单笔上限 500 元口径答复并等待规则补充 [Wiki:sop_logistics_delay]。\n\n**知识库未覆盖的部分**：您这批订单的具体报备时点、报备起止时间与各订单实际超时时长，知识库无法查得，需在商家后台调取报备记录与订单明细后逐单核对，才能给出确定结论。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_force",
+        "sop_logistics_delay"
+      ],
+      "rag_query": "不可抗力报备后延迟发货订单是否仍判定延迟发货并赔付，已扣除赔付能否申诉返还",
+      "reason": "问题既涉及不可抗力免责与延迟发货赔付的现行规则，也涉及已报备后的具体赔付及返还操作细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_force",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#3.2",
+        "Doc:TK-20261102-101#summary",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_delay_v2#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9798546433448792,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9623,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1344,
+        "cold": 2881,
+        "history": 4225
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8471,
+        "history": 13377
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 59470.5,
+    "error": ""
+  }
+}

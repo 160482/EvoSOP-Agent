@@ -1,0 +1,111 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:08:13.396656+00:00",
+  "finished_at": "2026-12-20T07:08:37.664602+00:00",
+  "result": {
+    "qid": "MH-19",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_it_dashboard",
+        "Doc:sop_it_dashboard_v1#2.1",
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9758753776550293,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7868,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 443,
+        "cold": 2920,
+        "history": 3332
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1131,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复所有事实性陈述均有证据支持，且正确区分了工单经验与正式规则；但遗漏了“大促积压一般自动追平回补”和“订单明细数据准时”两个参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n双12 预热期交易看板延迟 40 分钟，**即使按大促放宽口径（≤15 分钟）也已超标**，属于延迟异常，应按“先查公告 → 再提工单”的路径处理；IT 值班应在 30 分钟内响应。关于临时对账口径，**知识库正式规则中未规定临时对账口径**，仅在同类工单处置记录中出现“临时使用订单明细 CSV 对账”的建议，可作为过渡手段参考，但不构成正式规则条款。\n\n## 依据条款\n\n1. **延迟标准**：实时看板数据延迟应 ≤ 5 分钟；离线报表应于 T+1 上午 10:00 前产出 [Wiki:sop_it_dashboard]（[Doc:sop_it_dashboard_v1#2.1]）。\n2. **大促放宽**：大促期间实时看板延迟标准放宽至 ≤ 15 分钟，且平台应提前公告 [Wiki:sop_it_dashboard]（[Doc:sop_it_dashboard_v1#2.2]）。\n3. **超标判定**：40 分钟已超过 15 分钟的大促放宽口径，属于超标 [Doc:TK-20261209-604#summary]。\n4. **异常处理流程**：看板延迟超标的，商家应先查看系统公告，确认是否属于大促期间放宽情形；确认不属于公告放宽情形的，提交工单，IT 值班应在 30 分钟内响应 [Wiki:sop_it_dashboard]（[Doc:sop_it_dashboard_v1#sec:3]）。\n5. **对账涉及的数据口径**（用于核对差异）：\n   - 支付口径：以支付成功时间为准，不含风控拦截订单 [Wiki:sop_it_dashboard]（[Doc:sop_it_dashboard_v1#3.1]）；\n   - 退款口径：退款成功当日从当日交易中扣减，不追溯调整历史数据 [Wiki:sop_it_dashboard]（[Doc:sop_it_dashboard_v1#3.2]）。\n6. **临时对账手段**：同类工单（大促预热期看板延迟 40 分钟）的处置记录为“提交 IT 值班加急工单，建议临时使用订单明细 CSV 对账” [Doc:TK-20261209-604#summary]。该内容为工单处置经验，非 Wiki 正式条款。\n\n## 建议操作步骤\n\n1. **先查系统公告**：确认当前是否处于大促预热期的公告放宽情形，并核对公告中的放宽口径（≤15 分钟）[Wiki:sop_it_dashboard]。\n2. **判定超标并提工单**：40 分钟 > 15 分钟，已超出放宽口径，按流程提交 IT 值班加急工单，要求 30 分钟内响应 [Wiki:sop_it_dashboard]（[Doc:sop_it_dashboard_v1#sec:3]）。\n3. **安抚商家并给出过渡对账方案**：说明延迟原因属大促预热期数据链路积压，建议临时使用**订单明细 CSV** 进行对账，待看板恢复后再复核 [Doc:TK-20261209-604#summary]。\n4. **对账时统一口径**：按支付成功时间统计、剔除风控拦截订单；退款按退款成功当日扣减、不追溯历史 [Wiki:sop_it_dashboard]（[Doc:sop_it_dashboard_v1#3.1]、[Doc:sop_it_dashboard_v1#3.2]）。\n5. **补充说明**：若商家要求平台出具“临时对账口径”的正式规则依据，当前知识库未覆盖该内容，缺少平台关于临时对账口径的正式公告或规则文件，需向 IT 值班或运营确认后再答复。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_it_dashboard"
+      ],
+      "rag_query": "双12 预热 交易看板 40 分钟未更新 数据延迟 应急处理 临时对账口径",
+      "reason": "既需查现行看板延迟与数据口径规则，又需检索该具体延迟场景下的应急处理与临时对账口径。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_dashboard",
+        "Doc:sop_it_dashboard_v1#2.1",
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9758753776550293,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7868,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 443,
+        "cold": 2920,
+        "history": 3332
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59522,
+        "history": 111254
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 42605.3,
+    "error": ""
+  }
+}

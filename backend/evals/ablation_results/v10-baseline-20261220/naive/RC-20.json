@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:56:26.549088+00:00",
+  "finished_at": "2026-12-20T06:56:46.851375+00:00",
+  "result": {
+    "qid": "RC-20",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook",
+        "sop_it_webhook_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9823164343833923,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 797,
+      "context_budget": 797,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 570,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型准确覆盖了指数退避的 1、2、4、8、16 分钟重试共 5 次、每次重试重新计算签名并更新时间戳这两个参考要点，正确引用 2026-12-05 升级公告，并把旧条款作为已废止内容说明，严守证据边界，并指出验签失败处理流程在片段中未规定；排障建议都以“建议”标注，不冒充当现行规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 自 **2026-12-05** 起，Webhook 推送失败重试时，**每次重试都会重新计算签名并更新时间戳**；因此重试请求使用的不是旧签名。片段未说明“旧签名是否立即失效/有效期多久”，无法确定。\n- “时间戳变了导致验签失败”的具体处理流程，片段中**没有规定**，无法给出确定结论。\n\n**依据**\n- 公告《Webhook 推送重试策略升级公告》（2026-12-05）修改《消息推送 Webhook 重试规则》第 3.2 条：失败后按 **1/2/4/8/16 分钟**重试共 5 次，**每次重试重新计算签名（时间戳更新）**。\n- 原第 3.2 条为固定间隔 5 分钟重试、最多 5 次后丢弃；公告称生效日起按新规则执行，旧条款停止适用。\n- SOP 第 2.2 条仅规定：推送消息带签名头 **X-Evosop-Signature**，接收端应验签。\n- SOP 第 3.1 条规定失败消息进入重试队列，按先进先出顺序重试。\n- 片段中**没有**验签失败的处理流程、时间戳容忍窗口或签名算法细节。\n\n**建议操作**\n1. 接收端按第 2.2 条对每次请求验签，并使用**本次请求携带的签名头和时间戳**校验，不要复用上一次重试的签名或时间戳。\n2. 若验签失败，先排查本地服务器时钟是否同步、密钥配置是否正确、签名实现是否与平台一致。\n3. 若排查后仍失败，建议向平台支持反馈，并附上请求时间戳、`X-Evosop-Signature`、重试次数和请求日志；但具体工单/处理流程片段未规定，需以平台实际支持渠道为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 797,
+      "budget": 797,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 37192.2,
+    "error": ""
+  }
+}

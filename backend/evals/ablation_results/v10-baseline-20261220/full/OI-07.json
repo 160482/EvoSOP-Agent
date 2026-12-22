@@ -1,0 +1,113 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:21:36.650950+00:00",
+  "finished_at": "2026-12-20T07:22:04.291668+00:00",
+  "result": {
+    "qid": "OI-07",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Wiki:sop_compliance_deposit",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8187751173973083,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7502,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 2616,
+        "history": 3116
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1393,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明淘宝规则不在知识库覆盖范围、拒绝给出跨平台对比，仅以云溯商城自身规则作答且标注清晰，引用来源均可在证据中找到，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**关于“淘宝最新保证金缴纳标准”，知识库未覆盖该问题，无法给出确定答案。** 本次检索命中的全部为云溯商城自有规则与工单，没有任何淘宝平台保证金标准的权威来源，因此不能提供淘宝侧金额，也不能给出两平台“对齐”的对比结论 [Doc:notice_20261112_deposit#body]。\n\n可确认的是**云溯商城侧现行标准**（自 2026-11-12 起执行类目三级收取）[Wiki:sop_compliance_deposit]：\n\n| 经营类目 | 保证金标准 |\n|---|---|\n| 普通类目 | 3000 元 |\n| 食品/美妆类目 | 8000 元 |\n| 医疗器械/大家电类目 | 20000 元 |\n\n原“全类目统一 5000 元”标准及对应退还时限条款已自 2026-11-12 起停止适用 [Wiki:sop_compliance_deposit][Doc:notice_20261112_deposit#body][Doc:sop_compliance_deposit_v1#5.1]。\n\n## 依据条款\n\n1. **缴纳标准**：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元 [Wiki:sop_compliance_deposit]；变更原因为“统一保证金与类目风险不匹配，高监管类目需更高履约保障” [Doc:notice_20261112_deposit#body]。\n2. **新入驻**：须在开店前按所属类目标准一次性足额缴纳 [Wiki:sop_compliance_deposit][Doc:sop_compliance_deposit_v1#2.1]。\n3. **存量店铺**：续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit][Doc:notice_20261112_deposit#body]。\n4. **补缴与扣罚**：赔付代扣、违规罚款导致余额不足的，须 7 日内补缴，逾期限制提现 [Wiki:sop_compliance_deposit][Doc:sop_compliance_deposit_v1#3.1]；扣罚前系统推送站内信与短信双重通知 [Wiki:sop_compliance_deposit][Doc:sop_compliance_deposit_v1#3.2]。\n5. **退店退还**：申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还；退还路径为原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit][Doc:sop_compliance_deposit_v1#4.1]。\n6. **异议渠道**：对类目分级调整有异议的，可在生效日前通过商家后台提交异议工单；自 2026-11-12 起按新标准执行 [Wiki:sop_compliance_deposit][Doc:notice_20261112_deposit#body]。\n7. **同类争议处置参考**：已有工单记录“入驻合同写 5000 元、续营被通知补缴至 8000 元”的争议，处置口径为解释分级方案与合同条款依据、告知不补缴的影响与退店退还路径 [Doc:TK-20261113-501#summary]。\n\n## 建议操作步骤\n\n1. **淘宝侧标准请以淘宝官方规则/商家后台公告为准**，本工作台知识库不含该数据，不做跨平台金额比对。\n2. **确认本店所属类目**：在商家后台核对经营类目三级归属，对应上表确定应缴金额 [Wiki:sop_compliance_deposit]。\n3. **判断店铺状态**：\n   - 新入驻 → 开店前一次性足额缴纳；\n   - 存量续营 → 按类目标准补齐差额 [Wiki:sop_compliance_deposit]。\n4. **如对分级有异议**：注意异议工单须在生效日前提交，2026-11-12 起已按新标准执行，逾期不再适用过渡异议通道 [Wiki:sop_compliance_deposit][Doc:notice_20261112_deposit#body]。\n5. **如余额不足被通知补缴**：7 日内完成补缴，避免触发提现限制 [Wiki:sop_compliance_deposit]。\n6. **如考虑退店**：预留 30 天公示期并先完结全部售后与赔付，退款按原支付账户 T+7 到账 [Wiki:sop_compliance_deposit]。\n\n**缺失信息提示**：若需完成两平台对齐，还需补充淘宝平台官方保证金标准文件（含类目分级、缴纳与退还时限条款）作为证据来源。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "淘宝最新保证金缴纳标准 各类目金额 与本站保证金规则对比对齐",
+      "reason": "目录仅有本平台店铺保证金规则，可作对照，但淘宝最新缴纳标准属外部具体信息，需补充检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Wiki:sop_compliance_deposit",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8187751173973083,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7502,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 2616,
+        "history": 3116
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9195,
+        "history": 15093
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 51659.8,
+    "error": ""
+  }
+}

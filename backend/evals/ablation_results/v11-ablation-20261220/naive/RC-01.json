@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:24:30.786486+00:00",
+  "finished_at": "2026-12-20T07:24:53.951912+00:00",
+  "result": {
+    "qid": "RC-01",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9953129291534424,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1005,
+      "context_budget": 1005,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 715,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型正确引用2026-11-01生效通知，说明旧5%无上限条款已废止，并完整覆盖分级标准（48小时内3%、超72小时10%、单笔上限500元），且准确指出60小时处于规则未明确的区间，未编造具体比例。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：现行标准不是“5% 无上限”。根据 2026-11-01 生效的通知，旧《延迟发货判定与赔付规则》第 3.2 条“按实付金额 5%、上不封顶”已被废止；改为分级赔付：超时 48 小时以内按 3%，超过 72 小时按 10%，单笔赔付上限 500 元。  \n但这单延迟 **60 小时**，落在“48 小时以内”和“超过 72 小时”之间，通知未明确该区间的赔付比例，因此**无法仅凭现有片段确定 60 小时这一单的具体赔付标准**。买家要求按 5% 赔付，现行通知下没有依据。\n\n**依据**：\n- `notice_20261101_logistics_delay#body`：2026-11-01 生效，废止原第 3.2 条；变更后为分级标准：48 小时以内 3%，超过 72 小时 10%，单笔上限 500 元。\n- `sop_logistics_delay_v2#3.2`：旧条款为 5% 无上限，但已被上述通知废止。\n- `TK-20261103-102#summary`：2026-11-03 工单摘要仍称“5% 无上限（生效中的旧规则）”，与 2026-11-01 通知存在冲突，不能直接作为现行标准依据。\n- `sop_logistics_delay_v2#3.1`：赔付对象为买家，平台从商家保证金中代扣。\n- `sop_logistics_delay_v2#3.3`：买家需在订单超时后 15 日内发起赔付申请。\n\n**建议操作**：\n1. 不按买家主张的 5% 直接赔付；先按 2026-11-01 通知确认旧 5% 条款已废止。\n2. 核对订单实际超时起算时间、实付金额及买家申请是否在超时后 15 日内。\n3. 就“48—72 小时”区间比例提交规则咨询/工单确认，或调取最新完整版延迟发货规则；确认后再按对应比例且不超过 500 元上限处理。\n4. 若内部工单摘要仍引用旧 5% 标准，建议同步复核该工单口径，避免与正式通知冲突。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1005,
+      "budget": 1005,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 42701.2,
+    "error": ""
+  }
+}

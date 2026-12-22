@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:26:38.600187+00:00",
+  "finished_at": "2026-12-18T03:27:06.038560+00:00",
+  "result": {
+    "qid": "OI-07",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 3,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9237381219863892,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 4083,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1925,
+        "history": 1787
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1184,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明淘宝标准知识库未覆盖并拒绝推测，未将本平台类目分级规则冒充淘宝规则；引用的本平台保证金新旧规则、工单处置口径均与证据一致，无编造来源或数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **淘宝的最新保证金缴纳标准：知识库未覆盖，无法给出。** 本次检索命中的全部片段均为本平台（云溯商城）的保证金与售后规则，未包含淘宝、拼多多等外部平台的保证金标准或跨平台对比数据，因此无法做“两平台对齐”的金额比对。[Doc:notice_20261112_deposit#body]\n2. **本平台现行保证金标准（可供你参照）**：自 2026-11-12 起改为按经营类目三级收取——普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元；存量店铺在续营时补齐差额。[Doc:notice_20261112_deposit#body]\n3. 原“全类目统一 5000 元”的标准已于 2026-11-12 被明文废止，不再适用。[Doc:notice_20261112_deposit#body]\n\n## 依据条款\n\n- **新入驻缴纳时点**：新入驻店铺须在开店前一次性足额缴纳保证金。[Doc:sop_compliance_deposit_v1#2.1]\n- **类目分级标准（现行）**：普通类目 3000 元 / 食品、美妆类目 8000 元 / 医疗器械、大家电类目 20000 元；存量店铺续营时补齐差额；生效日 2026-11-12。[Doc:notice_20261112_deposit#body]\n- **旧标准已废止**：原《店铺保证金规则》第 5.1 条“全类目统一 5000 元，退店时在最后一笔订单完结满 30 天后无息退还”被整体废止，旧条款同时停止适用。[Doc:notice_20261112_deposit#body]\n- **同类争议处置参考**：工单 TK-20261113-501 中，商家入驻合同写 5000 元、续营被通知补缴至 8000 元，根因为分级新规与入驻时统一标准冲突；处置口径为解释分级方案与合同条款依据、告知不补缴的影响与退店退还路径，等待商家决策。[Doc:TK-20261113-501#summary]\n- **需注意的知识缺口**：新方案仅规定了收取标准与续营补差，**未明确退店退还的具体条件与时限**（原退还条款随 5.1 条一并废止），该部分知识库未覆盖。\n\n## 建议操作步骤\n\n1. **先确认你的经营类目**，据此对应本平台应缴档位（3000 / 8000 / 20000 元），判断是否属于需续营补差的情形。[Doc:notice_20261112_deposit#body]\n2. **淘宝侧标准请以淘宝官方商家后台/规则中心为准**——本知识库无该平台数据，不做推测；如需跨平台对齐，请补充淘宝现行保证金规则原文后再比对。\n3. **若你属于存量店铺被通知补差**：按工单处置口径，先核对入驻合同条款与分级方案依据；对调整有异议的，可在生效日前通过商家后台提交异议工单（生效日起按新规则执行）。[Doc:notice_20261112_deposit#body][Doc:TK-20261113-501#summary]\n4. **退店退还路径**：因原退还条款已废止、新方案未规定退还细则，建议通过商家后台工单单独确认退还条件与时限，勿沿用“满 30 天无息退还”的旧口径。[Doc:notice_20261112_deposit#body]",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "淘宝 商家保证金 缴纳标准 最新 类目金额 多平台开店 对齐 拼多多 对比",
+      "reason": "目录中仅有运费险与延迟发货两个主题，无保证金缴纳标准相关词条，需转向 RAG 检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9237381219863892,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 4083,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1925,
+        "history": 1787
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16784
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 52436.7,
+    "error": ""
+  }
+}

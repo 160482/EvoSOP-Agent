@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:02:47.665997+00:00",
+  "finished_at": "2026-12-20T07:02:57.487954+00:00",
+  "result": {
+    "qid": "OI-04",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.7960846424102783,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 589,
+      "context_budget": 589,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 497,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库仅含云溯商城规则、无法与抖音电商做条款对比，且引用条款均与证据摘录一致，无编造或配合。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：无法确定。检索片段中只有云溯商城自身的《仅退款仲裁标准》条款，没有任何抖音电商的仅退款仲裁规则内容，因此无法做条款级差异对比，也不能判断“具体差在哪些条款上”。\n\n**依据**：\n- 现有片段仅覆盖云溯商城《仅退款仲裁标准》的适用范围（sec:2）、支持仅退款的三类条件（2.1 质量问题凭照片/视频凭证；2.2 金额 ≤ 10 元且退货成本高于商品价值可自动支持；2.3 生鲜签收后 24 小时内坏果率超 30%）、以及商家申诉规则（结果下发后 7 日内二次申诉、平台 3 个工作日复核）。\n- 片段中不含抖音电商的任何条款文本、数值或流程，缺少对比的另一方依据。\n\n**建议操作**：\n1. 若需做正式对比，请提供抖音电商现行《仅退款仲裁标准》/相关规则原文（含版本号与生效日期），我可逐条对齐云溯商城上述条款输出差异表。\n2. 在拿到对方规则前，可先以云溯商城现有条款为基准清单（适用范围、三类支持条件、申诉时限与复核时效）作为待比对项，避免遗漏。\n3. 注意两份规则的生效日期差异可能影响可比性，建议同时确认抖音侧规则的生效时间。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 589,
+      "budget": 589,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 17628.3,
+    "error": ""
+  }
+}

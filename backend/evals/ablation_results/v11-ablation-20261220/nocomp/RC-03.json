@@ -1,0 +1,134 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:27:33.646684+00:00",
+  "finished_at": "2026-12-20T08:27:51.011737+00:00",
+  "result": {
+    "qid": "RC-03",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1788,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 401,
+        "cold": 0,
+        "history": 373
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 399,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1341,
+      "session_prefix_ratio": 0.75,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1635.72,
+      "ttft_ms": 7626.62,
+      "prompt_tokens": 1207,
+      "completion_tokens": 731,
+      "cached_tokens": 1024,
+      "cache_miss_tokens": 183,
+      "reasoning_tokens": 447,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论正确，准确引用第2.1条时效起算规则并说明第7日23点仍在期限内，后续处理步骤均来自同一规则原文，无编造或废止条款。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论：不可以。** 买家在签收后第 7 天晚上 23 点提交七天无理由退货申请，仍在规则允许的申请时效内，商家不能仅以“超时效”为由拒绝。\n\n**依据条款：**\n- 《七天无理由退货执行规则》第 2.1 条：七天无理由退货期限自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请。[Wiki:sop_aftersales_7days]\n- 因此，第 7 天 23:00 早于第 8 日 0 点，属于时效内提交。\n\n**建议操作步骤：**\n1. 不要以“超时效”为由拒绝该申请。\n2. 按规则继续审核退货条件：商品是否完好、是否影响二次销售；赠品是否一并退回。[Wiki:sop_aftersales_7days]\n3. 若商品属于生鲜、定制、贴身衣物等特殊类目，则需按“不适用七天无理由退货”的适用范围另行判断。[Wiki:sop_aftersales_7days]\n4. 商家收到退货后，应在 48 小时内确认退款，逾期系统自动退款。[Wiki:sop_aftersales_7days]",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "aftersales",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_7days"
+      ],
+      "rag_query": "七天无理由退货 申请时限 签收后第7天 23点 超时效 拒绝",
+      "reason": "问题为七天无理由退货时效规则的适用判定，属宏观规则类，直接查售后域七天无理由词条即可",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1788,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 401,
+        "cold": 0,
+        "history": 373
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59568,
+        "history": 114136
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1341,
+      "session_prefix_ratio": 0.75,
+      "session_prefix_sha": "85b6b3bd590556f6",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 32569.1,
+    "error": ""
+  }
+}

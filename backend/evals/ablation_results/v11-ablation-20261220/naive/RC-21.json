@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:25:57.200596+00:00",
+  "finished_at": "2026-12-20T07:26:26.782978+00:00",
+  "result": {
+    "qid": "RC-21",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_payment_withdraw_v1",
+        "notice_20261110_withdraw"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9911837577819824,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 980,
+      "context_budget": 980,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 715,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复正确指出“重试3次、T+1”为已废止旧条款并给出新规5次、10分钟间隔、T+2，引用来源均真实无编造，但对风控审核流程的关键要点（人工审核1-3个工作日、审核期间资金冻结可见不可提、审核通过后重新发起失败才进入自动重试）基本未覆盖，仅笼统建议等待审核，故准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**：您提到的“自动重试 3 次、T+1 到账”是已被修改的旧规则。自 **2026-11-10** 起，现行规则为：提现失败自动重试 **5 次**、每次间隔 **10 分钟**，到账时效调整为 **T+2**（增加一道资金风控复核）。但该笔“3 号提现 12 万、失败进入风控审核”的具体适用与当前审核状态，片段不足以确定，需核实提现/失败时间及风控审核结果。\n\n**依据**：\n- 《商家提现重试与到账时效调整公告》（2026-11-10 生效）明确修改《商家提现规则》第 2.3 条：重试次数由 3 次调整为 5 次，到账时效由 T+1 调整为 T+2；原“3 次、T+1”旧条款停止适用。\n- 工单 TK-20261111-401 摘要显示：提现失败进入风控审核，根因是换绑银行卡触发提现风控人工审核，商家对审核时效与重试机制的叠加关系理解有误；处置为解释新版重试/到账时效（T+2、5 次），等待审核结果。\n- 工单 TK-20261117-402 摘要显示：到账时效已调整为 T+2，商家仍按旧规则预期判断异常。\n- 《商家提现规则》第 4 条：银行卡信息错误导致的失败不占用重试次数，修正后可重新发起。\n\n**建议操作**：\n1. 先核对该笔提现的发起/失败时间：若在 **2026-11-10 生效后**，按新规则解释为 **5 次重试、间隔 10 分钟、T+2 到账**，不要再按“3 次、T+1”判断异常。\n2. 若已显示“进入风控审核”，尤其是换绑银行卡触发的，应先等待人工审核结果，并联系支付结算确认审核状态；片段未给出该笔审核结果，无法判断具体到账时间。\n3. 若失败原因是银行卡信息错误，修正后可重新发起，且不占用重试次数。\n4. 若该笔发生在生效日前并对规则调整有异议，公告载明可在生效日前通过商家后台提交异议工单；生效日起按新规则执行。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 980,
+      "budget": 980,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 52044.9,
+    "error": ""
+  }
+}

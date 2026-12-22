@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:05:57.184242+00:00",
+  "finished_at": "2026-12-18T03:06:16.694582+00:00",
+  "result": {
+    "qid": "MH-13",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_presale_v1",
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.983965277671814,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 631,
+      "context_budget": 631,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 622,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖未按时付尾款定金不退、不得追讨差价及尾款期内降价按价保补差，引用均有证据支持且未编造；但遗漏了价保补差为等额平台优惠券（不可提现、90天有效）的关键要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n1. **定金能否退**：如果买家**未按时支付尾款**，定金按规则**不退**，且商家不得追讨差价；如果买家只是**尚未到尾款支付截止时间**，仅凭“还没付尾款”无法直接判定定金不退，需先确认是否已超过尾款支付期限。\n2. **尾款期内降价**：尾款支付期内商品降价的，**按价保规则补差**；但检索片段未提供价保规则的具体补差标准、申请流程和时限，无法确定具体操作细节。\n\n## 依据\n- 《预售定金与尾款规则》3.2条：**未按时支付尾款的，定金不退，商家不得追讨差价。**\n- 《预售定金与尾款规则》2.1条：**定金支付后不支持退款（7天无理由不适用定金）。**\n- 《预售定金与尾款规则》3.3条：**尾款支付期内商品降价的，按价保规则补差。**\n- 工单《预售定金不退争议升级》摘要：买家未按时付尾款，定金按规则不退；确认页面明示有效，建议商家提供小额柔性补偿化解升级。\n- 适用范围：预售模式商品（定金膨胀/定金立减）订单。\n\n## 建议操作\n1. 先核对订单尾款支付截止时间：若已逾期未付，按规则告知定金不退，并保留页面已明示规则的证据。\n2. 若买家情绪升级或扬言举报，可参考工单处置建议，在规则允许范围内提供**小额柔性补偿**化解争议，但不要承诺定金可退。\n3. 若属于尾款支付期内降价，按价保规则处理补差；具体补差金额和流程需进一步查询价保规则或平台口径，当前片段不足以确定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 631,
+      "budget": 631,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 32337.1,
+    "error": ""
+  }
+}

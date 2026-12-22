@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:25:25.963908+00:00",
+  "finished_at": "2026-12-20T07:25:35.542974+00:00",
+  "result": {
+    "qid": "RC-14",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261118_subaccount",
+        "sop_account_subaccount_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.8520696759223938,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 832,
+      "context_budget": 832,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 425,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确说明扩容仅适用于已完成企业认证的店铺、未认证店铺仍为20个，正确引用公告并废止旧条款，未编造来源或数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：根据公告，子账号上限提升至 50 个仅适用于**已完成企业认证的店铺**；未认证店铺仍维持 20 个上限。因此，如果你的店铺尚未完成企业认证，就无法开设第 21 个子账号。仅凭现有信息，无法确认你的店铺认证状态。\n\n**依据**：\n- 《子账号数量上限扩容公告》（2026-11-18）：完成企业认证的店铺子账号上限提升至 50 个；未认证店铺维持 20 个。该公告同时废止原《子账号开设与权限规则》第 2.2 条“每家店铺最多可开设 20 个子账号”的旧规则。\n- 工单 TK-20261119-505：商家子账号达到旧上限 20 个后咨询扩容，处置为“引导完成企业认证以提升上限至 50”。\n\n**建议操作**：\n1. 在商家后台确认店铺是否已完成企业认证。\n2. 若未认证，按平台流程完成企业认证后再尝试开设第 21 个子账号。\n3. 若已完成企业认证仍无法开设，请提交账号与权限工单核查。\n4. 另请注意：子账号须实名（手机号 + 员工真实姓名）；资金操作（提现、保证金）仅主账号可用，子账号一律无权限。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 832,
+      "budget": 832,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 16874.2,
+    "error": ""
+  }
+}

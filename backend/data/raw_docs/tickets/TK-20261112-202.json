@@ -1,0 +1,83 @@
+{
+  "doc_id": "TK-20261112-202",
+  "doc_type": "ticket",
+  "title": "仅退款仲裁后买家拒不退货",
+  "category": "售后退款",
+  "channel": "电话",
+  "created_at": "2026-11-12 16:20",
+  "merchant_id": "M-45782",
+  "summary": "平台判定仅退款后买家实际拒退货物，商家咨询追偿",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "16:20:41",
+      "text": "你好，平台判了个仅退款，钱已经退买家了，结果买家说东西扔了不退了！这凭什么？",
+      "noise": true
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "16:21:30",
+      "text": "您好，请冷静说明，仲裁支持仅退款的条件是什么？当时是否提交了质量凭证？",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "16:22:28",
+      "text": "买家说衣服有味道，我上传了挂拍图证明没问题的！这不合理吧，298 的衣服说没就没。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "16:23:22",
+      "text": "查询到该买家近 90 天有 6 次仅退款被驳回记录，属于人工审核未拦截的风险订单，对此我们致歉。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "16:23:30",
+      "text": "那我这 298 找谁要？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "16:23:52",
+      "text": "您可以对该买家发起欺诈投诉并提交仲裁单号，平台核实后对该账户采取限制措施，并视情况从平台基金补偿商家损失。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "16:24:29",
+      "text": "那我提交一下。对了你们那个仲裁小二叫什么名字？我要点名投诉！",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "16:25:24",
+      "text": "为保护小二隐私，工单仅支持按单号反馈，我们会完整记录您的诉求。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "16:25:55",
+      "text": "行，我马上提交，你们尽快处理。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": false,
+    "root_cause": "仅退款仲裁存在误判，买家滥用仅退款且拒不退货，商家损失 298 元。",
+    "action": "引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿。",
+    "related_docs": [
+      "sop_aftersales_refund_only_v1"
+    ]
+  }
+}

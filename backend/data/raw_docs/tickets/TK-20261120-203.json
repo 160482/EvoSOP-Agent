@@ -1,0 +1,91 @@
+{
+  "doc_id": "TK-20261120-203",
+  "doc_type": "ticket",
+  "title": "退货后运费险理赔失败咨询",
+  "category": "售后退款",
+  "channel": "在线客服",
+  "created_at": "2026-11-20 10:05",
+  "merchant_id": "M-21903",
+  "summary": "退货已完成但运费险未到账，且超保额部分责任划分争议",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "10:05:50",
+      "text": "买家退货都完成三天了，运费险怎么还没赔？",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "10:06:51",
+      "text": "您好，运费险在商家签收退货后自动理赔，一般 1-3 个工作日到账，请稍候。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "10:07:54",
+      "text": "还有个事，买家寄的是顺丰陆运 18 块，保额才 10 块，多的 8 块谁出？",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "10:08:03",
+      "text": "超出保额部分按责任划分：本次退货是质量问题，属于商家责任，超出部分应由商家承担，我们会向买家说明。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "10:08:56",
+      "text": "质量问题判定有依据吗？买家就说是质量问题，什么凭证都没有。",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "10:09:50",
+      "text": "商家可要求买家提供质量问题凭证；若无法提供，建议协商折中处理，避免升级投诉。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "10:10:03",
+      "text": "行吧，我找买家要凭证去。你们这个运费险到账能不能发个短信提醒，天天有人来问，烦死了。",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "10:10:39",
+      "text": "感谢建议，已记录转产品团队评估。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "10:10:56",
+      "text": "唉，我这店一天几十个售后，头都大了。",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "10:11:56",
+      "text": "嗯，就这样吧。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "运费险到账延迟处于正常时效内；超出保额部分责任需按退货原因划分。",
+    "action": "说明理赔时效与超保额责任划分，引导商家向买家索要质量凭证。",
+    "related_docs": [
+      "sop_aftersales_freight_v1",
+      "sop_aftersales_resale_v1"
+    ]
+  }
+}

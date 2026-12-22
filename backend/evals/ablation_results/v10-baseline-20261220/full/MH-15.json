@@ -1,0 +1,113 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:18:10.517966+00:00",
+  "finished_at": "2026-12-20T07:18:36.379204+00:00",
+  "result": {
+    "qid": "MH-15",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_payment_invoice",
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:sop_payment_invoice_v1#4.1",
+        "Doc:TK-20261129-403#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9682990312576294,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6993,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 352,
+        "cold": 2547,
+        "history": 2921
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1159,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "完整覆盖换开条件（1次免费、先红冲、红冲后失效、双通道送达）、两类发票时效（月结后5个工作日/申请后48小时）与全额退款不可开票的限制，所有引用来源（sop_payment_invoice各条款及TK-20261129-403）均在证据中存在，未覆盖部分（后台路径、重复换开收费、具体月结日期）也如实标注，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **换开可行**：发票抬头（或税号）填写错误的，支持 **1 次免费换开**，但换开前必须**先红冲原发票**；红冲后原发票失效，新发票以**邮件与站内信双通道**发送 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.1][Doc:sop_payment_invoice_v1#3.2]。该规则同时适用于平台服务费发票与买家订单商品发票 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#sec:2]。\n2. **两类发票开票时效不同**：\n   - 平台服务费发票：**月结后 5 个工作日内**可开具 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.1]；\n   - 买家订单商品发票（商家自营部分）：**买家申请后 48 小时内**开具 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.2]。\n\n## 依据条款\n\n| 事项 | 规则内容 | 出处 |\n|---|---|---|\n| 换开条件 | 抬头/税号错误的，支持 1 次免费换开，需先红冲原票 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.1] |\n| 红冲与送达 | 红冲后原票失效，新票以邮件与站内信双通道发送 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.2] |\n| 服务费发票时效 | 月结后 5 个工作日内可开具 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.1] |\n| 买家订单发票时效 | 买家申请后 48 小时内开具（商家自营部分） | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.2] |\n| 开票限制 | 已全额退款订单不可开票；部分退款按实付金额开票 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#4.1] |\n\n同类工单佐证：平台服务费发票抬头录入错误需走红冲换开流程，处置口径为说明红冲换开流程、时效及两类发票的时效差异 [Doc:TK-20261129-403#summary]。\n\n## 建议操作步骤\n\n1. **确认发票状态**：确认该 10 月服务费发票是否已开具、是否已使用过免费换开次数（规则仅支持 1 次免费换开）[Wiki:sop_payment_invoice]。\n2. **先红冲原发票**：对抬头错误的原发票发起红冲，红冲后原票失效 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.1][Doc:sop_payment_invoice_v1#3.2]。\n3. **提交换开申请**：按更正后的抬头（税号）提交换开，本次为 1 次免费换开 [Wiki:sop_payment_invoice]。\n4. **查收新票**：新发票通过邮件与站内信双通道送达，注意核对抬头与税号 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.2]。\n5. **时效预期管理**：服务费发票按\"月结后 5 个工作日内可开具\"口径跟进；若同时有买家订单发票需求，按\"买家申请后 48 小时内\"口径跟进 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.1][Doc:sop_payment_invoice_v1#2.2]。\n\n## 知识库未覆盖之处\n\n- 换开/红冲的**具体后台操作路径**（菜单入口）知识库未给出，需以商家后台实际页面为准；\n- 若该发票**已使用过 1 次免费换开**，再次换开是否收费或如何处理，知识库未覆盖，需补充该信息后另行确认；\n- 10 月服务费发票对应的**月结完成日期**未提供，无法据此推算\"5 个工作日内\"的具体截止日。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_payment_invoice"
+      ],
+      "rag_query": "服务费发票抬头写错一个字 换开/重开流程 买家订单发票与平台服务费发票开票时效",
+      "reason": "开票时效与发票规则属现行标准可查 Wiki，抬头错误换开的具体操作流程属操作细节需查 RAG。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_invoice",
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:sop_payment_invoice_v1#4.1",
+        "Doc:TK-20261129-403#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9682990312576294,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6993,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 352,
+        "cold": 2547,
+        "history": 2921
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9439,
+        "history": 15642
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 47756.1,
+    "error": ""
+  }
+}

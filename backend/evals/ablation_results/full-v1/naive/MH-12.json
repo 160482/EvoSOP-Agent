@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:05:49.273305+00:00",
+  "finished_at": "2026-12-18T03:05:57.180340+00:00",
+  "result": {
+    "qid": "MH-12",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_fullreduce_v1",
+        "sop_marketing_coupon_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9935708045959473,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 628,
+      "context_budget": 628,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 292,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "分摊金额、48元退款结果、不追回结论均与证据摘录一致，条款引用准确，无虚构内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论：** 仅退 A 商品时，退款金额为 **48 元**；B 商品已分摊的满减优惠 **不追回**。\n\n**依据：**\n- 跨店每满 100 减 30，订单 A 60 元、B 90 元，满减共 30 元；按实付金额占比分摊：A 分摊 12 元、B 分摊 18 元（《跨店满减退款分摊规则》例示）。\n- 单品退款金额 = 单品实付价 − 该单品分摊的满减优惠，因此 A 退款 = 60 − 12 = 48 元（第 3.1 条）。\n- 退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回（第 3.2 条）。\n\n**建议操作：** 按 **48 元**为 A 商品发起退款；B 商品保留原分摊优惠 18 元，不做优惠追回。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 628,
+      "budget": 628,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 14080.3,
+    "error": ""
+  }
+}

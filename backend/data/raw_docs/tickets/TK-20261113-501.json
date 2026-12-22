@@ -1,0 +1,98 @@
+{
+  "doc_id": "TK-20261113-501",
+  "doc_type": "ticket",
+  "title": "保证金金额与合同不符争议",
+  "category": "店铺合规",
+  "channel": "电话",
+  "created_at": "2026-11-13 11:32",
+  "merchant_id": "M-88921",
+  "summary": "商家入驻合同写 5000 元保证金，续营被通知补缴至 8000 元",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "11:32:12",
+      "text": "你们怎么回事！我入驻合同白纸黑字写的保证金 5000，现在系统让我补 3000 到 8000？",
+      "noise": true
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "11:32:47",
+      "text": "您好，向您说明：11 月 12 日生效的《店铺保证金类目分级实施方案》，食品/美妆类目调整为 8000 元，存量店铺在续营时补齐差额。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "11:33:38",
+      "text": "合同写的 5000 就得认 5000！凭什么你说改就改？",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "11:34:30",
+      "text": "理解您的情绪。本次调整依据平台规则修订流程发布，合同中有“保证金标准以平台最新公示规则为准”的条款；若您认为调整不合理，可通过法务通道对合同条款提出异议。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "11:35:09",
+      "text": "哼，那我要是不补呢？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "11:36:00",
+      "text": "未按期补缴的，店铺会进入限流与限制提现状态，不影响已售订单履约。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "11:36:44",
+      "text": "……那退店的话，我原来那 5000 啥时候退？",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "11:37:27",
+      "text": "退店公示期 30 天，处理完结全部售后与赔付后，保证金原路退回，到账时效 T+7。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "11:38:16",
+      "text": "行吧，我考虑考虑是补还是撤。你们这规则一个月改三回，真是服了。",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "ts": "11:38:40",
+      "text": "抱歉给您带来困扰，调整公告都会在商家后台提前公示，我们会加强触达。",
+      "noise": false
+    },
+    {
+      "turn": 11,
+      "speaker": "merchant",
+      "ts": "11:39:20",
+      "text": "行，就这样，我挂了。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": false,
+    "root_cause": "保证金类目分级新规与商家入驻时的统一标准冲突，商家情绪对立。",
+    "action": "解释分级方案与合同条款依据，告知不补缴的影响与退店退还路径，等待商家决策。",
+    "related_docs": [
+      "sop_compliance_deposit_v1",
+      "notice_20261112_deposit"
+    ]
+  }
+}

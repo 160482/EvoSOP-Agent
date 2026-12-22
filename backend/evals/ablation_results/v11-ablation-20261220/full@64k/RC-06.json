@@ -1,0 +1,153 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T08:59:09.892810+00:00",
+  "finished_at": "2026-12-20T08:59:46.141994+00:00",
+  "result": {
+    "qid": "RC-06",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 12,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.2",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#2.1",
+        "Doc:sop_marketing_priceprotect_v1#2.2",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:sop_marketing_priceprotect_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9840561151504517,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7729,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 548,
+        "cold": 2833,
+        "history": 3334
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1822,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4307,
+      "session_prefix_ratio": 0.5572519083969466,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 5390.3,
+      "ttft_ms": 12059.43,
+      "prompt_tokens": 5647,
+      "completion_tokens": 1814,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5135,
+      "reasoning_tokens": 440,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论与数值（2026-11-08起改为等额平台券、不可提现、90天有效、刷单回流原因）均与证据一致，旧条款仅作已废止引用，无编造；仅建议步骤6把「柔性沟通/不承诺规则外时效」归到TK-20261109-301，该工单实际未载此内容（柔性补偿另见TK-20261203-304），引用归属略不精确。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自 **2026-11-08** 起，大促价保补差**一律以等额平台优惠券形式发放**（不可提现、有效期 90 天），**不再以现金形式退还差价**。原“现金退还至原支付账户、实时到账”的旧条款已被明文废止，仅作留档，不得再作为现行规则依据，也不能据此向买家承诺退现金 [Wiki:sop_marketing_priceprotect][Doc:notice_20261108_priceprotect#body]。\n\n平台调整的原因是：**现金补差通道被批量套利用于刷单回流**，因此改用定向券保障真实消费者 [Doc:notice_20261108_priceprotect#body]。\n\n## 依据条款\n\n1. **现行补差方式**：自 2026-11-08 起，大促价保补差一律发放等额平台优惠券，优惠券不可提现、有效期 90 天，不再以现金形式退还差价 [Wiki:sop_marketing_priceprotect]。\n2. **旧条款已废止**：本次调整废止《大促价保执行规则》第 4.1 条（原“一律以现金形式退还差价至买家原支付账户，实时到账”），旧条款停止适用 [Doc:notice_20261108_priceprotect#body][Doc:sop_marketing_priceprotect_v1#4.1]。\n3. **变更原因**：现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者 [Doc:notice_20261108_priceprotect#body]。\n4. **规则调整的异议处理**：对补差方式调整有异议的商家，可在 2026-11-08 生效日前通过商家后台提交异议工单；**自生效日起按调整后的规则执行** [Wiki:sop_marketing_priceprotect][Doc:notice_20261108_priceprotect#body]。\n5. **同类争议的既有处置口径**：已有工单显示，买家与商家对“现金改券”产生疑问，根因是**商家仍按旧口径向买家解释**，处置方式为向商家提供新规解释口径与出资说明 [Doc:TK-20261109-301#summary]。\n6. **价保义务不因补差方式调整而免除**：价保期内商品下架或店铺闭店的，商家仍需履行价保义务 [Wiki:sop_marketing_priceprotect][Doc:sop_marketing_priceprotect_v1#4.2]。\n7. **差价计算口径**（用于向买家说明金额如何得出）：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；叠加跨店满减产生的优惠按分摊价计算 [Wiki:sop_marketing_priceprotect][Doc:sop_marketing_priceprotect_v1#3.1][Doc:sop_marketing_priceprotect_v1#3.2]。已有工单确认“价保差价基数需计入跨店满减分摊优惠”，买家按此算法得出的差价是正确的 [Doc:TK-20261126-303#summary]。\n8. **价保期与流程**：价保期为活动结束后 15 天（商家可承诺更长），自订单支付时间起算 [Wiki:sop_marketing_priceprotect][Doc:sop_marketing_priceprotect_v1#2.1][Doc:sop_marketing_priceprotect_v1#2.2]；流程为买家一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Wiki:sop_marketing_priceprotect][Doc:sop_marketing_priceprotect_v1#sec:3]。\n\n## 建议操作步骤\n\n1. **先核对订单是否属于价保范围**：确认商品为大促（618/双11/双12）期间标有“价保”标识的商品，且买家申请时间在价保期内（活动结束后 15 天，自订单支付时间起算）[Wiki:sop_marketing_priceprotect][Doc:sop_marketing_priceprotect_v1#sec:2][Doc:sop_marketing_priceprotect_v1#2.2]。\n2. **按现行口径核算差价**：按“价保期内同一商品最低成交价 − 买家实付单价（不含运费）”计算；涉及跨店满减的按分摊价计算 [Wiki:sop_marketing_priceprotect][Doc:sop_marketing_priceprotect_v1#3.1][Doc:sop_marketing_priceprotect_v1#3.2]。\n3. **在 24 小时内完成确认**，由系统按新规发放等额平台优惠券 [Wiki:sop_marketing_priceprotect][Doc:sop_marketing_priceprotect_v1#sec:3]。\n4. **向买家统一使用新规解释口径**（不要沿用“现金退还、实时到账”的旧话术）[Doc:TK-20261109-301#summary]：\n   - 补差方式自 2026-11-08 起已调整为**等额平台优惠券**，金额与应补差价一致；\n   - 优惠券**不可提现、有效期 90 天**；\n   - 调整原因是原现金通道被用于刷单套利，改为定向券是为了保障真实消费者权益；\n   - 价保义务本身不变，商品下架或店铺闭店仍需履行价保 [Wiki:sop_marketing_priceprotect]。\n5. **若商家对调整有异议**：异议工单的提交窗口为 2026-11-08 生效日前，现已过窗口，自生效日起按调整后规则执行 [Wiki:sop_marketing_priceprotect][Doc:notice_20261108_priceprotect#body]。\n6. **不要向买家承诺规则之外的时效或现金补偿方案**；如买家情绪升级，可参考既有工单做法，在规则口径之外评估柔性沟通方式，但补差形式仍以现行规则为准 [Doc:TK-20261109-301#summary]。\n\n> 说明：知识库未覆盖“商家自行以现金向买家额外补偿”的合规性判定，也未提供官方统一话术文本；如需该部分内容，请补充相应规则或话术库信息。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_marketing_priceprotect"
+      ],
+      "rag_query": "价保差价返还方式 平台发券代替现金 商家向买家解释话术 价保执行规则",
+      "reason": "需依据大促价保执行规则确认差价返还形式，同时检索面向买家解释与处理的具体做法。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.2",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#2.1",
+        "Doc:sop_marketing_priceprotect_v1#2.2",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:sop_marketing_priceprotect_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9840561151504517,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7729,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 548,
+        "cold": 2833,
+        "history": 3334
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28053,
+        "history": 67704
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4307,
+      "session_prefix_ratio": 0.5572519083969466,
+      "session_prefix_sha": "41a24df571a20081",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 68783.6,
+    "error": ""
+  }
+}

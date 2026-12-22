@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:53:07.754857+00:00",
+  "finished_at": "2026-12-18T03:53:45.065805+00:00",
+  "result": {
+    "qid": "NZ-01",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_logistics_force_v1#sec:3",
+        "Doc:sop_logistics_force_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.6577123403549194,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 13061,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2902,
+        "history": 9788
+      },
+      "saved_by_masking": 9542,
+      "masked_tool_obs": 7,
+      "truncated_count": 0,
+      "output_tokens": 864,
+      "history_input_tokens": 16373,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "材料、流程与免责范围引用准确且来源真实，但错误地称知识库未覆盖24小时报备时限，并遗漏未按期报备不享受免责的关键要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n\n可以补报，建议立即在商家后台提交不可抗力报备。但需说明：知识库未明确给出补报的截止时限，也未说明超期是否受理；现有工单处置路径是引导商家补报并上传红色预警凭证，审核通过后已产生的赔付可申诉原路退回 [Doc:TK-20261102-101#summary]。另外，报备成功只对报备起止时间内的发货延迟免责，不追溯覆盖报备时段之外的延迟 [Doc:sop_logistics_force_v1#3.1]。\n\n**依据条款**\n\n- 报备材料要求：需上传官方证明材料，包括气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。\n- 处理流程：商家后台 → 物流管理 → 不可抗力报备 → 上传材料 → 平台 2 个工作日审核 [Doc:sop_logistics_force_v1#sec:3]。\n- 免责范围：报备成功后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]；已产生的赔付待商家申诉后原路退回 [Doc:sop_logistics_force_v1#3.2]。\n- 同类工单处置口径：台风红色预警属不可抗力，商家未及时报备导致延迟发货订单进入赔付流程的，引导补报并上传红色预警凭证，审核通过后赔付申诉原路退回 [Doc:TK-20261102-101#summary]。\n\n**建议操作步骤**\n\n1. 准备材料：泉州当地气象部门台风红色预警截图（含发布时间与预警区域）、政府红头文件或物流公司停运公告，任选可获取的官方证明 [Doc:sop_logistics_force_v1#2.2]。\n2. 进入路径：商家后台 → 物流管理 → 不可抗力报备，填写报备起止时间（覆盖仓库停工三天）并上传材料 [Doc:sop_logistics_force_v1#sec:3]。\n3. 等待平台 2 个工作日审核 [Doc:sop_logistics_force_v1#sec:3]。\n4. 审核通过后：报备时段内的延迟发货不纳入赔付 [Doc:sop_logistics_force_v1#3.1]；若已有赔付产生，提交申诉，款项原路退回 [Doc:sop_logistics_force_v1#3.2]。\n5. 对已投诉的买家，可按不可抗力口径说明，并保留报备受理记录。\n\n补充提示：关于\"补报是否受 24 小时时限约束、超期能否受理\"，知识库未覆盖该细则，建议提交报备后同步向平台客服确认受理状态。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "双十一 跨店满减 凑单 活动 补报备 是否来得及 截止时间 需要上传的材料清单",
+      "reason": "用户询问具体活动补报备时效与材料，属操作细节且 Wiki 目录无相关主题，需检索 RAG。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_logistics_force_v1#sec:3",
+        "Doc:sop_logistics_force_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.6577123403549194,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 13061,
+      "budget": 16384,
+      "saved_by_masking": 9542,
+      "masked_tool_obs": 7,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2902,
+        "history": 9788
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 15838
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 59406.4,
+    "error": ""
+  }
+}

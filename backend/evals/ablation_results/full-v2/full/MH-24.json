@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:52:53.882000+00:00",
+  "finished_at": "2026-12-18T03:53:31.031973+00:00",
+  "result": {
+    "qid": "MH-24",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_compliance_fakesales_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.2",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_fakesales_v1#sec:2",
+        "Doc:sop_compliance_ads_v1#sec:3",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.902705192565918,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6730,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3261,
+        "history": 3098
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1221,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "申诉材料、7个工作日复核、62单属情节严重（降权30天+扣罚3000元）及复核通过解除降权扣罚均有证据支撑，且正确排除了不相关的15日/7日时限；仅遗漏参考要点中的“三选二/覆盖80%”与加急约3个工作日，并将虚假宣传工单的“复核期间处罚维持”轻微外推到刷单场景，操作细节略有扩展。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **申诉材料**：需提交**真实发货凭证**，包括**底单、称重记录、物流轨迹**三类 [Doc:sop_compliance_fakesales_v1#sec:3]。\n2. **复核时效**：平台在**7 个工作日**内完成复核 [Doc:sop_compliance_fakesales_v1#sec:3]。\n3. **当前处罚定性**：62 单已达到“单量 ≥ 50 单”的情节严重标准，对应处置为**店铺降权 30 天 + 保证金扣罚 3000 元** [Doc:sop_compliance_fakesales_v1#3.2]；若复核确认属于误判，则解除降权与扣罚 [Doc:TK-20261210-504#summary]。\n\n## 依据条款\n\n| 事项 | 规则内容 | 引用 |\n|---|---|---|\n| 申诉材料 | 误判申诉需提供真实发货凭证（底单、称重记录、物流轨迹） | [Doc:sop_compliance_fakesales_v1#sec:3] |\n| 复核时效 | 平台 7 个工作日复核 | [Doc:sop_compliance_fakesales_v1#sec:3] |\n| 情节严重标准 | 单量 ≥ 50 单或涉案金额 ≥ 5 万：店铺降权 30 天 + 保证金扣罚 3000 元 | [Doc:sop_compliance_fakesales_v1#3.2] |\n| 误判处置结果 | 受理申诉后等待复核结论，结论后解除降权与扣罚 | [Doc:TK-20261210-504#summary] |\n| 适用范围 | 该规则适用于虚假交易（刷单）、虚假评价、批量账号作弊的判定与处置 | [Doc:sop_compliance_fakesales_v1#sec:2] |\n\n**知识库未覆盖的信息**：刷单误判申诉的**提交时限（自处罚通知起多少日内必须提交）**在现有检索证据中未给出。检索到的“15 日内”属于《虚假宣传认定与处罚》的申诉时限 [Doc:sop_compliance_ads_v1#sec:3]，“7 日内二次申诉”属于《仅退款仲裁标准》 [Doc:sop_aftersales_refund_only_v1#sec:3]，均**不适用于刷单申诉**，请勿套用。建议尽快提交，避免因超期影响受理。\n\n## 建议操作步骤\n\n1. **按订单逐笔归集凭证**：针对被判定为刷单的 62 单，准备三类材料：发货底单（快递面单存根）、称重记录（揽收称重截图或仓库称重台账）、物流轨迹（承运商官网完整轨迹截图，含揽收、中转、签收节点） [Doc:sop_compliance_fakesales_v1#sec:3]。\n2. **核对凭证与订单的对应关系**：确保每笔订单的底单号、运单号与系统订单号可一一对应，形成可核验的凭证链。\n3. **提交误判申诉**：以“系统判定疑似误伤真实订单”为由提交申诉材料；可参照同类工单做法申请加急标记（如大促期间的双12加急），以缩短等待 [Doc:TK-20261210-504#summary]。\n4. **跟进复核节点**：自受理起按 **7 个工作日** 跟踪复核结论 [Doc:sop_compliance_fakesales_v1#sec:3]；复核期间处罚维持，等待结论。\n5. **结论落地确认**：若复核认定为误判，确认降权解除及 3000 元保证金扣罚撤销 [Doc:sop_compliance_fakesales_v1#3.2][Doc:TK-20261210-504#summary]；同时确认被判定订单的销量与评价是否已按规则处理 [Doc:sop_compliance_fakesales_v1#3.1]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "刷单判定降权申诉 需提供哪些材料 审核时效 多久出结论",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_compliance_fakesales_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.2",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_fakesales_v1#sec:2",
+        "Doc:sop_compliance_ads_v1#sec:3",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_compliance_fakesales_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.902705192565918,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6730,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3261,
+        "history": 3098
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 15494
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 67193.7,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:04:15.731886+00:00",
+  "finished_at": "2026-12-18T03:04:26.719186+00:00",
+  "result": {
+    "qid": "RC-13",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261118_subaccount",
+        "sop_account_subaccount_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9942739605903625,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 830,
+      "context_budget": 830,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 556,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "完整准确给出企业认证50个、未认证20个的现行规则，并正确标明旧20个条款已废止，引用均有证据支持，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n现在子账号上限取决于店铺是否完成**企业认证**：\n- 已完成企业认证：最多 **50 个**子账号；\n- 未完成企业认证：仍为 **20 个**。\n\n由于无法从现有信息判断贵店是否已完成企业认证，因此不能直接给出贵店的具体上限，需先确认认证状态。\n\n## 依据\n- 《子账号数量上限扩容公告》（2026-11-18 生效）：废止《子账号开设与权限规则》第 2.2 条；变更后规则为“完成企业认证的店铺子账号上限提升至 50 个；未认证店铺维持 20 个”。\n- 旧条款原文（已废止）：“每家店铺最多可开设 20 个子账号，超出需求需联系商务经理特批。”\n- 工单 TK-20261119-505 也印证：商家开满旧上限 20 个后，处置方式为“引导完成企业认证以提升上限至 50”。\n- 另需注意权限红线：《子账号开设与权限规则》第 3.2 条规定，资金操作（提现、保证金）仅主账号可用，子账号一律无权限。\n\n## 建议操作\n1. 先在商家后台确认店铺是否已完成企业认证：\n   - 已认证：可按最多 50 个规划客服团队扩编；\n   - 未认证：先完成企业认证，再扩容至 50 个；未认证期间仍受 20 个限制。\n2. 扩编开号时，不要给子账号分配提现、保证金等资金操作权限，这些仅主账号可用。\n3. 若对本次调整有异议，公告说明可在生效日前通过商家后台提交异议工单；生效日起按新规则执行，旧条款停止适用。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 830,
+      "budget": 830,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 20510.5,
+    "error": ""
+  }
+}

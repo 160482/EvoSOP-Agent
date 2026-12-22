@@ -1,0 +1,109 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:27:58.575231+00:00",
+  "finished_at": "2026-12-20T07:28:36.725747+00:00",
+  "result": {
+    "qid": "MH-20",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway",
+        "sop_api_gateway_v1",
+        "TK-20261202-601"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9935643076896667,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1101,
+      "context_budget": 1101,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1140,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "建议中的“随机抖动”细节在证据摘录中无依据（仅有指数退避兜底）"
+      ],
+      "rationale": "正确给出60 QPS、Retry-After退避、工单+业务说明申请配额并正确处理旧100 QPS条款，但遗漏建议改用增量推送（Webhook）替代轮询，且“随机抖动”属无依据补充。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **当前阈值**：按 2026-12-01 生效公告，开放平台**单应用限流阈值已下调为 60 QPS**；旧的“100 QPS、429 不附加额外头信息”条款已废止。片段未说明“订单同步接口”是否有单独阈值，**无法确定该接口专属配额**。\n2. **客户端重试逻辑**：遇到 429 应优先读取响应头 **`Retry-After`（秒）**，按该值退避重试；若部分接口仍缺失该头，按工单 602 的临时建议用**指数退避兜底**，并配合降频/降低轮询频率。\n3. **配额提升**：持续触发限流的应用可申请配额提升，路径为**提交工单 + 业务说明**。具体入口、审批时效和可提升额度片段未说明，**无法确定**。\n\n## 依据\n\n- `notice_20261201_apigateway#body`：2026-12-01 生效，废止旧《开放平台 API 网关限流规则》第 4.1 条；变更后“单应用限流阈值下调为 60 QPS；429 响应必须携带 Retry-After 头（秒），客户端应按该值退避重试”。\n- `sop_api_gateway_v1#4.1`：旧条款为“100 QPS、429 不附加额外头信息”，但已被上述公告废止，不应再按 100 QPS 执行。\n- `TK-20261202-601#summary`：大促期间高频 429 的根因是网关阈值 100→60 QPS 全局下调，商家轮询拉单方式在新阈值下触发限流；处置建议为“读取退避头 + 降频 + 申请配额提升”。\n- `sop_api_gateway_v1#sec:3`：客户端遇到 429 应读取响应头中的限流提示字段并退避重试；持续触发限流的应用可申请配额提升（工单 + 业务说明）。\n- `TK-20261206-602#summary`：部分接口 429 响应缺失 `Retry-After`，违反 12-01 公告响应契约，疑似网关版本未全量发布；临时建议客户端指数退避兜底，并受理网关团队核查工单。\n\n## 建议操作\n\n1. **确认并记录当前阈值**：按 **60 QPS/单应用** 评估订单同步峰值；不要沿用旧 100 QPS 配置。若需确认订单接口是否有专属阈值，向平台工单确认，片段无法给出。\n2. **改造客户端重试**：\n   - 429 时读取 `Retry-After` 秒数，按该值等待后重试；\n   - 若响应缺失 `Retry-After`，采用指数退避 + 随机抖动兜底，避免固定短间隔重试造成重试风暴；\n   - 同步降低轮询拉单频率，优先批量/错峰拉取；\n   - 记录 429 响应头、请求时间、接口名，便于后续举证和核查。\n3. **申请配额提升**：提交**配额提升工单 + 业务说明**。业务说明建议附：应用 ID、涉及接口、当前峰值 QPS、429 占比、大促时段、现有轮询频率、已做的退避/降频改造。片段未说明审批时效和额度，需以工单回复为准。\n4. **若仍遇到缺失 `Retry-After`**：按工单 602 的临时建议先指数退避兜底，并另提网关核查工单，要求核查网关版本是否全量发布；修复时间片段无法确定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1101,
+      "budget": 1101,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 69187.3,
+    "error": ""
+  }
+}

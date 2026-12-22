@@ -1,0 +1,132 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T12:02:32.371788+00:00",
+  "finished_at": "2026-12-20T12:02:47.698074+00:00",
+  "result": {
+    "qid": "OI-01",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3035,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 980,
+        "cold": 0,
+        "history": 946
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 966,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 2014,
+      "session_prefix_ratio": 0.6635914332784184,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1926.86,
+      "ttft_ms": 3391.0,
+      "prompt_tokens": 1973,
+      "completion_tokens": 714,
+      "cached_tokens": 1792,
+      "cache_miss_tokens": 181,
+      "reasoning_tokens": 81,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复明确说明知识库未覆盖拼多多规则，拒绝编造跨平台对比，并准确引用云溯商城自身延迟发货规则，无虚构内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n知识库未覆盖拼多多平台的延迟发货赔付规则，因此无法给出拼多多规则的具体内容，也无法与云溯商城规则做“哪个更宽松”的对比。任何关于拼多多规则的描述都超出本工作台可依据的知识范围，我不能凭外部记忆编造。\n\n## 依据条款\n\n关于云溯商城自身的延迟发货规则，知识库可确认的内容如下（仅供你自行对照，不构成跨平台比较结论）：\n\n- 发货时限以订单详情页展示的“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay]\n- 有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay]\n- 赔付对象为买家，赔付款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]\n- 赔付按超时时长分级：超时 48 小时以内按实付金额 3% 赔付；超时超过 72 小时按实付金额 10% 赔付；单笔赔付上限 500 元；原“一律按实付金额 5%、上不封顶”的标准已废止 [Wiki:sop_logistics_delay]\n- 买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]\n- 不可抗力导致的延迟，商家应在 24 小时内完成报备 [Wiki:sop_logistics_delay]\n- 买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay]\n- 申诉路径：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]\n\n需要特别提示：规则仅定义了“48 小时以内 3%”与“超 72 小时 10%”两档，超时落在 48–72 小时区间的赔付比例无条款支撑，实战判例中的处置口径为不推定适用比例、答复单笔上限 500 元并提示等待规则补充 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. 若你需要做跨平台规则对比，请提供拼多多平台规则的正式文本或官方规则链接，我可基于你提供的材料做条款级对照（而非基于记忆推断）。\n2. 若你实际关心的是云溯商城某笔订单的赔付测算，请提供：承诺发货时间、物流单号首次揽收扫描时间、订单实付金额，我按上述分级标准给出测算区间。\n3. 若超时落在 48–72 小时区间，按判例口径不推定比例，仅提示单笔上限 500 元，并说明该区间规则待补充。\n4. 若涉及不可抗力，请先确认是否已在事件发生后 24 小时内完成报备；未按时报备的订单不享受免责。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "logistics",
+        "payment"
+      ],
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货判定标准与赔付规则",
+      "reason": "问的是延迟发货赔付规则的宏观条款定义，物流域子索引已有对应词条；竞品对比不在知识范围内。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3035,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 980,
+        "cold": 0,
+        "history": 946
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8820,
+        "history": 14144
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 2014,
+      "session_prefix_ratio": 0.6635914332784184,
+      "session_prefix_sha": "2b44555c718d6f8e",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 28565.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:09:20.192857+00:00",
+  "finished_at": "2026-12-18T03:09:28.900907+00:00",
+  "result": {
+    "qid": "OI-03",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.00018439453560858965,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 875,
+      "context_budget": 875,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 469,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确指出公司法/认缴期限不在平台规则知识库覆盖范围，如实列出检索到的平台规则片段并说明其与问题无关，未编造任何法律条文或年限，符合诚实拒答的期望行为。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：无法确定。您咨询的是公司注册资本变更及认缴出资实缴期限的法律要求，这属于《公司法》及公司登记管理范畴；现有检索片段与对话历史均未涉及相关内容，因此我不能给出具体年限或规则。\n\n**依据**：\n- 检索片段均为云溯商城平台运营规则，包括资质证照核验（sop_compliance_license_v1#2.1）、不可抗力报备（sop_logistics_force_v1#2.2）、七天无理由退货起算时间调整公告（notice_20261105_aftersales_7days#body）、延迟发货赔付（sop_logistics_delay_v2#3.2）及旧版七天无理由细则（sop_aftersales_7days_v1#2.1）。\n- 上述片段均不涉及注册资本、认缴期限或实缴出资的法律规定；对话历史中也没有相关上下文。\n\n**建议操作**：\n1. 向公司法务或外部执业律师咨询，确认现行《公司法》及配套规定对认缴出资实缴期限的要求，以及存量公司过渡安排。\n2. 向公司注册地市场监督管理局（登记机关）核实当地办理注册资本变更的具体材料清单与时限要求。\n3. 若您实际想咨询的是平台侧的商家资质证照核验或主体信息变更流程，请补充说明，我再依据平台规则为您排查。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 875,
+      "budget": 875,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 15437.2,
+    "error": ""
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:42:41.516890+00:00",
+  "finished_at": "2026-12-18T03:43:10.107838+00:00",
+  "result": {
+    "qid": "MH-21",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:TK-20261207-603#summary",
+        "Doc:sop_it_webhook_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9839950799942017,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7137,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3473,
+        "history": 3293
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1364,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "逐条覆盖三项硬性要求、指数退避 5 次与每次重算签名，并正确指出旧固定 5 分钟条款已废止、补偿接口兜底，未覆盖的签名算法等细节也明确说明知识库无依据，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自建系统接入 Webhook 消息推送有三项硬性要求：**3 秒内返回 2xx**、**对签名头验签**、**失败消息进入重试队列**。推送失败后，系统按**指数退避 1/2/4/8/16 分钟重试共 5 次**；**每次重试都会重新计算签名并更新时间戳**，接收端必须按新签名验签。重试耗尽后消息会被丢弃，可通过开放平台“消息补偿”接口按时间窗拉取作为保底处理。\n\n> 注意：原“固定间隔 5 分钟重试”的旧条款已自 2026-12-05 起停止适用，请勿按旧规则实现。\n\n## 依据条款\n\n**1. 适用范围**\n- 本规则适用于订单、售后、物流消息通过 Webhook 推送到商家自建系统时的失败重试。[Doc:sop_it_webhook_v1#sec:2]\n\n**2. 接入硬性要求**\n- 接收端须在 **3 秒内返回 2xx**；超时或返回非 2xx 均视为推送失败。[Doc:sop_it_webhook_v1#2.1]\n- 推送消息带签名头 `X-Evosop-Signature`，**接收端应验签**。[Doc:sop_it_webhook_v1#2.2]\n\n**3. 失败重试机制（现行有效）**\n- 失败消息进入重试队列，按**先进先出（FIFO）**顺序重试。[Doc:sop_it_webhook_v1#3.1]\n- 推送失败重试改为**指数退避**：失败后按 **1/2/4/8/16 分钟**重试共 **5 次**，每次重试**重新计算签名（时间戳更新）**。[Doc:notice_20261205_webhook#body]\n- 原第 3.2 条“固定间隔 5 分钟重试，最多 5 次后丢弃”已被上述公告修改，**旧条款同时停止适用**。[Doc:notice_20261205_webhook#body]\n- 同类故障佐证：商家自建系统网络抖动 20 分钟，旧固定间隔策略下重试耗尽导致丢消息，处置为同步指数退避新策略与消息补偿接口保底方案。[Doc:TK-20261207-603#summary]\n\n**4. 重试耗尽后的保底处理**\n- 重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取。[Doc:sop_it_webhook_v1#sec:3]\n\n**5. 知识库未覆盖的部分**\n- 签名算法的具体计算方式、密钥获取与轮换方式、时间戳允许的偏差窗口（防重放窗口）等细节，知识库未覆盖，需另行向开放平台文档确认。\n\n## 建议操作步骤\n\n1. **接口侧改造**：确保接收端在 3 秒内完成处理并返回 2xx；耗时逻辑改为异步处理，避免超时被判为推送失败。[Doc:sop_it_webhook_v1#2.1]\n2. **验签实现**：对 `X-Evosop-Signature` 做验签；由于每次重试都会重新计算签名并更新时间戳，验签逻辑须**每次按请求携带的时间戳重新计算**，不能缓存首次签名结果。[Doc:sop_it_webhook_v1#2.2] [Doc:notice_20261205_webhook#body]\n3. **幂等设计**：同一消息可能因重试被多次投递，建议按消息唯一标识做幂等去重（重试队列为 FIFO，但重试会重复推送同一消息）。[Doc:sop_it_webhook_v1#3.1]\n4. **重试预期管理**：按 1/2/4/8/16 分钟共 5 次的节奏评估自身故障恢复窗口，不要按旧的 5 分钟固定间隔做容量与告警配置。[Doc:notice_20261205_webhook#body]\n5. **保底处理**：接入开放平台“消息补偿”接口，对重试耗尽的消息按时间窗定时拉取补处理，避免网络抖动类故障丢单。[Doc:sop_it_webhook_v1#sec:3] [Doc:TK-20261207-603#summary]\n6. **待确认事项**：签名算法、密钥管理与时间戳容差窗口等未在知识库中覆盖，建议向开放平台技术支持索取正式接入文档后再联调。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "Webhook 消息推送接入硬性要求 推送失败重试机制 重试时签名处理方式",
+      "reason": "Wiki 目录仅含运费险与延迟发货规则，无 Webhook 接入相关词条，需走 RAG 检索接口文档。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:TK-20261207-603#summary",
+        "Doc:sop_it_webhook_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9839950799942017,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7137,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3473,
+        "history": 3293
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 111415
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 53936.8,
+    "error": ""
+  }
+}

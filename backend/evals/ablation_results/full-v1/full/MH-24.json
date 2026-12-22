@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:24:01.607046+00:00",
+  "finished_at": "2026-12-18T03:24:29.203832+00:00",
+  "result": {
+    "qid": "MH-24",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:sop_compliance_fakesales_v1#sec:3",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_ads_v1#sec:3",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_logistics_force_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9023624062538147,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3555,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1540,
+        "history": 1644
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1213,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "引用来源均真实存在，材料清单、7 个工作日复核和复核通过后解除降权等要点正确；但把 TK-20261204-503 的“复核期间处罚维持暂不升级”误挂到 TK-20261210-504 与 fakesales 条款，属转述不精确；答复未覆盖“三选二以上、覆盖 80% 订单”门槛，也没有提到双 12 大促加急约 3 个工作日和“≥50 单或 ≥5 万元属于降权 30 天并扣罚 3000 元”处置梯度的关键数值，反而称加急“不是规则承诺”，因此准确率只到 3 分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n系统判定刷单降权属于**误判申诉**场景。按知识库现有规则，商家需提交**真实发货凭证**，包括**底单、称重记录、物流轨迹**三类材料；平台复核时效为**7 个工作日**。[Doc:sop_compliance_fakesales_v1#sec:3]\n\n需要说明：本问题在 Wiki 词条索引中**未被覆盖**（现有 Wiki 仅含运费险理赔与延迟发货两类词条），以下结论均来自检索到的合规规则片段与同类工单，并非 Wiki 正式词条。\n\n## 依据条款\n\n1. **申诉材料与复核时效**：《刷单炒信判定与处置》第 4 条“申诉”规定，误判申诉需提供真实发货凭证（底单、称重记录、物流轨迹），平台 7 个工作日复核。[Doc:sop_compliance_fakesales_v1#sec:3]\n2. **同类工单处置参考**：某店铺被系统判定刷单降权后提交真实底单申诉，平台受理并标记加急，**等待复核结论后解除降权与扣罚**。[Doc:TK-20261210-504#summary] 该工单说明：复核期间降权与扣罚维持，结论出具后才解除；加急标记属于个案处置，不是通用规则。\n3. **不适用条款（避免误用）**：检索结果中的“虚假宣传申诉 15 日内提交、5 个工作日复核”[Doc:sop_compliance_ads_v1#sec:3]、“仅退款仲裁二次申诉 7 日内、3 个工作日复核”[Doc:sop_aftersales_refund_only_v1#sec:3]、“提现风控审核 1-3 个工作日”[Doc:sop_payment_withdraw_v1#3.1]、“不可抗力报备 2 个工作日审核”[Doc:sop_logistics_force_v1#sec:3] 分别属于其他业务场景，**不适用于刷单误判申诉**。\n\n## 建议操作步骤\n\n1. **按订单整理凭证**：针对被判定刷单的 62 单，逐单归集三类材料：发货底单（快递面单存根）、称重记录、物流轨迹截图，确保订单号、运单号可一一对应。[Doc:sop_compliance_fakesales_v1#sec:3]\n2. **提交误判申诉**：以“真实订单被系统误判”为由提交申诉，并附上述凭证。[Doc:sop_compliance_fakesales_v1#sec:3]\n3. **等待复核**：按 7 个工作日预估结论出具时间；期间降权与扣罚维持，暂不升级。[Doc:sop_compliance_fakesales_v1#sec:3][Doc:TK-20261210-504#summary]\n4. **结论后跟进**：复核通过后，申请解除降权与扣罚。[Doc:TK-20261210-504#summary]\n5. **如遇大促节点**：可向在线客服说明情况，询问是否可标记加急（参考工单中的“双12加急”处置，但该做法不是规则承诺）。[Doc:TK-20261210-504#summary]\n\n## 知识库未覆盖的信息\n\n以下问题现有知识不足以给出确定结论，建议向平台合规或在线客服确认：\n\n- 刷单误判申诉的**提交入口路径**与**申诉截止时限**（规则片段只写了材料与复核时效，未写期限）；\n- 62 单是否需**逐单举证**，还是可按批次汇总提交；\n- 降权 30 天在申诉期间是否**中止计算**，以及复核通过后降权与扣罚的**具体解除方式**；\n- 是否存在**加急通道**的正式规则（目前仅有工单个案记录）。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "刷单判定降权申诉需要提供哪些材料 申诉审核时效多久出结论",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_compliance_fakesales_v1#sec:3",
+        "Doc:TK-20261210-504#summary",
+        "Doc:sop_compliance_ads_v1#sec:3",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_logistics_force_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9023624062538147,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3555,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1540,
+        "history": 1644
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17161
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 48183.7,
+    "error": ""
+  }
+}

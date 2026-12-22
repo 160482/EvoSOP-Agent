@@ -1,0 +1,115 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:41:13.020490+00:00",
+  "finished_at": "2026-12-18T03:41:47.235524+00:00",
+  "result": {
+    "qid": "MH-08",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:sop_aftersales_7days_v1#3.1",
+        "Doc:sop_aftersales_7days_v1#3.2",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#2.2",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_aftersales_7days_v1#sec:2",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9965311884880066,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7782,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3789,
+        "history": 3622
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1438,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心结论（第7天在期限内、赠品缺失按成本扣减、48小时确认退款）均正确，并且正确适用已生效的新规，未编造；但额外引用了与赠品争议无关的吊牌剪除工单作为「参照」，这一引用属于冗余，略有扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **时效未超**：按现行规则，七天无理由退货期限自买家**签收当日 24:00** 起算，第 8 日 0 点前（含）仍可提交申请；买家在第 7 天提交，属于期限内，商家不能以“超时效”为由拒绝。[Doc:notice_20261105_aftersales_7days#body]（原“签收次日起算”的旧条款已被该公告修改并停止适用，不能再按旧口径判断）[Doc:sop_aftersales_7days_v1#2.1]\n2. **不能仅因赠品未退回而拒绝退货**：商品完好、不影响二次销售即符合退货条件；但**赠品需一并退回，赠品缺失可按赠品成本扣减退款**，因此商家可主张按赠品成本扣减，而非整单拒绝。[Doc:sop_aftersales_7days_v1#3.1][Doc:sop_aftersales_7days_v1#3.2]\n\n## 依据条款\n\n| 争点 | 规则 | 引用 |\n|---|---|---|\n| 起算时间 | 自签收当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请（2026-11-05 生效，修改原第 2.1 条） | [Doc:notice_20261105_aftersales_7days#body] |\n| 旧口径 | 原“签收次日起算、第 8 日 0 点起不再受理”已被修改，旧条款停止适用 | [Doc:sop_aftersales_7days_v1#2.1] |\n| 同类工单印证 | 商家按旧口径拒绝第 7 天深夜申请引发投诉，处置为告知新规、引导同意期限内退货 | [Doc:TK-20261106-201#summary] |\n| 退货条件 | 商品完好、不影响二次销售 | [Doc:sop_aftersales_7days_v1#3.1] |\n| 赠品处理 | 赠品需一并退回，赠品缺失可按赠品成本扣减退款 | [Doc:sop_aftersales_7days_v1#3.2] |\n| 更长承诺 | 商家承诺更长时效（如 15 天无理由）的，按商家承诺执行 | [Doc:sop_aftersales_7days_v1#2.2] |\n| 退款时效 | 商家收到退货后 48 小时内确认退款，逾期系统自动退款 | [Doc:sop_aftersales_7days_v1#4.1] |\n| 运费（参考） | 未投保订单、买家原因（七天无理由）运费由买家承担 | [Doc:sop_aftersales_freight_v1#3.2] |\n\n## 建议操作步骤\n\n1. **核对签收时间与类目**：确认签收日期，按“签收当日 24:00 起算”核算是否在第 8 日 0 点前；同时确认商品不属于生鲜、定制、贴身衣物等不适用七天无理由的特殊类目 [Doc:sop_aftersales_7days_v1#sec:2]，并核查店铺是否承诺过更长无理由时效 [Doc:sop_aftersales_7days_v1#2.2]。\n2. **受理退货申请**：时效内不得以超期拒绝，按流程同意退货 [Doc:TK-20261106-201#summary]。\n3. **赠品问题单独协商**：向买家说明赠品需一并退回；若赠品已使用无法退回，按赠品成本提出扣减方案，与买家协商确认扣减金额，而非直接拒退 [Doc:sop_aftersales_7days_v1#3.2]。\n4. **留存举证**：保留商品完好情况、赠品缺失的沟通记录与开箱/验收凭证；协商不成时按平台仲裁路径处理（可参照吊牌缺失类争议的举证与折价协商做法）[Doc:TK-20261128-204#summary]。\n5. **按时限退款**：收到退货后 48 小时内确认退款（扣除已协商的赠品成本），逾期系统将自动退款 [Doc:sop_aftersales_7days_v1#4.1]。\n6. **运费口径**：若订单未投保运费险且为七天无理由退货，运费由买家承担 [Doc:sop_aftersales_freight_v1#3.2]。\n\n> 说明：知识库未覆盖“赠品已使用但可部分折价”的具体折价比例标准，扣减金额需按赠品成本与买家协商确定；如需强制扣款标准，缺少《赠品成本核定》类规则依据。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "买家签收后第7天申请七天无理由退货，商品完好但赠品已使用未退回，能否拒绝退货或扣款；七天无理由退货时效是否已超",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:sop_aftersales_7days_v1#3.1",
+        "Doc:sop_aftersales_7days_v1#3.2",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#2.2",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_aftersales_7days_v1#sec:2",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9965311884880066,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7782,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3789,
+        "history": 3622
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 111138
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 64072.8,
+    "error": ""
+  }
+}

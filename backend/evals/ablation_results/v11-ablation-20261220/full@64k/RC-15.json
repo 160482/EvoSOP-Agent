@@ -1,0 +1,142 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T08:59:58.035697+00:00",
+  "finished_at": "2026-12-20T09:00:23.701400+00:00",
+  "result": {
+    "qid": "RC-15",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2503,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 0,
+        "history": 724
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1212,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1702,
+      "session_prefix_ratio": 0.6799840191769876,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2326.09,
+      "ttft_ms": 5208.86,
+      "prompt_tokens": 1745,
+      "completion_tokens": 1082,
+      "cached_tokens": 1536,
+      "cache_miss_tokens": 209,
+      "reasoning_tokens": 219,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "《优惠券叠加与核销规则》更新日期 2026-11-20 无证据支持",
+        "《跨店满减退款分摊规则》更新日期 2026-09-25 无证据支持",
+        "“满减也不抵扣运费”无证据支持（证据仅说明券不可抵扣运费）",
+        "“历史遗留叠加核销记录按异常并走人工核查”的处理路径无证据支持"
+      ],
+      "rationale": "核心结论正确且覆盖互斥二选一要点，但编造了两份规则的更新日期并扩展出满减不抵运费、人工核查等无依据说法，故忠实度扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能同时叠加使用。** 跨店满减活动与店铺优惠券互斥，买家在结算时须**二选一**；并且平台已不再采用“先计算满减、再核销优惠券”的旧算法 [Wiki:sop_marketing_coupon]。\n\n## 依据条款\n\n1. **互斥规则**：跨店满减活动与店铺优惠券互斥，买家结算时须二选一，不可叠加使用，不再采用先计算满减后核销优惠券的方式 [Wiki:sop_marketing_coupon]（《优惠券叠加与核销规则》3.3，更新 2026-11-20）。\n2. **规则冲突时的适用**：该规则更新日期为 2026-11-20，晚于《跨店满减退款分摊规则》的 2026-09-25；按“规则冲突时以生效日期最新者为准”，叠加问题以 2026-11-20 版为准 [Wiki:sop_marketing_coupon]。\n3. **其他叠加边界**（同规则）：\n   - 同一订单最多使用 1 张平台券 + 1 张店铺券 [Wiki:sop_marketing_coupon]（3.1）；\n   - 店铺券与商品券互斥，不可同时使用 [Wiki:sop_marketing_coupon]（3.2）；\n   - 券不可抵扣运费 [Wiki:sop_marketing_coupon]（3.4）。\n4. **结算与退款计算**（买家选择跨店满减时）：满减优惠按各商品实付金额占比分摊到单品；部分退款时仅退还该单品分摊的优惠部分，单品退款金额 = 单品实付价 − 该单品分摊的满减优惠；退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Wiki:sop_marketing_fullreduce]。\n   - 示例：订单含 A 商品 60 元、B 商品 90 元，使用跨店每满 100 减 30，则 A 分摊 12 元、B 分摊 18 元；仅退 A 时退款金额 = 60 − 12 = 48 元 [Wiki:sop_marketing_fullreduce]。\n5. **券的核销与退款**：退款时按实付比例退回，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]（4.1）。\n\n## 建议操作步骤\n\n1. **向买家/客服口径统一**：结算页只展示“跨店满减”或“店铺优惠券”二者之一，不存在同时生效的算法，避免按旧口径（先满减后核销券）解释或手工补差。\n2. **核对订单优惠明细**：确认该订单实际生效的是满减还是店铺券，检查是否存在历史遗留的叠加核销记录；如有，按 2026-11-20 版规则判定为异常并走人工核查。\n3. **部分退款核算**：若订单走的是跨店满减，按“单品实付价 − 单品分摊满减”计算退款额，分摊按各商品实付金额占比；门槛不再满足时不追回其余商品分摊 [Wiki:sop_marketing_fullreduce]。\n4. **券类退款处理**：已核销的券不返还，仅在过期前由系统退还的情形除外 [Wiki:sop_marketing_coupon]。\n5. **运费单独处理**：券与满减均不抵扣运费，运费按原运费规则单独结算 [Wiki:sop_marketing_coupon]。\n\n> 说明：以上仅覆盖优惠叠加与退款分摊规则；若涉及具体订单的满减档位配置、平台券与店铺券的叠加上限校验实现，或商家出资比例争议，知识库未提供对应条款，需补充该活动的配置记录与出资约定后再判定。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "marketing",
+        "payment"
+      ],
+      "wiki_topics": [
+        "sop_marketing_coupon",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "",
+      "reason": "问的是优惠券与跨店满减能否叠加及结算计算规则，属现行营销规则定义，可直接查营销域优惠券叠加与满减分摊两个词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2503,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 0,
+        "history": 724
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27858,
+        "history": 70003
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1702,
+      "session_prefix_ratio": 0.6799840191769876,
+      "session_prefix_sha": "30bf762ea3101699",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 44475.9,
+    "error": ""
+  }
+}

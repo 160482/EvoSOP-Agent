@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:06:24.800850+00:00",
+  "finished_at": "2026-12-18T03:06:42.347938+00:00",
+  "result": {
+    "qid": "MH-21",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_it_webhook_v1",
+        "notice_20261205_webhook"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9885039925575256,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 821,
+      "context_budget": 821,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 631,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复对3秒内返回2x、签名头、指数退避重试和每次重试重新计算签名等要点均准确且不编造，但遗漏了重试耗尽后可通过「消息补偿」接口按时间窗拉取的补偿路径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 接入硬性要求：接收端须在 **3 秒内返回 2xx**；超时或非 2xx 均视为推送失败。推送消息带签名头 **X-Evosop-Signature**，接收端应验签。\n- 重试规则：自公告生效日 **2026-12-05** 起，推送失败改为**指数退避**：按 **1/2/4/8/16 分钟**重试，共 **5 次**；原“固定间隔 5 分钟、最多 5 次”的旧条款自生效日起停止适用。\n- 重试签名：每次重试**重新计算签名，时间戳更新**。\n\n**依据**\n- 《消息推送 Webhook 重试规则》2.1：接收端须在 3 秒内返回 2xx；超时或非 2xx 视为推送失败。\n- 同规则 2.2：推送消息带签名头 `X-Evosop-Signature`，接收端应验签。\n- 同规则适用范围：适用于订单/售后/物流消息通过 Webhook 推送到商家自建系统的失败重试。\n- 2026-12-05《Webhook 推送重试策略升级公告》：修改第 3.2 条为指数退避 1/2/4/8/16 分钟共 5 次，每次重试重新计算签名（时间戳更新）；旧第 3.2 条“固定间隔 5 分钟，最多重试 5 次后丢弃”停止适用。\n\n**建议操作**\n1. 接收端实现验签逻辑，校验 `X-Evosop-Signature`；重试消息按更新后的时间戳重新验签。\n2. 确保接口在 3 秒内返回 2xx，避免超时或非 2xx 触发失败重试。\n3. 按 2026-12-05 生效后的指数退避策略配置重试接收与监控；如系统当前仍按旧固定 5 分钟策略处理，应切换为新规则。\n4. 片段未提供具体签名算法、密钥获取方式及幂等要求，需另行确认，不能据此推断。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 821,
+      "budget": 821,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 33042.8,
+    "error": ""
+  }
+}

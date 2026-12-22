@@ -1,0 +1,79 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:33:15.220490+00:00",
+  "finished_at": "2026-12-18T03:33:40.962609+00:00",
+  "result": {
+    "qid": "MH-11",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_priceprotect_v1",
+        "sop_marketing_fullreduce_v1",
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9123616814613342,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 789,
+      "context_budget": 789,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 603,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "差价37元与跨店满减分摊计算正确且均有证据支撑，但未依据2026-11-08新规明确补差为等额平台券，也未说明不可提现、90天有效，反而以“无法确定”回避结论。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 差价金额：按计入跨店满减分摊后的到手价 **213 元** 与买家 10 月实付 **250 元** 计算，差额为 **37 元**，即应补 **37 元**。\n- 补差方式：**无法仅凭现有片段确定**。片段中存在冲突：SOP 写现金，后续工单写新规为平台券。\n\n**依据**\n- 《大促价保执行规则》3.2：叠加跨店满减产生的优惠按分摊价计算。因此现在最低成交价应按 **228 - 15 = 213 元** 计入。\n- 工单 TK-20261126-303：确认价保差价基数需计入跨店满减分摊优惠，买家差价算法正确。\n- 《大促价保执行规则》3.1：差价 = 价保期内同一商品最低成交价 - 买家实付单价（不含运费）。按此口径差额为 **213 - 250 = -37 元**，实际补差金额为 **37 元**。\n- 补差方式冲突：SOP 4.1 写“大促价保订单一律以现金形式退还差价至原支付账户”；但工单 TK-20261109-301 与 TK-20261126-303 提到补差规则已改为“等额平台券/新规口径（平台券）”。片段未明确新规生效时间及是否覆盖 SOP 4.1。\n\n**建议操作**\n1. 先按 **37 元** 核算差价，计算时计入跨店满减分摊 15 元。\n2. 补差方式不要直接按旧口径承诺现金；先向营销活动规则维护方确认“平台券新规”的生效范围及是否覆盖 SOP 4.1。\n3. 若确认新规已生效，则按等额平台券补差；若未确认覆盖，则按现行有效规则处理，避免向买家给出错误口径。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 789,
+      "budget": 789,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 46184.4,
+    "error": ""
+  }
+}

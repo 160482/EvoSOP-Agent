@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:24:57.961776+00:00",
+  "finished_at": "2026-12-20T07:25:12.248720+00:00",
+  "result": {
+    "qid": "RC-07",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261110_withdraw",
+        "sop_payment_withdraw_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9995999932289124,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 988,
+      "context_budget": 988,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 493,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确引用 2026-11-10 生效公告，给出 5 次重试、间隔 10 分钟、T+2 到账，并明确旧规 3 次/T+1 已废止，来源均真实存在，未编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**  \n按 2026-11-10 生效的新规：商家提现失败后，系统自动重试 **5 次**，每次间隔 **10 分钟**；资金到账时效为 **T+2 日内**。旧规的“重试 3 次、T+1 到账”已停止适用。\n\n**依据**  \n- 《商家提现重试与到账时效调整公告》（2026-11-10）：修改《商家提现规则》第 2.3 条，自动重试次数调整为 5 次（每次间隔 10 分钟），到账时效由 T+1 调整为 T+2；生效日起按新规则执行，旧条款停止适用。  \n- 原《商家提现规则》第 2.3 条：提现失败后系统自动重试 3 次，每次间隔 10 分钟，资金于 T+1 日内到账。  \n- 《商家提现规则》第 4 条：银行卡信息错误导致的失败不占用重试次数，修正后可重新发起。  \n- 工单 TK-20261111-401、TK-20261208-405 也按新版“T+2、5 次”口径处置。\n\n**建议操作**  \n- 若商家按旧规则误判“只剩最后一次重试”，请同步新规：自动重试共 5 次、间隔 10 分钟、T+2 到账。  \n- 若失败原因是银行卡信息错误，不占用重试次数，修正后可重新发起。  \n- 若提现已进入风控人工审核，需等待审核结果；片段未明确审核时效与自动重试的叠加细节，无法据此给出确定时限。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 988,
+      "budget": 988,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 25012.0,
+    "error": ""
+  }
+}

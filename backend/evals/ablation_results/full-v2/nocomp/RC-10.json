@@ -1,0 +1,111 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:38:40.185731+00:00",
+  "finished_at": "2026-12-18T03:39:18.086075+00:00",
+  "result": {
+    "qid": "RC-10",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#sec:2",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:sop_compliance_deposit_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9834575653076172,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5800,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2714,
+        "history": 2715
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1897,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖类目分级收取与存量店铺续营补差要点，正确将5000元统一条款标注为已废止，并明确区分未覆盖的补差逾期后果，未编造规则或来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**是否合理取决于店铺的经营类目**：按 2026-11-12 生效的《店铺保证金类目分级实施方案》，保证金已改为按类目三级收取——普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元，且**存量店铺在续营时补齐差额** [Doc:notice_20261112_deposit#body]。因此：\n\n- 若该店铺经营类目为**食品/美妆**，续营补缴至 8000 元符合现行规则，属正常执行；\n- 若为**普通类目**，标准应为 3000 元（低于原 5000 元），通知补缴至 8000 元与规则不符，需核查；\n- 若为**医疗器械/大家电**，标准应为 20000 元，8000 元亦不符。\n\n原“全类目统一 5000 元”的条款（原《店铺保证金规则》第 5.1 条）已被本次方案**明文废止**，自生效日起旧条款停止适用 [Doc:notice_20261112_deposit#body][Doc:sop_compliance_deposit_v1#5.1]。所以“合同写 5000 元”不构成拒绝补缴的依据——同类工单的处置口径即为：解释分级方案与合同条款依据，告知不补缴的影响与退店退还路径，等待商家决策 [Doc:TK-20261113-501#summary]。\n\n## 依据条款\n\n1. **分级标准与存量店铺补差**：保证金按经营类目三级收取（普通 3000 / 食品美妆 8000 / 医疗器械大家电 20000），存量店铺续营时补齐差额；变更原因为统一保证金与类目风险不匹配，高监管类目需更高履约保障 [Doc:notice_20261112_deposit#body]。\n2. **旧条款废止**：本次变更范围明确废止《店铺保证金规则》第 5.1 条（原“全类目统一 5000 元，退店时在最后一笔订单完结满 30 天后无息退还”），原文留档 [Doc:notice_20261112_deposit#body][Doc:sop_compliance_deposit_v1#5.1]。\n3. **异议窗口**：对调整有异议的商家，可在**生效日前**通过商家后台提交异议工单；生效日起按新规则执行 [Doc:notice_20261112_deposit#body]。本工单时间为 2026-11-13，已过 2026-11-12 生效日，异议工单通道已关闭。\n4. **退店退还路径**：申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]；退还路径为原支付账户，到账时效 T+7 [Doc:sop_compliance_deposit_v1#4.2]。\n5. **适用范围**：本规则适用于店铺入驻、续营与退店全流程的保证金管理 [Doc:sop_compliance_deposit_v1#sec:2]；新入驻店铺须在开店前一次性足额缴纳 [Doc:sop_compliance_deposit_v1#2.1]。\n\n**知识库未覆盖的部分（需注意，勿套用）**：\n- 分级补差的**缴款期限与逾期后果**，知识库未作规定。检索到的“7 日内补缴、逾期限制提现”条款，其适用前提是**赔付代扣、违规罚款导致余额不足** [Doc:sop_compliance_deposit_v1#3.1]，与本次类目分级补差不是同一情形，不能直接引用为补差逾期后果。\n- 普通类目标准（3000 元）低于已缴 5000 元时，差额是否退还/如何退还，知识库未覆盖。\n- 工单口径提到的“不补缴的影响”具体内容，证据中未展开。\n\n## 建议操作步骤\n\n1. **先核实类目**：在商家后台确认该店铺登记的经营类目，对照三级标准（3000 / 8000 / 20000）判断 8000 元通知是否与类目匹配 [Doc:notice_20261112_deposit#body]。类目不符的，按类目错误走后台核查/更正，而非直接让商家补缴。\n2. **类目匹配时，向商家解释规则依据**：说明分级方案生效日期（2026-11-12）、原第 5.1 条已废止、存量店铺续营补差是方案明文要求，并说明变更原因（类目风险与履约保障匹配）[Doc:notice_20261112_deposit#body]；口径参照同类工单 [Doc:TK-20261113-501#summary]。\n3. **异议处理**：告知商家生效日前提交异议工单的窗口已于 2026-11-12 关闭，生效日起按新规则执行 [Doc:notice_20261112_deposit#body]；如商家仍不接受，转入决策沟通。\n4. **告知退店路径**：如商家选择不续营，说明退店流程——申请退店后 30 天公示期，处理完结全部售后与赔付后退还，退还至原支付账户、到账 T+7 [Doc:sop_compliance_deposit_v1#4.1][Doc:sop_compliance_deposit_v1#4.2]。\n5. **关于“不补缴的影响”**：知识库未明确分级补差的逾期后果，**不要**直接引用第 3.1 条的“7 日补缴/限制提现”作答；建议先向合规/规则归口确认后再回复商家，并记录工单等待商家决策 [Doc:TK-20261113-501#summary]。\n6. **情绪安抚与留痕**：此类争议根因为“分级新规与入驻时统一标准冲突”，易产生情绪对立 [Doc:TK-20261113-501#summary]，沟通中先确认类目事实、再讲条款依据，全程工单留痕。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "店铺保证金续营补缴标准 统一保证金5000上调至8000是否合理 补缴流程与申诉处理",
+      "reason": "问题涉及保证金续营补缴标准与具体处理，Wiki目录中仅有运费险与延迟发货两个主题，无保证金相关规则，故走RAG检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#sec:2",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:sop_compliance_deposit_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9834575653076172,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5800,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2714,
+        "history": 2715
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112190
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 71273.7,
+    "error": ""
+  }
+}

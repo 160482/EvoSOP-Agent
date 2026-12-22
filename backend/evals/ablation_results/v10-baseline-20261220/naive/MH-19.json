@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:58:40.877155+00:00",
+  "finished_at": "2026-12-20T06:59:06.594926+00:00",
+  "result": {
+    "qid": "MH-19",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_it_dashboard_v1",
+        "TK-20261209-604"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9970086216926575,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 675,
+      "context_budget": 675,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 647,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "结论、标准（≤5/≤15分钟）、先查公告→IT加急工单→30分钟响应、CSV临时对账与支付口径均与证据一致且来源真实，仅遗漏“大促积压一般自动追平并回补”这一安抚要点，故准确率扣1分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 双12预热期实时看板 40 分钟未更新，按大促放宽口径 **≤15 分钟** 判断，已超标；正常口径为 **≤5 分钟**。\n- 处理顺序：**先查系统公告确认是否大促放宽 → 提交 IT 值班加急工单 → 临时用订单明细 CSV 对账**。\n- 可确定的临时对账口径：**订单明细 CSV**；支付口径为**以支付成功时间为准，不含风控拦截订单**。除此之外的临时口径，片段未提供，无法确定。\n\n**依据**\n- SOP《数据看板延迟与口径规则》2.2：大促期间实时看板延迟标准放宽至 **≤15 分钟**，提前公告。\n- SOP 异常处理：看板延迟超标，先查系统公告是否大促放宽，再提工单；IT 值班 **30 分钟内响应**。\n- SOP 3.1：支付口径以**支付成功时间**为准，**不含风控拦截订单**。\n- 同类工单 TK-20261209-604：大促预热期看板延迟 40 分钟，根因为数据链路积压；处置为提交 IT 值班加急工单，并建议临时使用**订单明细 CSV** 对账。\n- 当前故障的根因片段未直接给出，无法确定是否同为数据链路积压。\n\n**建议操作**\n1. 先查系统公告，确认双12预热是否已公告大促放宽口径。\n2. 确认超标后，立即提交 **IT 值班加急工单**，按 SOP 要求 IT 值班 30 分钟内响应。\n3. 在实时看板恢复前，按工单建议让商家临时使用**订单明细 CSV** 对账。\n4. 对账时统一按支付口径：**支付成功时间**为准，剔除**风控拦截订单**。\n5. 如商家需要离线报表，可按 SOP 口径说明离线报表为 **T+1 上午 10 点前产出**；当前实时看板延迟原因需等 IT 工单反馈确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 675,
+      "budget": 675,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 46439.4,
+    "error": ""
+  }
+}

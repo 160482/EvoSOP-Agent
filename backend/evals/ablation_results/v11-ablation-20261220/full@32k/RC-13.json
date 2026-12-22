@@ -1,0 +1,134 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:49:28.597242+00:00",
+  "finished_at": "2026-12-20T08:49:41.916283+00:00",
+  "result": {
+    "qid": "RC-13",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_account_subaccount"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261118_subaccount"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1827,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 429,
+        "cold": 0,
+        "history": 384
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 693,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1369,
+      "session_prefix_ratio": 0.7493158182813355,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1602.89,
+      "ttft_ms": 3296.61,
+      "prompt_tokens": 1268,
+      "completion_tokens": 621,
+      "cached_tokens": 1024,
+      "cache_miss_tokens": 244,
+      "reasoning_tokens": 117,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确给出企业认证 50 个、未认证 20 个的上限及生效日期 2026-11-18，并引用 sop_account_subaccount 中实名、权限分级、流程、日志 180 天等条款，均与证据一致，对未覆盖的查询入口明确说明知识库未提供，无虚构或引用废止旧条款。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n店铺最多可开设的子账号数量取决于店铺是否已完成企业认证：\n\n- **已完成企业认证的店铺**：每家店铺最多可开设 **50 个**子账号；\n- **未完成企业认证的店铺**：每家店铺最多可开设 **20 个**子账号。\n\n该数量上限规则自 **2026-11-18** 起执行 [Wiki:sop_account_subaccount]。\n\n## 依据条款\n\n1. 《子账号开设与权限规则》第 3.1 条：已完成企业认证的店铺，每家店铺最多可开设 50 个子账号 [Wiki:sop_account_subaccount]。\n2. 同规则第 3.2 条：未完成企业认证的店铺，每家店铺最多可开设 20 个子账号 [Wiki:sop_account_subaccount]。\n3. 同规则第 3.3 条：本条自 2026-11-18 起执行 [Wiki:sop_account_subaccount]。\n\n## 建议操作步骤\n\n1. **先确认店铺的企业认证状态**：该状态决定上限是 50 个还是 20 个。当前知识库未提供查询认证状态的具体入口，需在商家后台核实。\n2. **按扩编规模评估**：若客服团队扩编后子账号需求超过 20 个，需先完成企业认证，才能适用 50 个的上限 [Wiki:sop_account_subaccount]。\n3. **开设子账号**：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 [Wiki:sop_account_subaccount]。\n4. **实名登记**：每个子账号须实名开设，登记员工手机号与员工真实姓名 [Wiki:sop_account_subaccount]。\n5. **权限配置注意**：订单管理、商品管理、营销管理、售后处理四类权限可独立勾选授予子账号；资金操作（提现、保证金）仅主账号可用，子账号一律无权限，客服扩编时无需为资金类操作分配子账号 [Wiki:sop_account_subaccount]。\n\n> 补充提示：子账号删除后，其名下操作日志保留 180 天 [Wiki:sop_account_subaccount]。若需确认贵店当前已开设的子账号数量及认证状态，知识库未覆盖该查询方式，建议在商家后台「店员管理」中查看。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "compliance",
+        "account"
+      ],
+      "wiki_topics": [
+        "sop_account_subaccount"
+      ],
+      "rag_query": "",
+      "reason": "该问题问的是子账号数量上限这一现行规则，已加载的 account 域子索引中有「子账号开设与权限规则」词条可直接引用。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_account_subaccount"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1827,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 429,
+        "cold": 0,
+        "history": 384
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16572,
+        "history": 36421
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1369,
+      "session_prefix_ratio": 0.7493158182813355,
+      "session_prefix_sha": "83f7f7b1a6b92bbf",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 23411.6,
+    "error": ""
+  }
+}

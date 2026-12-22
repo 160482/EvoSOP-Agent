@@ -1,0 +1,104 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:04:54.191387+00:00",
+  "finished_at": "2026-12-20T07:05:20.204487+00:00",
+  "result": {
+    "qid": "RC-16",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2667,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 765,
+        "cold": 0,
+        "history": 729
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1413,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确覆盖互斥规则与退款按实付比例、已核销券不返还等要点，并正确否定了已废止的叠加口径；仅“运费不参与券的分摊”系对“券不可抵扣运费”的轻微外推。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n按现行规则，**跨店满减与店铺优惠券互斥，买家结算时只能二选一，不能叠加使用**，因此不存在“两者同时使用后如何分摊退款”的官方计算口径 [Wiki:sop_marketing_coupon]。如果该订单确实同时出现了跨店满减和店铺券，属于异常订单（可能是规则更新前的历史订单，或结算/系统异常），需要先核实订单实际优惠明细，再按实际生效的那一种优惠分别套用对应规则计算。\n\n## 依据条款\n\n1. **互斥规则**：跨店满减活动与店铺优惠券互斥，买家结算时须二选一，不可叠加使用；并且**不再采用先计算满减、后核销优惠券的方式** [Wiki:sop_marketing_coupon]（第 3.3 条）。\n2. **可叠加范围**：同一订单最多使用 1 张平台券 + 1 张店铺券 [Wiki:sop_marketing_coupon]（第 3.1 条）；店铺券与商品券互斥 [Wiki:sop_marketing_coupon]（第 3.2 条）。也就是说，允许叠加的组合里不包含跨店满减。\n3. **若实际生效的是跨店满减**：满减优惠按各商品实付金额占比分摊到单品；部分退款时仅退还该单品分摊的优惠部分，单品退款金额 = 单品实付价 − 该单品分摊的满减优惠；退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Wiki:sop_marketing_fullreduce]（第 2.1、2.2、3.1、3.2 条）。\n   - 示例：A 商品 60 元、B 商品 90 元，每满 100 减 30，A 分摊 12 元、B 分摊 18 元；仅退 A 时退款 = 60 − 12 = 48 元 [Wiki:sop_marketing_fullreduce]（第 4 条）。\n4. **若实际生效的是店铺券**：退款时按实付比例退回，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]（第 4.1 条）。\n5. **运费**：券不可抵扣运费，运费不参与券的分摊 [Wiki:sop_marketing_coupon]（第 3.4 条）。\n\n## 建议操作步骤\n\n1. **调取订单优惠明细**：确认该订单实际核销的是跨店满减还是店铺券（或两者都有），并记录下单时间。\n2. **核对下单时间与规则版本**：店铺券与跨店满减互斥条款所在规则更新于 2026-11-20 [Wiki:sop_marketing_coupon]；若订单早于该时间，需按当时生效口径处理，本知识库未提供历史版本条款，需另行确认。\n3. **若两者同时出现且订单在规则更新后**：判定为结算/系统异常，不建议自行按“先满减后核销券”倒推分摊（该方式已被明确废止 [Wiki:sop_marketing_coupon]），应升级至交易/营销规则负责人确认处理口径。\n4. **按实际生效优惠计算退款**：\n   - 生效为跨店满减 → 按实付金额占比分摊，退款额 = 单品实付价 − 分摊满减额，门槛不满足不追回 [Wiki:sop_marketing_fullreduce]；\n   - 生效为店铺券 → 按实付比例退回，已核销券不返还 [Wiki:sop_marketing_coupon]。\n5. **向买家解释**：说明跨店满减与店铺券不可叠加，退款金额以订单实际生效优惠为准。\n\n## 知识库未覆盖 / 需补充的信息\n\n- **跨店满减与平台券是否可叠加**：规则仅明确“跨店满减与店铺优惠券互斥” [Wiki:sop_marketing_coupon]（第 3.3 条），未说明跨店满减与平台券的关系，此点知识库未覆盖。\n- **规则更新前（2026-11-20 之前）的历史订单处理口径**：知识库未提供旧版条款。\n- 需要补充：该订单的下单时间、优惠明细（满减金额、券类型与面额、出资方）、退款类型（部分/全部退款）及涉及商品实付金额，才能给出确定的退款金额。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_marketing_fullreduce",
+        "sop_marketing_coupon"
+      ],
+      "rag_query": "",
+      "reason": "询问跨店满减与店铺券叠加退款时的优惠分摊规则，属于现行规则定义类问题。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2667,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 765,
+        "cold": 0,
+        "history": 729
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59220,
+        "history": 113440
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 48696.9,
+    "error": ""
+  }
+}

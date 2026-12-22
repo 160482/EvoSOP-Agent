@@ -1,0 +1,108 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:30:07.927181+00:00",
+  "finished_at": "2026-12-20T07:30:45.035594+00:00",
+  "result": {
+    "qid": "NZ-09",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_refund_only_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.965051531791687,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16152,
+      "context_budget": 16152,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15424
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 823,
+      "history_input_tokens": 15424,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 1.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "《仅退款仲裁标准》4.1/4.2：仲裁结果下发后7日内可提交二次申诉、平台3个工作日内完成复核——证据摘录与对话记忆中均无此条款及数值",
+        "“若对仲裁结果不服，可提交二次申诉”这一处理路径无证据支持"
+      ],
+      "rationale": "回复覆盖了欺诈投诉、账户限制及3.2人工审核等主要要点，但编造了《仅退款仲裁标准》4.1/4.2的二次申诉7日/3工作日规则，并弱化了参考要点中“视情况从平台基金补偿”的明确口径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n这 298 元目前**没有确定的责任方，也没有确定的全额赔付承诺**。按现有规则和工单口径，可走两条路径：①提交欺诈投诉单，平台核实买家滥用行为后限制其账户并**评估补偿**；②若对仲裁结果不服，在结果下发后 7 日内提交二次申诉。最终能否补回 298 元、补多少，片段未给出确定标准，无法确定。\n\n**依据**\n- 工单 TK-20261112-202《仅退款仲裁后买家拒不退货》：根因为“仅退款仲裁存在误判，买家滥用仅退款且拒不退货，商家损失 298 元”；处置为“引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿”。注意措辞是“评估补偿”，不是承诺全额赔付。\n- 《仅退款仲裁标准》4.1/4.2：商家对仲裁结果不服的，可在结果下发后 7 日内提交二次申诉，平台在收到后 3 个工作日内完成复核。\n- 《仅退款仲裁标准》3.2：买家近 90 天有 ≥5 次仅退款申请被驳回属历史滥用，应进入人工审核（对话中已查到该买家近 90 天有 6 次被驳回记录）。\n- 关于“平台基金补偿”：这是此前对话中助手告知的口径，但检索片段中仅表述为“评估补偿”，**未明确补偿资金来源与金额标准**，不能据此认定必然由平台基金全额承担。\n\n**建议操作**\n1. 立即提交欺诈投诉单，附上原仲裁单号、买家“商品已丢弃不退货”的沟通记录、你上传的挂拍图等举证材料。\n2. 核对仲裁结果下发日期：若仍在 7 日内，同步提交二次申诉，说明买家历史仅退款被驳回 6 次、本次应属人工审核范围却仍被判仅退款。\n3. 跟进平台核实结论与补偿评估结果；补偿金额与到账方式以平台正式答复为准，勿向买家自行承诺或私下追讨。\n4. 后续同类订单可在仲裁前主动核查买家历史仅退款驳回记录，触发 3.2 条人工审核条件时及时提示平台。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 16152,
+      "budget": 16152,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15424
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 50649.8,
+    "error": ""
+  }
+}

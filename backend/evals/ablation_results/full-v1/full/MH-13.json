@@ -1,0 +1,115 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:22:57.056497+00:00",
+  "finished_at": "2026-12-18T03:23:29.084051+00:00",
+  "result": {
+    "qid": "MH-13",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:sop_marketing_presale_v1#2.1",
+        "Doc:sop_marketing_presale_v1#3.2",
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Doc:sop_marketing_presale_v1#3.3",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Doc:sop_marketing_presale_v1#2.2",
+        "Doc:sop_marketing_presale_v1#3.1",
+        "Doc:TK-20261203-304#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9782631993293762,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2657,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1113,
+        "history": 1173
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 2045,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "所有条款引用均可在证据摘录中找到依据，无编造来源；但\"尾款期内明确表示不付按定金不退口径答复\"属证据未明确的推断，且未给出参考要点中的补差发放形式（等额平台优惠券，不可提现，90 天有效），仅标注为未覆盖。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**问题一：付了定金未付尾款，定金能否退？**\n- 原则上**不能退**。定金支付后即不支持退款（7 天无理由不适用定金）[Doc:sop_marketing_presale_v1#2.1]；若买家**未在尾款支付期内按时支付尾款**，定金不退，且商家不得追讨差价 [Doc:sop_marketing_presale_v1#3.2]。\n- 唯一例外是**商家预售缺货**：此时应向买家支付定金等额违约金并全额退还定金 [Doc:sop_marketing_presale_v1#sec:3]。\n\n**问题二：尾款支付期内商品降价怎么处理？**\n- 按**价保规则补差** [Doc:sop_marketing_presale_v1#3.3]，差价计算基准为：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）[Doc:sop_marketing_priceprotect_v1#3.1]。\n\n---\n\n## 依据条款\n\n| 事项 | 规则内容 | 引用 |\n|---|---|---|\n| 适用范围 | 适用于预售模式商品（定金膨胀/定金立减）的订单处理 | [Doc:sop_marketing_presale_v1#sec:2] |\n| 定金性质 | 定金支付后不支持退款（7 天无理由不适用定金） | [Doc:sop_marketing_presale_v1#2.1] |\n| 定金膨胀 | 定金膨胀比例以商品详情页明示为准（如 100 抵 200） | [Doc:sop_marketing_presale_v1#2.2] |\n| 尾款支付期 | 定金支付成功后第 2 天 0 点起 72 小时 | [Doc:sop_marketing_presale_v1#3.1] |\n| 逾期未付尾款 | 定金不退，商家不得追讨差价 | [Doc:sop_marketing_presale_v1#3.2] |\n| 尾款期内降价 | 按价保规则补差 | [Doc:sop_marketing_presale_v1#3.3] |\n| 价保补差基准 | 差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费） | [Doc:sop_marketing_priceprotect_v1#3.1] |\n| 商家缺货违约 | 向买家支付定金等额违约金并全额退还定金 | [Doc:sop_marketing_presale_v1#sec:3] |\n| 同类工单处置参考 | 买家未按时付尾款定金不退、情绪升级威胁举报：确认页面明示有效，建议商家提供小额柔性补偿化解升级 | [Doc:TK-20261203-304#summary] |\n\n> 说明：本系统 Wiki 索引仅收录「运费险理赔与运费承担」「延迟发货判定与赔付」两个词条，**未收录预售定金相关词条**，以上结论均来自检索到的《预售定金与尾款规则》《大促价保执行规则》片段及历史工单。\n\n---\n\n## 建议操作步骤\n\n**一、定金退还判定（先定性，再答复）**\n\n1. **核对订单状态**：确认该单是否属于预售模式（定金膨胀/定金立减）订单 [Doc:sop_marketing_presale_v1#sec:2]，并核对定金支付时间与尾款支付期（定金支付成功后第 2 天 0 点起 72 小时）[Doc:sop_marketing_presale_v1#3.1]。\n2. **分情形处置**：\n   - 买家**逾期未付尾款** → 答复定金不退，商家不得追讨差价 [Doc:sop_marketing_presale_v1#3.2]；同时说明定金本身不适用 7 天无理由退款 [Doc:sop_marketing_presale_v1#2.1]。\n   - 买家**在尾款期内但明确表示不付** → 同按定金支付后不支持退款口径答复 [Doc:sop_marketing_presale_v1#2.1]。\n   - **商家侧缺货**导致无法履约 → 按缺货违约处理：支付定金等额违约金 + 全额退还定金 [Doc:sop_marketing_presale_v1#sec:3]。\n3. **核查页面明示**：确认商品详情页对定金规则、定金膨胀比例（如 100 抵 200）已明示有效 [Doc:sop_marketing_presale_v1#2.2]；这是维持\"定金不退\"口径的前提 [Doc:TK-20261203-304#summary]。\n4. **情绪升级处置**：若买家扬言举报、情绪升级，可参照同类工单做法，在确认页面明示有效后，由商家提供小额柔性补偿化解升级（属商家自愿补偿，不改变定金不退的规则口径）[Doc:TK-20261203-304#summary]。\n\n**二、尾款期内降价处理**\n\n1. 确认降价发生在**尾款支付期内**（定金支付成功后第 2 天 0 点起 72 小时）[Doc:sop_marketing_presale_v1#3.1][Doc:sop_marketing_presale_v1#3.3]。\n2. 取价保期内同一商品**最低成交价**，减去买家**实付单价**（不含运费）计算差价 [Doc:sop_marketing_priceprotect_v1#3.1]，按价保规则为买家补差 [Doc:sop_marketing_presale_v1#3.3]。\n3. 补差时注意：计算口径不含运费，且以\"同一商品\"为比对对象 [Doc:sop_marketing_priceprotect_v1#3.1]。\n\n---\n\n## 知识库未覆盖 / 需补充确认的信息\n\n以下内容在现有知识片段中**未覆盖**，如需给出确定答复请补充检索或向上确认：\n\n1. **价保期具体时长**、价保申请入口与时效、补差发放形式（退款/优惠券/现金）——现有片段仅给出补差基准公式，未含价保期定义与操作流程。\n2. **\"买家实付单价\"在定金膨胀场景下的取值口径**（是否含定金膨胀抵扣部分）——规则未明确。\n3. **定金不退的例外情形清单**（除商家缺货外，是否含不可抗力、商家取消订单等）——现有片段仅见缺货违约一条。\n4. **小额柔性补偿的额度标准与审批权限**——工单仅提及\"建议提供小额柔性补偿\"，无具体额度规则。\n5. 若买家已支付尾款后再主张降价补差，是否仍适用第 3.3 条（该条仅表述\"尾款支付期内\"）——需确认。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "预售商品定金能否退还 买家未付尾款定金处理规则 尾款支付期内商品降价 价保与差价退还规则",
+      "reason": "目录中仅有运费险与延迟发货两个主题，均不涉及预售定金退还与尾款期降价处理，需走检索获取具体规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_marketing_presale_v1#2.1",
+        "Doc:sop_marketing_presale_v1#3.2",
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Doc:sop_marketing_presale_v1#3.3",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Doc:sop_marketing_presale_v1#2.2",
+        "Doc:sop_marketing_presale_v1#3.1",
+        "Doc:TK-20261203-304#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9782631993293762,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2657,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1113,
+        "history": 1173
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17601
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 60756.5,
+    "error": ""
+  }
+}

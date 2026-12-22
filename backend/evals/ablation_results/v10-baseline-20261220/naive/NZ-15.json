@@ -1,0 +1,81 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:02:13.536753+00:00",
+  "finished_at": "2026-12-20T07:02:58.646503+00:00",
+  "result": {
+    "qid": "NZ-15",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit",
+        "sop_compliance_deposit_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9975327253341675,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 19226,
+      "context_budget": 19226,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 18230
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1026,
+      "history_input_tokens": 18230,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 2.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "《店铺保证金规则》2.5、4.1、4.2、5.2 等条款编号为证据摘录中未出现的条款引用",
+        "异议通道引为“新规 5.1”，摘录中仅见实施方案“争议处理”且限于生效日前提交"
+      ],
+      "rationale": "退店公示期、T+7、类目分级等要点正确且正确排除已废止的5.1条，但编造/无法核实的条款编号，并否认历史坐席已给出的“续营逾期未补将限流与限制提现且不影响已售订单履约”这一参考要点，导致处理路径缺失。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**1）不补缴的后果：无法确定。** 现有片段只规定了“存量店铺续营须补齐差额”（新规 2.5），但**没有**规定续营补差额逾期未补的具体处置（如限流、限制提现、清退等）。历史对话中助手提到的“进入限流与限制提现状态”在检索片段中找不到对应条款，不能作为确定口径使用。\n\n**2）退店退款：** 按现行规则，商家申请退店后进入 **30 天公示期**，须处理完结全部售后与赔付后方可退还；退还路径为**原支付账户，到账时效 T+7**。旧规“最后一笔订单完结满 30 天后无息退还”的时限条款已随 2026-11-12 新规停止适用。\n\n**3）需注意的不确定点：** 商家问“原来那 5000 什么时候退”——片段未明确“未补缴差额即申请退店”时退还金额的口径（是仅退已缴 5000 还是按其他标准），此点无法确定。\n\n## 依据\n\n- 《店铺保证金规则》（更新 2026-11-12）2.5：存量店铺在续营时须按所属类目标准补齐差额。\n- 同规则 4.1：商家申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还；4.2：退还路径为原支付账户，到账时效 T+7。\n- 同规则 5.2：自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用。\n- 《店铺保证金类目分级实施方案》（生效 2026-11-12）：食品/美妆类目 8000 元；存量店铺续营补齐差额；废止原第 5.1 条。\n- 同规则 3.1 仅适用于“赔付代扣、违规罚款导致余额不足”场景（7 日内补缴，逾期限制提现），**不覆盖**续营补差额场景。\n- 工单 TK-20261113-501 处置记录仅写“告知不补缴的影响与退店退还路径”，未列明具体影响内容。\n\n## 建议操作\n\n1. 对“不补缴后果”不要给出确定性承诺，先向合规/店铺运营条线核实续营补差额的逾期处置口径（是否有催缴期、是否限流/限制提现、是否影响续营资格），再回复商家。\n2. 退店部分可按现行规则明确告知：申请退店 → 30 天公示期 → 处理完结全部售后与赔付 → 原支付账户退还，到账 T+7。\n3. 就“未补缴即退店时退还金额如何计算”单独提交工单确认，避免口头承诺金额。\n4. 若商家主张按入驻合同 5000 元执行，可告知其异议通道：对类目分级调整有异议的，可在生效日前通过商家后台提交异议工单（新规 5.1）；生效日（2026-11-12）后按新规执行。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 19226,
+      "budget": 19226,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 18230
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 65615.9,
+    "error": ""
+  }
+}

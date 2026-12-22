@@ -1,0 +1,105 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:21:11.203782+00:00",
+  "finished_at": "2026-12-20T07:21:33.826599+00:00",
+  "result": {
+    "qid": "OI-01",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:TK-20261103-102#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9890332221984863,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8425,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 980,
+        "cold": 2666,
+        "history": 3606
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1380,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库未覆盖拼多多平台规则、无法做宽松度比较，未编造竞对规则，且对云溯商城现行延迟发货规则及证据冲突的转述均有依据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**知识库未覆盖该问题，无法给出“哪个更宽松”的对比结论。**\n\n- 云溯商城自身的延迟发货赔付规则有明确依据，可完整答复；\n- 但知识库与本次检索证据中**均不含拼多多平台延迟发货赔付规则的任何条款**，检索命中的 20 条全部为云溯商城内部规则、公告与工单，无一条涉及外部平台。因此不能对两平台做宽松度比较，任何对比结论都属无依据推定。\n\n## 依据条款\n\n**1. 本平台现行赔付标准（分级，旧标准已废止）**\n\n- 原“一律按实付金额 5% 赔付、上不封顶”的标准**已废止，不再适用** [Wiki:sop_logistics_delay]；废止依据见《关于调整延迟发货赔付标准的通知》（生效日期 2026-11-01，明确废止原第 3.2 条）[Doc:notice_20261101_logistics_delay#body]。\n- 现行分级标准：超时 48 小时以内按实付金额 3% 赔付；超时超过 72 小时按 10% 赔付；单笔赔付上限 500 元 [Wiki:sop_logistics_delay]。\n- 注意：**48–72 小时区间无对应条款**，实战判例明确“不推定适用比例”，仅答复单笔上限 500 元并提示等待规则补充 [Wiki:sop_logistics_delay]。\n\n**2. 判定与执行口径**\n\n- 发货时限以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay]。\n- 虚假发货（有单号但 48 小时内无物流轨迹）视同延迟发货 [Wiki:sop_logistics_delay]。\n- 赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]。\n- 买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n- 例外：不可抗力需在 24 小时内报备 [Wiki:sop_logistics_delay]；报备成功后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]；买家收货地址错误导致发货失败不纳入判定 [Wiki:sop_logistics_delay]。\n- 申诉路径：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n**3. 证据冲突提示**\n\n工单 TK-20261103-102 摘要称“按 5% 无上限赔付（生效中的旧规则）”[Doc:TK-20261103-102#summary]，该表述与 2026-11-01 生效的调整通知冲突。按规则第 10 条，自生效日起一律按现行分级标准执行、旧标准停止适用 [Wiki:sop_logistics_delay]，故该工单摘要不作为现行口径依据。\n\n## 建议操作步骤\n\n1. **对外答复口径**：先说明“拼多多平台规则不在本知识库范围内，无法做跨平台宽松度比较”，避免给出未经核实的对比结论。\n2. **如需完成对比**，请补充以下信息后再评估：\n   - 拼多多平台延迟发货规则的**官方原文或权威来源**（含生效日期与版本）；\n   - 对比口径需统一：赔付比例、单笔上限、超时起算点、虚假发货认定、免责情形、申请时限；\n   - 确认对方规则是否存在与云溯商城类似的“区间空白”条款。\n3. **本平台侧答复**：按现行分级标准（3% / 10%、上限 500 元）说明，并提示 48–72 小时区间暂无条款、不作推定。\n4. **若商家对费率调整有异议**：可在调整生效日前通过商家后台提交异议工单；生效日后一律按现行标准执行 [Wiki:sop_logistics_delay]。\n5. **若涉不可抗力**：引导商家在商家后台补报不可抗力并上传凭证（如红色预警证明），审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货赔付规则 拼多多平台对比 赔付比例与判定标准",
+      "reason": "主问题涉及本平台延迟发货赔付的规则定义（Wiki 有专条），但跨平台宽松度对比需补充具体场景资料，故同时检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:TK-20261103-102#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9890332221984863,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8425,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 980,
+        "cold": 2666,
+        "history": 3606
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8820,
+        "history": 14297
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 42326.0,
+    "error": ""
+  }
+}

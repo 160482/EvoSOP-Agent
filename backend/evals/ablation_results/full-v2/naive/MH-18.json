@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:33:46.596990+00:00",
+  "finished_at": "2026-12-18T03:33:59.746323+00:00",
+  "result": {
+    "qid": "MH-18",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_account_2fa_v1",
+        "sop_account_subaccount_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9916662573814392,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 628,
+      "context_budget": 628,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 477,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复严格依据证据，未编造，但遗漏了绑定手机不可用的人工通道及1个工作日时效，也未说明子账号按勾选权限范围可办理非资金操作，仅称无法确定。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 主账号因二次验证连续失败 5 次被锁定 **2 小时**，解锁后重新计数。\n- 锁定期间，**资金操作全部冻结**；且子账号本身对提现、保证金等资金操作**一律无权限**，因此子账号**不能顶替做资金操作**。\n- 至于锁定期间子账号能否顶替办理**非资金类操作**，现有片段未列明，**无法确定**。\n\n**依据**\n- 《商家账号二次验证规则》3.1：连续 5 次验证失败锁定 2 小时，解锁后重新计数。\n- 《商家账号二次验证规则》3.2：锁定期间资金操作全部冻结。\n- 《子账号开设与权限规则》3.2：资金操作（提现、保证金）仅主账号可用，子账号一律无权限。\n- 二次验证适用范围包括主账号异地登录及改绑手机/银行卡/提现等敏感操作。\n\n**建议操作**\n1. 资金操作不要尝试由子账号顶替，需等待主账号解锁后由主账号处理。\n2. 非资金类操作是否可由子账号代办，建议向账号与权限支持确认锁定影响范围及子账号具体权限。\n3. 若锁定影响紧急业务，可咨询是否适用人工加急通道；但现有片段仅提到“绑定手机失效”场景的人工换绑通道，不能直接确认适用于本次异地登录锁定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 628,
+      "budget": 628,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 22562.4,
+    "error": ""
+  }
+}

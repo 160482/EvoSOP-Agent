@@ -1,0 +1,90 @@
+{
+  "doc_id": "TK-20261207-404",
+  "doc_type": "ticket",
+  "title": "联营分账延迟影响供应商结算",
+  "category": "支付结算",
+  "channel": "工单系统",
+  "created_at": "2026-12-07 11:26",
+  "merchant_id": "M-45782",
+  "summary": "联营订单存在未完结售后导致分账延迟，供应商催款，商家咨询上限",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "11:26:33",
+      "text": "工单内容：联营订单分账延迟 20 天了，供应商天天催，最长能延迟多久？会不会一直拖着？",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "11:27:12",
+      "text": "您好，订单存在未完结售后时分账自动延迟，最长 30 天，超时自动按原始比例执行并短信通知各方。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "11:27:40",
+      "text": "那这单的售后什么时候能完？买家一直不确认那个退货。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "11:28:18",
+      "text": "退货单超时未处理的，系统会在时限到达后自动推进，您也可主动催促买家或申请平台介入加速完结。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "11:28:39",
+      "text": "好，我去催。分账失败挂账的话，“待分账”科目的钱什么时候重试？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "11:29:04",
+      "text": "分账失败资金进入“待分账”科目，次日凌晨自动重试；连续失败的会有短信提醒，可提工单人工介入。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "11:30:07",
+      "text": "懂了。你们这分账系统用着还挺顺，就是文档更新慢，上个月那个新字段文档里都没有。",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "11:30:23",
+      "text": "感谢反馈，已记录转开放平台文档团队。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "11:31:13",
+      "text": "供应商还威胁要暂停供货，真是内忧外患。",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "11:31:57",
+      "text": "嗯，那这单我先催买家去。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "联营订单售后未完结触发延迟分账，供应商催款压力传导给商家。",
+    "action": "说明延迟分账 30 天上限与自动执行机制，引导加速售后完结。",
+    "related_docs": [
+      "sop_payment_split_v1"
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:31:14.892912+00:00",
+  "finished_at": "2026-12-20T08:31:36.738924+00:00",
+  "result": {
+    "qid": "MH-12",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_marketing_fullreduce",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#sec:3",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:sop_marketing_coupon_v2#4.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9969772100448608,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6770,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 400,
+        "cold": 2451,
+        "history": 2905
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1001,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 3861,
+      "session_prefix_ratio": 0.5703101920236336,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 4306.02,
+      "ttft_ms": 5970.15,
+      "prompt_tokens": 4966,
+      "completion_tokens": 925,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 4454,
+      "reasoning_tokens": 156,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "退款金额 48 元、B 分摊 18 元不追回的结论与分摊计算均与证据原文一致，引用来源全部存在于摘录中，附带引用的叠加与价保条款亦有原文依据（仅略有冗余）。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n- **仅退 A 商品时，退款金额为 48 元**（A 实付 60 元 − A 分摊的满减优惠 12 元）。\n- **B 商品分摊的 18 元满减优惠不会被追回**。即使退款后剩余商品金额（90 元）不再满足“每满 100 减 30”的门槛，其余商品仍按原分摊执行，不追回。\n\n## 依据条款\n\n1. **分摊算法**：满减优惠按各商品实付金额占比分摊到单品 [Wiki:sop_marketing_fullreduce] [Doc:sop_marketing_fullreduce_v1#2.1]。\n   - 订单合计 60 + 90 = 150 元，满足“每满 100 减 30”，满减优惠共 30 元。\n   - A 分摊 = 30 × 60/150 = 12 元；B 分摊 = 30 × 90/150 = 18 元（与规则示例一致）[Doc:sop_marketing_fullreduce_v1#sec:3]。\n2. **部分退款仅退还该单品分摊的优惠部分** [Wiki:sop_marketing_fullreduce] [Doc:sop_marketing_fullreduce_v1#2.2]。\n3. **退款计算公式**：单品退款金额 = 单品实付价 − 该单品分摊的满减优惠 [Wiki:sop_marketing_fullreduce] [Doc:sop_marketing_fullreduce_v1#3.1]。\n   - A 退款 = 60 − 12 = **48 元** [Doc:sop_marketing_fullreduce_v1#sec:3]。\n4. **门槛不再满足时不追回**：退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Wiki:sop_marketing_fullreduce] [Doc:sop_marketing_fullreduce_v1#3.2]。\n\n## 建议操作步骤\n\n1. **核对订单满减档位与总优惠额**：确认订单实付合计 150 元、命中“每满 100 减 30”、满减优惠总额 30 元。\n2. **按实付占比计算分摊**：A 分摊 12 元、B 分摊 18 元，并在退款单中记录分摊明细，便于对账。\n3. **按公式发起 A 的退款**：退款金额 = 60 − 12 = 48 元，仅退还 A 分摊的优惠部分。\n4. **不追回 B 的优惠**：B 保留原分摊 18 元，不因门槛不再满足而补扣或追回；无需向买家或商家发起优惠追回操作。\n5. **如买家对金额有异议**：以“单品实付价 − 单品分摊满减”的口径解释，并出示分摊计算过程（可引用规则第 4 条示例口径）。\n6. **补充提示**：若该订单同时叠加了店铺优惠券，结算顺序为先计算满减再核销优惠券 [Doc:sop_marketing_coupon_v2#3.3]；退款时已核销券按实付比例退回、已核销券不再返还（过期前系统退还的除外）[Doc:sop_marketing_coupon_v2#4.1]。若涉及价保差价，叠加跨店满减产生的优惠按分摊价计算 [Doc:sop_marketing_priceprotect_v1#3.2]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "跨店满减退款分摊 部分退货 退款金额计算 优惠追回",
+      "reason": "需依据跨店满减退款分摊规则并结合本单（60+90、满100减30）只退A的具体场景计算退款金额与优惠追回",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_fullreduce",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#sec:3",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:sop_marketing_coupon_v2#4.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9969772100448608,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6770,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 400,
+        "cold": 2451,
+        "history": 2905
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59569,
+        "history": 111851
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 3861,
+      "session_prefix_ratio": 0.5703101920236336,
+      "session_prefix_sha": "0483abac3447e61b",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 41226.3,
+    "error": ""
+  }
+}

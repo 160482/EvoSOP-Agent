@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:57:12.441270+00:00",
+  "finished_at": "2026-12-20T06:57:38.550141+00:00",
+  "result": {
+    "qid": "MH-04",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_address_v1",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9983252882957458,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 659,
+      "context_budget": 659,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 782,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回答准确覆盖拦截重发流程与买家填错地址承担新增运费，且引用来源均真实，但未明确“拦截费用由发起方承担”，也遗漏延迟发货判定与发货前每日限改3次等参考要点，个别操作建议无直接证据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n订单已交给快递揽收后，买家不能自助改地址，需联系商家/快递走**包裹拦截后重新发货**流程。拦截运费/新增运费：**若因买家填写地址错误导致改址，由买家承担新增运费**；若并非买家原因，现有片段未给出责任划分，无法确定，需先向快递/平台确认后再答复买家。拦截能否成功及具体费用金额也需以快递实际反馈为准。\n\n## 依据\n- 工单 TK-20261110-103：买家付款后 20 分钟要求改地址、商家已发货；根因为“订单已揽收后买家申请改址，需走快递拦截流程”；处置口径为说明拦截流程与运费承担划分，**买家填写错误由买家承担新增运费**。\n- 《发货前地址修改规则》2.2：订单已进入发货流程的，需联系商家拦截包裹后重新发货。\n- 同规则第4条：商家端收到拦截请求后 **24 小时内响应，逾期视为同意拦截**。\n- 同规则适用范围为“发货前申请修改收货地址”，当前已揽收场景主要依据上述工单口径；该 SOP 条款是否直接适用于已揽收场景，片段未明确。\n- 《退货上门揽收与自寄规则》第4条：买家原因退货由买家承担运费，有运费险的先走运费险（仅作买家原因费用承担参考，不等同于改址拦截规则）。\n\n## 建议操作\n1. 立即联系快递申请拦截，确认包裹当前状态、能否拦截、是否产生拦截/退回/新增派送费用及金额。\n2. 向买家说明：已揽收无法自助改址，需拦截成功后重新发货；如确认是买家地址填写错误，新增运费由买家承担，并保留买家确认记录。\n3. 商家端收到拦截请求后 24 小时内响应，避免逾期被视为同意拦截。\n4. 拦截成功后按新地址重新发货并记录新增运费；拦截失败则按快递退回/转寄或退货退款流程处理。\n5. 若改址并非买家原因，先不要承诺费用承担，提交平台/主管确认责任后再回复买家。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 659,
+      "budget": 659,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 45793.2,
+    "error": ""
+  }
+}

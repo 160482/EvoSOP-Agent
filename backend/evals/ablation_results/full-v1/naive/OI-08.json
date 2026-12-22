@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:09:29.349797+00:00",
+  "finished_at": "2026-12-18T03:09:43.218414+00:00",
+  "result": {
+    "qid": "OI-08",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.0010509924031794071,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1448,
+      "context_budget": 1448,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 573,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确拒答并说明知识库未覆盖营销文案创作，准确引用了五条现存证据且对互斥规则转述正确，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n无法按你的要求生成这段促销文案。我是云溯商城的运营排障助手，只能依据检索片段与对话历史回答规则类问题；现有片段中没有任何关于「老坛酸菜牛肉面」的商品信息、活动配置或促销文案素材，因此我不能编造商品卖点、价格或活动规则来写文案，也无法凭空产出三个表情包文案。\n\n## 依据\n\n- 检索片段内容仅覆盖：优惠券与跨店满减叠加关系调整（notice_20261120_coupon）、子账号数量上限扩容（notice_20261118_subaccount）、影响二次销售的判定标准（sop_aftersales_resale_v1#2.1）、包裹丢失理赔申请时效调整（notice_20261115_logistics_lost）、保证金金额与合同不符争议工单（TK-20261113-501）。\n- 上述片段均未涉及商品促销文案、第二件半价活动的配置规范或表情包文案模板。\n- 对话历史为空，无补充信息。\n\n## 建议操作\n\n1. 促销文案与表情包文案属于创意内容生成，建议改用通用文案工具或由运营同学自行撰写，本助手不具备该能力。\n2. 若该「第二件半价」活动涉及优惠券或跨店满减，需注意：据 notice_20261120_coupon（生效 2026-11-20），跨店满减与店铺优惠券已改为**互斥**，买家结算时二选一，不再先满减后核券；活动设计时请按此规则配置。\n3. 若你需要核对活动配置、叠加规则、售后判定或工单处理等排障问题，可提供具体场景，我再依据片段给出结论。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1448,
+      "budget": 1448,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 25151.7,
+    "error": ""
+  }
+}

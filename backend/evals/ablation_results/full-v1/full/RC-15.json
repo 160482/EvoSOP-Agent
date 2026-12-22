@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:20:23.197144+00:00",
+  "finished_at": "2026-12-18T03:20:51.931432+00:00",
+  "result": {
+    "qid": "RC-15",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261120_coupon#body",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.2",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.995830237865448,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3440,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1531,
+        "history": 1538
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1398,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论与参考要点一致，明确 2026-11-20 起跨店满减与店铺优惠券互斥、结算二选一，并正确将旧叠加条款标注为已废止；全部引用均可在证据摘录中找到，仅个别措辞（如“须”与“可”提交异议工单）略有转述不精确，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能同时叠加。** 自 **2026-11-20** 起，跨店满减与店铺优惠券改为**互斥**，买家结算时须**二选一**，不再按“先满减、后核券”的顺序计算 [Doc:notice_20261120_coupon#body]。原先“可同时叠加、先计算满减再核销优惠券”的第 3.3 条旧条款已停止适用 [Doc:notice_20261120_coupon#body]。\n\n## 依据条款\n\n1. **新规（现行有效）**：《优惠券与跨店满减叠加关系调整公告》（生效日期 2026-11-20）修改《优惠券叠加与核销规则》第 3.3 条，变更后规则为“跨店满减与店铺优惠券改为互斥，买家结算时须二选一，不再先满减后核券”；变更原因为叠加折上折导致到手价异常击穿成本，改为互斥以保护价格体系 [Doc:notice_20261120_coupon#body]。\n2. **旧条款（已废止）**：《优惠券叠加与核销规则》第 3.3 条（2026-07-15）“跨店满减活动与单张店铺优惠券可同时叠加使用，结算时先计算满减再核销优惠券”已被上述公告列入“被废止/修改的旧条款（原文留档）”，自生效日起停止适用 [Doc:sop_marketing_coupon_v2#3.3][Doc:notice_20261120_coupon#body]。\n3. **同类争议工单佐证**：《满减与优惠券叠加失效争议》（2026-11-21）根因为“优惠券与跨店满减叠加关系已改为互斥，商家话术未同步更新”，处置口径为“提供新规生效时间与话术口径，提示页面明示义务” [Doc:TK-20261121-302#summary]。\n4. **仍有效的相关互斥规则**：店铺券与商品券互斥，不可同时使用（第 3.2 条，本次公告未涉及该条） [Doc:sop_marketing_coupon_v2#3.2]。\n5. **延伸（价保场景）**：叠加跨店满减产生的优惠按分摊价计算 [Doc:sop_marketing_priceprotect_v1#3.2]；价保差价基数需计入跨店满减分摊优惠，补差方式为新规口径（平台券） [Doc:TK-20261126-303#summary]。\n\n> 说明：本问题在 Wiki 索引（仅含运费险、延迟发货两个词条）中**未覆盖**，以上结论全部来自检索证据。另需提示：公告仅明确“二选一”，**未规定结算页默认选中项、互斥后具体价格计算/展示顺序等实现细节**，该部分知识库未覆盖，如需确认请向营销活动或产品侧核实。\n\n## 建议操作步骤\n\n1. **更新客服话术**：统一口径为“2026-11-20 起跨店满减与店铺优惠券互斥，结算时二选一，不再先满减后核券”，并同步新规生效时间 [Doc:notice_20261120_coupon#body][Doc:TK-20261121-302#summary]。\n2. **页面明示义务**：在活动页/结算页显著位置提示互斥规则，避免买家按旧规则预期下单后产生争议 [Doc:TK-20261121-302#summary]。\n3. **按时间点分流处理**：2026-11-20 及之后按新规（互斥、二选一）执行；对调整有异议的商家，异议工单须在生效日前通过商家后台提交，生效日起一律按新规则执行 [Doc:notice_20261120_coupon#body]。\n4. **叠加其他券时二次校验**：店铺券与商品券本身互斥，不可同时使用，避免误判为可叠加 [Doc:sop_marketing_coupon_v2#3.2]。\n5. **涉及价保差价**：按分摊价口径核算跨店满减优惠，补差以平台券方式发放 [Doc:sop_marketing_priceprotect_v1#3.2][Doc:TK-20261126-303#summary]。\n6. **待确认项**：结算页默认选中项与展示顺序等细节，知识库未覆盖，建议提交营销活动/产品侧确认后再对外承诺。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "跨店满减与店铺优惠券叠加使用规则 结算时优惠计算顺序",
+      "reason": "目录现有两词条均为运费险与延迟发货，无促销叠加规则相关内容，需走检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261120_coupon#body",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.2",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.995830237865448,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3440,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1531,
+        "history": 1538
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17171
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 54178.8,
+    "error": ""
+  }
+}

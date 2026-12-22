@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:25:23.354875+00:00",
+  "finished_at": "2026-12-20T07:25:36.492345+00:00",
+  "result": {
+    "qid": "RC-12",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261115_logistics_lost",
+        "sop_logistics_lost_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9960766434669495,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 965,
+      "context_budget": 965,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 406,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖现行时效为停滞满10天可申请、满20天不再受理，并正确说明旧15天条款已废止，无编造来源或规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：现行包裹丢失理赔申请时效为**物流状态停滞满 10 天即可申请**；**停滞满 20 天后不再受理**。因此，停滞 10–20 天可申请；超过 20 天不予受理；未满 10 天尚不符合申请条件。\n\n**依据**：\n- 2026-11-15《包裹丢失理赔申请时效调整公告》修改原规则第 3.4 条：由“停滞满 15 天”调整为“停滞满 10 天即可申请，停滞满 20 天不再受理”，生效日起按新规则执行，旧条款停止适用。\n- 工单 TK-20261116-104 也显示：包裹无轨迹 12 天，按新公告应重新受理，并按“停滞满 10 天”口径核定。\n\n**建议操作**：\n- 若包裹停滞已满 10 天但未满 20 天：尽快在商家后台发起丢失理赔申请。\n- 若已满 20 天：按现行规则不再受理，建议转其他售后/异常处理路径（具体路径片段未提供，无法确定）。\n- 若未满 10 天：暂不符合申请时效，待满 10 天后再申请。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 965,
+      "budget": 965,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 24581.1,
+    "error": ""
+  }
+}

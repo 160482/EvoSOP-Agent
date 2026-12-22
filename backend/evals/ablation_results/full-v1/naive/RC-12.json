@@ -1,0 +1,80 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:04:15.326268+00:00",
+  "finished_at": "2026-12-18T03:04:30.238582+00:00",
+  "result": {
+    "qid": "RC-12",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261115_logistics_lost",
+        "sop_logistics_lost_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.996039628982544,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 955,
+      "context_budget": 955,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 717,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "遇到系统按旧口径驳回时可引用公告编号与工单申请复核（证据未载明该复核流程）"
+      ],
+      "rationale": "核心时效口径、旧条款废止及工单佐证均准确覆盖参考要点，仅附加的复核操作建议缺乏证据支持。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**当前申请时效：物流状态停滞满 10 天即可申请理赔；停滞满 20 天不再受理。** 超过时效（即停滞满 20 天及以上）将不予受理。\n\n## 依据\n\n1. **《包裹丢失理赔申请时效调整公告》（2026-11-15 生效）**：修改《包裹丢失认定与理赔规则》第 3.4 条，变更后规则为「包裹丢失理赔申请时效调整为物流状态停滞满 10 天即可申请，停滞满 20 天不再受理」。公告同时明确：生效日起按新规则执行，旧条款同时停止适用。\n2. **旧条款已废止**：原第 3.4 条「停滞满 15 天，逾期不予受理」仅作为被修改条款留档，不再适用。\n3. **工单佐证（TK-20261116-104）**：包裹无轨迹 12 天提交理赔被系统驳回，根因是商家仍按旧规则（15 天）判断未达时效、未注意到 11-15 公告已缩短为 10 天；最终依据新公告重新受理，按停滞满 10 天口径核定。\n\n## 建议操作\n\n- **停滞 10–19 天**：可正常提交丢失理赔申请，按新口径（满 10 天）核定，不要再用旧的 15 天标准自我判断而错过申请。\n- **停滞满 20 天及以上**：已超出受理窗口，系统将不予受理，建议提前在 10–19 天区间内发起。\n- **对时效口径有异议**：公告规定异议须在生效日（2026-11-15）前通过商家后台提交异议工单；生效后一律按新规则执行，故现在只能按 10 天/20 天口径处理。\n- 若遇系统仍按旧口径驳回，可引用公告编号与工单 TK-20261116-104 的处置结论申请复核。\n\n（补充：理赔金额按订单实付金额全额赔付、含运费；责任方为物流公司时由平台先行垫付再向物流追偿——见规则 3.1、3.2 条。）",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 955,
+      "budget": 955,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 25710.0,
+    "error": ""
+  }
+}

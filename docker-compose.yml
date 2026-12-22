@@ -1,0 +1,172 @@
+# ============================================================================
+# EvoSOP-Agent 本地可观测性服务：Langfuse v3 自托管栈
+# 启动：docker-compose up -d      面板：http://localhost:3000
+# 首次登录账号见 langfuse-web 的 LANGFUSE_INIT_USER_* 环境变量。
+# 注意：本文件为本地可观测性栈的连通性验证对象；本机未装 Docker 时，
+#       应用端将自动降级为本地 JSONL Trace 日志（见 observability_mode=auto）。
+# ============================================================================
+
+services:
+  langfuse-worker:
+    image: langfuse/langfuse-worker:3
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment: &langfuse_env
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/postgres
+      SALT: "evosop-local-salt"
+      ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: clickhouse
+      CLICKHOUSE_CLUSTER_ENABLED: "false"
+      # ClickHouse 迁移连接（web/worker 启动时执行 schema 迁移）
+      CLICKHOUSE_MIGRATION_URL: "clickhouse://clickhouse:9000"
+      CLICKHOUSE_MIGRATION_USER: clickhouse
+      CLICKHOUSE_MIGRATION_PASSWORD: clickhouse
+      REDIS_URL: redis://redis:6379
+      # Langfuse v3.227+ 读 REDIS_CONNECTION_STRING / REDIS_HOST（REDIS_URL 已废弃）
+      REDIS_CONNECTION_STRING: redis://redis:6379
+      # 对象存储（S3 协议，指向本地 MinIO）：Trace 事件与多媒体文件
+      LANGFUSE_S3_EVENT_UPLOAD_ENABLED: "true"
+      LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+      LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+      LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+      LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: minio123
+      LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+      LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+      LANGFUSE_S3_MEDIA_UPLOAD_ENABLED: "true"
+      LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+      LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+      LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
+      LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: minio123
+      LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
+      LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+
+  langfuse-web:
+    image: langfuse/langfuse:3
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      <<: *langfuse_env
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: "evosop-local-nextauth-secret"
+      # 首次启动自动初始化组织 / 项目 / 管理员账号
+      LANGFUSE_INIT_ORG_ID: "evosop-org"
+      LANGFUSE_INIT_ORG_NAME: "EvoSOP"
+      LANGFUSE_INIT_PROJECT_ID: "evosop-project"
+      LANGFUSE_INIT_PROJECT_NAME: "EvoSOP-Agent"
+      LANGFUSE_INIT_USER_EMAIL: "admin@evosop.local"
+      LANGFUSE_INIT_USER_NAME: "EvoSOP Admin"
+      LANGFUSE_INIT_USER_PASSWORD: "evosop-admin"
+      # 首次启动自动为项目生成固定的 API Key（写入仓库根 .env 供后端上报 Trace）
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: "pk-lf-evosop-local-2f8a41c9"
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: "sk-lf-evosop-local-7d3b96e4"
+
+  postgres:
+    image: postgres:15-alpine
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgresql_data:/var/lib/postgresql/data
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3
+    restart: always
+    environment:
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: clickhouse
+      CLICKHOUSE_DB: default
+    ports:
+      - "127.0.0.1:8123:8123"
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8123/ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+
+  # 注：MinIO 官方 Docker Hub/quay 仓库已于 2025 年起要求登录（匿名拉取 401），
+  # 这里改用 Bitnami 遗产镜像（免登录可拉取，内含 minio/mc/curl/bash，二进制行为一致）。
+  minio:
+    image: bitnamilegacy/minio:latest
+    restart: always
+    # Bitnami 镜像默认以 uid 1001 运行，无权写命名卷；以 root 运行解决 /data 权限
+    user: "0"
+    entrypoint: []
+    command: ["/opt/bitnami/minio/bin/minio", "server", "/data", "--address", ":9000"]
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio123
+    ports:
+      - "127.0.0.1:9000:9000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9000/minio/health/live || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - minio_data:/data
+
+  createbuckets:
+    image: bitnamilegacy/minio-client:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until (/opt/bitnami/minio-client/bin/mc alias set evosop-minio http://minio:9000 minio minio123) do echo 'waiting for minio...'; sleep 1; done;
+        /opt/bitnami/minio-client/bin/mc mb evosop-minio/langfuse || true;
+        /opt/bitnami/minio-client/bin/mc anonymous set download evosop-minio/langfuse || true;
+        exit 0
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    # Langfuse/BullMQ 要求 maxmemory-policy=noeviction（默认无 maxmemory 时即为 noeviction）
+    command: ["redis-server"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgresql_data:
+  clickhouse_data:
+  minio_data:

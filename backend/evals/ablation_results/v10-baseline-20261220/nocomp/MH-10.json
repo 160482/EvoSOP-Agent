@@ -1,0 +1,120 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:07:03.698354+00:00",
+  "finished_at": "2026-12-20T07:07:48.529972+00:00",
+  "result": {
+    "qid": "MH-10",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 11,
+      "citations": [
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#sec:2",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Wiki:sop_aftersales_refund_only"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9813609719276428,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7701,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 817,
+        "cold": 2397,
+        "history": 3314
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1831,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "运费险保额、超保额按责任划分及未投保不得抗辩等核心事实均与证据一致且引用真实，但遗漏“无凭证建议协商折中”的处理路径，准确率略有扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **已投保运费险的订单**：顺丰 18 元运费中，**10 元（默认首重保额）由运费险在商家签收后自动理赔**；**超出的 8 元按退货责任划分**——认定为商家责任（质量问题）则由商家承担，认定为买家责任则由买家承担。因此，本案 8 元差额的归属取决于“质量问题”是否成立。[Doc:sop_aftersales_freight_v1#2.1] [Doc:sop_aftersales_freight_v1#2.2]\n2. **若该订单未投保运费险**：质量问题退货属商家责任，**全部运费（18 元）由商家承担，商家不得以“未投保”抗辩**。[Doc:sop_aftersales_freight_v1#4.1] [Doc:sop_aftersales_freight_v1#3.1]\n3. **关于“商家如何抗辩质量问题”**：知识库**未覆盖**质量问题抗辩的专门规则（如举证责任分配、抗辩时限、质量争议认定标准），无法给出确定结论；仅能提供以下间接依据与缺少的信息。\n\n## 依据条款\n\n**运费承担部分**\n\n- 适用范围：已投保订单的退货理赔，以及未投保订单的运费承担划分。[Doc:sop_aftersales_freight_v1#sec:2]\n- 退货完成（商家签收）后运费险自动理赔，额度以保单为准（默认首重 10 元）。[Doc:sop_aftersales_freight_v1#2.1]\n- 超出保额部分按责任划分：商家责任由商家承担，买家责任由买家承担。[Doc:sop_aftersales_freight_v1#2.2]\n- 未投保订单中属商家责任（质量、错发、漏发）的，退货运费全额由商家承担。[Doc:sop_aftersales_freight_v1#3.1]\n- 质量问题退货且未投保的，商家承担全部运费，不得以“未投保”抗辩。[Doc:sop_aftersales_freight_v1#4.1]\n- 买家原因（七天无理由、拍错）的，运费由买家承担。[Doc:sop_aftersales_freight_v1#3.2]\n- 自寄场景：商家责任导致的退货，自寄运费全额报销（需提供运单与支付凭证）。[Doc:sop_logistics_return_v1#3.2]\n- 平台补贴运费的退货，自寄报销上限为揽收运费的等值金额。[Doc:sop_logistics_return_v1#3.1]\n- 同类工单处置口径：超保额部分责任需按退货原因划分，并引导商家向买家索要质量凭证。[Doc:TK-20261120-203#summary]\n\n**质量问题举证（间接依据，非抗辩专门规则）**\n\n- 仅退款仲裁中，商品存在质量问题的，凭照片、视频凭证支持仅退款。[Doc:sop_aftersales_refund_only_v1#2.1]\n- 商家对仲裁结果不服的，可在结果下发后 7 日内提交二次申诉，平台在收到二次申诉后 3 个工作日内完成复核。[Wiki:sop_aftersales_refund_only]\n\n**知识库未覆盖、需补充确认的信息**\n\n- 质量问题的**举证责任归属与凭证标准**（买家举证还是商家举证、需何种凭证）；\n- 商家对“质量问题”主张提出**抗辩的时限与受理入口**；\n- 质量争议未决期间，超保额 8 元差额的**暂扣/垫付处理方式**；\n- 顺丰 18 元是否属于“平台补贴运费”场景（影响自寄报销上限的适用）。[Doc:sop_logistics_return_v1#3.1]\n\n## 建议操作步骤\n\n1. **先确认保单状态**：核实该订单是否投保运费险。已投保则 10 元走自动理赔（商家签收后到账，注意存在正常到账时效）；未投保则按质量问题全额由商家承担，不要以“未投保”为由拒付。[Doc:sop_aftersales_freight_v1#2.1] [Doc:sop_aftersales_freight_v1#4.1]\n2. **锁定退货原因**：调取买家退货申请中的原因选项与留言，判断是“质量问题”还是“七天无理由/拍错”，这是 8 元差额归属的唯一分水岭。[Doc:sop_aftersales_freight_v1#2.2] [Doc:sop_aftersales_freight_v1#3.2]\n3. **向买家索要质量凭证**：按同类工单口径，引导商家向买家索要照片/视频等质量凭证，用于责任划分。[Doc:TK-20261120-203#summary] [Doc:sop_aftersales_refund_only_v1#2.1]\n4. **自寄报销留证**：若为商家责任且买家自寄，保留运单与支付凭证，按自寄运费全额报销路径提交；若属平台补贴运费场景，注意报销上限为揽收运费等值金额。[Doc:sop_logistics_return_v1#3.2] [Doc:sop_logistics_return_v1#3.1]\n5. **争议升级**：若已进入仅退款/运费争议仲裁且商家不服，在结果下发后 7 日内提交二次申诉，平台 3 个工作日内复核。[Wiki:sop_aftersales_refund_only]\n6. **就未覆盖事项转人工**：质量问题抗辩的举证标准与时限、差额暂扣处理，知识库无对应条款，建议通过工单升级至售后仲裁人工确认后再向买家答复。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight",
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "质量问题退货 运费险保额不足 顺丰运费差额承担方 商家对质量问题的举证与抗辩 运费争议仲裁",
+      "reason": "先依据运费险与运费承担规则、仅退款仲裁标准确定差额归属与质量问题举证责任，再结合具体场景检索实操口径。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#sec:2",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Wiki:sop_aftersales_refund_only"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9813609719276428,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7701,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 817,
+        "cold": 2397,
+        "history": 3314
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59173,
+        "history": 111112
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 79404.0,
+    "error": ""
+  }
+}

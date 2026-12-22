@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:28:17.326196+00:00",
+  "finished_at": "2026-12-20T07:28:40.037466+00:00",
+  "result": {
+    "qid": "MH-23",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_license_v1",
+        "TK-20261124-502"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9931948184967041,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 666,
+      "context_budget": 666,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 463,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确引用证照过期下架、15天缓冲期及补证审核后自动恢复等核心规则，无编造，但未覆盖临期30天提醒及平台不承担销量损失两点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**  \n不能仅因“正在办理新证”就恢复商品。食品经营许可证过期后，相关类目商品会下架并保留 **15 天缓冲期**；只有在缓冲期内补传新证并通过平台审核，商品才会**自动恢复上架**。补证审核通过前，商品不会恢复。\n\n**依据**  \n- 《资质证照核验与失效处理》第3.1条：证照过期未更新的，相关类目商品下架，保留 **15 天缓冲期**。  \n- 同 SOP 第3.2条：缓冲期内补传新证并通过审核的，商品**自动恢复上架**。  \n- 同 SOP 第4条：商家后台 → 店铺资质 → 上传新证 → 平台 **2 个工作日审核** → 商品恢复。  \n- 工单 TK-20261124-502 摘要也说明：食品经营许可证过期触发类目下架，存在 **15 天缓冲期与自动恢复机制**。\n\n**建议操作**  \n1. 先核对许可证过期日，确认“新证办下来 + 平台 2 个工作日审核”是否仍在 15 天缓冲期内。  \n2. 立即在商家后台 → 店铺资质 → 上传新证，并跟踪审核结果。  \n3. 若预计会超过缓冲期，现有片段无法确定超期后的处理结果，建议尽快通过工单/平台客服确认缓冲期剩余天数及补救方式。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 666,
+      "budget": 666,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 40494.5,
+    "error": ""
+  }
+}

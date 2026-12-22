@@ -1,0 +1,113 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:48:07.471348+00:00",
+  "finished_at": "2026-12-18T03:48:28.549979+00:00",
+  "result": {
+    "qid": "RC-07",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#sec:2",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:notice_20261205_webhook#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9980320334434509,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6199,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2978,
+        "history": 2850
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1459,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确覆盖新旧规则，明确现行规则为 5 次重试、间隔 10 分钟、T+2 到账，并正确将旧条款当作已废止，无编造内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自 **2026-11-10** 起，商家提现失败后的处理规则为：系统自动重试 **5 次**，每次间隔 **10 分钟**；资金到账时效为 **T+2**（较原 T+1 增加一道资金风控复核）[Doc:notice_20261110_withdraw#body]。原“重试 3 次、T+1 到账”的旧条款已自生效日起停止适用 [Doc:notice_20261110_withdraw#body]。\n\n## 依据条款\n\n1. **现行规则（新）**：《商家提现重试与到账时效调整公告》（生效日期 2026-11-10）修改《商家提现规则》第 2.3 条，变更后规则为：提现失败自动重试次数调整为 5 次（每次间隔 10 分钟）；到账时效由 T+1 调整为 T+2（增加一道资金风控复核）[Doc:notice_20261110_withdraw#body]。变更原因为银行通道升级后 T+1 达成率下降，延长到账时效并增加重试次数以提升成功率 [Doc:notice_20261110_withdraw#body]。\n\n2. **旧条款（已废止，仅留档）**：《商家提现规则》第 2.3 条原文“提现失败后系统自动重试 3 次，每次间隔 10 分钟，资金于 T+1 日内到账”，已被上述公告修改并停止适用 [Doc:sop_payment_withdraw_v1#2.3][Doc:notice_20261110_withdraw#body]。因此，若商家仍按 3 次/T+1 预期判断，属于按旧规则误判 [Doc:TK-20261117-402#summary][Doc:TK-20261208-405#summary]。\n\n3. **例外情形**：银行卡信息错误导致的失败**不占用重试次数**，修正后可重新发起 [Doc:sop_payment_withdraw_v1#sec:3]。该条属《商家提现规则》“4. 失败处理”，不在本次公告修改范围内，仍然有效。\n\n4. **叠加情形提示**：若提现失败系换绑银行卡等触发提现风控**人工审核**，则需按风控审核流程等待审核结果，审核时效与重试/到账机制为叠加关系，不能仅按重试次数推算到账时间 [Doc:TK-20261111-401#summary]。\n\n5. **适用范围**：《商家提现规则》适用于商家可提现余额的提现申请、审核与到账处理 [Doc:sop_payment_withdraw_v1#sec:2]。\n\n> 说明：知识库 Wiki 词条仅覆盖“运费险理赔与运费承担”“延迟发货判定与赔付”，未收录提现规则词条，故本答复依据检索到的公告与规则原文片段。检索结果中的《消息推送 Webhook 重试规则》及其指数退避策略（1/2/4/8/16 分钟）适用于订单/售后/物流消息推送失败重试，与商家提现无关，请勿混用 [Doc:sop_it_webhook_v1#sec:2][Doc:notice_20261205_webhook#body]。\n\n## 建议操作步骤\n\n1. **口径同步**：向商家明确现行口径为“失败自动重试 5 次、间隔 10 分钟、T+2 到账”，并说明旧规则（3 次/T+1）自 2026-11-10 起停止适用 [Doc:notice_20261110_withdraw#body]。\n2. **核对失败原因**：先确认提现失败是否属于“银行卡信息错误”——若是，则不占用重试次数，指导商家修正卡信息后重新发起 [Doc:sop_payment_withdraw_v1#sec:3]。\n3. **核对是否进入风控审核**：若为换绑银行卡等触发风控人工审核，告知商家需等待审核结果，审核时效与重试机制叠加，不按重试次数直接推算到账时间 [Doc:TK-20261111-401#summary]。\n4. **核对剩余重试机会**：对连续失败的商家，按 5 次上限核算剩余次数（勿按旧 3 次口径告知“只剩最后一次”），并同步重试耗尽后的资金回退机制 [Doc:TK-20261208-405#summary]。\n5. **到账时效解释**：商家在 T+1 后第 2 天仍未到账即来电催办的，按 T+2 新时效解释并确认到账时间预期，避免误判为异常 [Doc:TK-20261117-402#summary]。\n6. **异议处理**：如商家对本次调整有异议，告知其可在生效日前通过商家后台提交异议工单；生效日起按新规则执行 [Doc:notice_20261110_withdraw#body]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "商家提现失败 系统自动重试次数 重试间隔 资金到账时间",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#sec:2",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:notice_20261205_webhook#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9980320334434509,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6199,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2978,
+        "history": 2850
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 15754
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 40038.6,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:32:43.615903+00:00",
+  "finished_at": "2026-12-18T03:33:01.655777+00:00",
+  "result": {
+    "qid": "MH-03",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_force_v1",
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9946447610855103,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 732,
+      "context_budget": 732,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 578,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复陈述均有证据支撑且诚实标注片段缺口，无编造；但遗漏了参考要点中延迟发货赔付的新分级数值标准（48小时内3%、超72小时10%、单笔上限500元），仅覆盖15日申请时限与不予免责结论。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**：有补救路径，但不是“补报即免责”。可以补报不可抗力并走赔付申诉；是否免责取决于审核是否通过。未在 24 小时内报备已经导致订单进入赔付流程，补报备本身不当然推翻赔付。\n\n**依据**：\n- 工单摘要显示：台风红色预警属不可抗力；商家未在 24 小时内完成报备，导致延迟发货订单进入赔付流程。处置为“引导商家补报不可抗力并上传红色预警凭证；审核通过后赔付申诉原路退回”。\n- 《延迟发货判定与赔付规则》4.1：因不可抗力导致延迟，商家应在 24 小时内完成报备，处理标准参见《不可抗力报备与免责规则》。\n- 《不可抗力报备与免责规则》2.1：不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备。\n- 赔付标准 3.1：延迟发货赔付对象为买家，平台从商家保证金中代扣；3.3：买家需在订单超时后 15 日内发起赔付申请。\n\n**建议操作**：\n1. 尽快在商家后台补报不可抗力，并上传台风红色预警凭证。\n2. 按工单处置路径提交赔付申诉，等待审核；只有审核通过后，才可能按工单所述“赔付申诉原路退回”。\n3. 核对买家赔付申请是否在订单超时后 15 日内发起，并关注保证金代扣情况。\n4. 注意：片段未说明补报的截止期限或逾期补报是否必然受理，因此无法确定本次补报一定成功或一定免责。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 732,
+      "budget": 732,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 33624.4,
+    "error": ""
+  }
+}

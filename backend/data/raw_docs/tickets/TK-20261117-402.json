@@ -1,0 +1,91 @@
+{
+  "doc_id": "TK-20261117-402",
+  "doc_type": "ticket",
+  "title": "提现到账超过 T+1 追问",
+  "category": "支付结算",
+  "channel": "电话",
+  "created_at": "2026-11-17 09:30",
+  "merchant_id": "M-51207",
+  "summary": "商家按旧规则预期 T+1 到账，实际第 2 天未到账来电催办",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "09:30:31",
+      "text": "我昨天上午提的现，说到账 T+1，现在都第二天下午了还没到！你们银行通道是不是又崩了？上个月就崩过一回！",
+      "noise": true
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "09:31:00",
+      "text": "您好，向您同步一个调整：11 月 10 日起提现到账时效由 T+1 调整为 T+2，因通道升级增加了一道资金风控复核。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "09:31:11",
+      "text": "改了怎么不提前通知？我还以为钱丢了呢，吓死我。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "09:31:59",
+      "text": "公告已于 11 月 8 日在商家后台与站内信发布，我们会把您的建议同步产品侧加强触达。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "09:32:56",
+      "text": "那 T+2 是从发起算还是从审核算？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "09:33:29",
+      "text": "从提现发起（不含人工风控审核时段）起算，您的这单预计明天内到账。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "09:33:55",
+      "text": "行，那我不催了。对了，重试次数真的改成 5 次了吧？我上礼拜第 3 次失败就显示最终失败了。",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "09:34:25",
+      "text": "是的，新规重试次数为 5 次；您上礼拜的失败发生在调整生效前（当时为 3 次）。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "09:34:41",
+      "text": "哦哦，那行吧，明天见钱。",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "ts": "09:34:58",
+      "text": "好的，感谢您的理解。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "到账时效已调整为 T+2，商家仍按旧规则预期判断异常。",
+    "action": "解释新时效与重试次数调整，确认到账时间预期。",
+    "related_docs": [
+      "sop_payment_withdraw_v1",
+      "notice_20261110_withdraw"
+    ]
+  }
+}

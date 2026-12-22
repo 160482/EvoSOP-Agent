@@ -1,0 +1,117 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T02:20:07.534757+00:00",
+  "finished_at": "2026-12-18T02:21:07.467522+00:00",
+  "result": {
+    "qid": "NZ-01",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Wiki:sop_logistics_delay",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_logistics_force_v1#sec:2",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#sec:3",
+        "Doc:sop_logistics_delay_v2#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9814721345901489,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8988,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1255,
+        "history": 6607
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1399,
+      "history_input_tokens": 4588,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "如“填写台风红色预警影响起止时间（覆盖仓库停工三天）”这一细节假设没有证据支持"
+      ],
+      "rationale": "模型回复准确引用了24小时报备时限、所需三类官方证明、报备成功后的免责范围和处理流程，并合理说明了逾期补报时知识库没有明确结论、需以审核结果为准；不过，它没有明确说明“未按期报备就不享受免责”，并且对“仓库停工三天”等场景细节作了没有依据的假设。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **补报备可以操作，但已超过规则要求的时限**：规则要求不可抗力发生地商家在事件发生后 **24 小时内**完成报备 [Doc:sop_logistics_force_v1#2.1]。您目前尚未报备，属于逾期。\n2. **逾期补报的受理与免责结果，知识库未给出确定结论**：规则只明确“报备成功后，报备起止时间内的发货延迟不纳入赔付” [Doc:sop_logistics_force_v1#3.1]，未说明逾期补报是否必然受理。但平台实战判例显示：台风红色预警期间因未在 24 小时内报备导致申诉被驳回的，处置方式为**在商家后台补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回** [Wiki:sop_logistics_delay] [Doc:TK-20261102-101#summary]。因此建议立即补报，争取审核通过。\n3. **需上传的材料**：气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。\n\n## 依据条款\n\n- 报备时限：不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备 [Doc:sop_logistics_force_v1#2.1]。\n- 报备材料：气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。\n- 免责范围：报备成功后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]。\n- 适用范围：地震、台风、洪涝、疫情管控等不可抗力事件期间的发货、履约免责处理 [Doc:sop_logistics_force_v1#sec:2]；台风红色预警属不可抗力 [Doc:TK-20261102-101#summary]。\n- 不可抗力例外条款：因不可抗力导致的延迟，商家应在 24 小时内完成报备 [Doc:sop_logistics_delay_v2#4.1] [Wiki:sop_logistics_delay]。\n- 报备处理流程：商家后台 → 物流管理 → 不可抗力报备 → 上传材料 → 平台 2 个工作日审核 [Doc:sop_logistics_force_v1#sec:3]。\n- 延迟发货申诉流程：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Doc:sop_logistics_delay_v2#sec:3] [Wiki:sop_logistics_delay]。\n- 补充参考（赔付口径）：延迟发货赔付对象为买家，款项由平台从商家保证金代扣 [Wiki:sop_logistics_delay]；赔付按超时时长分级，超时 48 小时以内按实付金额 3%、超时超过 72 小时按 10%，单笔上限 500 元 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **立即补报**：进入商家后台 → 物流管理 → 不可抗力报备，填写台风红色预警影响起止时间（覆盖仓库停工三天），提交报备 [Doc:sop_logistics_force_v1#sec:3]。\n2. **上传证明材料**：气象部门红色预警截图、政府红头文件或物流公司停运公告，三者任一即可 [Doc:sop_logistics_force_v1#2.2]。\n3. **等待审核**：平台 2 个工作日内审核 [Doc:sop_logistics_force_v1#sec:3]；审核通过后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]。\n4. **同步处理买家投诉**：若订单已进入赔付流程，走商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Doc:sop_logistics_delay_v2#sec:3]；参照判例，审核通过后赔付申诉原路退回 [Doc:TK-20261102-101#summary]。\n5. **注意**：知识库未覆盖“逾期补报是否必然受理/免责”的明确规则，最终以平台审核结果为准；如审核未通过，可再核对订单承诺发货时间与物流揽收扫描时间，确认是否存在其他例外情形（如买家收货地址填写错误不纳入延迟发货判定）[Wiki:sop_logistics_delay]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货 不可抗力报备 补报备是否来得及 截止时限 需上传的证明材料 台风 红色预警 仓库停工",
+      "reason": "既要查延迟发货规则中不可抗力报备的时限与认定标准，又要查具体补报备操作与所需材料清单。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Wiki:sop_logistics_delay",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_logistics_force_v1#sec:2",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#sec:3",
+        "Doc:sop_logistics_delay_v2#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9814721345901489,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8988,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1255,
+        "history": 6607
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59215,
+        "history": 112276
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 111535.3,
+    "error": ""
+  }
+}

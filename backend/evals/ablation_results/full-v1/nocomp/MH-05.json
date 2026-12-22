@@ -1,0 +1,113 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:12:51.491564+00:00",
+  "finished_at": "2026-12-18T03:13:24.846222+00:00",
+  "result": {
+    "qid": "MH-05",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:sop_logistics_return_v1#2.2",
+        "Doc:TK-20261125-105#summary",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Doc:sop_logistics_return_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9642336368560791,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3733,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1240,
+        "history": 1692
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1491,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖了转自寄、平台补贴报销上限、买家原因与商家责任运费承担等全部参考要点，且所有引用均有证据支持，无虚构内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **流程上可以转自寄**：上门揽收连续两次失败（地址超区/两次无人）属于可转自寄的情形，应引导买家改走自寄退货，并向买家说明报销上限与凭证要求 [Doc:sop_logistics_return_v1#2.2] [Doc:TK-20261125-105#summary]。\n2. **转自寄运费由谁承担，取决于退货责任归属与订单是否投保运费险，不能一概而论**：\n   - 属**商家责任**（质量、错发、漏发）的退货：自寄运费**全额报销**，需提供运单与支付凭证 [Doc:sop_logistics_return_v1#3.2]；未投保时也由商家全额承担，不得以“未投保”抗辩 [Wiki:sop_aftersales_freight]。\n   - 属**买家原因**（七天无理由、拍错）的退货：运费由买家承担；已投保的先走运费险，退货完成（商家签收）后自动理赔，额度以保单为准（默认首重 10 元），超出保额部分按责任划分（商家责任商家承担、买家责任买家承担）[Doc:sop_logistics_return_v1#sec:3] [Wiki:sop_aftersales_freight] [Doc:sop_aftersales_freight_v1#2.2]。\n   - 属**平台补贴运费**的退货：自寄报销上限为揽收运费的等值金额 [Doc:sop_logistics_return_v1#3.1]。\n3. **知识库未覆盖的部分**：本次“快递员两次均未上门”若属物流履约方原因（非商家责任、也非买家原因），其运费责任归属在现有知识库中没有明确条款；同时，买家投诉的安抚口径/赔付标准知识库亦未覆盖。需先补齐以下信息才能定责：两次揽收失败的工单记录与失败原因（地址超区 / 两次无人应答 / 快递员未上门）、订单是否投保运费险、退货原因分类（质量/错发/漏发 或 七天无理由/拍错）。\n\n## 依据条款\n\n- 揽收失败（地址超区/两次无人）可转自寄 [Doc:sop_logistics_return_v1#2.2]\n- 默认提供上门揽收服务，买家预约后快递员 48 小时内上门 [Doc:sop_logistics_return_v1#2.1]\n- 买家原因退货由买家承担运费（有运费险的先走运费险）[Doc:sop_logistics_return_v1#sec:3]\n- 商家责任导致的退货，自寄运费全额报销（需提供运单与支付凭证）[Doc:sop_logistics_return_v1#3.2]\n- 平台补贴运费的退货，自寄报销上限为揽收运费的等值金额 [Doc:sop_logistics_return_v1#3.1]\n- 运费险自动理赔、超出保额按责任划分、未投保订单的商家/买家责任划分及质量问题例外 [Wiki:sop_aftersales_freight]\n- 同类工单处置口径：引导买家转自寄退货，说明报销上限与凭证要求 [Doc:TK-20261125-105#summary]\n\n## 建议操作步骤\n\n1. **先核实失败原因与责任归属**：调取两次揽收的预约与失败记录，确认是地址超区、两次无人应答，还是快递员未上门；同时确认订单是否投保运费险、买家退货原因分类。这一步决定后续运费承担口径。\n2. **引导转自寄并留证**：告知买家改走自寄退货，提醒保留快递运单与支付凭证（商家责任全额报销的必要凭证）[Doc:sop_logistics_return_v1#3.2]。\n3. **同步说明报销口径**：向买家说明报销上限（平台补贴运费的自寄报销上限为揽收运费等值金额）与凭证要求 [Doc:sop_logistics_return_v1#3.1] [Doc:TK-20261125-105#summary]；已投保订单说明签收后运费险自动理赔、默认首重 10 元、超出部分按责任划分 [Wiki:sop_aftersales_freight]。\n4. **按定责结果落费用**：商家责任→自寄运费全额报销；买家原因→买家承担、有运费险先走运费险；平台补贴→按等值上限报销。\n5. **投诉处理**：若核实为快递员两次未上门，属物流履约方原因，现有知识库无对应运费承担与赔付条款，建议升级至物流履约工单/主管确认口径后再向买家承诺，避免超规则承诺。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "退货上门揽收 两次快递员未上门 买家投诉 转自寄 运费谁承担 处理流程",
+      "reason": "该问题既有运费险理赔与运费承担规则的适用，也需要针对“两次揽收未上门”的具体场景细节，因此同时检索规则和实操。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_logistics_return_v1#2.2",
+        "Doc:TK-20261125-105#summary",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Doc:sop_logistics_return_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9642336368560791,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3733,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1240,
+        "history": 1692
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59543,
+        "history": 112951
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 61723.3,
+    "error": ""
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:02:41.249768+00:00",
+  "finished_at": "2026-12-20T07:02:54.490466+00:00",
+  "result": {
+    "qid": "OI-02",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.00032409021514467895,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1276,
+      "context_budget": 1276,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 525,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明个税专项附加扣除不属云溯商城知识库覆盖范围并拒绝给出填报规则，复述的五条检索片段内容与证据原文一致，未编造任何税务流程或平台规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：无法回答。你问的是个人所得税专项附加扣除中“子女教育”如何填报，这属于税务/个税申报事项，不在我可依据的检索片段范围内，因此我不能给出填报规则、比例或流程。\n\n**依据**：本次检索到的片段全部是云溯商城的运营规则与公告，包括：\n- 《多方分账与延迟分账规则》3.2：延迟分账最长 30 天，超时按原始比例执行并短信通知各方；\n- 《优惠券叠加与核销规则》3.4：券不可抵扣运费；\n- 2026-11-10 商家提现重试与到账时效调整公告：重试 5 次、间隔 10 分钟、到账 T+2；\n- 2026-12-05 Webhook 推送重试策略升级公告：指数退避 1/2/4/8/16 分钟共 5 次；\n- 2026-11-18 子账号数量上限扩容公告：企业认证店铺 50 个、未认证 20 个。\n\n以上片段均不涉及个税专项附加扣除，对话历史中也没有相关内容，因此无法确定答案。\n\n**建议操作**：\n1. 通过“个人所得税”App 的专项附加扣除填报入口查看官方填报指引，或咨询当地税务机关/12366 热线；\n2. 若你实际想问的是云溯商城的结算、分账、提现、优惠券、Webhook 推送或子账号权限等运营问题，请把具体场景告诉我，我可以依据上述规则帮你排查。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1276,
+      "budget": 1276,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 23754.0,
+    "error": ""
+  }
+}

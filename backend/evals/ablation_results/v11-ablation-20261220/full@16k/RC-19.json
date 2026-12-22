@@ -1,0 +1,133 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T12:01:41.455444+00:00",
+  "finished_at": "2026-12-20T12:01:57.530640+00:00",
+  "result": {
+    "qid": "RC-19",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_it_webhook"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1866,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 399,
+        "cold": 0,
+        "history": 358
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 776,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 1434,
+      "session_prefix_ratio": 0.7684887459807074,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 4539.63,
+      "ttft_ms": 6515.83,
+      "prompt_tokens": 1316,
+      "completion_tokens": 734,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 804,
+      "reasoning_tokens": 173,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整准确覆盖指数退避1/2/4/8/16分钟共5次、每次重算签名等要点，并明确未采用固定5分钟的废止旧口径，所有引用均来自证据摘录，对未载明的时间窗也诚实说明未涉及。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\nWebhook 推送失败后，平台会按**指数退避**策略重试：在第 **1、2、4、8、16 分钟**各重试一次，**共 5 次**；重试耗尽后丢弃该消息，被丢弃的消息可通过开放平台“消息补偿”接口按时间窗拉取。[Wiki:sop_it_webhook]\n\n## 依据条款\n\n- **推送失败的判定**：接收端须在 **3 秒内**返回 2xx；超时或返回非 2xx 均视为推送失败。[Wiki:sop_it_webhook]\n- **重试队列顺序**：推送失败的消息进入重试队列，按**先进先出**顺序重试。[Wiki:sop_it_webhook]\n- **重试间隔与次数**：推送失败后按指数退避重试，第 1/2/4/8/16 分钟各重试一次，共 5 次，重试耗尽后丢弃该消息。[Wiki:sop_it_webhook]\n- **签名处理**：每次重试均重新计算签名，签名时间戳同步更新。[Wiki:sop_it_webhook]\n- **消息补偿**：重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取。[Wiki:sop_it_webhook]\n\n> 说明：证据未载明“消息补偿”接口的具体时间窗长度，也未载明重试耗尽后的消息保留期限，如需确认请另行核实开放平台接口文档。\n\n## 建议操作步骤\n\n1. **排查接收端响应**：确认接收端在 3 秒内返回 2xx，避免因超时或非 2xx 触发重试。[Wiki:sop_it_webhook]\n2. **核对验签逻辑**：接收端按 `X-Evosop-Signature` 验签；注意每次重试的签名与时间戳都会重新计算，验签逻辑不应缓存旧签名或旧时间戳。[Wiki:sop_it_webhook]\n3. **关注重试窗口**：若接收端短时故障，可在 1/2/4/8/16 分钟的重试窗口内恢复服务，避免消息被丢弃。[Wiki:sop_it_webhook]\n4. **兜底补偿**：对重试耗尽被丢弃的消息，调用开放平台“消息补偿”接口按时间窗拉取，补齐缺失消息。[Wiki:sop_it_webhook]\n5. **记录与监控**：对推送失败与重试情况做好日志记录，便于定位与补偿核对。[Wiki:sop_it_webhook]",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_it_webhook"
+      ],
+      "rag_query": "Webhook 推送失败重试策略 重试间隔 重试次数",
+      "reason": "询问 Webhook 重试策略的规则定义，已加载的开放平台子索引中有对应词条「消息推送 Webhook 重试规则」，可直接取用。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1866,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 399,
+        "cold": 0,
+        "history": 358
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9395,
+        "history": 14727
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 1434,
+      "session_prefix_ratio": 0.7684887459807074,
+      "session_prefix_sha": "3f88f8b144c7496d",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 30560.5,
+    "error": ""
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "doc_id": "TK-20261208-405",
+  "doc_type": "ticket",
+  "title": "提现连续第 4 次失败咨询剩余机会",
+  "category": "支付结算",
+  "channel": "在线客服",
+  "created_at": "2026-12-08 10:02",
+  "merchant_id": "M-33458",
+  "summary": "商家银行卡通道异常连续失败，按旧规则以为只剩最后一次重试",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "10:02:53",
+      "text": "急！提现第 4 次失败了！是不是还剩 1 次机会就没了？钱会不会被吞？！",
+      "noise": true
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "10:03:17",
+      "text": "您好，请先放心：新规则下自动重试次数为 5 次，您还有第 5 次自动重试，且失败不占用次数的情形不在此列。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "10:03:40",
+      "text": "5 次？我记的还是 3 次呢，刚才吓得我差点报警。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "10:04:12",
+      "text": "11 月 10 日起已调整为 5 次，每次间隔 10 分钟，到账时效 T+2。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "10:04:45",
+      "text": "那要是第 5 次也失败呢？会不会钱就没了？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "10:05:23",
+      "text": "重试耗尽不会吞款，资金会回到可提现余额，您可修正银行卡信息后重新发起；银行卡信息错误导致的失败不占用重试次数。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "10:05:54",
+      "text": "哦哦，那我看下是不是我卡的问题。对了我上个月刚办的新卡，是不是没开通被冻结了？",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "10:06:22",
+      "text": "建议您联系发卡行确认卡片状态与限额，平台侧无法查询他行卡片状态。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "10:07:16",
+      "text": "行，我打电话问问银行。谢谢啊，吓死我了。",
+      "noise": false
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "ts": "10:07:25",
+      "text": "不客气，请随时关注站内信通知。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "银行卡通道异常导致连续提现失败，商家按旧规则（3 次）误判剩余机会。",
+    "action": "同步新规重试次数（5 次）与耗尽后资金回退机制。",
+    "related_docs": [
+      "sop_payment_withdraw_v1",
+      "notice_20261110_withdraw"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:55:11.341863+00:00",
+  "finished_at": "2026-12-20T06:55:41.195678+00:00",
+  "result": {
+    "qid": "RC-02",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.991910994052887,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1019,
+      "context_budget": 1019,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 879,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖新分级标准（48小时内3%、超72小时10%、单笔上限500元）及2026-11-01旧5%无上限条款停止适用，并正确指出工单摘要与通知存在冲突、48—72小时区间未明确，所有内容均有证据依据，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n- **仅按规则文本判断**：2026-11-01 起应适用**新分级标准**，旧《延迟发货判定与赔付规则》第 3.2 条“5% 无上限”已被明确废止。因此，**11 月 1 日之后发生的延迟发货，原则上不再按老标准 5% 赔付**。\n- **但现有片段存在直接冲突**：2026-11-03 的工单摘要仍称“按 5% 无上限赔付（生效中的旧规则）”。因此，**无法仅凭现有片段确定系统实际执行口径**，不能断言所有 11 月 1 日后订单都已按新标准执行。\n- 另外，新通知只明确了“超时 48 小时以内按 3%”和“超过 72 小时按 10%”，**48—72 小时区间未写明赔付比例**，该区间无法确定。\n\n## 依据\n\n- `notice_20261101_logistics_delay#body`：生效日期为 **2026-11-01**；废止旧规则第 3.2 条；变更后为分级标准：超时 48 小时以内按实付金额 3%，超过 72 小时按 10%，单笔上限 500 元；并明确“生效日起按新规则执行，旧条款同时停止适用”。\n- `sop_logistics_delay_v2#3.2`：旧条款为“延迟发货订单一律按实付金额 5% 支付违约赔付，上不封顶”，但该 SOP 日期为 2026-03-01，属于被通知废止的旧条款。\n- `TK-20261103-102#summary`：2026-11-03 工单摘要称“按 5% 无上限赔付……生效中的旧规则”，与 11 月 1 日通知直接冲突。\n\n**规则文本上应听 2026-11-01 通知**，因为其明确废止旧条款；但**实际执行上存在冲突记录，需核实**。\n\n## 建议操作\n\n1. 对 11 月 1 日后的延迟发货订单，先以 **2026-11-01 通知的新分级标准**作为核对依据，不直接引用旧 SOP 第 3.2 条。\n2. 核对订单延迟时长与实付金额；若落在 **48—72 小时区间**，不要自行套用 5% 或 10%，先向规则归口确认。\n3. 复核工单 `TK-20261103-102`：确认是工单记录错误、系统未切换，还是存在未写明的过渡/例外口径；如实际仍按旧规则扣罚，应提交规则冲突工单要求明确执行口径并修正。\n4. 对“11 月 1 日前下单、11 月 1 日后发生延迟”的跨期订单，片段未明确过渡规则，需另行向规则归口确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1019,
+      "budget": 1019,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 56108.7,
+    "error": ""
+  }
+}

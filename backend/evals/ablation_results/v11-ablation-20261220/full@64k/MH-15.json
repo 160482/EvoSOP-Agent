@@ -1,0 +1,146 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:03:22.448111+00:00",
+  "finished_at": "2026-12-20T09:03:48.025872+00:00",
+  "result": {
+    "qid": "MH-15",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_payment_invoice",
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:sop_payment_invoice_v1#4.1",
+        "Doc:TK-20261129-403#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9773499369621277,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7271,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 352,
+        "cold": 2761,
+        "history": 3144
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1188,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4111,
+      "session_prefix_ratio": 0.5653967817356622,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2698.8,
+      "ttft_ms": 7091.15,
+      "prompt_tokens": 5253,
+      "completion_tokens": 1230,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 4741,
+      "reasoning_tokens": 280,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "换开、红冲、两类开票时效和全额退款限制均准确且有证据支持；仅遗漏“电子发票无需寄回”这一参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **服务费发票抬头写错**：属于抬头填写错误，支持 **1 次免费换开**，但换开前**必须先红冲原发票**；红冲后原发票失效，新发票通过**邮件 + 站内信双通道**发送 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.1][Doc:sop_payment_invoice_v1#3.2]。\n2. **开票时效**：\n   - 平台服务费发票：**月结后 5 个工作日内**可开具 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.1]；\n   - 买家订单商品发票（商家自营部分）：**买家申请后 48 小时内**开具 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.2]。\n3. **换开本身完成需要多久，知识库未明示**，规则只规定了上述两类发票的开具时效，不能据此向商家承诺换开的具体完成时限。\n\n## 依据条款\n\n| 事项 | 规则内容 | 来源 |\n|---|---|---|\n| 适用范围 | 适用于平台服务费发票与买家订单商品发票的开具 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#sec:2] |\n| 换开条件 | 抬头/税号填写错误的，支持 1 次免费换开，需先红冲原票 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.1] |\n| 红冲与送达 | 红冲后原票失效，新票以邮件与站内信双通道发送 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.2] |\n| 服务费发票时效 | 平台服务费发票：月结后 5 个工作日内可开具 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.1] |\n| 买家订单发票时效 | 买家订单发票：买家申请后 48 小时内开具（商家自营部分） | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.2] |\n| 开票限制 | 已全额退款的订单不可开票；部分退款的按实付金额开票 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#4.1] |\n| 同类工单处置口径 | 服务费发票抬头开错需走红冲换开流程，并向商家说明两类发票的时效差异 | [Doc:TK-20261129-403#summary] |\n\n## 建议操作步骤\n\n1. **核对错误类型**：确认是抬头（或税号）录入错误，属于可换开情形；同时确认该发票此前未使用过免费换开次数（仅 1 次免费）[Doc:sop_payment_invoice_v1#3.1]。\n2. **先红冲原发票**：在发票管理中对 10 月服务费发票发起红冲，红冲完成后原发票失效 [Doc:sop_payment_invoice_v1#3.2]。\n3. **提交换开申请**：按正确抬头/税号重新开具，走免费换开流程 [Doc:sop_payment_invoice_v1#3.1]。\n4. **告知商家查收方式**：新发票以**邮件与站内信双通道**发送，提醒商家两边都查收（含垃圾邮件箱）[Doc:sop_payment_invoice_v1#3.2]。\n5. **口径说明**：向商家区分两类时效——服务费发票为月结后 5 个工作日内可开具，买家订单发票为买家申请后 48 小时内开具；**换开完成的具体时限规则未明示，不要向商家承诺规则之外的时效**。\n6. **补充提醒**：若涉及买家订单发票，已全额退款的订单不可开票，部分退款的按实付金额开票 [Doc:sop_payment_invoice_v1#4.1]。\n\n> 说明：检索结果中其余片段（提现到账、地址修改、七天无理由、运费险、仅退款等）与本问题无关，未作为依据引用。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "payment",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_payment_invoice"
+      ],
+      "rag_query": "服务费发票抬头写错 换开重开流程 买家订单发票开票时效 平台服务费发票开票时效",
+      "reason": "发票抬头换开属具体操作细节需检索，开票时效属规则定义，需对照发票规则词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_invoice",
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:sop_payment_invoice_v1#4.1",
+        "Doc:TK-20261129-403#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9773499369621277,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7271,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 352,
+        "cold": 2761,
+        "history": 3144
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28247,
+        "history": 68158
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4111,
+      "session_prefix_ratio": 0.5653967817356622,
+      "session_prefix_sha": "9f92f0fd79dcec8b",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 45921.2,
+    "error": ""
+  }
+}

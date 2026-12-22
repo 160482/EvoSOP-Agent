@@ -1,0 +1,113 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:07:48.533056+00:00",
+  "finished_at": "2026-12-20T07:08:13.355871+00:00",
+  "result": {
+    "qid": "MH-15",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_payment_invoice",
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:TK-20261129-403#summary",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:sop_payment_invoice_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9861160516738892,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7394,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 352,
+        "cold": 2737,
+        "history": 3132
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1249,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖了抬头错误后可免费换开 1 次、必须先红冲原票、红冲后原票失效、新票通过邮件与站内信双通道发送、服务费发票月结后 5 个工作日内可开具、买家订单发票 48 小时内开具，以及全额退款订单不可开票等全部参考要点；所引来源均存在于证据摘录中，对后台操作入口等未覆盖内容也主动说明知识库没有规定，没有编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **换开可行性**：发票抬头填写错误（错一个字属于抬头错误）支持 **1 次免费换开**，但**必须先红冲原发票**；红冲后原发票失效，新发票以**邮件与站内信双通道**发送 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.1][Doc:sop_payment_invoice_v1#3.2]。该结论与近期同类工单口径一致（平台服务费发票抬头开错需走红冲换开流程）[Doc:TK-20261129-403#summary]。\n2. **开票时效**：\n   - 平台服务费发票：**月结后 5 个工作日内**可开具 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.1]；\n   - 买家订单商品发票（商家自营部分）：**买家申请后 48 小时内**开具 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.2]。\n\n## 依据条款\n\n| 事项 | 规则内容 | 引用 |\n|---|---|---|\n| 适用范围 | 适用于平台服务费发票与买家订单商品发票的开具 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#sec:2] |\n| 服务费发票时效 | 月结后 5 个工作日内可开具 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.1] |\n| 买家订单发票时效 | 买家申请后 48 小时内开具（商家自营部分） | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.2] |\n| 换开 | 抬头/税号错误的，支持 1 次免费换开，需先红冲原票 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.1] |\n| 红冲与送达 | 红冲后原票失效，新票以邮件与站内信双通道发送 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.2] |\n| 开票限制（补充提示） | 已全额退款的订单不可开票；部分退款的按实付金额开票 | [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#4.1] |\n\n## 建议操作步骤\n\n1. **先核对正确抬头信息**：换开仅 **1 次免费**机会，请先与财务确认抬头全称（含错字位置）无误后再发起 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.1]。\n2. **对原发票发起红冲**：换开前必须先红冲原发票，红冲完成后原发票即失效 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.1][Doc:sop_payment_invoice_v1#3.2]。\n3. **提交换开申请**：按抬头错误换开流程办理，说明红冲换开流程与时效 [Doc:TK-20261129-403#summary]。\n4. **确认新票送达**：新发票通过**邮件 + 站内信**双通道发送，请两边都查收（含垃圾邮件/站内信通知中心）[Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#3.2]。\n5. **时效预期管理**：平台服务费发票本身为月结后 5 个工作日内可开具，10 月账单请按此口径核对是否已过可开票窗口 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.1]；若同时有买家索要订单发票，需在买家申请后 48 小时内开具 [Wiki:sop_payment_invoice][Doc:sop_payment_invoice_v1#2.2]。\n\n## 知识库未覆盖的部分\n\n- **具体后台操作入口/菜单路径**（红冲与换开申请在商家后台的具体位置）在本次检索的 Wiki 与证据中均未给出，仅有工单摘要提到\"走红冲换开流程\"[Doc:TK-20261129-403#summary]。如需精确到菜单层级，建议补充查询发票模块的操作手册或提交支付结算工单确认。\n- 换开是否受\"月结后 5 个工作日\"窗口限制、以及红冲后新票的开具时限，知识库未作规定，无法给出确定结论。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_payment_invoice"
+      ],
+      "rag_query": "平台服务费发票抬头写错 换开流程 重开申请；买家订单发票与平台服务费发票开票时效",
+      "reason": "开票时效属于现行开票规则，可直接查看 wiki 中 sop_payment_invoice 的词条；抬头写错如何换开属于具体操作细节，需要检索 rag 补充。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_invoice",
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:TK-20261129-403#summary",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:sop_payment_invoice_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9861160516738892,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7394,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 352,
+        "cold": 2737,
+        "history": 3132
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59609,
+        "history": 111603
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 47091.5,
+    "error": ""
+  }
+}

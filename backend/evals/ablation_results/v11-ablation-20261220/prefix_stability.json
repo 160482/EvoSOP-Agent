@@ -1,0 +1,1054 @@
+{
+  "checkpoints_dir": "evals\\ablation_results\\v11-ablation-20261220\\history_checkpoints",
+  "summary": {
+    "checkpoints": 15,
+    "pairs": 87,
+    "mean_locked": 0.24419758647197773,
+    "mean_legacy": 0.14344792170922324,
+    "mean_locked_from_turn6": 0.21711832048890245,
+    "mean_locked_non_transition": 0.40318308719395296,
+    "mean_legacy_non_transition": 0.21782461577325743,
+    "non_transition_pairs": 30,
+    "mean_locked_transition": 0.16052100714462236,
+    "mean_legacy_transition": 0.10430229325446841,
+    "mask_transition_tokens_total": 168621,
+    "mean_prompt_tokens": 9649.252873563219
+  },
+  "cases": [
+    {
+      "qid": "NZ-01",
+      "turns": 7,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 2057,
+          "cur_tokens": 6160,
+          "stability": 0.49635391346621294,
+          "legacy_lcp_tokens": 1101,
+          "legacy_stability": 0.5352455031599417,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 2007,
+          "prev_tokens": 6160,
+          "cur_tokens": 8568,
+          "stability": 0.32581168831168833,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.17646103896103896,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1071,
+          "prev_tokens": 8568,
+          "cur_tokens": 10705,
+          "stability": 0.125,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.1268674136321195,
+          "mask_transition_tokens": 905
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1226,
+          "prev_tokens": 10705,
+          "cur_tokens": 7961,
+          "stability": 0.11452592246613733,
+          "legacy_lcp_tokens": 1099,
+          "legacy_stability": 0.10266230733302195,
+          "mask_transition_tokens": 3856
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1664,
+          "prev_tokens": 7961,
+          "cur_tokens": 8805,
+          "stability": 0.2090189674663987,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.1365406355985429,
+          "mask_transition_tokens": 2424
+        },
+        {
+          "index": 5,
+          "lcp_tokens": 2009,
+          "prev_tokens": 8805,
+          "cur_tokens": 6241,
+          "stability": 0.22816581487791027,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.11595684270300965,
+          "mask_transition_tokens": 2807
+        }
+      ],
+      "mean_locked": 0.24981271776472458,
+      "mean_legacy": 0.19895562356461247,
+      "mean_locked_from_turn6": 0.22816581487791027,
+      "mask_transition_total": 9992,
+      "mean_prompt_tokens": 7062.857142857143
+    },
+    {
+      "qid": "NZ-02",
+      "turns": 7,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 4505,
+          "cur_tokens": 8936,
+          "stability": 0.22663706992230856,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.24128745837957824,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 4444,
+          "prev_tokens": 8936,
+          "cur_tokens": 11992,
+          "stability": 0.4973142345568487,
+          "legacy_lcp_tokens": 1099,
+          "legacy_stability": 0.12298567591763652,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1060,
+          "prev_tokens": 11992,
+          "cur_tokens": 11724,
+          "stability": 0.08839226150767178,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.09064376250833889,
+          "mask_transition_tokens": 3362
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1426,
+          "prev_tokens": 11724,
+          "cur_tokens": 9275,
+          "stability": 0.12163084271579666,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.09271579665643125,
+          "mask_transition_tokens": 4215
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1788,
+          "prev_tokens": 9275,
+          "cur_tokens": 10280,
+          "stability": 0.19277628032345012,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.1171967654986523,
+          "mask_transition_tokens": 2973
+        },
+        {
+          "index": 5,
+          "lcp_tokens": 2250,
+          "prev_tokens": 10280,
+          "cur_tokens": 7717,
+          "stability": 0.2188715953307393,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.09931906614785992,
+          "mask_transition_tokens": 2798
+        }
+      ],
+      "mean_locked": 0.22427038072613584,
+      "mean_legacy": 0.12735808751808284,
+      "mean_locked_from_turn6": 0.2188715953307393,
+      "mask_transition_total": 13348,
+      "mean_prompt_tokens": 9065.857142857143
+    },
+    {
+      "qid": "NZ-03",
+      "turns": 7,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 4142,
+          "cur_tokens": 7218,
+          "stability": 0.24649927571221633,
+          "legacy_lcp_tokens": 1099,
+          "legacy_stability": 0.26533075808788026,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 4020,
+          "prev_tokens": 7218,
+          "cur_tokens": 9992,
+          "stability": 0.5569409808811305,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.15059573288999722,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1364,
+          "prev_tokens": 9992,
+          "cur_tokens": 11278,
+          "stability": 0.13650920736589273,
+          "legacy_lcp_tokens": 1098,
+          "legacy_stability": 0.10988791032826262,
+          "mask_transition_tokens": 2615
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1699,
+          "prev_tokens": 11278,
+          "cur_tokens": 10973,
+          "stability": 0.15064727788615004,
+          "legacy_lcp_tokens": 1098,
+          "legacy_stability": 0.09735768753325058,
+          "mask_transition_tokens": 2966
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 2133,
+          "prev_tokens": 10973,
+          "cur_tokens": 11183,
+          "stability": 0.19438622072359427,
+          "legacy_lcp_tokens": 1098,
+          "legacy_stability": 0.1000637929463228,
+          "mask_transition_tokens": 2754
+        },
+        {
+          "index": 5,
+          "lcp_tokens": 2497,
+          "prev_tokens": 11183,
+          "cur_tokens": 7847,
+          "stability": 0.22328534382544935,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.09129929357059823,
+          "mask_transition_tokens": 3536
+        }
+      ],
+      "mean_locked": 0.2513780510657389,
+      "mean_legacy": 0.1357558625593853,
+      "mean_locked_from_turn6": 0.22328534382544935,
+      "mask_transition_total": 11871,
+      "mean_prompt_tokens": 8807.57142857143
+    },
+    {
+      "qid": "NZ-04",
+      "turns": 7,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 5580,
+          "cur_tokens": 8644,
+          "stability": 0.18297491039426522,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.19480286738351255,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 5435,
+          "prev_tokens": 8644,
+          "cur_tokens": 12291,
+          "stability": 0.6287598334104582,
+          "legacy_lcp_tokens": 1126,
+          "legacy_stability": 0.13026376677464138,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1085,
+          "prev_tokens": 12291,
+          "cur_tokens": 11401,
+          "stability": 0.088275974290131,
+          "legacy_lcp_tokens": 1095,
+          "legacy_stability": 0.08908957773980962,
+          "mask_transition_tokens": 4278
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1578,
+          "prev_tokens": 11401,
+          "cur_tokens": 11849,
+          "stability": 0.13840891149899132,
+          "legacy_lcp_tokens": 1098,
+          "legacy_stability": 0.09630734146127533,
+          "mask_transition_tokens": 3056
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 2000,
+          "prev_tokens": 11849,
+          "cur_tokens": 11780,
+          "stability": 0.16879061524179256,
+          "legacy_lcp_tokens": 1102,
+          "legacy_stability": 0.0930036289982277,
+          "mask_transition_tokens": 3518
+        },
+        {
+          "index": 5,
+          "lcp_tokens": 2358,
+          "prev_tokens": 11780,
+          "cur_tokens": 9057,
+          "stability": 0.200169779286927,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.0866723259762309,
+          "mask_transition_tokens": 2933
+        }
+      ],
+      "mean_locked": 0.2345633373537609,
+      "mean_legacy": 0.11502325138894957,
+      "mean_locked_from_turn6": 0.200169779286927,
+      "mask_transition_total": 13785,
+      "mean_prompt_tokens": 9943.857142857143
+    },
+    {
+      "qid": "NZ-05",
+      "turns": 7,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 4701,
+          "cur_tokens": 7801,
+          "stability": 0.21718783237609018,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.23122739842586684,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 4604,
+          "prev_tokens": 7801,
+          "cur_tokens": 10577,
+          "stability": 0.5901807460581977,
+          "legacy_lcp_tokens": 1095,
+          "legacy_stability": 0.14036661966414563,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1087,
+          "prev_tokens": 10577,
+          "cur_tokens": 10219,
+          "stability": 0.10277016167155148,
+          "legacy_lcp_tokens": 1095,
+          "legacy_stability": 0.10352651980712868,
+          "mask_transition_tokens": 3431
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1516,
+          "prev_tokens": 10219,
+          "cur_tokens": 7950,
+          "stability": 0.14835111067619142,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.10637048634895782,
+          "mask_transition_tokens": 3066
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1883,
+          "prev_tokens": 7950,
+          "cur_tokens": 8427,
+          "stability": 0.23685534591194968,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.13672955974842768,
+          "mask_transition_tokens": 2657
+        },
+        {
+          "index": 5,
+          "lcp_tokens": 2280,
+          "prev_tokens": 8427,
+          "cur_tokens": 6015,
+          "stability": 0.27055891776432894,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.12115818203393854,
+          "mask_transition_tokens": 2649
+        }
+      ],
+      "mean_locked": 0.2609840190763849,
+      "mean_legacy": 0.1398964610047442,
+      "mean_locked_from_turn6": 0.27055891776432894,
+      "mask_transition_total": 11803,
+      "mean_prompt_tokens": 7831.285714285715
+    },
+    {
+      "qid": "NZ-06",
+      "turns": 7,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 4410,
+          "cur_tokens": 7294,
+          "stability": 0.23151927437641723,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.24648526077097505,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 4287,
+          "prev_tokens": 7294,
+          "cur_tokens": 10753,
+          "stability": 0.5877433506992048,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.1490265972031807,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1069,
+          "prev_tokens": 10753,
+          "cur_tokens": 11849,
+          "stability": 0.09941411699060727,
+          "legacy_lcp_tokens": 1103,
+          "legacy_stability": 0.10257602529526644,
+          "mask_transition_tokens": 3151
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1517,
+          "prev_tokens": 11849,
+          "cur_tokens": 13360,
+          "stability": 0.12802768166089964,
+          "legacy_lcp_tokens": 1103,
+          "legacy_stability": 0.09308802430584859,
+          "mask_transition_tokens": 2852
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1907,
+          "prev_tokens": 13360,
+          "cur_tokens": 13715,
+          "stability": 0.14273952095808384,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.0813622754491018,
+          "mask_transition_tokens": 3206
+        },
+        {
+          "index": 5,
+          "lcp_tokens": 2455,
+          "prev_tokens": 13715,
+          "cur_tokens": 10276,
+          "stability": 0.17900109369303682,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.07444403937294933,
+          "mask_transition_tokens": 3770
+        }
+      ],
+      "mean_locked": 0.2280741730630416,
+      "mean_legacy": 0.12449703706622033,
+      "mean_locked_from_turn6": 0.17900109369303682,
+      "mask_transition_total": 12979,
+      "mean_prompt_tokens": 10050.142857142857
+    },
+    {
+      "qid": "NZ-07",
+      "turns": 6,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 1530,
+          "cur_tokens": 5274,
+          "stability": 0.6673202614379085,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.7104575163398693,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 1488,
+          "prev_tokens": 5274,
+          "cur_tokens": 8006,
+          "stability": 0.2821387940841866,
+          "legacy_lcp_tokens": 1106,
+          "legacy_stability": 0.20970800151687524,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1089,
+          "prev_tokens": 8006,
+          "cur_tokens": 10580,
+          "stability": 0.1360229827629278,
+          "legacy_lcp_tokens": 1126,
+          "legacy_stability": 0.1406445166125406,
+          "mask_transition_tokens": 358
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1227,
+          "prev_tokens": 10580,
+          "cur_tokens": 10671,
+          "stability": 0.11597353497164462,
+          "legacy_lcp_tokens": 1102,
+          "legacy_stability": 0.10415879017013233,
+          "mask_transition_tokens": 3645
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1570,
+          "prev_tokens": 10671,
+          "cur_tokens": 8321,
+          "stability": 0.14712772935994753,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.09567988004873021,
+          "mask_transition_tokens": 2648
+        }
+      ],
+      "mean_locked": 0.269716660523323,
+      "mean_legacy": 0.2521297409376295,
+      "mean_locked_from_turn6": null,
+      "mask_transition_total": 6651,
+      "mean_prompt_tokens": 7304.833333333333
+    },
+    {
+      "qid": "NZ-08",
+      "turns": 7,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 5492,
+          "cur_tokens": 8357,
+          "stability": 0.18590677348871085,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.19792425345957756,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 5378,
+          "prev_tokens": 8357,
+          "cur_tokens": 8874,
+          "stability": 0.643532368074668,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.1300705994974273,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1114,
+          "prev_tokens": 8874,
+          "cur_tokens": 8690,
+          "stability": 0.12553527157989633,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.12249267523101194,
+          "mask_transition_tokens": 4165
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1605,
+          "prev_tokens": 8690,
+          "cur_tokens": 9066,
+          "stability": 0.1846950517836594,
+          "legacy_lcp_tokens": 1098,
+          "legacy_stability": 0.12635212888377445,
+          "mask_transition_tokens": 2849
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1935,
+          "prev_tokens": 9066,
+          "cur_tokens": 12196,
+          "stability": 0.21343481138318995,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.11989852195014339,
+          "mask_transition_tokens": 445
+        },
+        {
+          "index": 5,
+          "lcp_tokens": 2081,
+          "prev_tokens": 12196,
+          "cur_tokens": 8848,
+          "stability": 0.17062971466054444,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.0837159724499836,
+          "mask_transition_tokens": 3528
+        }
+      ],
+      "mean_locked": 0.25395566516177814,
+      "mean_legacy": 0.13007569191198637,
+      "mean_locked_from_turn6": 0.17062971466054444,
+      "mask_transition_total": 10987,
+      "mean_prompt_tokens": 8641.42857142857
+    },
+    {
+      "qid": "NZ-09",
+      "turns": 6,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 4626,
+          "cur_tokens": 7922,
+          "stability": 0.22070903588413315,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.2349762213575443,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 4499,
+          "prev_tokens": 7922,
+          "cur_tokens": 11312,
+          "stability": 0.5679121433981318,
+          "legacy_lcp_tokens": 1098,
+          "legacy_stability": 0.13860136329209796,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1091,
+          "prev_tokens": 11312,
+          "cur_tokens": 10952,
+          "stability": 0.09644625176803395,
+          "legacy_lcp_tokens": 1098,
+          "legacy_stability": 0.09706506364922207,
+          "mask_transition_tokens": 3343
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1551,
+          "prev_tokens": 10952,
+          "cur_tokens": 11019,
+          "stability": 0.14161796932067203,
+          "legacy_lcp_tokens": 1098,
+          "legacy_stability": 0.10025566106647188,
+          "mask_transition_tokens": 3269
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1928,
+          "prev_tokens": 11019,
+          "cur_tokens": 7950,
+          "stability": 0.17497050549051638,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.09265813594700063,
+          "mask_transition_tokens": 3297
+        }
+      ],
+      "mean_locked": 0.24033118117229746,
+      "mean_legacy": 0.13271128906246737,
+      "mean_locked_from_turn6": null,
+      "mask_transition_total": 9909,
+      "mean_prompt_tokens": 8853.5
+    },
+    {
+      "qid": "NZ-10",
+      "turns": 8,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 4210,
+          "cur_tokens": 7065,
+          "stability": 0.24251781472684086,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.25819477434679333,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 4110,
+          "prev_tokens": 7065,
+          "cur_tokens": 9889,
+          "stability": 0.5817409766454352,
+          "legacy_lcp_tokens": 1095,
+          "legacy_stability": 0.15498938428874734,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1083,
+          "prev_tokens": 9889,
+          "cur_tokens": 8128,
+          "stability": 0.10951562341996157,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.10992011325715441,
+          "mask_transition_tokens": 2945
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1501,
+          "prev_tokens": 8128,
+          "cur_tokens": 8199,
+          "stability": 0.1846702755905512,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.13373523622047245,
+          "mask_transition_tokens": 2830
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1842,
+          "prev_tokens": 8199,
+          "cur_tokens": 8160,
+          "stability": 0.22466154409074277,
+          "legacy_lcp_tokens": 1099,
+          "legacy_stability": 0.1340407366752043,
+          "mask_transition_tokens": 2741
+        },
+        {
+          "index": 5,
+          "lcp_tokens": 2186,
+          "prev_tokens": 8160,
+          "cur_tokens": 10548,
+          "stability": 0.2678921568627451,
+          "legacy_lcp_tokens": 1098,
+          "legacy_stability": 0.13455882352941176,
+          "mask_transition_tokens": 773
+        },
+        {
+          "index": 6,
+          "lcp_tokens": 2365,
+          "prev_tokens": 10548,
+          "cur_tokens": 8225,
+          "stability": 0.22421312097080015,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.09679560106181266,
+          "mask_transition_tokens": 2564
+        }
+      ],
+      "mean_locked": 0.2621730731867253,
+      "mean_legacy": 0.14603352419708518,
+      "mean_locked_from_turn6": 0.24605263891677262,
+      "mask_transition_total": 11853,
+      "mean_prompt_tokens": 7903.0
+    },
+    {
+      "qid": "NZ-11",
+      "turns": 6,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 4128,
+          "cur_tokens": 7331,
+          "stability": 0.24733527131782945,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.26332364341085274,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 4011,
+          "prev_tokens": 7331,
+          "cur_tokens": 10963,
+          "stability": 0.5471286318374028,
+          "legacy_lcp_tokens": 1095,
+          "legacy_stability": 0.14936570727049517,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1092,
+          "prev_tokens": 10963,
+          "cur_tokens": 11411,
+          "stability": 0.09960777159536623,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.09915169205509441,
+          "mask_transition_tokens": 2850
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1499,
+          "prev_tokens": 11411,
+          "cur_tokens": 11020,
+          "stability": 0.13136447287704847,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.09525896065200246,
+          "mask_transition_tokens": 3195
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1864,
+          "prev_tokens": 11020,
+          "cur_tokens": 7756,
+          "stability": 0.1691470054446461,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.0926497277676951,
+          "mask_transition_tokens": 3525
+        }
+      ],
+      "mean_locked": 0.2389166306144586,
+      "mean_legacy": 0.13994994623122797,
+      "mean_locked_from_turn6": null,
+      "mask_transition_total": 9570,
+      "mean_prompt_tokens": 8648.666666666666
+    },
+    {
+      "qid": "NZ-12",
+      "turns": 7,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 4567,
+          "cur_tokens": 7692,
+          "stability": 0.22356032406393694,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.2380118239544559,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 4459,
+          "prev_tokens": 7692,
+          "cur_tokens": 10787,
+          "stability": 0.5796931877275091,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.14131565262610504,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1102,
+          "prev_tokens": 10787,
+          "cur_tokens": 11653,
+          "stability": 0.10216000741633448,
+          "legacy_lcp_tokens": 1099,
+          "legacy_stability": 0.10188189487345879,
+          "mask_transition_tokens": 3282
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1520,
+          "prev_tokens": 11653,
+          "cur_tokens": 12271,
+          "stability": 0.13043851368746245,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.09328070024886295,
+          "mask_transition_tokens": 3089
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1882,
+          "prev_tokens": 12271,
+          "cur_tokens": 13660,
+          "stability": 0.1533697335180507,
+          "legacy_lcp_tokens": 1099,
+          "legacy_stability": 0.08956075299486595,
+          "mask_transition_tokens": 2882
+        },
+        {
+          "index": 5,
+          "lcp_tokens": 2321,
+          "prev_tokens": 13660,
+          "cur_tokens": 10204,
+          "stability": 0.1699121522693997,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.07474377745241581,
+          "mask_transition_tokens": 3719
+        }
+      ],
+      "mean_locked": 0.2265223197804489,
+      "mean_legacy": 0.12313243369169408,
+      "mean_locked_from_turn6": 0.1699121522693997,
+      "mask_transition_total": 12972,
+      "mean_prompt_tokens": 9971.857142857143
+    },
+    {
+      "qid": "NZ-13",
+      "turns": 7,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 4413,
+          "cur_tokens": 7764,
+          "stability": 0.2313618853387718,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.2463176977113075,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 4321,
+          "prev_tokens": 7764,
+          "cur_tokens": 11220,
+          "stability": 0.556543019062339,
+          "legacy_lcp_tokens": 1095,
+          "legacy_stability": 0.1410355486862442,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1118,
+          "prev_tokens": 11220,
+          "cur_tokens": 11732,
+          "stability": 0.09964349376114082,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.09688057040998217,
+          "mask_transition_tokens": 3111
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1561,
+          "prev_tokens": 11732,
+          "cur_tokens": 11972,
+          "stability": 0.13305489260143197,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.0926525741561541,
+          "mask_transition_tokens": 3298
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1908,
+          "prev_tokens": 11972,
+          "cur_tokens": 12100,
+          "stability": 0.15937186769127965,
+          "legacy_lcp_tokens": 1095,
+          "legacy_stability": 0.09146341463414634,
+          "mask_transition_tokens": 3352
+        },
+        {
+          "index": 5,
+          "lcp_tokens": 2250,
+          "prev_tokens": 12100,
+          "cur_tokens": 9232,
+          "stability": 0.1859504132231405,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.0843801652892562,
+          "mask_transition_tokens": 3143
+        }
+      ],
+      "mean_locked": 0.22765426194635063,
+      "mean_legacy": 0.1254549951478484,
+      "mean_locked_from_turn6": 0.1859504132231405,
+      "mask_transition_total": 12904,
+      "mean_prompt_tokens": 9640.714285714286
+    },
+    {
+      "qid": "NZ-14",
+      "turns": 6,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 4559,
+          "cur_tokens": 8001,
+          "stability": 0.2239526211888572,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.23842948014915552,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 4465,
+          "prev_tokens": 8001,
+          "cur_tokens": 11223,
+          "stability": 0.5580552430946132,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.13585801774778153,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1086,
+          "prev_tokens": 11223,
+          "cur_tokens": 10966,
+          "stability": 0.09676557070302058,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.09685467343847456,
+          "mask_transition_tokens": 3291
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1503,
+          "prev_tokens": 10966,
+          "cur_tokens": 11262,
+          "stability": 0.13706000364763815,
+          "legacy_lcp_tokens": 1098,
+          "legacy_stability": 0.10012766733540032,
+          "mask_transition_tokens": 3410
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1857,
+          "prev_tokens": 11262,
+          "cur_tokens": 8511,
+          "stability": 0.1648907831646244,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.09065885277925768,
+          "mask_transition_tokens": 3017
+        }
+      ],
+      "mean_locked": 0.2361448443597507,
+      "mean_legacy": 0.13238573829001393,
+      "mean_locked_from_turn6": null,
+      "mask_transition_total": 9718,
+      "mean_prompt_tokens": 8963.333333333334
+    },
+    {
+      "qid": "NZ-15",
+      "turns": 7,
+      "pairs": [
+        {
+          "index": 0,
+          "lcp_tokens": 1021,
+          "prev_tokens": 4626,
+          "cur_tokens": 8615,
+          "stability": 0.22070903588413315,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.2349762213575443,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 1,
+          "lcp_tokens": 4544,
+          "prev_tokens": 8615,
+          "cur_tokens": 11206,
+          "stability": 0.5274521183981428,
+          "legacy_lcp_tokens": 1095,
+          "legacy_stability": 0.12710388856645385,
+          "mask_transition_tokens": 0
+        },
+        {
+          "index": 2,
+          "lcp_tokens": 1092,
+          "prev_tokens": 11206,
+          "cur_tokens": 8755,
+          "stability": 0.09744779582366589,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.09700160628234875,
+          "mask_transition_tokens": 3353
+        },
+        {
+          "index": 3,
+          "lcp_tokens": 1533,
+          "prev_tokens": 8755,
+          "cur_tokens": 7506,
+          "stability": 0.17509994288977726,
+          "legacy_lcp_tokens": 1087,
+          "legacy_stability": 0.12415762421473443,
+          "mask_transition_tokens": 3941
+        },
+        {
+          "index": 4,
+          "lcp_tokens": 1904,
+          "prev_tokens": 7506,
+          "cur_tokens": 8408,
+          "stability": 0.25366373567812417,
+          "legacy_lcp_tokens": 1098,
+          "legacy_stability": 0.14628297362110312,
+          "mask_transition_tokens": 2462
+        },
+        {
+          "index": 5,
+          "lcp_tokens": 2243,
+          "prev_tokens": 8408,
+          "cur_tokens": 7899,
+          "stability": 0.2667697431018078,
+          "legacy_lcp_tokens": 1021,
+          "legacy_stability": 0.12143196955280686,
+          "mask_transition_tokens": 523
+        }
+      ],
+      "mean_locked": 0.2568570619626085,
+      "mean_legacy": 0.14182571393249857,
+      "mean_locked_from_turn6": 0.2667697431018078,
+      "mask_transition_total": 10279,
+      "mean_prompt_tokens": 8019.428571428572
+    }
+  ]
+}

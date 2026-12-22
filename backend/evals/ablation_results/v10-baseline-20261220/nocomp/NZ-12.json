@@ -1,0 +1,107 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:11:16.221740+00:00",
+  "finished_at": "2026-12-20T07:12:05.418234+00:00",
+  "result": {
+    "qid": "NZ-12",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Wiki:sop_api_gateway",
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#4.1",
+        "Doc:TK-20261202-601#summary",
+        "Doc:TK-20261206-602#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9580344557762146,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 28684,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 422,
+        "cold": 4359,
+        "history": 22730
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1219,
+      "history_input_tokens": 18574,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "事实性内容均有证据支持且来源真实，但遗漏了开启 Webhook 增量推送或轮询间隔从 5 秒调到 15 秒并状态过滤的关键处理路径，并误称知识库未覆盖这些建议。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n12 月起频繁 429 不是接口故障，而是**网关限流阈值自 2026-12-01 起由 100 QPS 全局下调为 60 QPS**，旧的 100 QPS 条款已废止；同时 429 响应契约改为**必须携带 Retry-After 头（单位秒）**，客户端应按该值退避重试，而不是固定间隔硬重试 [Wiki:sop_api_gateway][Doc:notice_20261201_apigateway#body]。您之前\"100 QPS 没问题\"正是旧阈值下的表现，该旧条款已停止适用 [Doc:sop_api_gateway_v1#4.1]。同类工单的根因与处置口径一致：阈值 100→60 QPS 下调，商家轮询拉单方式在新阈值下触发限流，处置为告知新阈值与 Retry-After 契约、建议读取退避头 + 降频 + 申请配额提升 [Doc:TK-20261202-601#summary]。\n\n## 依据条款\n\n1. **限流维度**：按应用（app_key）维度限流，不按接口细分（大促预案另有规定除外）[Wiki:sop_api_gateway]。\n2. **配额共享**：读接口与写接口共享应用级配额，订单同步与其他接口会互相挤占同一份 60 QPS [Wiki:sop_api_gateway]。\n3. **阈值与响应契约**：自 2026-12-01 起单应用限流阈值 60 QPS；触发限流返回 429，且响应必须携带 Retry-After 头（秒）[Wiki:sop_api_gateway][Doc:notice_20261201_apigateway#body]。\n4. **大促期间**：按预案动态下调阈值，并提前 72 小时通过站内信公告 [Wiki:sop_api_gateway]。\n5. **处理建议**：客户端遇到 429 应按响应头中 Retry-After 的值退避重试；持续触发限流的应用可通过工单提交业务说明申请配额提升 [Wiki:sop_api_gateway]。\n6. **异常情况提示**：已有工单反馈部分接口 429 响应缺失 Retry-After 头，违反 12-01 公告的响应契约，疑似网关版本未全量发布；处置为受理网关团队核查工单，临时建议客户端指数退避兜底 [Doc:TK-20261206-602#summary]。\n\n## 建议操作步骤\n\n1. **改重试逻辑**：429 时读取响应头 `Retry-After`（秒）并按该值退避，替换现有固定间隔重试，避免重试风暴 [Wiki:sop_api_gateway][Doc:notice_20261201_apigateway#body]。\n2. **加兜底**：若个别接口 429 未带 Retry-After 头，先以指数退避兜底，并提交工单请网关团队核查该接口版本发布情况 [Doc:TK-20261206-602#summary]。\n3. **降频与削峰**：按 app_key 维度核算总调用量（读+写共享 60 QPS），对订单同步做降频、错峰或增量拉取，避免与其他接口争抢配额 [Wiki:sop_api_gateway]。\n4. **申请配额提升**：通过工单提交业务说明（大促峰值预估、调用场景）申请配额提升 [Wiki:sop_api_gateway][Doc:TK-20261202-601#summary]。\n5. **关注大促预案**：大促期间阈值会按预案进一步动态下调，留意提前 72 小时的站内信公告，提前预留余量 [Wiki:sop_api_gateway]。\n\n**知识库未覆盖的部分**：Webhook 推送接入的改造周期、轮询间隔具体建议值（如 5 秒改 15 秒）等，本次加载的知识库与检索证据中均无对应条款，无法给出确定结论；如需该类信息，请补充 Webhook 相关规则文档或由平台侧确认。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_api_gateway"
+      ],
+      "rag_query": "订单同步接口 429 限流 QPS 从100下降 大促前规则变更 配额申请 排查处理",
+      "reason": "需同时对照API网关限流规则与具体429报错场景的排查处置。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_api_gateway",
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#4.1",
+        "Doc:TK-20261202-601#summary",
+        "Doc:TK-20261206-602#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9580344557762146,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 28684,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 422,
+        "cold": 4359,
+        "history": 22730
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59544,
+        "history": 109852
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 90760.0,
+    "error": ""
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:25:37.840436+00:00",
+  "finished_at": "2026-12-20T07:25:54.313507+00:00",
+  "result": {
+    "qid": "RC-17",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway",
+        "sop_api_gateway_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.998723566532135,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 866,
+      "context_budget": 866,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 528,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确引用了废止旧条款的 2026-12-01 通知，给出 60 QPS 与 429 必须携带 Retry-After 头的现行规则，并区分旧 100 QPS 条款已失效；仅附加了日期判断的谨慎说明，但未造成事实错误，所有引用来源均在证据中可见。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：无法仅凭片段确定“现在”是否已过 2026-12-01 生效日，因此不能无条件断言当前适用哪套阈值。按最新通知：**自 2026-12-01 起**，开放平台单应用限流阈值下调为 **60 QPS**；触发限流返回 **429**，且响应**必须携带 `Retry-After` 头（秒）**，客户端应按该值退避重试。旧规则中的 **100 QPS** 及“429 不附加额外头信息”已被废止，自生效日起停止适用。\n\n**依据**：\n- `notice_20261201_apigateway#body`：2026-12-01 生效，废止《开放平台 API 网关限流规则》第 4.1 条；变更后单应用限流阈值 **60 QPS**；429 必须携带 `Retry-After` 头（秒）。\n- `sop_api_gateway_v1#4.1`：旧条款为 **100 QPS**，触发限流返回 429，响应体不附加额外头信息；该条已被上述通知废止。\n- `sop_api_gateway_v1#sec:3`：客户端遇到 429 应读取响应头中的限流提示字段并退避重试；持续触发限流可申请配额提升。\n\n**建议操作**：\n1. 先确认当前日期是否已到/超过 **2026-12-01**：已到则按 **60 QPS + 429 携带 `Retry-After`** 执行；未到则仍按旧规则执行。\n2. 客户端遇到 429 时读取 `Retry-After` 并按该秒数退避重试。\n3. 若持续触发限流，按片段建议通过工单 + 业务说明申请配额提升。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 866,
+      "budget": 866,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 29840.7,
+    "error": ""
+  }
+}

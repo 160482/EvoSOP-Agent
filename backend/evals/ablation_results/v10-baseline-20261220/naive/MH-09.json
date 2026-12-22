@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:57:45.323727+00:00",
+  "finished_at": "2026-12-20T06:58:16.380102+00:00",
+  "result": {
+    "qid": "MH-09",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_refund_only_v1",
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.8262155055999756,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 696,
+      "context_budget": 696,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 799,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复所引规则、工单均能在证据中找到依据且无编造，也正确说明买家需照片/视频凭证及商家未举证按不影响二次销售正常退款；但遗漏了商家主张商品完好时应提供开箱视频或清晰对比照片这一关键抗辩要点，并误称无法确定具体举证清单。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n仅凭现有片段，**无法确定**商家针对“买家主张质量问题、商家认为无质量问题”的具体举证抗辩清单、举证期限，以及举证失败在“质量问题仅退款仲裁”中的直接后果。可确定的是：买家以质量问题申请仅退款，需凭照片/视频凭证支持；商家未提供有效举证的，在“影响二次销售”判定中按不影响二次销售处理，需正常退款。若平台已判仅退款且买家拒不退货，可走欺诈投诉路径。\n\n**依据**\n- 《仅退款仲裁标准》2.1：商品存在质量问题的，凭照片/视频凭证支持仅退款。\n- 《仅退款仲裁标准》1：适用于买家申请“仅退款不退货”的争议仲裁。\n- 《影响二次销售的判定标准》3.2：商家未提供有效举证的，按不影响二次销售处理，需正常退款。\n- 工单 TK-20261112-202：仅退款仲裁后买家拒不退货，平台判定仅退款后买家实际拒退货物；处置为引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿。\n- 《运费险理赔与运费承担规则》4.1：质量问题退货未投保的，商家承担全部运费，不得以“未投保”抗辩。\n\n**建议操作**\n1. 在仲裁中针对买家的照片/视频凭证提交反证，要求平台按《仅退款仲裁标准》2.1审查其凭证是否足以证明质量问题；具体可提交的材料类型片段未列明，建议向平台仲裁入口确认举证清单。\n2. 若商家未提供有效举证，需注意《影响二次销售判定标准》3.2的后果：按不影响二次销售处理并正常退款；但该条是否直接适用于质量问题仅退款仲裁，片段未明确，无法确定。\n3. 若平台已支持仅退款且买家拒不退货，可参考工单处置提交欺诈投诉单，由平台核实买家滥用行为后限制账户并评估补偿。\n4. 若涉及质量问题退货且未投保，商家承担全部运费，不能以“未投保”抗辩。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 696,
+      "budget": 696,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 55842.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:00:17.213123+00:00",
+  "finished_at": "2026-12-20T09:00:52.695974+00:00",
+  "result": {
+    "qid": "RC-18",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 12,
+      "citations": [
+        "Wiki:sop_api_gateway",
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:TK-20261202-601#summary",
+        "Doc:sop_api_gateway_v1#4.1",
+        "Doc:TK-20261206-602#summary",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:sop_api_gateway_v1#sec:2",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9887097477912903,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8458,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 422,
+        "cold": 3434,
+        "history": 3588
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1613,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4577,
+      "session_prefix_ratio": 0.5411444786001419,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 4762.2,
+      "ttft_ms": 11397.25,
+      "prompt_tokens": 6264,
+      "completion_tokens": 1809,
+      "cached_tokens": 768,
+      "cache_miss_tokens": 5496,
+      "reasoning_tokens": 528,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "覆盖 60 QPS、Retry-After 退避、旧 100 QPS 条款已废止等全部要点且未引用废止条款为现行规则，仅个别细节（如“保留请求日志作为举证材料”“最常见触发原因”）属轻微推断，无虚构来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n收到 429 后，客户端**应按响应头 `Retry-After` 的值（单位：秒）退避重试**，不要用固定间隔盲目重试；同时应降低调用频率（如轮询拉单改为降频/合并请求），若持续触发限流，可通过工单提交业务说明申请配额提升 [Wiki:sop_api_gateway] [Doc:notice_20261201_apigateway#body] [Doc:TK-20261202-601#summary]。\n\n需要特别提示两点：\n\n1. **旧规则已废止，不得再引用**：原「单应用 100 QPS、429 响应体不附加额外头信息」的第 4.1 条已被 2026-12-01 公告废止，现行阈值为 **60 QPS**，且 429 必须携带 `Retry-After` 头 [Doc:notice_20261201_apigateway#body] [Doc:sop_api_gateway_v1#4.1]。\n2. **若实际收到的 429 未携带 `Retry-After` 头**，这属于违反 12-01 公告响应契约的网关侧异常（疑似网关版本未全量发布），应提交工单由网关团队核查；在核查期间，客户端可临时采用**指数退避兜底** [Doc:TK-20261206-602#summary]。\n\n## 依据条款\n\n| 事项 | 现行规则 | 来源 |\n|---|---|---|\n| 限流阈值 | 自 2026-12-01 起，单应用限流阈值 60 QPS | [Wiki:sop_api_gateway] [Doc:notice_20261201_apigateway#body] |\n| 响应契约 | 触发限流返回 429，响应**必须**携带 `Retry-After` 头（秒） | [Wiki:sop_api_gateway] [Doc:notice_20261201_apigateway#body] |\n| 重试方式 | 客户端遇到 429 应按 `Retry-After` 的值退避重试 | [Wiki:sop_api_gateway] [Doc:notice_20261201_apigateway#body] |\n| 限流维度 | 按应用（app_key）维度限流，不按接口细分；读接口与写接口共享应用级配额 | [Wiki:sop_api_gateway] [Doc:sop_api_gateway_v1#2.1] [Doc:sop_api_gateway_v1#3.1] |\n| 大促期间 | 按预案动态下调阈值，提前 72 小时站内信公告 | [Wiki:sop_api_gateway] [Doc:sop_api_gateway_v1#4.2] |\n| 配额提升 | 持续触发限流的应用可通过工单提交业务说明申请配额提升 | [Wiki:sop_api_gateway] [Doc:sop_api_gateway_v1#sec:3] |\n| 头缺失异常 | 429 缺失 `Retry-After` 违反响应契约，受理网关团队核查工单，临时建议指数退避兜底 | [Doc:TK-20261206-602#summary] |\n| 适用范围 | 商家自研系统 / ISV 通过开放平台调用云溯商城 API | [Wiki:sop_api_gateway] [Doc:sop_api_gateway_v1#sec:2] |\n\n**知识库未覆盖的部分（请勿据此承诺）**：\n- API 429 场景下的**最大重试次数、退避上限、单次退避最大秒数**，知识库未作规定；\n- 检索到的「1/2/4/8/16 分钟、共 5 次」指数退避是 **Webhook 消息推送**的重试策略（2026-12-05 生效），**不适用于 API 调用限流重试**，不可套用 [Doc:notice_20261205_webhook#body] [Doc:sop_it_webhook_v1#3.2]。\n\n## 建议操作步骤\n\n1. **读取响应头**：捕获 429 响应中的 `Retry-After`（秒），按其值等待后再重试，不要立即重发。\n2. **实现退避重试逻辑**：以 `Retry-After` 为基准做退避；若个别接口未返回该头，先按指数退避兜底，并保留请求日志作为举证材料 [Doc:TK-20261206-602#summary]。\n3. **排查调用方式**：确认是否按 app_key 维度超限——读写接口共享同一应用级配额，高频轮询拉单是最常见的触发原因，建议降频、合并请求或改为增量拉取 [Doc:TK-20261202-601#summary] [Doc:sop_api_gateway_v1#3.1]。\n4. **核对大促预案**：若处于大促期间，阈值会按预案动态下调，请查看提前 72 小时发布的站内信公告，按公告阈值调整调用节奏 [Wiki:sop_api_gateway] [Doc:sop_api_gateway_v1#4.2]。\n5. **提交工单**：\n   - 持续触发限流 → 提交工单 + 业务说明申请配额提升 [Wiki:sop_api_gateway] [Doc:sop_api_gateway_v1#sec:3]；\n   - 429 响应缺失 `Retry-After` → 提交网关团队核查工单（违反 12-01 响应契约）[Doc:TK-20261206-602#summary]。\n6. **不要引用旧阈值**：对外沟通与内部配置均以 60 QPS + `Retry-After` 契约为准，100 QPS 旧条款已停止适用 [Doc:notice_20261201_apigateway#body]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_api_gateway"
+      ],
+      "rag_query": "API 网关 429 限流 客户端重试策略 退避 重试次数 间隔",
+      "reason": "需以开放平台限流规则确定现行重试/退避口径，同时检索 429 报错的具体客户端处理细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_api_gateway",
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:TK-20261202-601#summary",
+        "Doc:sop_api_gateway_v1#4.1",
+        "Doc:TK-20261206-602#summary",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:sop_api_gateway_v1#sec:2",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9887097477912903,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8458,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 422,
+        "cold": 3434,
+        "history": 3588
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28182,
+        "history": 67339
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4577,
+      "session_prefix_ratio": 0.5411444786001419,
+      "session_prefix_sha": "acde5d492cda71db",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 66838.5,
+    "error": ""
+  }
+}

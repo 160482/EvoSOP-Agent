@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:24:29.206705+00:00",
+  "finished_at": "2026-12-18T03:25:21.247907+00:00",
+  "result": {
+    "qid": "NZ-04",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 3,
+      "citations": [
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9939154982566833,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9080,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2270,
+        "history": 6439
+      },
+      "saved_by_masking": 7767,
+      "masked_tool_obs": 6,
+      "truncated_count": 0,
+      "output_tokens": 924,
+      "history_input_tokens": 12017,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、期限计算与旧条款失效引用均准确并覆盖全部参考要点；仅对运费承担规则称“知识库未覆盖”略显武断，属无关细节的过度陈述，扣忠实度。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**应当同意该退货申请，不应按超时拒绝。** 买家在签收第 7 天 23:50 提交的申请，按现行规则仍在受理期限内；您依据的“签收次日起算”口径已被 2026-11-05 生效的公告修改并停止适用 [Doc:notice_20261105_aftersales_7days#body]。\n\n## 依据条款\n\n1. **现行起算规则**：七天无理由退货期限改为自买家签收商品**当日 24:00 起算**，第 8 日 0 点前（含）仍可提交退货申请 [Doc:notice_20261105_aftersales_7days#body]。本单签收日为 10 月 30 日，第 7 天 23:50 提交，落在“第 8 日 0 点前（含）”的窗口内，属于期限内申请。\n\n2. **旧条款已停止适用**：原《七天无理由退货执行细则》第 2.1 条“自签收商品的次日起算，第 8 日 0 点起不再受理”已被上述公告修改，公告明确“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261105_aftersales_7days#body][Doc:sop_aftersales_7days_v1#2.1]。因此以旧口径拒收缺乏依据。\n\n3. **同类工单处置口径**：已有同类争议工单（买家签收第 7 天深夜提交退货、商家按旧口径拒绝引发投诉），根因认定为“起算时间规则已由‘签收次日’改为‘签收当日 24:00’，商家仍按旧口径拒绝退货”，处置为“告知商家新规生效，引导同意在期限内的退货申请” [Doc:TK-20261106-201#summary]。\n\n## 建议操作步骤\n\n1. **立即同意退货申请**：在售后工单中将原“超时拒绝”改为同意，按正常七天无理由退货流程推进 [Doc:TK-20261106-201#summary]。\n2. **同步撤回/说明拒绝理由**：向投诉处理方说明系对新规生效时间理解偏差，已纠正处置，避免投诉升级。\n3. **核对运费承担**：本单为买家原因（七天无理由）退货，运费承担需按《运费险理赔与运费承担规则》核定；本次检索片段未展开该规则的具体条款内容，**该部分知识库未覆盖**，建议您直接查阅该规则词条或提供订单是否投保运费险的信息后再确认。\n4. **后续自查**：对 2026-11-05 之后签收的订单，一律按“签收当日 24:00 起算、第 8 日 0 点前（含）可提交”口径审核时效，避免同类投诉 [Doc:notice_20261105_aftersales_7days#body]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "7天无理由退货申请时限认定 第7天23:50提交是否算超时 以提交时间还是审核时间为准 超时拒绝后被投诉如何处理 是否应改为同意",
+      "reason": "目录中两个词条仅覆盖运费险与延迟发货赔付，无退货时限认定规则，属具体个案判定需检索知识库。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9939154982566833,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9080,
+      "budget": 16384,
+      "saved_by_masking": 7767,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2270,
+        "history": 6439
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16429
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 95803.8,
+    "error": ""
+  }
+}

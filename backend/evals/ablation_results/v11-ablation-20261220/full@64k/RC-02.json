@@ -1,0 +1,134 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T08:58:46.223929+00:00",
+  "finished_at": "2026-12-20T08:59:10.438379+00:00",
+  "result": {
+    "qid": "RC-02",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2951,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 957
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1136,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6502880379532362,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1854.62,
+      "ttft_ms": 10048.88,
+      "prompt_tokens": 1921,
+      "completion_tokens": 1320,
+      "cached_tokens": 1792,
+      "cache_miss_tokens": 129,
+      "reasoning_tokens": 521,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、分级赔付数值（3%/10%/500元上限）、旧5%无上限已废止及2026-11-01切换时点均与证据一致，并正确处理48–72小时无条款区间，无编造来源或数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**11 月 1 日之后发生的延迟发货订单，一律按新标准（分级赔付）执行，不再适用“实付金额 5%、上不封顶”的老标准。** 两条规则冲突时，以生效日期最新者为准；老标准已废止，仅作留档，不得作为现行依据 [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n1. **老标准已废止**：《延迟发货判定与赔付规则》（更新 2026-11-01）第 5 条明确，原“一律按实付金额 5% 赔付、上不封顶”的标准已废止，不再适用 [Wiki:sop_logistics_delay]。\n2. **现行分级标准**（第 5 条）[Wiki:sop_logistics_delay]：\n   - 超时 48 小时以内：按该笔订单实付金额的 **3%** 赔付；\n   - 超时超过 72 小时：按该笔订单实付金额的 **10%** 赔付；\n   - 单笔赔付金额上限 **500 元**。\n3. **新旧标准切换时点**（第 10 条）：对赔付标准调整有异议的商家，可在调整生效日前通过商家后台提交异议工单；**自生效日起一律按现行分级赔付标准执行，旧标准同时停止适用** [Wiki:sop_logistics_delay]。因此，11 月 1 日之后发生的订单已过异议期，只能按现行标准执行。\n4. **48–72 小时区间无条款**：规则仅定义“48 小时内 3%”与“超 72 小时 10%”，该区间无对应比例条款；实战判例（2026-12-18）明确**不推定适用比例**，仅答复单笔上限 500 元并提示等待规则补充 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **先定超时时长**：以订单详情页“承诺发货时间”为起点，以物流单号首次揽收扫描时间为终点计算超时 [Wiki:sop_logistics_delay]；有物流单号但 48 小时内无轨迹的，认定为虚假发货、视同延迟发货 [Wiki:sop_logistics_delay]。\n2. **按区间套用比例**：≤48 小时按 3%；>72 小时按 10%；两者均受单笔 500 元上限约束 [Wiki:sop_logistics_delay]。\n3. **落在 48–72 小时区间的**：不推定比例，向商家说明该区间暂无条款、单笔上限 500 元，并提示等待规则补充，避免给出规则外的承诺 [Wiki:sop_logistics_delay]。\n4. **排查例外情形**：买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay]；因不可抗力的，商家须在事件发生后 24 小时内完成报备，逾期不享受免责 [Wiki:sop_logistics_delay]。\n5. **商家有异议时**：引导走“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]；但需说明 11 月 1 日已生效，费率异议工单通道已过，申诉仅针对个案事实与凭证，不改变现行费率 [Wiki:sop_logistics_delay]。\n6. **赔付执行**：赔付对象为买家，款项由平台从商家保证金代扣 [Wiki:sop_logistics_delay]；同时提醒商家关注保证金余额，避免因余额不足影响后续资金操作。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货 赔付比例 新旧标准 生效日期 规则冲突",
+      "reason": "问题属于规则判定与新旧条款适用冲突，需查延迟发货赔付规则词条并按生效日期最新者为准判定。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2951,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 957
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27628,
+        "history": 69543
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6502880379532362,
+      "session_prefix_sha": "2fcf805714fe4d53",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 44528.2,
+    "error": ""
+  }
+}

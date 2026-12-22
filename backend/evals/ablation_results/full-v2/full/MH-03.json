@@ -1,0 +1,117 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:50:19.358368+00:00",
+  "finished_at": "2026-12-18T03:50:52.957030+00:00",
+  "result": {
+    "qid": "MH-03",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_force_v1#2.3",
+        "Wiki:sop_logistics_delay",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#3.2",
+        "Doc:sop_logistics_force_v1#sec:2",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:notice_20261101_logistics_delay#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9793848991394043,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7398,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2772,
+        "history": 3500
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1385,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "“商家后台 → 不可抗力报备”的精确菜单路径（证据仅说明需在商家后台完成报备，未给出该路径）"
+      ],
+      "rationale": "结论与全部参考要点、现行分级赔付标准及15日申请时限均准确，补报备与申诉退回路径也有依据；仅额外给出证据未明确的菜单路径，属轻微无依据细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**还有补救路径，可以尝试补报备，但不是“必然免责”。**\n\n- 规则层面：不可抗力报备须在事件发生后 **24 小时内**完成，**未按期报备的相关订单不享受免责** [Doc:sop_logistics_force_v1#2.1][Doc:sop_logistics_force_v1#2.3]；Wiki 正文同样要求 24 小时内完成报备 [Wiki:sop_logistics_delay]。\n- 实操层面：知识库中的**实战判例与工单处置均给出了“补报 + 申诉退回”的通道**——台风红色预警延迟发货申诉被驳回的根因是未在 24 小时内报备，处置为“在商家后台补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回” [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n- 因此：**补报备可行，但能否免责取决于平台审核是否通过**；审核通过后，已产生的赔付可经申诉原路退回 [Doc:sop_logistics_force_v1#3.2]。\n\n## 依据条款\n\n1. **报备时限与后果**：不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备 [Doc:sop_logistics_force_v1#2.1]；未按期报备的，相关订单不享受免责 [Doc:sop_logistics_force_v1#2.3]。台风属于该规则适用范围（地震、台风、洪涝、疫情管控等）[Doc:sop_logistics_force_v1#sec:2]。\n2. **报备材料**：需上传官方证明材料——气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。\n3. **免责范围**：报备成功后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]；已产生的赔付待商家申诉后原路退回 [Doc:sop_logistics_force_v1#3.2]。\n4. **申诉入口与时效**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n5. **赔付标准（现行）**：超时 48 小时以内按实付金额 3% 赔付；超时超过 72 小时按 10% 赔付；单笔上限 500 元 [Wiki:sop_logistics_delay]。原“一律 5%、上不封顶”的旧条款已于 2026-11-01 废止 [Doc:notice_20261101_logistics_delay#body]，核算时勿再引用旧标准。\n6. **买家侧时限**：买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **立即在商家后台补报不可抗力**（路径：商家后台 → 不可抗力报备），说明事件发生时间与影响区间，并同步准备申诉。\n2. **上传官方证明材料**：气象部门台风红色预警截图、政府红头文件或物流公司停运公告（三者任一/按平台要求）[Doc:sop_logistics_force_v1#2.2]。\n3. **发起延迟发货申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，等待平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n4. **核对赔付金额口径**：若订单已扣款，按现行分级标准（3%/10%，上限 500 元）核对是否多扣 [Wiki:sop_logistics_delay]。\n5. **审核通过后跟进退款**：确认赔付原路退回是否到账 [Doc:sop_logistics_force_v1#3.2]。\n6. **后续预防**：建立台风等预警事件的 24 小时报备机制，避免再次因超期报备被驳回 [Wiki:sop_logistics_delay]。\n\n**需补充确认的信息（影响结论确定性）**：该订单是否确属台风影响地/影响时段、是否已实际从保证金扣款、买家赔付申请是否在超时后 15 日内发起、是否已有可用的官方证明材料。若上述任一不成立，补报备的通过概率与退回范围需以平台审核结论为准。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "台风不可抗力延迟发货 超24小时未报备 能否补报备 买家申请赔付申诉免除",
+      "reason": "需对照延迟发货判定与24小时报备的现行规则，并检索超时报备后补报与赔付申诉的具体处理口径。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_force_v1#2.3",
+        "Wiki:sop_logistics_delay",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#3.2",
+        "Doc:sop_logistics_force_v1#sec:2",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:notice_20261101_logistics_delay#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9793848991394043,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7398,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2772,
+        "history": 3500
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9045,
+        "history": 14641
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 58858.4,
+    "error": ""
+  }
+}

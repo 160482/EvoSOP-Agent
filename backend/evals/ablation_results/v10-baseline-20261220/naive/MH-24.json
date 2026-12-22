@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:59:06.596466+00:00",
+  "finished_at": "2026-12-20T06:59:36.582211+00:00",
+  "result": {
+    "qid": "MH-24",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_fakesales_v1",
+        "TK-20261210-504"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9928408861160278,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 707,
+      "context_budget": 707,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 682,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复事实均有证据支撑、未编造，但遗漏了申诉材料“三选二以上且覆盖80%以上订单”及双12加急约3个工作日的关键数值，且未明确“退还扣罚”。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 刷单误判申诉需提交**真实发货凭证**：**底单、称重记录、物流轨迹**。\n- 平台复核时限为**7个工作日**；但检索片段未给出该工单的具体复核完成日期或结论，因此**无法确定具体哪天出结论**。\n- 你描述“62单”已达到SOP中“情节严重”的单量门槛（≥50单），对应处置为**降权30天+保证金扣罚3000元**；是否误判仍需平台复核确认，不能仅凭“全是真实订单”直接认定。\n\n**依据**\n- 《刷单炒信判定与处置》第4条申诉：误判申诉需提供真实发货凭证（底单、称重记录、物流轨迹），平台**7个工作日复核**。\n- 同SOP第3.2条：情节严重（单量≥50单或涉案金额≥5万）：**店铺降权30天+保证金扣罚3000元**。\n- 工单摘要：店铺被判定刷单降权，商家提交真实底单申诉；系统判定疑似误伤真实订单，申诉材料待复核；已受理并标记**双12加急**，等待复核结论后解除降权与扣罚。但未载明复核完成时间。\n- 另：虚假宣传申诉的“15日内提交、5个工作日复核”属于另一SOP，**不适用于刷单申诉**。\n\n**建议操作**\n1. 按刷单申诉要求整理并提交：**发货底单、称重记录、物流轨迹**，确保与62笔订单可对应。\n2. 在工单中注明“62单均为真实订单、申请误判复核”，并保留已标记“双12加急”的受理记录。\n3. 按**7个工作日**复核时限跟进；若超期仍无结论，凭工单号联系在线客服催办。\n4. 复核结论出来前，无法确定降权与扣罚是否解除；若认定误判，按工单摘要所述等待复核结论后解除降权与扣罚。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 707,
+      "budget": 707,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 52851.5,
+    "error": ""
+  }
+}

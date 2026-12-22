@@ -1,0 +1,1205 @@
+{
+  "dataset_version": "v1.0",
+  "registry_version": 1,
+  "stopwords_fingerprint": "71fd359a94f3ec60（20 词，default）",
+  "sub_index_sha256": {
+    "logistics": "374da61e2b853a77",
+    "aftersales": "4e509176d7cd3ffc",
+    "marketing": "57f5687486e59f2e",
+    "payment": "52a877313edbc783",
+    "compliance": "8f5f0c43a3ffe373",
+    "account": "349b8a82a0e8227c",
+    "open_platform": "340a75b5e4d73a18"
+  },
+  "evaluated": 65,
+  "excluded_no_gold": 15,
+  "recall_at_1": 0.8923076923076924,
+  "recall_at_2": 1.0,
+  "recall_at_3": 1.0,
+  "rows": [
+    {
+      "qid": "RC-01",
+      "dimension": "rule_conflict",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales",
+        "payment"
+      ],
+      "scores": {
+        "logistics": 0.1364,
+        "aftersales": 0.0455,
+        "payment": 0.0455
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-02",
+      "dimension": "rule_conflict",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales",
+        "payment"
+      ],
+      "scores": {
+        "logistics": 0.1481,
+        "aftersales": 0.037,
+        "payment": 0.037
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-03",
+      "dimension": "rule_conflict",
+      "gold": [
+        "aftersales"
+      ],
+      "pred": [
+        "aftersales",
+        "logistics"
+      ],
+      "scores": {
+        "aftersales": 0.24,
+        "logistics": 0.08
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-04",
+      "dimension": "rule_conflict",
+      "gold": [
+        "aftersales"
+      ],
+      "pred": [
+        "aftersales",
+        "logistics"
+      ],
+      "scores": {
+        "aftersales": 0.2143,
+        "logistics": 0.0357
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-05",
+      "dimension": "rule_conflict",
+      "gold": [
+        "marketing"
+      ],
+      "pred": [
+        "marketing"
+      ],
+      "scores": {
+        "marketing": 0.2632
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-06",
+      "dimension": "rule_conflict",
+      "gold": [
+        "marketing"
+      ],
+      "pred": [
+        "marketing"
+      ],
+      "scores": {
+        "marketing": 0.0769
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-07",
+      "dimension": "rule_conflict",
+      "gold": [
+        "payment"
+      ],
+      "pred": [
+        "payment",
+        "open_platform"
+      ],
+      "scores": {
+        "payment": 0.1364,
+        "open_platform": 0.0909
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-08",
+      "dimension": "rule_conflict",
+      "gold": [
+        "payment"
+      ],
+      "pred": [
+        "payment",
+        "open_platform"
+      ],
+      "scores": {
+        "payment": 0.1176,
+        "open_platform": 0.0588
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-09",
+      "dimension": "rule_conflict",
+      "gold": [
+        "compliance"
+      ],
+      "pred": [
+        "compliance"
+      ],
+      "scores": {
+        "compliance": 0.2
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-10",
+      "dimension": "rule_conflict",
+      "gold": [
+        "compliance"
+      ],
+      "pred": [
+        "compliance",
+        "open_platform"
+      ],
+      "scores": {
+        "compliance": 0.125,
+        "open_platform": 0.0417
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-11",
+      "dimension": "rule_conflict",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales"
+      ],
+      "scores": {
+        "logistics": 0.16,
+        "aftersales": 0.04
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-12",
+      "dimension": "rule_conflict",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales"
+      ],
+      "scores": {
+        "logistics": 0.2083,
+        "aftersales": 0.0417
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-13",
+      "dimension": "rule_conflict",
+      "gold": [
+        "account"
+      ],
+      "pred": [
+        "compliance",
+        "account",
+        "open_platform"
+      ],
+      "scores": {
+        "compliance": 0.087,
+        "account": 0.087,
+        "open_platform": 0.0435
+      },
+      "hit_at_1": false,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-14",
+      "dimension": "rule_conflict",
+      "gold": [
+        "account"
+      ],
+      "pred": [
+        "compliance",
+        "account",
+        "open_platform"
+      ],
+      "scores": {
+        "compliance": 0.1,
+        "account": 0.1,
+        "open_platform": 0.05
+      },
+      "hit_at_1": false,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-15",
+      "dimension": "rule_conflict",
+      "gold": [
+        "marketing"
+      ],
+      "pred": [
+        "marketing",
+        "payment",
+        "compliance"
+      ],
+      "scores": {
+        "marketing": 0.2727,
+        "payment": 0.0455,
+        "compliance": 0.0455
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-16",
+      "dimension": "rule_conflict",
+      "gold": [
+        "marketing"
+      ],
+      "pred": [
+        "marketing",
+        "aftersales",
+        "compliance"
+      ],
+      "scores": {
+        "marketing": 0.2727,
+        "aftersales": 0.0455,
+        "compliance": 0.0455
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-17",
+      "dimension": "rule_conflict",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform"
+      ],
+      "scores": {
+        "open_platform": 0.1176
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-18",
+      "dimension": "rule_conflict",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform"
+      ],
+      "scores": {
+        "open_platform": 0.3333
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-19",
+      "dimension": "rule_conflict",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform"
+      ],
+      "scores": {
+        "open_platform": 0.1875
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-20",
+      "dimension": "rule_conflict",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform",
+        "compliance"
+      ],
+      "scores": {
+        "open_platform": 0.15,
+        "compliance": 0.05
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-21",
+      "dimension": "rule_conflict",
+      "gold": [
+        "payment"
+      ],
+      "pred": [
+        "payment",
+        "open_platform"
+      ],
+      "scores": {
+        "payment": 0.0769,
+        "open_platform": 0.0385
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-22",
+      "dimension": "rule_conflict",
+      "gold": [
+        "compliance"
+      ],
+      "pred": [
+        "compliance"
+      ],
+      "scores": {
+        "compliance": 0.2381
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-23",
+      "dimension": "rule_conflict",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform"
+      ],
+      "scores": {
+        "open_platform": 0.2
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-24",
+      "dimension": "rule_conflict",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform"
+      ],
+      "scores": {
+        "open_platform": 0.1111
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "RC-25",
+      "dimension": "rule_conflict",
+      "gold": [
+        "account"
+      ],
+      "pred": [
+        "account",
+        "payment",
+        "compliance"
+      ],
+      "scores": {
+        "account": 0.1111,
+        "payment": 0.037,
+        "compliance": 0.037
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-01",
+      "dimension": "multi_hop",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales",
+        "payment"
+      ],
+      "scores": {
+        "logistics": 0.1471,
+        "aftersales": 0.0294,
+        "payment": 0.0294
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-02",
+      "dimension": "multi_hop",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "payment",
+        "open_platform"
+      ],
+      "scores": {
+        "logistics": 0.1087,
+        "payment": 0.0217,
+        "open_platform": 0.0217
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-03",
+      "dimension": "multi_hop",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "payment",
+        "open_platform"
+      ],
+      "scores": {
+        "logistics": 0.1852,
+        "payment": 0.037,
+        "open_platform": 0.037
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-04",
+      "dimension": "multi_hop",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales"
+      ],
+      "scores": {
+        "logistics": 0.0741,
+        "aftersales": 0.037
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-05",
+      "dimension": "multi_hop",
+      "gold": [
+        "aftersales",
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales"
+      ],
+      "scores": {
+        "logistics": 0.1481,
+        "aftersales": 0.1111
+      },
+      "hit_at_1": false,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-06",
+      "dimension": "multi_hop",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales"
+      ],
+      "scores": {
+        "logistics": 0.1429,
+        "aftersales": 0.0476
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-07",
+      "dimension": "multi_hop",
+      "gold": [
+        "aftersales",
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales",
+        "marketing"
+      ],
+      "scores": {
+        "logistics": 0.0968,
+        "aftersales": 0.0645,
+        "marketing": 0.0323
+      },
+      "hit_at_1": false,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-08",
+      "dimension": "multi_hop",
+      "gold": [
+        "aftersales"
+      ],
+      "pred": [
+        "aftersales",
+        "logistics"
+      ],
+      "scores": {
+        "aftersales": 0.1667,
+        "logistics": 0.0556
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-09",
+      "dimension": "multi_hop",
+      "gold": [
+        "aftersales"
+      ],
+      "pred": [
+        "aftersales",
+        "logistics",
+        "marketing"
+      ],
+      "scores": {
+        "aftersales": 0.15,
+        "logistics": 0.05,
+        "marketing": 0.05
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-10",
+      "dimension": "multi_hop",
+      "gold": [
+        "aftersales"
+      ],
+      "pred": [
+        "aftersales",
+        "logistics"
+      ],
+      "scores": {
+        "aftersales": 0.1739,
+        "logistics": 0.0435
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-11",
+      "dimension": "multi_hop",
+      "gold": [
+        "marketing"
+      ],
+      "pred": [
+        "marketing"
+      ],
+      "scores": {
+        "marketing": 0.1471
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-12",
+      "dimension": "multi_hop",
+      "gold": [
+        "marketing"
+      ],
+      "pred": [
+        "marketing",
+        "aftersales"
+      ],
+      "scores": {
+        "marketing": 0.2,
+        "aftersales": 0.04
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-13",
+      "dimension": "multi_hop",
+      "gold": [
+        "marketing"
+      ],
+      "pred": [
+        "marketing"
+      ],
+      "scores": {
+        "marketing": 0.1429
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-14",
+      "dimension": "multi_hop",
+      "gold": [
+        "compliance",
+        "marketing"
+      ],
+      "pred": [
+        "marketing",
+        "compliance",
+        "logistics"
+      ],
+      "scores": {
+        "marketing": 0.087,
+        "compliance": 0.087,
+        "logistics": 0.0435
+      },
+      "hit_at_1": false,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-15",
+      "dimension": "multi_hop",
+      "gold": [
+        "payment"
+      ],
+      "pred": [
+        "payment",
+        "logistics"
+      ],
+      "scores": {
+        "payment": 0.0714,
+        "logistics": 0.0357
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-16",
+      "dimension": "multi_hop",
+      "gold": [
+        "payment"
+      ],
+      "pred": [
+        "payment",
+        "logistics",
+        "aftersales"
+      ],
+      "scores": {
+        "payment": 0.0667,
+        "logistics": 0.0333,
+        "aftersales": 0.0333
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-17",
+      "dimension": "multi_hop",
+      "gold": [
+        "payment"
+      ],
+      "pred": [
+        "payment",
+        "open_platform"
+      ],
+      "scores": {
+        "payment": 0.0323,
+        "open_platform": 0.0323
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-18",
+      "dimension": "multi_hop",
+      "gold": [
+        "account"
+      ],
+      "pred": [
+        "account",
+        "aftersales",
+        "payment"
+      ],
+      "scores": {
+        "account": 0.1875,
+        "aftersales": 0.0312,
+        "payment": 0.0312
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-19",
+      "dimension": "multi_hop",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform",
+        "aftersales",
+        "logistics"
+      ],
+      "scores": {
+        "open_platform": 0.1111,
+        "aftersales": 0.0741,
+        "logistics": 0.037
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-20",
+      "dimension": "multi_hop",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform"
+      ],
+      "scores": {
+        "open_platform": 0.069
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-21",
+      "dimension": "multi_hop",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform"
+      ],
+      "scores": {
+        "open_platform": 0.2857
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-22",
+      "dimension": "multi_hop",
+      "gold": [
+        "marketing"
+      ],
+      "pred": [
+        "marketing",
+        "compliance"
+      ],
+      "scores": {
+        "marketing": 0.0968,
+        "compliance": 0.0323
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-23",
+      "dimension": "multi_hop",
+      "gold": [
+        "compliance"
+      ],
+      "pred": [
+        "compliance"
+      ],
+      "scores": {
+        "compliance": 0.0303
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-24",
+      "dimension": "multi_hop",
+      "gold": [
+        "compliance"
+      ],
+      "pred": [
+        "compliance",
+        "logistics",
+        "aftersales"
+      ],
+      "scores": {
+        "compliance": 0.1034,
+        "logistics": 0.0345,
+        "aftersales": 0.0345
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "MH-25",
+      "dimension": "multi_hop",
+      "gold": [
+        "compliance"
+      ],
+      "pred": [
+        "compliance",
+        "logistics"
+      ],
+      "scores": {
+        "compliance": 0.0857,
+        "logistics": 0.0286
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-01",
+      "dimension": "noise_robustness",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics"
+      ],
+      "scores": {
+        "logistics": 0.0625
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-02",
+      "dimension": "noise_robustness",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales",
+        "payment"
+      ],
+      "scores": {
+        "logistics": 0.0571,
+        "aftersales": 0.0286,
+        "payment": 0.0286
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-03",
+      "dimension": "noise_robustness",
+      "gold": [
+        "logistics"
+      ],
+      "pred": [
+        "logistics"
+      ],
+      "scores": {
+        "logistics": 0.0435
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-04",
+      "dimension": "noise_robustness",
+      "gold": [
+        "aftersales"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales"
+      ],
+      "scores": {
+        "logistics": 0.04,
+        "aftersales": 0.04
+      },
+      "hit_at_1": false,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-05",
+      "dimension": "noise_robustness",
+      "gold": [
+        "marketing"
+      ],
+      "pred": [
+        "marketing"
+      ],
+      "scores": {
+        "marketing": 0.1875
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-06",
+      "dimension": "noise_robustness",
+      "gold": [
+        "aftersales"
+      ],
+      "pred": [
+        "aftersales",
+        "logistics",
+        "payment"
+      ],
+      "scores": {
+        "aftersales": 0.1071,
+        "logistics": 0.0357,
+        "payment": 0.0357
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-07",
+      "dimension": "noise_robustness",
+      "gold": [
+        "aftersales"
+      ],
+      "pred": [
+        "aftersales",
+        "marketing"
+      ],
+      "scores": {
+        "aftersales": 0.0455,
+        "marketing": 0.0455
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-08",
+      "dimension": "noise_robustness",
+      "gold": [
+        "aftersales",
+        "logistics"
+      ],
+      "pred": [
+        "logistics",
+        "aftersales",
+        "marketing"
+      ],
+      "scores": {
+        "logistics": 0.1724,
+        "aftersales": 0.069,
+        "marketing": 0.0345
+      },
+      "hit_at_1": false,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-09",
+      "dimension": "noise_robustness",
+      "gold": [
+        "aftersales"
+      ],
+      "pred": [
+        "aftersales",
+        "marketing"
+      ],
+      "scores": {
+        "aftersales": 0.1053,
+        "marketing": 0.0526
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-10",
+      "dimension": "noise_robustness",
+      "gold": [
+        "account"
+      ],
+      "pred": [
+        "account",
+        "payment",
+        "compliance"
+      ],
+      "scores": {
+        "account": 0.12,
+        "payment": 0.04,
+        "compliance": 0.04
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-11",
+      "dimension": "noise_robustness",
+      "gold": [
+        "account"
+      ],
+      "pred": [
+        "account",
+        "compliance",
+        "open_platform"
+      ],
+      "scores": {
+        "account": 0.069,
+        "compliance": 0.0345,
+        "open_platform": 0.0345
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-12",
+      "dimension": "noise_robustness",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform"
+      ],
+      "scores": {
+        "open_platform": 0.0556
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-13",
+      "dimension": "noise_robustness",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform",
+        "aftersales"
+      ],
+      "scores": {
+        "open_platform": 0.1304,
+        "aftersales": 0.0435
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-14",
+      "dimension": "noise_robustness",
+      "gold": [
+        "open_platform"
+      ],
+      "pred": [
+        "open_platform",
+        "logistics",
+        "aftersales"
+      ],
+      "scores": {
+        "open_platform": 0.0952,
+        "logistics": 0.0476,
+        "aftersales": 0.0476
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    },
+    {
+      "qid": "NZ-15",
+      "dimension": "noise_robustness",
+      "gold": [
+        "compliance"
+      ],
+      "pred": [
+        "compliance",
+        "open_platform"
+      ],
+      "scores": {
+        "compliance": 0.1852,
+        "open_platform": 0.037
+      },
+      "hit_at_1": true,
+      "hit_at_2": true,
+      "hit_at_3": true
+    }
+  ]
+}

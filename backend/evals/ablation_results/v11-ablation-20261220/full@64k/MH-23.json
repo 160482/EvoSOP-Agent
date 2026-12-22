@@ -1,0 +1,145 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:04:18.111682+00:00",
+  "finished_at": "2026-12-20T09:04:42.894459+00:00",
+  "result": {
+    "qid": "MH-23",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_compliance_license",
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:sop_compliance_license_v1#3.2",
+        "Doc:sop_compliance_license_v1#sec:3",
+        "Doc:sop_compliance_license_v1#sec:2",
+        "Doc:TK-20261124-502#summary",
+        "Doc:sop_compliance_license_v1#2.2",
+        "Doc:sop_compliance_license_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9818425178527832,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7558,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 381,
+        "cold": 2961,
+        "history": 3202
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1068,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4166,
+      "session_prefix_ratio": 0.5512040222281027,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2450.6,
+      "ttft_ms": 7244.91,
+      "prompt_tokens": 5428,
+      "completion_tokens": 1092,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 4916,
+      "reasoning_tokens": 329,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复覆盖了15天缓冲期、补证审核2个工作日、自动恢复及临期提醒等主要规则，引用均有依据且无编造，但遗漏了“缓冲期内因证照过期下架属合规要求、平台不承担销量损失”这一参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**可以恢复，但前提是在 15 天缓冲期内完成新证补传并通过平台审核。** 证照过期后类目商品下架并非永久性处置，规则明确保留了 15 天缓冲期；缓冲期内补传新证并通过审核的，商品会自动恢复上架 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#3.1][Doc:sop_compliance_license_v1#3.2]。因此，能否恢复取决于新证办下来的时间是否落在缓冲期剩余天数内；若超出缓冲期，知识库未覆盖超期后的处理方式，需另行确认。\n\n## 依据条款\n\n1. **失效处理**：证照过期未更新的，相关类目商品下架，并保留 15 天缓冲期 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#3.1]。\n2. **恢复机制**：缓冲期内补传新证并通过审核的，商品自动恢复上架 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#3.2]。\n3. **处理流程与时效**：商家后台 → 店铺资质 → 上传新证 → 平台 2 个工作日审核 → 商品恢复上架 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#sec:3]。\n4. **适用范围**：食品经营许可证属于本规则适用的行业许可证范围 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#sec:2]。\n5. **同类工单参考**：食品经营许可证过期 3 天触发类目下架，处置口径为向商家说明 15 天缓冲期与自动恢复机制 [Doc:TK-20261124-502#summary]。\n6. **临期提醒**：证照临期（距到期 ≤ 30 天）时系统提前 30 天推送换证提醒 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#2.2]；平台每季度批量核验一次 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#2.1]。\n\n## 建议操作步骤\n\n1. **先确认缓冲期剩余天数**：核对许可证过期日期，按“过期日起 15 天”计算缓冲期截止日，判断新证预计办下来的时间是否在缓冲期内。\n2. **新证一到手立即补传**：路径为「商家后台 → 店铺资质 → 上传新证」[Doc:sop_compliance_license_v1#sec:3]，不要等到缓冲期最后一天，需为审核预留时间。\n3. **预留审核时间**：平台审核为 2 个工作日 [Doc:sop_compliance_license_v1#sec:3]，请把这段时间计入缓冲期倒排计划。\n4. **审核通过后确认自动恢复**：审核通过后商品自动恢复上架，无需另行申请 [Doc:sop_compliance_license_v1#3.2]。\n5. **若预计超出缓冲期**：知识库未覆盖缓冲期届满后的处置规则（是否延长、是否需重新申请上架等），建议提前通过商家后台提交工单，向平台合规侧确认，切勿向商家承诺规则之外的时效。\n6. **附带核查提醒触达**：若此前未收到临期换证提醒，可一并登记提醒触达问题反馈 [Doc:TK-20261124-502#summary]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_compliance_license"
+      ],
+      "rag_query": "食品经营许可证到期续办期间 类目商品下架能否恢复 证照失效处理方式",
+      "reason": "问题涉及资质证照失效处置规则，又需查询类目商品下架后能否恢复、如何恢复的具体操作，需规则与场景细节对照。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_license",
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:sop_compliance_license_v1#3.2",
+        "Doc:sop_compliance_license_v1#sec:3",
+        "Doc:sop_compliance_license_v1#sec:2",
+        "Doc:TK-20261124-502#summary",
+        "Doc:sop_compliance_license_v1#2.2",
+        "Doc:sop_compliance_license_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9818425178527832,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7558,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 381,
+        "cold": 2961,
+        "history": 3202
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28225,
+        "history": 67924
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4166,
+      "session_prefix_ratio": 0.5512040222281027,
+      "session_prefix_sha": "abc8b609e148b5f9",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 45892.1,
+    "error": ""
+  }
+}

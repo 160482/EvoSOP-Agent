@@ -1,0 +1,103 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:46:21.423087+00:00",
+  "finished_at": "2026-12-18T03:46:47.785536+00:00",
+  "result": {
+    "qid": "OI-07",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.7900127172470093,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5439,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2546,
+        "history": 2522
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1433,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库未覆盖淘宝保证金标准并拒绝代为确认，仅补充云溯商城自身现行分级保证金规则，所有引用条款、数值与工单先例均可在证据中核对，且正确指出旧 5000 元条款已废止，未编造外部平台信息。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**知识库未覆盖“淘宝平台保证金缴纳标准”这一问题**：现有知识库与检索证据全部是**云溯商城**自身的规则，没有任何关于淘宝（或其他外部平台）保证金金额、类目分级的条款，因此无法给出淘宝的最新标准，也不能替您做跨平台对齐判断。\n\n如果您需要对齐的是**云溯商城**这一侧，现行有效标准如下（注意旧标准已废止）：\n\n- 保证金按经营类目**三级收取**：普通类目 **3000 元**、食品/美妆类目 **8000 元**、医疗器械/大家电类目 **20000 元**；**存量店铺在续营时补齐差额** [Doc:notice_20261112_deposit#body]\n- 原“全类目统一 5000 元”条款（《店铺保证金规则》第 5.1 条）**已被明文废止**，自 2026-11-12 起停止适用 [Doc:notice_20261112_deposit#body][Doc:sop_compliance_deposit_v1#5.1]\n- 新入驻店铺仍须在开店前一次性足额缴纳保证金 [Doc:sop_compliance_deposit_v1#2.1]\n\n## 依据条款\n\n1. 《店铺保证金类目分级实施方案》（生效日期 2026-11-12）：变更范围为**废止**《店铺保证金规则》第 5.1 条；变更后规则为普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元，存量店铺续营时补齐差额；争议处理明确“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261112_deposit#body]\n2. 被废止旧条款原文留档：全类目统一 5000 元，退店时在最后一笔订单完结满 30 天后无息退还 [Doc:sop_compliance_deposit_v1#5.1]\n3. 《店铺保证金规则》第 2.1 条：新入驻店铺须在开店前一次性足额缴纳保证金 [Doc:sop_compliance_deposit_v1#2.1]\n4. 同类争议处置先例（2026-11-13 工单）：商家入驻合同写 5000 元、续营被通知补缴至 8000 元，根因为分级新规与入驻时统一标准冲突；处置口径为“解释分级方案与合同条款依据，告知不补缴的影响与退店退还路径，等待商家决策” [Doc:TK-20261113-501#summary]\n\n**知识缺口（需补充才能给出确定答复）**：\n- 淘宝平台的保证金标准、类目划分口径——知识库无任何来源；\n- 云溯商城新分级方案下**退店退还条件**（原 30 天无息退还条款随 5.1 条废止，新方案未规定退还路径）；\n- 存量店铺“续营补齐差额”的**具体时限与不补缴的处置后果**，知识库未载明。\n\n## 建议操作步骤\n\n1. **淘宝侧**：请以淘宝官方规则中心 / 商家后台“保证金”页面的实时展示为准，本工作台无法代为查询或确认外部平台标准。\n2. **云溯商城侧**：先确认店铺经营类目归属（普通 / 食品·美妆 / 医疗器械·大家电），据此确定应缴 3000 / 8000 / 20000 元 [Doc:notice_20261112_deposit#body]。\n3. **存量店铺**：按“续营时补齐差额”执行；若商家以入驻合同金额（如 5000 元）提出异议，按先例口径解释分级方案与合同条款依据，并告知不补缴的影响与退店退还路径，等待商家决策 [Doc:TK-20261113-501#summary]。\n4. **注意时效**：分级方案生效日为 2026-11-12，异议工单通道为“生效日前”提交，现已过期，当前一律按新规则执行 [Doc:notice_20261112_deposit#body]。\n5. **需升级确认**：涉及退店退还条件、补缴时限与不补缴后果的，知识库未覆盖，建议转交合规/商家运营条线出具书面口径后再答复商家。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "淘宝 保证金 缴纳标准 最新 金额 类目 两个平台 对齐",
+      "reason": "现行 Wiki 目录仅有运费险与延迟发货两个主题，不涉及保证金缴纳标准，需直接检索最新标准。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.7900127172470093,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5439,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2546,
+        "history": 2522
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112371
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 49700.9,
+    "error": ""
+  }
+}

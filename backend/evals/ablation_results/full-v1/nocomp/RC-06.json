@@ -1,0 +1,107 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:10:34.347429+00:00",
+  "finished_at": "2026-12-18T03:11:09.924826+00:00",
+  "result": {
+    "qid": "RC-06",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#4.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9836626052856445,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3522,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1575,
+        "history": 1576
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 2054,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖参考要点，明确说明改为等额平台券、90天有效、不可提现及现金通道被套利刷单回流的原因，并正确将旧现金条款标注为已废止，未编造来源或规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **平台把价保补差从现金改为发券，是 2026-11-08 生效的规则变更**：原《大促价保执行规则》第 4.1 条（现金退还差价至原支付账户、实时到账）已被**废止**，改为发放**等额平台优惠券（不可提现、90 天有效）**，不再以现金退还差价 [Doc:notice_20261108_priceprotect#body]。\n2. **变更原因**：现金补差通道被批量套利用于刷单回流，因此改用定向券来保障真实消费者 [Doc:notice_20261108_priceprotect#body]。\n3. **商家不能按旧口径向买家承诺退现金**：已有工单显示，商家仍按旧口径解释，导致买家与商家双方产生疑问；平台处置方式是向商家提供新规解释口径与出资说明 [Doc:TK-20261109-301#summary]。后续同类工单也确认补差方式按新规口径（平台券）执行 [Doc:TK-20261126-303#summary]。\n4. **对买家“非要现金”的诉求，现行规则下没有现金补差的例外通道**；商家应说明规则已调整、补差权益未减少（等额），只是形式变为平台券。\n\n> 说明：本结论依据的是检索证据（平台通知与工单），Wiki 索引中仅收录“运费险/运费承担”与“延迟发货”两个词条，**未覆盖价保补差方式**，故无 Wiki 角标可引。\n\n## 依据条款\n\n| 要点 | 依据 |\n|---|---|\n| 生效日期 2026-11-08；废止《大促价保执行规则》第 4.1 条 | [Doc:notice_20261108_priceprotect#body] |\n| 变更后：等额平台优惠券，不可提现、90 天有效，不再现金退还 | [Doc:notice_20261108_priceprotect#body] |\n| 变更原因：现金通道被批量套利用于刷单回流，改用定向券保障真实消费者 | [Doc:notice_20261108_priceprotect#body] |\n| 旧条款原文（已废止，仅留档，不得再作为解释口径）：现金退还至原支付账户、实时到账 | [Doc:sop_marketing_priceprotect_v1#4.1]（已废止）[Doc:notice_20261108_priceprotect#body] |\n| 异议渠道：商家可在生效日前通过商家后台提交异议工单；生效日起按新规则执行，旧条款停止适用 | [Doc:notice_20261108_priceprotect#body] |\n| 差价计算基准：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费） | [Doc:sop_marketing_priceprotect_v1#3.1] |\n| 价保期内商品下架或店铺闭店，仍需履行价保义务（不得以下架为由拒补） | [Doc:sop_marketing_priceprotect_v1#4.2] |\n| 商家按旧口径解释引发争议的处置：提供新规解释口径与出资说明 | [Doc:TK-20261109-301#summary] |\n| 补差方式统一按新规口径（平台券）同步买家 | [Doc:TK-20261126-303#summary] |\n\n## 建议操作步骤\n\n**一、对买家的解释口径（建议话术要点）**\n\n1. 先确认权益：本次价保申请**已通过**，差价金额按“价保期内最低成交价 − 实付单价（不含运费）”核算 [Doc:sop_marketing_priceprotect_v1#3.1]，权益金额没有减少。\n2. 说明形式变化：自 **2026-11-08** 起，平台价保补差统一改为**等额平台优惠券**（不可提现、有效期 90 天），不再以现金退还至原支付账户 [Doc:notice_20261108_priceprotect#body]。\n3. 说明原因（对买家可简化为）：原现金补差通道被批量套利用于刷单回流，平台改用定向券，是为了保障真实消费者的价保权益 [Doc:notice_20261108_priceprotect#body]。\n4. 明确边界：这是平台统一规则调整，**商家侧无权限改为现金补差**，请勿按旧口径承诺“退现金/实时到账” [Doc:TK-20261109-301#summary]。\n5. 如买家质疑金额口径（如涉及跨店满减分摊），先核对差价算法，再同步补差方式为新规口径（平台券） [Doc:TK-20261126-303#summary]。\n6. 如商品已下架或店铺闭店，仍需履行价保义务，不得据此拒补 [Doc:sop_marketing_priceprotect_v1#4.2]。\n\n**二、商家内部动作**\n\n1. 立即下架/更新客服话术中引用旧第 4.1 条“现金退还、实时到账”的内容，统一替换为新规口径 [Doc:notice_20261108_priceprotect#body][Doc:TK-20261109-301#summary]。\n2. 若商家对本次调整有异议：按通知，异议工单需在**生效日前**通过商家后台提交；**生效日（2026-11-08）起一律按新规则执行，旧条款停止适用** [Doc:notice_20261108_priceprotect#body]。当前已过生效日，只能按新规执行。\n3. 若买家情绪升级、坚持现金：按新规口径解释并留痕，必要时升级至平台客服/营销活动工单处理（可参照同类工单的处置路径） [Doc:TK-20261109-301#summary]。\n\n**三、知识库未覆盖、需补充确认的信息**\n\n- **出资说明的具体内容**（券由谁出资、成本承担与结算方式）：工单处置提到“提供新规解释口径与出资说明” [Doc:TK-20261109-301#summary]，但检索证据中**未给出出资规则正文**，无法据此向商家明确出资口径。\n- **是否存在现金补差的例外/豁免情形**（如特殊类目、特殊订单）：现有证据仅说明“不再以现金形式退还差价”，未见例外条款 [Doc:notice_20261108_priceprotect#body]。\n- **券的具体发放时点、使用范围与过期后的补救**：通知仅载明“不可提现、90 天有效” [Doc:notice_20261108_priceprotect#body]，其余细节未覆盖。\n- 上述缺口建议向平台营销活动/价保规则归口部门确认后再对外答复。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "价保差价退现金改为发券 平台规则原因 商家如何向买家解释",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#4.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9836626052856445,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3522,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1575,
+        "history": 1576
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113289
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 65600.4,
+    "error": ""
+  }
+}

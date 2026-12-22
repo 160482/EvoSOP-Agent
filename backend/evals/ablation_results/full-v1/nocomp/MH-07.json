@@ -1,0 +1,113 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:13:08.217254+00:00",
+  "finished_at": "2026-12-18T03:13:38.031058+00:00",
+  "result": {
+    "qid": "MH-07",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Doc:sop_logistics_lost_v1#sec:2",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_freight_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.92270427942276,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3318,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1422,
+        "history": 1525
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1374,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "结论、条款引用与操作路径都能在证据摘录中找到出处，没有虚构；覆盖了物流责任、平台垫付并追偿、物流理赔及责任外退货标记等主要要点，但遗漏了理赔所需凭证材料以及责任外退货标记不计入退货率考核这两项细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n本单属于**退货包裹在运输环节丢失**，责任归属物流公司；平台会先行垫付买家退款，商家需对退货运单发起物流理赔并申请责任外退货标记 [Doc:TK-20261202-205#summary]。前提是先按《包裹丢失认定与理赔规则》的认定标准确认该包裹已构成丢失或疑似丢失 [Doc:sop_logistics_lost_v1#sec:2]。\n\n> 说明：Wiki 索引中现有两个词条（运费险理赔与运费承担规则、延迟发货判定与赔付规则）均未覆盖退货包裹运输丢失场景，以下结论依据检索证据给出。\n\n## 依据条款\n\n1. **适用范围**：适用于物流轨迹长期停滞、派送异常最终认定丢失的包裹处理 [Doc:sop_logistics_lost_v1#sec:2]。\n2. **认定标准（第2.1条）**：物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递” [Doc:sop_logistics_lost_v1#2.1]。\n3. **认定标准（第2.2条）**：派送异常（派送失败 3 次以上且无买家自提记录）视同疑似丢失 [Doc:sop_logistics_lost_v1#2.2]。\n4. **理赔发起（第3.1条）**：买家或商家可发起理赔，责任方为物流公司时由平台先行垫付再向物流追偿 [Doc:sop_logistics_lost_v1#3.1]。\n5. **处理流程**：商家后台 → 物流管理 → 异常包裹 → 发起理赔 → 平台 3 个工作日核定 [Doc:sop_logistics_lost_v1#sec:3]。\n6. **风险提示（第3.3条）**：虚报丢失（实际已签收）按平台欺诈处理，追回赔付并处罚 [Doc:sop_logistics_lost_v1#3.3]。\n7. **同类工单口径**：退货包裹运输中丢失，责任归属物流公司；处置为平台垫付买家退款，商家对退货运单发起物流理赔并申请责任外退货标记 [Doc:TK-20261202-205#summary]。\n8. **不适用条款**：七天无理由退货细则中“商家收到退货后 48 小时内确认退款，逾期系统自动退款”以商家已收到退货为前提，本单退货未收到，不适用 [Doc:sop_aftersales_7days_v1#4.1]。\n\n## 建议操作步骤\n\n1. **核实轨迹并确认认定条件**：调取退货运单全程轨迹，确认是否满足“停滞无更新”“物流明确答复丢失”或“派送失败≥3 次且无买家自提记录”之一 [Doc:sop_logistics_lost_v1#2.1][Doc:sop_logistics_lost_v1#2.2]。你描述“派送失败后无轨迹”，需补充**派送失败的具体次数**才能判断是否落入第2.2条；若不足 3 次，则按第2.1条“轨迹停滞无更新”口径判断。\n2. **排除已签收风险**：核对是否存在实际签收记录，避免构成虚报丢失而被按平台欺诈处理 [Doc:sop_logistics_lost_v1#3.3]。\n3. **发起物流理赔**：路径为 商家后台 → 物流管理 → 异常包裹 → 发起理赔，平台将在 3 个工作日内核定 [Doc:sop_logistics_lost_v1#sec:3]。\n4. **退款与标记**：由平台先行垫付买家退款，再向物流公司追偿 [Doc:sop_logistics_lost_v1#3.1]；商家同步对退货运单申请**责任外退货标记** [Doc:TK-20261202-205#summary]。\n5. **统一对外口径**：向买家说明责任在物流公司、由平台垫付退款，避免商家与买家互相推诿 [Doc:TK-20261202-205#summary]。\n\n## 知识库未覆盖的信息\n\n以下内容检索证据中未给出，需另行确认：垫付退款的具体时限、理赔金额上限与计算方式、“责任外退货标记”的具体操作入口与生效条件、派送失败次数的查询方式。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "退货包裹运输途中丢失 派送失败后无物流轨迹 买家未收到退款 售后处理流程",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Doc:sop_logistics_lost_v1#sec:2",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.92270427942276,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3318,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1422,
+        "history": 1525
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113440
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 55223.5,
+    "error": ""
+  }
+}

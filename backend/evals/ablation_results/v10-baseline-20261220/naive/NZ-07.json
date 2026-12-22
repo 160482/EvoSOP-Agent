@@ -1,0 +1,79 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:00:30.197940+00:00",
+  "finished_at": "2026-12-20T07:01:16.388665+00:00",
+  "result": {
+    "qid": "NZ-07",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9644449353218079,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 13050,
+      "context_budget": 13050,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 12196
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 693,
+      "history_input_tokens": 12196,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 1.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "商家收到退货后48小时内确认退款，逾期系统自动退款（sop_aftersales_7days#4.1）"
+      ],
+      "rationale": "核心结论和举证、折价、仲裁路径均覆盖参考要点，但额外编造了证据未支持的48小时自动退款规则及条款号。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：不能仅凭“吊牌剪了、防尘袋没了”直接拒绝退款。吊牌缺失属于影响二次销售的情形，但商家必须先有效举证；判定影响二次销售后，规则路径是与买家协商折价退款，而不是当然拒退。防尘袋缺失是否单独构成影响二次销售，片段未明确，无法确定。\n\n**依据**：\n- 吊牌缺失属于影响二次销售：`sop_aftersales_resale_v1#2.1`。\n- 商家主张影响二次销售，需提供开箱视频或清晰对比照片：`sop_aftersales_resale_v1#3.1`。\n- 商家未提供有效举证的，按不影响二次销售处理，需正常退款：`sop_aftersales_resale_v1#3.2`。\n- 判定影响二次销售的，可协商折价退款；买家拒收退回货物的，货物留置商家：`sop_aftersales_resale_v1#sec:3`。\n- 同类工单处置为：通过工单上传开箱视频举证，并说明折价协商与平台仲裁路径：`TK-20261128-204#summary`。\n- 防尘袋缺失未在片段中单独列明，是否属于“包装破损导致无法作为新品出售”需结合商品实际情况判断，片段不足以确定。\n\n**建议操作**：\n1. **通过工单系统上传举证**：提交开箱视频或清晰对比照片，展示吊牌缺失、防尘袋缺失及商品整体状态；不要发送到客服私人微信。\n2. **先协商折价退款**：有效举证后，与买家协商折价退款。\n3. **协商不成走平台仲裁**：申请平台介入，以有效开箱视频作为关键证据。\n4. **注意退款时效**：商家收到退货后48小时内确认退款，逾期系统自动退款（`sop_aftersales_7days#4.1`）；争议处理中建议同步保留工单记录。\n5. 若买家拒收退回货物，按规则货物由商家留置。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 13050,
+      "budget": 13050,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 12196
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 66775.1,
+    "error": ""
+  }
+}

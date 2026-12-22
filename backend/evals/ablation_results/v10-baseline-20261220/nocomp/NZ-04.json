@@ -1,0 +1,106 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:09:46.464252+00:00",
+  "finished_at": "2026-12-20T07:10:50.879341+00:00",
+  "result": {
+    "qid": "NZ-04",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 3,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:TK-20261106-201#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.99439936876297,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 25810,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 788,
+        "cold": 3960,
+        "history": 19889
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1007,
+      "history_input_tokens": 15507,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "「投诉页文字长短不影响判定，关键看申请是否在期限内」无证据支持：回复引用 TK-20261106-201#summary，但该摘要并未涉及投诉文字长短与判定的关系；这属于推断内容"
+      ],
+      "rationale": "结论与三项参考要点完全一致，引用的公告、Wiki 和工单摘要均真实存在且条款表述准确；仅「投诉页文字长短不影响判定」这一细节缺乏证据支持，忠实度略扣。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**应当同意该退货申请。** 买家在第 7 天 23:50 提交的申请仍在七天无理由期限内，您按“超时”拒绝属于沿用已废止的旧口径，投诉成立风险高，建议立即改为同意并主动与买家沟通。[Wiki:sop_aftersales_7days] [Doc:notice_20261105_aftersales_7days#body]\n\n## 依据条款\n\n1. **起算时间已调整**：自 2026-11-05 起，七天无理由退货期限改为**自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请**；原“自签收次日起算、第 8 日 0 点起不再受理”的旧条款同时停止适用。[Wiki:sop_aftersales_7days] [Doc:notice_20261105_aftersales_7days#body]\n2. **同类工单已有明确处置口径**：签收第 7 天深夜提交退货、商家按旧口径拒绝引发投诉的工单，根因认定为“起算时间规则已由签收次日改为签收当日 24:00，商家仍按旧口径拒绝”，处置为“告知商家新规生效，引导同意在期限内的退货申请”。[Doc:TK-20261106-201#summary]\n3. **本单时间点核对**：订单 2026103100456677 签收日为 10 月 30 日，买家第 7 天 23:50 提交，按新口径处于“第 8 日 0 点前（含）”的可提交区间内，属于期限内申请。[Wiki:sop_aftersales_7days]\n4. **同意后的后续义务**：商家收到退货后 48 小时内确认退款，逾期系统自动退款；退货需商品完好、不影响二次销售，赠品需一并退回（赠品缺失可按赠品成本扣减退款）。[Wiki:sop_aftersales_7days]\n\n## 建议操作步骤\n\n1. **撤回拒绝、改为同意**该退货申请，并在售后留言中说明系按 2026-11-05 生效的新起算口径处理，避免投诉升级。[Doc:notice_20261105_aftersales_7days#body] [Doc:TK-20261106-201#summary]\n2. **主动联系买家**致歉并说明规则调整，争取撤诉；投诉页文字长短不影响判定，关键看申请是否在期限内。[Doc:TK-20261106-201#summary]\n3. **收货时按标准验收**：核对商品完好、不影响二次销售、赠品是否齐全，再在 48 小时内确认退款，避免逾期自动退款。[Wiki:sop_aftersales_7days]\n4. **同步团队口径**：将“签收当日 24:00 起算”更新到客服话术与自动审核规则中，防止同类误拒再次发生。[Doc:TK-20261106-201#summary]\n\n补充说明：关于“公告如何触达商家”的机制（推送渠道、已读确认等），当前知识库未覆盖，无法给出确定答复；如需，我可帮您提交产品侧反馈工单。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_7days",
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "七天无理由退货 第7天23:50提交退货申请 超时拒绝被投诉 是否应同意 申请时间节点如何认定",
+      "reason": "需依据七天无理由退货的时限规则，并结合深夜提交、拒绝后被投诉的具体仲裁场景判断是否应同意。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:TK-20261106-201#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.99439936876297,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 25810,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 788,
+        "cold": 3960,
+        "history": 19889
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59198,
+        "history": 109602
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 122771.6,
+    "error": ""
+  }
+}

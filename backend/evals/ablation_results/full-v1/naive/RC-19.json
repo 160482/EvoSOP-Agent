@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:04:37.798289+00:00",
+  "finished_at": "2026-12-18T03:04:48.472017+00:00",
+  "result": {
+    "qid": "RC-19",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook",
+        "sop_it_webhook_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9995666146278381,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 902,
+      "context_budget": 902,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 488,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确复述了升级公告给出的现行规则，即按 1、2、4、8、16 分钟指数退避重试 5 次，并在每次重试时重新计算签名；它还正确说明旧固定 5 分钟规则已废止，所有引用均可在证据中找到依据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论：** 自 2026-12-05 起，Webhook 推送失败后采用**指数退避重试**：失败后按 **1、2、4、8、16 分钟** 的间隔重试，**共 5 次**；每次重试都会**重新计算签名（更新时间戳）**。原“固定间隔 5 分钟、最多重试 5 次”的旧规则已停止适用。\n\n**依据：**\n- 《Webhook 推送重试策略升级公告》（2026-12-05）明确修改《消息推送 Webhook 重试规则》第 3.2 条：改为指数退避，按 1/2/4/8/16 分钟重试共 5 次，每次重试重新计算签名（时间戳更新）；旧条款同时停止适用。\n- 旧 SOP 第 3.2 条原文为固定间隔 5 分钟、最多 5 次后丢弃，但已被上述公告废止/修改。\n- 工单 TK-20261207-603 也显示已同步指数退避新策略与消息补偿接口兜底方案。\n\n**建议操作：**\n- 商家侧验签逻辑需按“每次重试时间戳更新”处理，避免用旧时间戳验签失败。\n- 若系统仍按旧“固定 5 分钟”策略做监控或告警，请更新为 1/2/4/8/16 分钟指数退避口径。\n- 对重试耗尽仍丢失的消息，可结合工单提到的“消息补偿接口兜底方案”处理；具体接口流程片段未给出，需另行确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 902,
+      "budget": 902,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 19438.3,
+    "error": ""
+  }
+}

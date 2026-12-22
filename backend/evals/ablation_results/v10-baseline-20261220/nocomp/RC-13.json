@@ -1,0 +1,101 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:04:40.859348+00:00",
+  "finished_at": "2026-12-20T07:04:54.187358+00:00",
+  "result": {
+    "qid": "RC-13",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_account_subaccount"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261118_subaccount"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1986,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 429,
+        "cold": 0,
+        "history": 384
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 910,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确覆盖企业认证店铺50个、未认证店铺20个及2026-11-18执行日期，未采用已废止的20个旧口径，所有补充细节均来自证据摘录。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n子账号数量上限取决于店铺是否已完成**企业认证**，不能一概而论：\n\n- **已完成企业认证**的店铺：每家店铺最多 **50 个**子账号 [Wiki:sop_account_subaccount]\n- **未完成企业认证**的店铺：每家店铺最多 **20 个**子账号 [Wiki:sop_account_subaccount]\n\n该上限自 **2026-11-18** 起执行 [Wiki:sop_account_subaccount]。因此，请先确认贵店铺的企业认证状态，再确定客服团队可扩编的子账号数量。\n\n## 依据条款\n\n1. **数量上限**：已完成企业认证的店铺，每家店铺最多可开设 50 个子账号；未完成企业认证的店铺，每家店铺最多可开设 20 个子账号；本条自 2026-11-18 起执行 [Wiki:sop_account_subaccount]。\n2. **实名要求**：子账号须实名开设，登记信息包括员工手机号与员工真实姓名 [Wiki:sop_account_subaccount]。\n3. **权限分级**：订单管理、商品管理、营销管理、售后处理四类权限可独立勾选授予子账号；资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Wiki:sop_account_subaccount]。\n4. **开设流程**：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 [Wiki:sop_account_subaccount]。\n5. **日志留存**：子账号删除后，其名下操作日志保留 180 天 [Wiki:sop_account_subaccount]。\n\n## 建议操作步骤\n\n1. **确认认证状态**：核对店铺是否已完成企业认证，据此确定上限是 50 个还是 20 个 [Wiki:sop_account_subaccount]。\n2. **统计现有子账号**：在「店员管理」中查看已开设的子账号数量，计算剩余可开设名额。\n3. **准备实名信息**：为每位新增客服人员收集员工手机号与真实姓名 [Wiki:sop_account_subaccount]。\n4. **按流程开设**：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 [Wiki:sop_account_subaccount]。\n5. **按岗位勾选权限**：客服人员通常需要「订单管理」「售后处理」权限，可按需勾选；营销管理、商品管理按岗位职责决定是否授予 [Wiki:sop_account_subaccount]。\n6. **注意资金权限边界**：提现、保证金等资金操作仅主账号可用，子账号一律无权限，不要为客服子账号申请此类权限 [Wiki:sop_account_subaccount]。\n\n> 补充提示：若客服团队规模超过当前认证状态下的上限（如未认证店铺需超过 20 个），知识库仅给出认证状态与上限的对应关系，未提供认证办理流程或超限后的特殊申请通道；该部分信息知识库未覆盖，建议另行咨询平台招商或商家支持渠道。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_account_subaccount"
+      ],
+      "rag_query": "",
+      "reason": "问题询问子账号开设数量上限的规则定义，属于现行规则类，直接对应子账号开设与权限规则词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_account_subaccount"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1986,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 429,
+        "cold": 0,
+        "history": 384
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59534,
+        "history": 114068
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 24895.4,
+    "error": ""
+  }
+}

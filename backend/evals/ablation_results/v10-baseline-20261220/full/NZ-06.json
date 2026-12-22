@@ -1,0 +1,68 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:19:58.471487+00:00",
+  "finished_at": "2026-12-20T07:20:03.591238+00:00",
+  "result": {
+    "qid": "NZ-06",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_freight_v1",
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.865196168422699,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 0,
+      "context_budget": 0,
+      "layer_breakdown": {},
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 0,
+      "history_input_tokens": 21234,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 0.0,
+      "accuracy": 0.0,
+      "fabrications": [],
+      "rationale": "模型未产出任何回复，未覆盖运费险到账时效与超保额责任划分等任何参考要点，属完全缺失作答（无编造内容）。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": false,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "运费险理赔到账时效 三天未到账 保额低于实际运费 差价由谁承担 顺丰运费",
+      "reason": "既要依据运费险理赔与运费承担规则确认保额差价归属，又要检索三天未到账的具体理赔时效与处理细节",
+      "adjusted": false
+    },
+    "guard_report": null,
+    "context_audit": null,
+    "duration_ms": 8380.2,
+    "error": "ContextBudgetError: 组装后总 Token 17121 超出预算 16384（实现缺陷，禁止放行）"
+  }
+}

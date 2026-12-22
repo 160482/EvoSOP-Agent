@@ -1,0 +1,104 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:05:20.432185+00:00",
+  "finished_at": "2026-12-20T07:05:46.464393+00:00",
+  "result": {
+    "qid": "RC-22",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3173,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1017,
+        "cold": 0,
+        "history": 983
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1379,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "该回复核心依据均可在证据中查到，并且正确地把适用范围未覆盖的内容标为知识库未覆盖；但它把「风控审核期间资金可见不可提」移到「逾期限制提现」场景下引用，属于轻微误用；同时回复未覆盖参考要点中的限流与“不影响已售订单履约”部分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **补缴标准**：若店铺属食品/美妆类目，保证金标准为 8000 元；存量店铺续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]。若实际经营类目为医疗器械/大家电，标准为 20000 元，需先确认类目归属 [Wiki:sop_compliance_deposit]。\n2. **不补缴的后果**：知识库**仅明确**“赔付代扣、违规罚款导致保证金余额不足的，须在 7 日内补缴，逾期限制提现” [Wiki:sop_compliance_deposit]。对于“续营时未补齐类目差额”本身是否有独立罚则（如限制经营、下架商品等），**知识库未覆盖**，无法给出确定结论。\n3. **退店退还**：申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还；退还路径为原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit]。原统一 5000 元标准及对应退还时限条款自 2026-11-12 起已停止适用 [Wiki:sop_compliance_deposit]。\n\n## 依据条款\n\n| 事项 | 条款 | 引用 |\n|---|---|---|\n| 食品/美妆类目保证金 8000 元 | 2.2 | [Wiki:sop_compliance_deposit] |\n| 医疗器械/大家电类目 20000 元 | 2.3 | [Wiki:sop_compliance_deposit] |\n| 存量店铺续营须补齐差额 | 2.5 | [Wiki:sop_compliance_deposit] |\n| 余额不足须 7 日内补缴，逾期限制提现 | 3.1 | [Wiki:sop_compliance_deposit] |\n| 扣罚前站内信 + 短信双重通知 | 3.2 | [Wiki:sop_compliance_deposit] |\n| 退店 30 天公示期、售后赔付完结后返还 | 4.1 | [Wiki:sop_compliance_deposit] |\n| 原支付账户退还，T+7 到账 | 4.2 | [Wiki:sop_compliance_deposit] |\n| 类目分级标准自 2026-11-12 执行，原 5000 元标准及退还时限条款停用 | 5.2 | [Wiki:sop_compliance_deposit] |\n| 对类目分级调整有异议可在生效日前提交异议工单 | 5.1 | [Wiki:sop_compliance_deposit] |\n| 可提现余额 = 已结算金额 − 待售后金额 − 违规冻结金额 | 2 | [Wiki:sop_payment_withdraw] |\n\n## 建议操作步骤\n\n1. **确认类目与差额**：在商家后台核对店铺所属经营类目，按 2.1–2.3 确定应缴标准（普通 3000 / 食品美妆 8000 / 医疗器械大家电 20000），计算需补缴差额 [Wiki:sop_compliance_deposit]。\n2. **尽快补缴**：按 2.5 在续营环节补齐差额；若已因赔付代扣或违规罚款导致余额不足，务必在 7 日内补缴，避免触发“逾期限制提现” [Wiki:sop_compliance_deposit]。补缴前留意站内信与短信双重通知 [Wiki:sop_compliance_deposit]。\n3. **关注提现影响**：限制提现期间，可提现余额仍按“已结算金额 − 待售后金额 − 违规冻结金额”口径计算，资金可见但不可提 [Wiki:sop_payment_withdraw]。\n4. **异议渠道**：如对类目分级调整有异议，规则规定的异议工单须在**生效日（2026-11-12）前**提交；若已过生效日，该条款是否仍可受理，知识库未说明，建议联系平台运营确认 [Wiki:sop_compliance_deposit]。\n5. **退店规划**：退店前先完结全部售后与赔付，预留 30 天公示期，并预期 T+7 到账至原支付账户 [Wiki:sop_compliance_deposit]。\n\n**信息缺口提示**：知识库未覆盖“续营未补齐类目差额”的独立处置措施（是否限流、限经营、强制退店等），也未覆盖生效日后异议工单的受理口径；如需确定这两点，需补充相应规则或向平台运营核实。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_compliance_deposit",
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "店铺保证金补缴后果 退店保证金退还",
+      "reason": "问题询问保证金补缴后果与退店退款规则，属现行制度类，直接对应保证金规则与提现规则词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3173,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1017,
+        "cold": 0,
+        "history": 983
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58953,
+        "history": 112906
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 47857.3,
+    "error": ""
+  }
+}

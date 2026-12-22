@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:19:14.864950+00:00",
+  "finished_at": "2026-12-18T03:19:42.558105+00:00",
+  "result": {
+    "qid": "RC-05",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:TK-20261109-301#summary",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9966932535171509,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3635,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1632,
+        "history": 1632
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1597,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确以2026-11-08生效通知为准，说明补差改为等额平台券（不可提现、90天有效）并明确旧现金条款已废止，同时覆盖差价公式与下架/闭店仍履行的要点，所有引用均可在证据摘录中对上，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自 **2026-11-08** 起，大促价保补差**不再以现金形式退还差价**，改为**发放等额平台优惠券**（不可提现、有效期 90 天）[Doc:notice_20261108_priceprotect#body]。原《大促价保执行规则》第 4.1 条“一律以现金形式退还差价至买家原支付账户，实时到账”已被明文废止，旧条款同时停止适用 [Doc:notice_20261108_priceprotect#body][Doc:sop_marketing_priceprotect_v1#4.1]。\n\n差价金额仍按原基准计算：**差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）** [Doc:sop_marketing_priceprotect_v1#3.1]；计算出的差价以等额平台券形式给到买家，而非打款至原支付账户 [Doc:notice_20261108_priceprotect#body]。\n\n## 依据条款\n\n1. **变更依据**：《大促价保补差方式调整通知》（生效日期 2026-11-08）废止《大促价保执行规则》第 4.1 条，变更后规则为“价保补差改为发放等额平台优惠券（不可提现、90 天有效），不再以现金形式退还差价”；变更原因为现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者 [Doc:notice_20261108_priceprotect#body]。\n2. **旧条款已失效**：检索到的《大促价保执行规则》第 4.1 条（现金退还、实时到账）为 2026-09-20 版本，已被上述通知废止，不得再作为对客口径 [Doc:sop_marketing_priceprotect_v1#4.1][Doc:notice_20261108_priceprotect#body]。\n3. **差价计算基准仍有效**：第 3.1 条差价公式未被列入废止范围，继续适用 [Doc:sop_marketing_priceprotect_v1#3.1]。\n4. **同类工单佐证**：2026-11-09《价保补差方式争议（现金改券）》工单根因为“价保补差规则已由现金改为等额平台券，商家仍按旧口径向买家解释”，处置为向商家提供新规解释口径与出资说明 [Doc:TK-20261109-301#summary]；2026-11-26《价保期叠满减差价计算争议》工单处置亦同步补差方式为新规口径（平台券）[Doc:TK-20261126-303#summary]。\n5. **过渡与争议**：对本次调整有异议的商家，可在生效日前通过商家后台提交异议工单；生效日起按新规则执行 [Doc:notice_20261108_priceprotect#body]。\n\n## 建议操作步骤\n\n1. **先核时间**：确认该价保申请/补差发生时间是否在 2026-11-08（含）之后。生效日起一律按新规（等额平台券）执行 [Doc:notice_20261108_priceprotect#body]。\n2. **统一对客口径**：向买家与商家说明补差为等额平台优惠券、不可提现、90 天有效，不再承诺“现金退还至原支付账户、实时到账” [Doc:notice_20261108_priceprotect#body]；若商家仍按旧口径解释，按 TK-20261109-301 的处置方式提供新规解释口径 [Doc:TK-20261109-301#summary]。\n3. **核算差价金额**：按“价保期内同一商品最低成交价 − 买家实付单价（不含运费）”核算 [Doc:sop_marketing_priceprotect_v1#3.1]；若新低价涉及跨店满减分摊，需计入分摊优惠后再计算（参考 TK-20261126-303 口径）[Doc:TK-20261126-303#summary]。\n4. **下架/闭店场景**：价保期内商品下架或店铺闭店的，仍需履行价保义务，补差方式同样按新规以平台券发放 [Doc:sop_marketing_priceprotect_v1#4.2][Doc:notice_20261108_priceprotect#body]。\n5. **异议引导**：如商家对调整有异议，告知其原异议通道为“生效日前通过商家后台提交异议工单”，现已过生效日，按新规则执行 [Doc:notice_20261108_priceprotect#body]。\n\n## 知识库未覆盖 / 需补充确认\n\n- 本次检索的 Wiki 索引仅含 `sop_aftersales_freight`、`sop_logistics_delay` 两个词条，**未覆盖大促价保补差主题**，上述结论均来自检索证据（通知与工单），非 Wiki 词条。\n- 证据未明确：平台券的**具体发放时点/到账时效**、**券的适用范围与门槛**、**补差出资方（平台/商家）分摊比例**（工单仅提及“出资说明”但无细则）[Doc:TK-20261109-301#summary]。如需向商家说明出资与账单科目，请补充调取价保补差的出资与账务规则文档。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "大促价保补差 差价返还方式 现金还是优惠券 退款路径",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:TK-20261109-301#summary",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9966932535171509,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3635,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1632,
+        "history": 1632
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17069
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 51290.0,
+    "error": ""
+  }
+}

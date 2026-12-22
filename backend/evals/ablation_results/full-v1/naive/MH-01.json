@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:05:09.028948+00:00",
+  "finished_at": "2026-12-18T03:05:32.133090+00:00",
+  "result": {
+    "qid": "MH-01",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_delay_v2",
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9984904527664185,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 915,
+      "context_budget": 915,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 757,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "正确判定“虚假发货视同延迟发货”，并识别旧 5% 无上限条款已被 2026-11-01 通知废止，按新分级标准（3%、10%，单笔上限 500 元）作答；明确标注 48-72 小时的空白档位无依据，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- **算延迟发货**：有快递单号但 48 小时内无物流轨迹，属于“虚假发货”，按规则视同延迟发货。\n- **赔付标准不能一概按旧 5% 无上限**：2026-11-01 起旧《延迟发货判定与赔付规则》第 3.2 条已废止，改为分级赔付并设单笔上限 500 元。具体适用哪一档，要看赔付发生时点及超时长度；其中“超过 48 小时但未超过 72 小时”的档位，检索片段未给出，无法确定。\n\n**依据**\n- `sop_logistics_delay_v2#2.2`：虚假发货（有单号但 48 小时内无物流轨迹）视同延迟发货。\n- `notice_20261101_logistics_delay#body`：2026-11-01 生效，废止原第 3.2 条；变更后为：超时 48 小时以内按订单实付金额 3% 赔付；超过 72 小时按 10% 赔付；单笔赔付上限 500 元。\n- `sop_logistics_delay_v2#3.2`：旧规则为实付金额 5%、上不封顶，但已被上述通知废止。\n- `sop_logistics_delay_v2#3.1`：赔付对象为买家，平台从商家保证金中代扣。\n- `sop_logistics_delay_v2#3.3`：买家需在订单超时后 15 日内发起赔付申请。\n\n**建议操作**\n1. 核对订单超时时间、物流轨迹首次出现时间、买家投诉/申请时间及订单实付金额。\n2. 若赔付发生在 **2026-11-01 及之后**：\n   - 超时 48 小时以内：按实付金额 3% 赔付，且单笔不超过 500 元；\n   - 超过 72 小时：按实付金额 10% 赔付，且单笔不超过 500 元；\n   - 超过 48 小时但未超过 72 小时：片段未规定，建议先向平台规则/客服确认，不要自行套用旧 5% 标准。\n3. 若赔付发生在 **2026-11-01 之前**，才适用旧规则：实付金额 5%、上不封顶。\n4. 同时确认买家是否在订单超时后 15 日内发起申请；赔付由平台从商家保证金代扣给买家。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 915,
+      "budget": 915,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 43647.8,
+    "error": ""
+  }
+}

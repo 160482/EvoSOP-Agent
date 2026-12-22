@@ -1,0 +1,79 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:06:25.718671+00:00",
+  "finished_at": "2026-12-18T03:06:42.850969+00:00",
+  "result": {
+    "qid": "MH-22",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon",
+        "sop_marketing_coupon_v2",
+        "TK-20261121-302"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9655234813690186,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1058,
+      "context_budget": 1058,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 836,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复准确依据公告与工单说明了2026-11-20起满减与店铺券互斥、二选一及页面明示义务，未编造来源；但遗漏“页面未明示争议按有利于买家处理”和“同一订单最多1张平台券+1张店铺券、店铺券与商品券互斥”两个关键要点，并错误表示无法确定判责结论。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 客服话术应明确告知：自 **2026-11-20** 起，跨店满减与店铺优惠券改为**互斥**，买家结算时须**二选一**，不能同时叠加，也不再“先满减后核券”。\n- “页面没写清楚产生纠纷会怎么判”这一点，检索片段**不足以确定具体判责结果**；只能确认平台处置口径中提示了“页面明示义务”，并提供了新规生效时间与话术口径，但没有给出页面未明示时的具体判罚规则。\n\n**依据**\n- 《优惠券与跨店满减叠加关系调整公告》（2026-11-20）载明：生效日期为 2026-11-20，修改《优惠券叠加与核销规则》第 3.3 条；变更后“跨店满减与店铺优惠券改为互斥，买家结算时须二选一，不再先满减后核券”；生效日起按新规则执行，旧条款停止适用。\n- 旧 SOP《优惠券叠加与核销规则》第 3.3 条曾规定“可同时叠加使用，结算时先计算满减再核销优惠券”，但该旧条款已被公告列为被废止/修改的旧条款。\n- 工单《满减与优惠券叠加失效争议》摘要显示：根因是“优惠券与跨店满减叠加关系已改为互斥，商家话术未同步更新”；处置为“提供新规生效时间与话术口径，提示页面明示义务”。该工单未载明页面未写清楚时的具体纠纷判责结论。\n\n**建议操作**\n1. 客服统一话术示例：  \n   “您好，自 2026-11-20 起，跨店满减与店铺优惠券为互斥关系，结算时只能二选一，不能同时叠加使用；旧规则中‘先满减再核券’已停止适用。具体以结算页面展示为准。”\n2. 若买家咨询发生在 2026-11-20 之后，按上述新规口径回复；不要继续使用旧 SOP 第 3.3 条话术。\n3. 页面应尽快明示“跨店满减与店铺券互斥、结算二选一”，避免因页面未写清楚引发争议。\n4. 若已产生纠纷，建议保留公告生效时间、页面展示及客服沟通记录，并按平台工单流程提交；但具体如何判责，需以平台规则或工单结论为准，现有片段无法确定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1058,
+      "budget": 1058,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 29985.2,
+    "error": ""
+  }
+}

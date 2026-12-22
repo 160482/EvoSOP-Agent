@@ -1,0 +1,145 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:27:23.728649+00:00",
+  "finished_at": "2026-12-20T09:27:43.927634+00:00",
+  "result": {
+    "qid": "MH-23",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_compliance_license",
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:sop_compliance_license_v1#3.2",
+        "Doc:sop_compliance_license_v1#sec:3",
+        "Doc:TK-20261124-502#summary",
+        "Doc:sop_compliance_license_v1#sec:2",
+        "Doc:sop_compliance_license_v1#2.2",
+        "Doc:sop_compliance_license_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9913596510887146,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8592,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 381,
+        "cold": 3572,
+        "history": 3625
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 860,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4589,
+      "session_prefix_ratio": 0.5341014897579144,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2812.8,
+      "ttft_ms": 7205.95,
+      "prompt_tokens": 6122,
+      "completion_tokens": 941,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5610,
+      "reasoning_tokens": 344,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复逐条引用证据中的 15 天缓冲期、2 个工作日审核、自动恢复、30 天临期提醒与适用范围，无编造；仅未提及「缓冲期内因证照过期下架属合规要求、平台不承担销量损失」这一参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**可以恢复，但前提是在 15 天缓冲期内补传新证并通过平台审核**，商品会自动恢复上架；平台审核时效为 2 个工作日。若新证办理时间超出 15 天缓冲期，规则未覆盖缓冲期届满后的处理方式，需另行确认。\n\n## 依据条款\n\n1. **证照过期即触发类目下架，但保留 15 天缓冲期**：证照过期未更新的，相关类目商品下架，并保留 15 天缓冲期 [Wiki:sop_compliance_license] [Doc:sop_compliance_license_v1#3.1]。\n2. **缓冲期内补证通过即自动恢复**：缓冲期内补传新证并通过审核的，商品自动恢复上架 [Wiki:sop_compliance_license] [Doc:sop_compliance_license_v1#3.2]。\n3. **处理流程与审核时效**：商家后台 → 店铺资质 → 上传新证 → 平台 2 个工作日审核 → 商品恢复上架 [Wiki:sop_compliance_license] [Doc:sop_compliance_license_v1#sec:3]。\n4. **同类工单处置口径一致**：食品经营许可证过期 3 天导致类目商品下架，处置口径为说明 15 天缓冲期与自动恢复机制 [Doc:TK-20261124-502#summary]。\n5. **适用范围确认**：行业许可证（食品经营、医疗器械等）属于本规则适用范围 [Doc:sop_compliance_license_v1#sec:2]。\n\n## 建议操作步骤\n\n1. **确认剩余缓冲期**：先核对许可证过期日期，确认当前是否仍在 15 天缓冲期内（自过期之日起算）。\n2. **尽快上传新证**：登录商家后台 → 店铺资质 → 上传新证，尽量在缓冲期内完成提交，为审核预留时间。\n3. **预留审核时间**：平台审核为 2 个工作日，请据此倒推提交时间，避免卡在缓冲期最后节点提交。\n4. **审核通过后确认恢复**：审核通过后商品自动恢复上架，无需另行申请。\n5. **若办证周期可能超过缓冲期**：规则未覆盖缓冲期届满后商品的处理方式，建议提前通过商家后台提交工单说明办证进度，确认是否有其他处理路径。\n6. **后续预防**：证照临期（距到期 ≤ 30 天）时系统会提前 30 天推送换证提醒 [Doc:sop_compliance_license_v1#2.2]，建议开启并关注提醒，避免再次过期；平台每季度批量核验证照有效性 [Doc:sop_compliance_license_v1#2.1]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_compliance_license"
+      ],
+      "rag_query": "食品经营许可证过期 类目商品下架 新证办理期间 商品能否恢复上架 资质失效处理",
+      "reason": "该问题既涉及资质证照失效处理的现行规则（compliance/license），又涉及新证办理期间商品能否恢复上架的具体操作，需规则与场景细节对照。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_license",
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:sop_compliance_license_v1#3.2",
+        "Doc:sop_compliance_license_v1#sec:3",
+        "Doc:TK-20261124-502#summary",
+        "Doc:sop_compliance_license_v1#sec:2",
+        "Doc:sop_compliance_license_v1#2.2",
+        "Doc:sop_compliance_license_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9913596510887146,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8592,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 381,
+        "cold": 3572,
+        "history": 3625
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9417,
+        "history": 11399
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4589,
+      "session_prefix_ratio": 0.5341014897579144,
+      "session_prefix_sha": "868ca00e1c6c420f",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 36752.0,
+    "error": ""
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:08:46.252138+00:00",
+  "finished_at": "2026-12-20T07:09:17.039918+00:00",
+  "result": {
+    "qid": "MH-23",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Wiki:sop_compliance_license",
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:sop_compliance_license_v1#3.2",
+        "Doc:TK-20261124-502#summary",
+        "Doc:sop_compliance_license_v1#sec:3",
+        "Doc:sop_compliance_license_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9778202176094055,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9502,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 381,
+        "cold": 3997,
+        "history": 3951
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1081,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖15天缓冲期、2个工作日审核和自动恢复等核心规则且引用均有依据，但遗漏了“缓冲期内因证照过期下架属合规要求、平台不承担销量损失”这一参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**可以恢复，但必须在 15 天缓冲期内完成新证上传并通过审核。** 食品经营许可证过期导致类目商品下架后，平台保留 15 天缓冲期；缓冲期内补传新证并通过审核的，商品会自动恢复上架，无需另行申请 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#3.1][Doc:sop_compliance_license_v1#3.2]。同类工单（食品经营许可证过期 3 天被下架）也按“15 天缓冲期 + 自动恢复”口径处置 [Doc:TK-20261124-502#summary]。\n\n需注意两点：\n- 审核需要 **2 个工作日**，因此新证办下来的时间必须给审核留出余量，否则可能超出缓冲期 [Doc:sop_compliance_license_v1#sec:3]。\n- **超出 15 天缓冲期后如何处理（是否永久下架、能否重新上架），以及“临时资质证明”是否可替代正式证照，知识库均未覆盖**，需向平台合规或类目运营另行确认。\n\n## 依据条款\n\n1. **失效处理**：证照过期未更新的，相关类目商品下架，并保留 15 天缓冲期 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#3.1]。\n2. **恢复机制**：缓冲期内补传新证并通过审核的，商品自动恢复上架 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#3.2]。\n3. **处理流程**：商家后台 → 店铺资质 → 上传新证 → 平台 2 个工作日审核 → 商品恢复上架 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#sec:3]。\n4. **适用范围**：行业许可证（食品经营、医疗器械等）适用本规则 [Wiki:sop_compliance_license][Doc:sop_compliance_license_v1#sec:2]。\n5. **核验与提醒**：证照须在有效期内，平台每季度批量核验；临期（距到期 ≤ 30 天）系统提前 30 天推送换证提醒 [Wiki:sop_compliance_license]。\n\n## 建议操作步骤\n\n1. **确认缓冲期剩余天数**：核对许可证过期日与商品下架日，确认 15 天缓冲期的截止时间（规则未明确缓冲期起算点，建议以商家后台提示或合规工单答复为准）。\n2. **倒排时间**：新证办下来后需预留 2 个工作日审核，确保“上传 + 审核通过”落在缓冲期内 [Doc:sop_compliance_license_v1#sec:3]。\n3. **新证到手立即上传**：商家后台 → 店铺资质 → 上传新证，提交后跟进审核状态 [Wiki:sop_compliance_license]。\n4. **审核通过后核对商品状态**：商品应自动恢复上架，无需单独提交恢复申请；若未自动恢复，凭审核通过记录提交合规工单 [Doc:sop_compliance_license_v1#3.2]。\n5. **若预计超出缓冲期**：提前提交工单说明换证进度，咨询超期后的处理方式与是否接受临时受理凭证（该情形知识库未覆盖，需平台确认）。\n6. **后续预防**：关注临期 30 天换证提醒，避免再次过期触发下架 [Wiki:sop_compliance_license]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_compliance_license"
+      ],
+      "rag_query": "食品经营许可证到期 类目商品被下架 新证办理期间能否恢复上架 临时资质证明",
+      "reason": "既需现行证照失效处理规则（资质核验与失效处理），也需具体场景下商品恢复上架的操作细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_license",
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:sop_compliance_license_v1#3.2",
+        "Doc:TK-20261124-502#summary",
+        "Doc:sop_compliance_license_v1#sec:3",
+        "Doc:sop_compliance_license_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9778202176094055,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9502,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 381,
+        "cold": 3997,
+        "history": 3951
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59587,
+        "history": 110316
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 54138.2,
+    "error": ""
+  }
+}

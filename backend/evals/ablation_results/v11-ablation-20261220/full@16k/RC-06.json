@@ -1,0 +1,141 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T12:00:30.615964+00:00",
+  "finished_at": "2026-12-20T12:01:10.226587+00:00",
+  "result": {
+    "qid": "RC-06",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261108_priceprotect#body",
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9683151245117188,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8719,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 548,
+        "cold": 3319,
+        "history": 3743
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1537,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 4811,
+      "session_prefix_ratio": 0.5517834614061246,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3974.4,
+      "ttft_ms": 13782.02,
+      "prompt_tokens": 6244,
+      "completion_tokens": 1816,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5732,
+      "reasoning_tokens": 727,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖新规要点（等额平台券、不可提现、90天有效、不再现金）及改券原因（现金通道被批量套利用于刷单回流），明确指出旧现金条款已废止且不得作为现行依据，未编造出资或过渡期等未载明信息。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n平台将大促价保补差从“现金退还”改为“等额平台优惠券”，是 **2026-11-08 生效的规则调整**，原因是现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者 [Doc:notice_20261108_priceprotect#body]。商家向买家解释时应统一按新规口径说明：**自 2026-11-08 起，价保补差一律以等额平台优惠券形式发放，不可提现、有效期 90 天，不再以现金形式退还差价** [Wiki:sop_marketing_priceprotect]。继续按“现金退还”旧口径解释，正是此前工单中引发买卖双方疑问的根因 [Doc:TK-20261109-301#summary]。\n\n## 依据条款\n\n**1. 为什么改（变更原因与效力）**\n- 调整通知载明：**废止**《大促价保执行规则》第 4.1 条（原“一律以现金形式退还差价至买家原支付账户，实时到账”），变更后为发放等额平台优惠券（不可提现、90 天有效），不再以现金退还差价；变更原因为“现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者” [Doc:notice_20261108_priceprotect#body]。\n- 原现金条款属被废止的旧条款，仅作原文留档，**不得作为现行规则依据** [Doc:sop_marketing_priceprotect_v1#4.1]。\n- 异议渠道：对本次调整有异议的商家，可在 2026-11-08 生效日前通过商家后台提交异议工单；**自生效日起按调整后的规则执行，旧条款同时停止适用** [Wiki:sop_marketing_priceprotect][Doc:notice_20261108_priceprotect#body]。\n\n**2. 价保义务本身没有取消（可用于安抚买家）**\n- 价保期为活动结束后 15 天（商家可承诺更长），自订单支付时间起算 [Wiki:sop_marketing_priceprotect]。\n- 差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；叠加跨店满减产生的优惠按分摊价计算 [Wiki:sop_marketing_priceprotect]。\n- 价保期内商品下架或店铺闭店的，商家仍需履行价保义务 [Wiki:sop_marketing_priceprotect]。\n- 处理流程：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Wiki:sop_marketing_priceprotect][Doc:sop_marketing_priceprotect_v1#sec:3]。\n\n**3. 知识库未覆盖的部分**\n- 工单处置提到向商家提供“新规解释口径与**出资说明**” [Doc:TK-20261109-301#summary]，但检索证据中**未载明补差券的具体出资方、成本承担比例或结算科目**，知识库未覆盖该细节，请勿自行向买家承诺出资安排。\n- 证据亦未载明“现金改券”是否设有过渡期或对已受理未发放订单的特殊处理，如需确认请另行查询。\n\n## 建议操作步骤\n\n1. **统一口径回复买家**：告知价保补差方式已按平台规则调整，自 2026-11-08 起统一发放等额平台优惠券（不可提现、有效期 90 天），不再以现金退还差价；该调整适用于大促期间标有“价保”标识的商品 [Wiki:sop_marketing_priceprotect]。\n2. **说明调整原因（对外可讲的版本）**：现金补差通道被批量套利用于刷单回流，平台改用定向券保障真实消费者 [Doc:notice_20261108_priceprotect#body]。\n3. **强调价保权益未缩水**：按规则口径核对差价（最低成交价 − 实付单价，不含运费；跨店满减按分摊价），并在 24 小时内完成确认，走完“一键申请 → 系统比价 → 商家确认 → 补差发放”流程 [Wiki:sop_marketing_priceprotect]。\n4. **不要再用旧口径**：避免向买家表述“现金实时到账”，该条款已废止 [Doc:notice_20261108_priceprotect#body]；如商家对调整本身有异议，规则明示的异议工单提交时点为生效日前，生效日起按新规则执行 [Wiki:sop_marketing_priceprotect]。\n5. **遇到差价计算争议**：确认买家算法是否已计入跨店满减分摊优惠，并按新规口径（平台券）同步补差方式 [Doc:TK-20261126-303#summary]。\n6. **出资/成本问题**：证据未载明，建议通过商家后台工单向平台核实后再答复买家，不要自行承诺。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_marketing_priceprotect"
+      ],
+      "rag_query": "大促价保 差价返还 优惠券而非现金 商家如何向买家解释 价保申请",
+      "reason": "问题既涉及价保返还方式的现行规则（营销域价保执行规则），也需要面向买家的具体解释表述与操作细节，故同时查规则与检索场景话术。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261108_priceprotect#body",
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9683151245117188,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8719,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 548,
+        "cold": 3319,
+        "history": 3743
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9245,
+        "history": 11386
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 4811,
+      "session_prefix_ratio": 0.5517834614061246,
+      "session_prefix_sha": "abdfec5376896821",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 74758.9,
+    "error": ""
+  }
+}

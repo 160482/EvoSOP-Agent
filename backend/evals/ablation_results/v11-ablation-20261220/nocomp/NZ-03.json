@@ -1,0 +1,131 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:33:31.295644+00:00",
+  "finished_at": "2026-12-20T08:34:38.438993+00:00",
+  "result": {
+    "qid": "NZ-03",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_address"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 19030,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 335,
+        "cold": 0,
+        "history": 17681
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 962,
+      "history_input_tokens": 17387,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 18661,
+      "session_prefix_ratio": 0.9806095638465581,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1956.95,
+      "ttft_ms": 5223.02,
+      "prompt_tokens": 13523,
+      "completion_tokens": 895,
+      "cached_tokens": 13312,
+      "cache_miss_tokens": 211,
+      "reasoning_tokens": 277,
+      "attempts": 2
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "全部条款均可追溯到《发货前地址修改规则》原文，未编造来源；已揽收需拦截重发、发起方承担运费、未发货每日限 3 次、24 小时响应等要点均正确，但未落实对话工单中“买家填写错误可协商由其承担新增运费”的要点，反而称该情形无条款覆盖，属遗漏。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n订单已交给快递的情况下，**买家无法自助修改地址**，需走“商家拦截包裹后重新发货”的路径。但需先确认一个关键判定点：**该运单是否已有揽收扫描**——若尚无揽收扫描，买家仍可自行修改；若已进入发货流程（已有揽收扫描），则必须拦截后重发。[Wiki:sop_logistics_address]\n\n## 依据条款\n\n- **判定分界**：订单未发货（无揽收扫描）时，买家可自行修改地址，每日限 3 次；订单已进入发货流程的，需联系商家拦截包裹后重新发货。[Wiki:sop_logistics_address]\n- **响应时限**：商家端收到拦截请求后 **24 小时内响应**，逾期视为同意拦截。[Wiki:sop_logistics_address]\n- **时效影响**：修改地址**不改变原承诺发货时限**。[Wiki:sop_logistics_address]\n- **费用承担**：因修改地址产生的新增运费由**发起方**承担（商家原因除外）。[Wiki:sop_logistics_address]\n\n## 建议操作步骤\n\n1. **先查揽收状态**：在商家后台核对该运单是否已有揽收扫描记录。\n   - 无揽收扫描 → 引导买家在买家端自助修改地址（每日限 3 次）。[Wiki:sop_logistics_address]\n   - 已有揽收扫描 → 进入第 2 步。\n2. **联系快递拦截**：向承运快递发起拦截，包裹退回后按新地址重新发货。[Wiki:sop_logistics_address]\n3. **24 小时内响应拦截请求**：避免逾期被系统视为同意拦截。[Wiki:sop_logistics_address]\n4. **明确运费归属**：本次改址由买家发起，新增运费原则上由发起方（买家）承担；如系商家原因（如商家填错地址）则由商家承担。[Wiki:sop_logistics_address]\n5. **告知买家时效口径**：改址不影响原承诺发货时限，请勿向买家承诺规则之外的时效。[Wiki:sop_logistics_address]\n\n## 知识库未覆盖的部分\n\n以下问题本轮知识库无对应条款，无法给出确定结论，需另行核实：\n\n- **拦截是否收费、收费标准**：规则仅规定“新增运费由发起方承担”，未涉及快递拦截手续费的具体收取口径。[Wiki:sop_logistics_address]\n- **运单号真伪与物流轨迹查询**：知识库无运单查询类规则，无法代查具体单号状态，请在商家后台物流管理模块自助查询。\n- **手机号填错的责任认定**：规则仅按“发起方/商家原因”划分运费，未单列联系方式填写错误的责任条款。[Wiki:sop_logistics_address]\n\n（说明：上一轮回复中的引用已作废，本轮结论仅依据本次加载的《发货前地址修改规则》。）",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_logistics_address"
+      ],
+      "rag_query": "发货后 已交快递 包裹地址修改 是否可改 拦截",
+      "reason": "该问题需要依据发货前地址修改规则，判断包裹已交给快递后能否修改地址，属于物流履约域规则查询。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_logistics_address"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 19030,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 335,
+        "cold": 0,
+        "history": 17681
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59626,
+        "history": 114252
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 18661,
+      "session_prefix_ratio": 0.9806095638465581,
+      "session_prefix_sha": "c5ddd1f4a961b116",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 108668.5,
+    "error": ""
+  }
+}

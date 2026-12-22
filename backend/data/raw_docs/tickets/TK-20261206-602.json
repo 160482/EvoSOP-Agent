@@ -1,0 +1,91 @@
+{
+  "doc_id": "TK-20261206-602",
+  "doc_type": "ticket",
+  "title": "429 缺失 Retry-After 导致重试风暴",
+  "category": "IT 运维",
+  "channel": "在线客服",
+  "created_at": "2026-12-06 16:40",
+  "merchant_id": "M-45782",
+  "summary": "商家反馈部分接口 429 响应未带 Retry-After 头，与公告承诺不符",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "16:40:40",
+      "text": "你们公告说 429 必须带 Retry-After，但 /orders/list 接口的 429 根本没有这个头！我们重试直接打爆了。",
+      "noise": true
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "16:41:29",
+      "text": "您好，请提供 app_key、接口名、时间点（精确到分钟）与一次完整响应头截图，我们转交网关团队核查。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "16:42:00",
+      "text": "响应头截图马上传。app_key 是 evosop_mch_77310，接口 /orders/list，12 月 6 日 16:20 左右。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "16:42:25",
+      "text": "已记录并提交网关团队排查，24 小时内答复。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "16:43:13",
+      "text": "排查期间我们怎么办？一直被限。",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "16:43:45",
+      "text": "临时建议：读取不到 Retry-After 时按指数退避（1/2/4/8 秒）兜底，并降低并发线程。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "16:44:11",
+      "text": "行。哎，你们这个网关最近改得也太频繁了，月初刚改阈值，这又出 bug。",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "16:45:03",
+      "text": "理解您的困扰，核查结果我们会第一时间同步。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "16:45:16",
+      "text": "快些啊，双12呢。",
+      "noise": false
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "ts": "16:45:49",
+      "text": "会加急处理的。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": false,
+    "root_cause": "部分接口 429 响应缺失 Retry-After 头，违反 12-01 公告的响应契约，疑似网关版本未全量发布。",
+    "action": "受理网关团队核查工单；临时建议客户端指数退避兜底。",
+    "related_docs": [
+      "notice_20261201_apigateway",
+      "sop_api_gateway_v1"
+    ]
+  }
+}

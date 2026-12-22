@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:31:53.724002+00:00",
+  "finished_at": "2026-12-18T03:32:11.547216+00:00",
+  "result": {
+    "qid": "RC-15",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon",
+        "sop_marketing_coupon_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9991416931152344,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 935,
+      "context_budget": 935,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 453,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确引用2026-11-20生效公告及工单，明确跨店满减与店铺优惠券互斥、结算二选一，并正确识别旧第3.3条已废止，未编造规则或数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：不能同时叠加。按现行规则，跨店满减与店铺优惠券互斥，买家结算时须二选一；不再执行“先计算满减再核销优惠券”的旧算法。\n\n**依据**：\n- 《优惠券与跨店满减叠加关系调整公告》（2026-11-20 生效）明确修改《优惠券叠加与核销规则》第 3.3 条：跨店满减与店铺优惠券改为互斥，结算时二选一，不再先满减后核券。\n- 原第 3.3 条“可同时叠加、先满减再核销优惠券”已被公告列为被修改旧条款，并自生效日起停止适用。\n- 工单 TK-20261121-302 也确认：叠加关系已改为互斥，商家话术未同步更新是争议根因之一。\n\n**建议操作**：\n1. 对买家口径统一为：“跨店满减和店铺优惠券现在只能二选一，不能叠加使用；结算页会按您选择的活动/优惠券计算。”\n2. 商家后台和商品/活动页面同步更新规则说明，避免继续使用“先满减后用券”的旧话术。\n3. 若需确认具体到手价，以结算页展示为准；检索片段未给出互斥后统一的计算公式，无法据此确定具体金额。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 935,
+      "budget": 935,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 33710.7,
+    "error": ""
+  }
+}

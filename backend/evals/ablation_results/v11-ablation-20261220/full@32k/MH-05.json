@@ -1,0 +1,141 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:51:29.996248+00:00",
+  "finished_at": "2026-12-20T08:52:27.258261+00:00",
+  "result": {
+    "qid": "MH-05",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Wiki:sop_logistics_return",
+        "Doc:notice_20261218_return_pickup#body",
+        "Doc:TK-20261125-105#summary",
+        "Wiki:sop_aftersales_freight"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9734169840812683,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8572,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 786,
+        "cold": 3064,
+        "history": 3708
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1798,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4668,
+      "session_prefix_ratio": 0.5445636957536164,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 11679.84,
+      "ttft_ms": 27224.38,
+      "prompt_tokens": 6060,
+      "completion_tokens": 2435,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5548,
+      "reasoning_tokens": 1185,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "称《退货上门揽收与自寄规则》2.3条“针对的是买家侧原因”、本案“无需按2.3另行判定”，该归类在证据摘录中无直接依据"
+      ],
+      "rationale": "回复覆盖了转自寄、报销上限、买家原因与商家责任运费承担及凭证要求等全部参考要点，且正确引用24小时新规；但对2.3条适用对象的区分属无直接依据的推断，略有扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **处置路径**：买家两次预约上门揽收、快递员均未上门，属于**揽收超时**（现行规则要求预约后 **24 小时内**上门，原 48 小时条款已废止）。买家可在订单页**一键转为自寄，并保留原报销权益**，无需按\"揽收失败（地址超区/两次上门无人）\"另行判定 [Wiki:sop_logistics_return][Doc:notice_20261218_return_pickup#body]。\n2. **转自寄运费谁承担**：**不能一概而论**，需按「退货原因的责任归属」+「订单是否投保运费险」两项判定。**快递未按约上门本身不属于\"买家原因\"**，不能据此直接让买家承担运费；但知识库**未对\"快递/平台揽收超时导致转自寄\"单独规定运费承担主体**，需补充信息后才能定责（见下方\"知识未覆盖\"部分）。\n\n## 依据条款\n\n**揽收时效与转自寄**\n- 默认上门揽收，买家预约后快递员应在 **24 小时内**上门 [Wiki:sop_logistics_return]（2.1）；原\"48 小时\"条款已由 2026-12-18 生效的提速通知废止，不得再作现行依据 [Doc:notice_20261218_return_pickup#body]。\n- 揽收超时的，买家可在订单页**一键转为自寄，并保留原报销权益** [Wiki:sop_logistics_return]（2.2）。\n- 注意区分：2.3 条的\"揽收失败（地址超区或两次上门无人）可转自寄\"针对的是**买家侧原因**，本案是**快递员未上门**，应走 2.2 条超时转自寄路径 [Wiki:sop_logistics_return]。\n\n**自寄报销口径**\n- 平台补贴运费的退货，自寄报销**上限为揽收运费的等值金额** [Wiki:sop_logistics_return]（3.1）。\n- 属**商家责任**导致的退货，自寄运费**全额报销**，需提供**运单与支付凭证** [Wiki:sop_logistics_return]（3.2）。\n- 同类工单处置口径：引导买家转自寄退货，并说明**报销上限与凭证要求** [Doc:TK-20261125-105#summary]。\n\n**运费承担与运费险**\n- 买家原因退货由买家承担运费；**已投保运费险的，先按《运费险理赔与运费承担规则》理赔** [Wiki:sop_logistics_return]（4）。\n- 运费险在**退货完成（商家签收）后自动理赔**，额度以保单为准（默认首重 10 元）[Wiki:sop_aftersales_freight]（2.1）。\n- 超出保额部分按责任划分：**商家责任商家承担，买家责任买家承担** [Wiki:sop_aftersales_freight]（3）。\n- 未投保订单：商家责任（质量、错发、漏发）退货运费**全额由商家承担** [Wiki:sop_aftersales_freight]（4）；买家原因（七天无理由、拍错）由买家承担 [Wiki:sop_aftersales_freight]（5）；**质量问题退货且未投保的，商家承担全部运费，不得以\"未投保\"抗辩** [Wiki:sop_aftersales_freight]（6）。\n\n## 建议操作步骤\n\n1. **核实事实**：调取两次上门揽收的预约时间与快递员上门记录，确认是否超过 24 小时未上门（超时即适用 2.2 条一键转自寄）。\n2. **引导转自寄**：告知买家在订单页一键转自寄，明确其**原报销权益保留**，并同步说明**报销上限与需留存运单、支付凭证** [Wiki:sop_logistics_return][Doc:TK-20261125-105#summary]。\n3. **补齐定责信息**（当前缺失，需向买家/商家确认）：\n   - 退货原因属**商家责任**（质量、错发、漏发）还是**买家原因**（七天无理由、拍错）；\n   - 该订单**是否已投保运费险**。\n4. **按判定结果执行**：\n   - 已投保 → 待商家签收后运费险自动理赔（默认首重 10 元），超出保额部分按第 3 步的责任归属承担 [Wiki:sop_aftersales_freight]；\n   - 未投保 + 商家责任（含质量问题）→ 商家全额承担，收集运单与支付凭证 [Wiki:sop_aftersales_freight][Wiki:sop_logistics_return]；\n   - 未投保 + 买家原因 → 买家承担，但**不得以\"快递未上门\"为由归入买家原因** [Wiki:sop_logistics_return]。\n5. **投诉处理**：就快递未按约上门向买家致歉并说明转自寄方案；**不得向买家承诺规则明示之外的赔付时效或金额**（处理时效以规则明示为准）。\n\n**知识库未覆盖 / 缺少的信息**：\n- 规则未明确\"**快递/平台方揽收超时**导致转自寄\"这一情形下的运费承担主体（现有条款只区分\"商家责任\"与\"买家原因\"），该空白需由平台口径补充确认；\n- 缺少该订单的**退货原因**与**运费险投保状态**，无法给出唯一确定的承担方；\n- 买家投诉的安抚/补偿口径（如超时揽收是否另有补偿）在知识库中无对应规则，不作承诺。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_return",
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "退货上门揽收两次未按约上门，买家投诉，改自寄运费由谁承担",
+      "reason": "需先查退货上门揽收时效规则与运费承担规则，再结合具体揽收失败与转自寄场景细节对照。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_return",
+        "Doc:notice_20261218_return_pickup#body",
+        "Doc:TK-20261125-105#summary",
+        "Wiki:sop_aftersales_freight"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9734169840812683,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8572,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 786,
+        "cold": 3064,
+        "history": 3708
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16238,
+        "history": 32847
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4668,
+      "session_prefix_ratio": 0.5445636957536164,
+      "session_prefix_sha": "a6a12c1c296960cb",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 101220.1,
+    "error": ""
+  }
+}

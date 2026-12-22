@@ -1,0 +1,91 @@
+{
+  "doc_id": "TK-20261103-102",
+  "doc_type": "ticket",
+  "title": "延迟发货赔付金额争议（旧标准 5%）",
+  "category": "物流履约",
+  "channel": "电话",
+  "created_at": "2026-11-03 15:40",
+  "merchant_id": "M-77310",
+  "summary": "延迟发货订单按 5% 无上限赔付，商家认为过高咨询是否可协商",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "15:40:21",
+      "text": "喂，你好，是平台客服吗？",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "15:40:35",
+      "text": "您好，是的，请问有什么可以帮您？",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "15:41:21",
+      "text": "我有一单 19800 的家具，发货晚了两天，系统直接扣了我 990 块赔付，这也太夸张了吧？我记得别的平台都是封顶几百块。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "merchant",
+      "ts": "15:42:17",
+      "text": "990 块啊，我一辆货的运费才 600！你们这规则哪来的？",
+      "noise": true
+    },
+    {
+      "turn": 5,
+      "speaker": "agent",
+      "ts": "15:42:40",
+      "text": "您的情绪我理解。当前生效的《延迟发货判定与赔付规则》约定：延迟发货订单一律按该笔订单实付金额的 5% 支付违约赔付，赔付金额上不封顶。",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "merchant",
+      "ts": "15:42:55",
+      "text": "那我能不能跟买家私下协商少赔点？",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "agent",
+      "ts": "15:43:42",
+      "text": "赔付由平台代扣代付，买家申请已在流程中的不可撤回。若您认为有例外情形（如不可抗力已报备），可以提交申诉。",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "merchant",
+      "ts": "15:44:41",
+      "text": "行吧，那高客单的以后发货我得盯紧点了。",
+      "noise": true
+    },
+    {
+      "turn": 9,
+      "speaker": "agent",
+      "ts": "15:44:50",
+      "text": "感谢理解，请问还有其他问题吗？",
+      "noise": false
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "15:44:59",
+      "text": "没了没了。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "高客单订单触发 5% 无上限赔付标准（生效中的旧规则），扣罚金额高于商家预期。",
+    "action": "向商家解释现行赔付标准与申诉通道；建议对高客单订单优先保障发货。",
+    "related_docs": [
+      "sop_logistics_delay_v2",
+      "notice_20261101_logistics_delay"
+    ]
+  }
+}

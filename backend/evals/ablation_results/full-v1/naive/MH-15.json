@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:06:06.861198+00:00",
+  "finished_at": "2026-12-18T03:06:25.715957+00:00",
+  "result": {
+    "qid": "MH-15",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_payment_invoice_v1",
+        "TK-20261129-403"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9540961384773254,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 595,
+      "context_budget": 595,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 523,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复正确引用并说明了1次免费换开、先红冲及两类发票时效，但遗漏“电子发票无需寄回、红冲后原票失效”和“已全额退款订单不可开票”两个关键要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 10 月平台服务费发票抬头错了一个字，属于“抬头错误”。按规则支持 **1 次免费换开**，但必须 **先红冲原票**，再办理换开。\n- 开票时效：\n  - **平台服务费发票**：月结后 **5 个工作日内**可开具。\n  - **买家订单发票**：买家申请后 **48 小时内**开具，适用于 **商家自营部分**。\n\n**依据**\n- 《电子发票开具规则》第 3.1 条：抬头/税号错误的，支持 1 次免费换开，需先红冲原票。\n- 《电子发票开具规则》第 2.1 条：平台服务费发票月结后 5 个工作日内可开具。\n- 《电子发票开具规则》第 2.2 条：买家订单发票买家申请后 48 小时内开具（商家自营部分）。\n- 工单摘要也确认：平台服务费发票抬头开错需走红冲换开流程，并说明两类发票时效存在差异。\n\n**建议操作**\n1. 先确认该张 10 月服务费发票是否已开具，并核实是否已使用过“1 次免费换开”次数。\n2. 按“先红冲原票、再申请换开”的顺序办理；具体红冲/换开入口、所需材料及红冲时效，当前片段未提供，建议通过在线客服或支付结算工单进一步确认。\n3. 若涉及买家订单发票，按“买家申请后 48 小时内开具”的规则处理；平台服务费发票则按“月结后 5 个工作日内可开具”的规则处理。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 595,
+      "budget": 595,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 34508.4,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:55:51.399723+00:00",
+  "finished_at": "2026-12-20T06:56:03.444740+00:00",
+  "result": {
+    "qid": "RC-11",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261115_logistics_lost",
+        "sop_logistics_lost_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9947910308837891,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 971,
+      "context_budget": 971,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 427,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论正确引用2026-11-15公告新口径（满10天可申请、满20天不受理），明确旧15天条款已停止适用，并结合2.1条认定标准与工单案例说明12天处于受理窗口内，全部陈述均有证据支撑。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论：可以申请。** 若当前日期在 **2026-11-15（含）之后**，物流停滞 12 天且无轨迹更新，已满足调整后的丢失理赔申请时效。\n\n**依据：**\n- 《包裹丢失认定与理赔规则》第 2.1 条：物流状态停滞且无任何轨迹更新，属于丢失认定情形之一。\n- 2026-11-15 公告已修改第 3.4 条：停滞满 **10 天**即可申请，满 **20 天**不再受理；原“满 15 天”旧条款停止适用。\n- 工单 TK-20261116-104 也显示：商家按旧规则判断未达时效被驳回后，已依据新公告按“停滞满 10 天”口径重新受理。\n- 你的包裹停滞 12 天，处于 10—20 天受理窗口内。\n\n**建议操作：**\n1. 在商家后台提交包裹丢失理赔申请，附上“无轨迹更新已满 12 天”的物流截图/记录。\n2. 若系统仍按旧规则“满 15 天”驳回，引用 **2026-11-15 时效调整公告** 申请重新受理。\n3. 注意不要拖到停滞满 20 天后再申请，届时按公告不再受理。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 971,
+      "budget": 971,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 22367.3,
+    "error": ""
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:24:53.954828+00:00",
+  "finished_at": "2026-12-20T07:25:09.306862+00:00",
+  "result": {
+    "qid": "RC-06",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect",
+        "sop_marketing_priceprotect_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9906747937202454,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 981,
+      "context_budget": 981,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 788,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖新规生效日期、等额平台券（不可提现、90天有效）、改券原因及旧现金条款废止，并明确不得按旧口径承诺现金补差，全部有证据支持且无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：平台自 **2026-11-08** 起已将大促价保补差由“现金退还”调整为“发放等额平台优惠券”，因此买家要求退现金时，商家应按新规解释，不能继续按旧口径承诺现金补差。平台改券的原因是原现金补差通道被批量套利用于刷单回流，改用定向券以保障真实消费者。\n\n**依据**：\n- 《大促价保补差方式调整通知》（2026-11-08）明确：废止《大促价保执行规则》第4.1条；价保补差改为发放**等额平台优惠券（不可提现、90天有效）**，不再以现金形式退还差价；变更原因为“现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者”。\n- 原第4.1条“现金形式退还差价至买家原支付账户，实时到账”已被废止；通知明确“生效日起按新规则执行，旧条款同时停止适用”。\n- 工单 TK-20261109-301 显示，双11价保申请通过但补差由现金改为优惠券，根因是商家仍按旧口径向买家解释；处置为向商家提供新规解释口径与出资说明。\n- 工单 TK-20261126-303 也确认补差方式同步为新规口径（平台券）。\n\n**建议操作**：\n1. 统一按新规向买家解释：自2026-11-08起，价保补差统一发放等额平台优惠券，不可提现、90天有效，不再现金退还；旧现金条款已废止并停止适用。\n2. 说明调整原因：平台为防范现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者；强调这是平台统一规则调整，并非针对该买家。\n3. 如涉及差价计算争议，先按价保规则核对差价基数；但即使差价成立，补差形式仍按新规为平台券。\n4. 不要向买家承诺现金补差或“实时到账”；保留沟通记录。若买家仍坚持，片段未提供个案现金豁免或进一步升级流程，无法确定是否存在特殊处理，建议按平台新规口径继续沟通并向平台反馈/确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 981,
+      "budget": 981,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 28538.6,
+    "error": ""
+  }
+}

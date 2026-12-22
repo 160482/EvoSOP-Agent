@@ -1,0 +1,69 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:19:51.265400+00:00",
+  "finished_at": "2026-12-20T07:19:58.470773+00:00",
+  "result": {
+    "qid": "NZ-04",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days",
+        "sop_aftersales_7days_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9967707395553589,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 0,
+      "context_budget": 0,
+      "layer_breakdown": {},
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 0,
+      "history_input_tokens": 15507,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 0.0,
+      "accuracy": 0.0,
+      "fabrications": [],
+      "rationale": "模型未产出任何回复，既无编造内容也未覆盖参考要点（起算口径、期限内应同意退货），属完全缺失作答。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": false,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_7days",
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "七天无理由退货 第7天深夜23:50提交退货申请 商家以超时拒绝 被投诉 是否应当同意 投诉仲裁判定 时间节点认定",
+      "reason": "需对照七天无理由退货的时限认定规则与投诉仲裁场景的具体判定细节。",
+      "adjusted": false
+    },
+    "guard_report": null,
+    "context_audit": null,
+    "duration_ms": 12530.8,
+    "error": "ContextBudgetError: 组装后总 Token 18248 超出预算 16384（实现缺陷，禁止放行）"
+  }
+}

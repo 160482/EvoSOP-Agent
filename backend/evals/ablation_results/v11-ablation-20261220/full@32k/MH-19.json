@@ -1,0 +1,146 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:53:30.692694+00:00",
+  "finished_at": "2026-12-20T08:53:57.795357+00:00",
+  "result": {
+    "qid": "MH-19",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_it_dashboard",
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2",
+        "Doc:sop_it_dashboard_v1#sec:2",
+        "Doc:sop_it_dashboard_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9890462756156921,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7861,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 443,
+        "cold": 2999,
+        "history": 3405
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1292,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4363,
+      "session_prefix_ratio": 0.5550184454903956,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2933.84,
+      "ttft_ms": 7999.19,
+      "prompt_tokens": 5520,
+      "completion_tokens": 1440,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5008,
+      "reasoning_tokens": 453,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "所引条款与工单案例均可在证据中一一对应，延迟标准、放宽口径、公告-工单-30分钟响应路径及 CSV 临时对账均正确；仅未提及大促积压数据会自动追平回补这一安抚要点，覆盖略欠完整。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **该延迟已超标，即使按大促放宽口径也不达标**：实时看板常规标准为 ≤5 分钟，大促期间放宽至 ≤15 分钟，当前 40 分钟已超出放宽后的标准，属于延迟异常，需按异常流程处理 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#2.2]。\n2. **处理路径**：先查系统公告确认是否属于大促放宽情形 → 确认不属于（或即使放宽仍超标）则提交工单，IT 值班应在 30 分钟内响应 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#sec:3]。\n3. **临时对账口径**：知识库中**没有正式规则条款**定义\"临时对账口径\"，仅有同类工单的处置经验——建议**临时使用订单明细 CSV 对账** [Doc:TK-20261209-604#summary]。对账时的统计口径仍应遵循：支付数据以支付成功时间为准、不含风控拦截订单 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#3.1]；退款数据在退款成功当日从当日交易中扣减、不追溯调整历史数据 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#3.2]。\n\n## 依据条款\n\n| 事项 | 条款 | 引用 |\n|---|---|---|\n| 适用范围（商家端交易/流量/售后看板延迟与口径） | 第 1 条 | [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#sec:2] |\n| 实时看板延迟标准 ≤ 5 分钟；离线报表 T+1 10:00 前产出 | 第 2.1 条 | [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#2.1] |\n| 大促期间实时看板放宽至 ≤ 15 分钟，平台应提前公告 | 第 3 条 | [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#2.2] |\n| 支付口径：以支付成功时间为准，不含风控拦截订单 | 第 4 条 | [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#3.1] |\n| 退款口径：退款成功当日从当日交易扣减，不追溯 | 第 5 条 | [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#3.2] |\n| 延迟超标先查公告确认是否大促放宽；不属于则提工单，IT 值班 30 分钟内响应 | 第 6.1、6.2 条 | [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#sec:3] |\n| 同类案例：大促预热期延迟 40 分钟（>15 分钟放宽口径），根因为数据链路积压，处置为提交 IT 值班加急工单 + 临时用订单明细 CSV 对账 | 工单 TK-20261209-604 | [Doc:TK-20261209-604#summary] |\n\n## 建议操作步骤\n\n1. **先查系统公告**：确认当前是否处于大促放宽公告期（放宽后上限 15 分钟）[Wiki:sop_it_dashboard]。\n2. **判定超标并提工单**：40 分钟已超过 15 分钟放宽上限，直接提交 IT 值班加急工单，说明\"双12 预热期交易看板延迟 40 分钟、商家急需对账\"；IT 值班应在 30 分钟内响应 [Wiki:sop_it_dashboard][Doc:TK-20261209-604#summary]。\n3. **临时对账方案**：在看板恢复前，引导商家导出**订单明细 CSV** 进行临时对账 [Doc:TK-20261209-604#summary]。\n4. **对账口径提示**：向商家说明支付按支付成功时间统计、剔除风控拦截订单；退款按退款成功当日扣减、不追溯历史 [Wiki:sop_it_dashboard]。\n5. **不要向商家承诺规则之外的恢复时效**：仅可告知工单已提交、IT 值班 30 分钟内响应 [Wiki:sop_it_dashboard]。\n\n> 说明：关于\"临时对账口径\"的正式规则，知识库未覆盖，目前仅有工单处置经验可参考；如需平台正式口径文件，需另行向 IT/数据团队确认。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_it_dashboard"
+      ],
+      "rag_query": "数据看板 40 分钟未更新 延迟 对账 临时对账口径 处理",
+      "reason": "既需查看看板延迟与口径规则判定是否超标准，又需检索具体延迟场景下的临时对账处理办法",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_dashboard",
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2",
+        "Doc:sop_it_dashboard_v1#sec:2",
+        "Doc:sop_it_dashboard_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9890462756156921,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7861,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 443,
+        "cold": 2999,
+        "history": 3405
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16560,
+        "history": 33524
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4363,
+      "session_prefix_ratio": 0.5550184454903956,
+      "session_prefix_sha": "8ea403745f4c8bbc",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 49213.3,
+    "error": ""
+  }
+}

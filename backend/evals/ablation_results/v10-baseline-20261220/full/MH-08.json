@@ -1,0 +1,112 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:17:12.872432+00:00",
+  "finished_at": "2026-12-20T07:17:43.836680+00:00",
+  "result": {
+    "qid": "MH-08",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#3.2",
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9949789643287659,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9915,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 761,
+        "cold": 3752,
+        "history": 4229
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1667,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、时效起算规则（含旧条款已废止提示）、赠品按成本扣减、48小时退款确认均与证据一致且引用来源真实，对未细化之处主动声明知识库未覆盖，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **时效未超期**：买家在签收后第 7 天提交申请，仍在七天无理由退货期限内，商家不能以“超过时效”为由拒绝。[Wiki:sop_aftersales_7days] [Doc:notice_20261105_aftersales_7days#body]\n2. **不能仅因赠品未退回而拒绝整单退货**：商品完好、不影响二次销售时，应正常受理退货；赠品需一并退回，**赠品缺失可按赠品成本扣减退款**。[Wiki:sop_aftersales_7days] [Doc:sop_aftersales_7days_v1#3.2]\n3. **扣款范围限于赠品成本**，不能据此拒退主商品货款；若商家主张商品本身影响二次销售，需另行举证。[Wiki:sop_aftersales_resale]\n\n## 依据条款\n\n**一、时效计算（未超期）**\n- 现行规则：七天无理由退货期限自买家**签收商品当日 24:00** 起算，**第 8 日 0 点前（含）**仍可提交退货申请。[Wiki:sop_aftersales_7days]\n- 该口径由 2026-11-05 生效的调整公告确立，原“签收次日”起算的旧条款已停止适用。[Doc:notice_20261105_aftersales_7days#body]\n- 检索到的 `sop_aftersales_7days_v1#2.1`（“自签收次日起算”）为**已废止旧条款留档**，不得作为拒绝依据。[Doc:sop_aftersales_7days_v1#2.1]\n- 同类工单佐证：商家按旧口径拒绝第 7 天深夜提交的退货申请引发投诉，处置为告知新规生效、引导同意期限内的退货申请。[Doc:TK-20261106-201#summary]\n- 若商家曾承诺更长时效（如 15 天无理由），按商家承诺执行。[Wiki:sop_aftersales_7days]\n\n**二、赠品缺失的处理**\n- 退货条件：商品完好、不影响二次销售；**赠品需一并退回，赠品缺失可按赠品成本扣减退款**。[Wiki:sop_aftersales_7days] [Doc:sop_aftersales_7days_v1#3.2]\n- 规则给出的处置方式是“按成本扣减”，**未授权因赠品缺失拒绝整单退货**。\n\n**三、商品完好的判定与举证**\n- 不属于影响二次销售的情形：合理试穿（无污渍、无异味）、外包装轻微挤压（不影响内容物）。[Wiki:sop_aftersales_resale]\n- 属于影响二次销售的情形：吊牌缺失、有明显使用痕迹、洗水标被剪除、包装破损导致无法作为新品出售。[Wiki:sop_aftersales_resale]\n- 商家主张影响二次销售的，**需提供开箱视频或清晰对比照片**；未提供有效举证的，按不影响二次销售处理，需正常退款。[Wiki:sop_aftersales_resale]\n- 判定影响二次销售的，可与买家协商折价退款。[Wiki:sop_aftersales_resale]\n\n**四、退款时效**\n- 商家收到退货后 **48 小时内**确认退款，逾期系统自动退款。[Wiki:sop_aftersales_7days] [Doc:sop_aftersales_7days_v1#4.1]\n\n## 建议操作步骤\n\n1. **核对签收时间**：以签收当日 24:00 为起点核算，确认第 7 天提交的申请处于“第 8 日 0 点前（含）”窗口内，据此判定**未超期**，不得按旧“签收次日”口径拒绝。[Wiki:sop_aftersales_7days] [Doc:notice_20261105_aftersales_7days#body]\n2. **正常受理退货申请**，不要以赠品问题驳回整单。\n3. **核验主商品状态**：按《影响二次销售判定标准》检查吊牌、使用痕迹、洗水标、包装；如主张影响二次销售，须留存开箱视频或清晰对比照片，否则按不影响二次销售正常退款。[Wiki:sop_aftersales_resale]\n4. **赠品缺失按成本扣减**：与买家确认赠品未退回事实，按赠品成本金额在退款中扣减，并向买家说明扣减依据与金额。[Wiki:sop_aftersales_7days]\n5. **如双方对扣减金额或商品状态有争议**：可协商折价退款；买家拒收退回货物的，该货物由商家留置。[Wiki:sop_aftersales_resale]\n6. **时效提醒**：收到退货后 48 小时内完成退款确认，避免逾期触发系统自动退款。[Wiki:sop_aftersales_7days]\n\n**知识库未覆盖之处**：赠品“已使用”与“缺失”是否适用同一扣减口径、扣减是否需买家确认、赠品成本如何取值，知识库均未作细化规定；如需据此确定具体扣减金额，建议补充查询赠品成本核算或售后扣款相关规则。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_7days",
+        "sop_aftersales_resale"
+      ],
+      "rag_query": "买家签收后第7天申请七天无理由退货，商品完好但赠品已使用且未退回，能否拒绝退货或扣款，时效是否超期",
+      "reason": "既需对照七天无理由退货与影响二次销售的现行规则，又需检索赠品未退回的具体处理场景。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#3.2",
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9949789643287659,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9915,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 761,
+        "cold": 3752,
+        "history": 4229
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9057,
+        "history": 13713
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 58308.0,
+    "error": ""
+  }
+}

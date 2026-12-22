@@ -1,0 +1,105 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:53:45.066615+00:00",
+  "finished_at": "2026-12-18T03:54:08.587622+00:00",
+  "result": {
+    "qid": "NZ-07",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Doc:sop_aftersales_resale_v1#2.1",
+        "Doc:sop_aftersales_resale_v1#3.1",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:TK-20261128-204#summary",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8239240646362305,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16109,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3874,
+        "history": 11864
+      },
+      "saved_by_masking": 9131,
+      "masked_tool_obs": 4,
+      "truncated_count": 0,
+      "output_tokens": 1065,
+      "history_input_tokens": 17164,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖吊牌缺失属影响二次销售、需开箱视频/清晰对比照片举证、经工单上传、举证不能则正常退款、协商折价及平台仲裁等全部要点，并诚实说明防尘袋缺失在知识库无单独口径，所有引用均见于证据摘录。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能直接单方拒绝退款。** 吊牌缺失属于规则明确列举的\"影响二次销售\"情形，但您必须先完成举证；举证有效后，处理路径是**与买家协商折价退款**，协商不成再走**平台仲裁**，而不是自行拒退。若未提供有效举证，则按\"不影响二次销售\"处理，需正常退款。\n\n关于**防尘袋缺失**：知识库的判定标准中未单独列举\"防尘袋缺失\"，仅列举了吊牌缺失、明显使用痕迹、洗水标剪除、包装破损导致无法作为新品出售 [Doc:sop_aftersales_resale_v1#2.1]。因此防尘袋部分能否计入折价，需看是否导致商品无法作为新品出售，知识库未给出更细口径，建议在举证中一并展示并交由平台仲裁认定。\n\n## 依据条款\n\n1. **判定标准**：影响二次销售包括吊牌缺失、明显使用痕迹、洗水标剪除、包装破损导致无法作为新品出售 [Doc:sop_aftersales_resale_v1#2.1]。\n2. **举证责任**：商家主张影响二次销售的，需提供**开箱视频或清晰对比照片** [Doc:sop_aftersales_resale_v1#3.1]。\n3. **举证不能的后果**：商家未提供有效举证的，按不影响二次销售处理，需正常退款 [Doc:sop_aftersales_resale_v1#3.2]。\n4. **同类判例口径**：吊牌剪除争议的处置为——指引商家通过**工单**上传开箱视频举证，说明**折价协商与平台仲裁路径** [Doc:TK-20261128-204#summary]。\n\n## 建议操作步骤\n\n1. **固定证据**：拍摄/导出退货包裹的**开箱视频**（建议从面单未拆封状态连续拍摄至吊牌缺失、防尘袋缺失的实物画面），辅以清晰对比照片 [Doc:sop_aftersales_resale_v1#3.1]。\n2. **通过工单上传**：在售后工单中上传上述凭证，**不要通过私人渠道发送**，以保证证据链有效 [Doc:TK-20261128-204#summary]。\n3. **先协商折价**：举证提交后与买家协商折价退款金额（吊牌缺失部分按影响二次销售主张，防尘袋部分一并说明）[Doc:TK-20261128-204#summary]。\n4. **协商不成转仲裁**：买家不接受折价的，申请平台介入仲裁，由平台依据您的开箱视频等凭证认定 [Doc:TK-20261128-204#summary]。\n5. **注意退款时效**：商家收到退货后 48 小时内需确认退款，逾期系统自动退款，请在此期间推进协商/仲裁，避免超时自动退款 [Doc:sop_aftersales_7days_v1#4.1]。\n\n> 提示：若最终未能在时效内提供有效举证，将按不影响二次销售处理并需正常退款 [Doc:sop_aftersales_resale_v1#3.2]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "买家退货连衣裙吊牌已剪、防尘袋缺失，商家能否拒绝退款；需要提交哪些举证材料（开箱视频、物流凭证等）",
+      "reason": "问题属于具体退货场景下的拒退判断与举证操作，目录中无直接对应的退货验收词条，需检索案例与操作细则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_aftersales_resale_v1#2.1",
+        "Doc:sop_aftersales_resale_v1#3.1",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:TK-20261128-204#summary",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8239240646362305,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 16109,
+      "budget": 16384,
+      "saved_by_masking": 9131,
+      "masked_tool_obs": 4,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3874,
+        "history": 11864
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 14864
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 43473.1,
+    "error": ""
+  }
+}

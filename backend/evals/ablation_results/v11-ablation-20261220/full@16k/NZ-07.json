@@ -1,0 +1,172 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:28:42.008096+00:00",
+  "finished_at": "2026-12-20T09:29:09.361663+00:00",
+  "result": {
+    "qid": "NZ-07",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_resale_v1#2.1",
+        "Doc:sop_aftersales_resale_v1#3.1",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:sop_aftersales_resale_v1#sec:3",
+        "Doc:TK-20261128-204#summary",
+        "Wiki:sop_aftersales_7days",
+        "Doc:sop_aftersales_7days_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9758580923080444,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 13828,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 761,
+        "cold": 4141,
+        "history": 7912
+      },
+      "saved_by_masking": 6043,
+      "masked_tool_obs": 3,
+      "truncated_count": 4,
+      "output_tokens": 1552,
+      "history_input_tokens": 13136,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 8878,
+      "session_prefix_ratio": 0.6420306624240671,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2160.26,
+      "ttft_ms": 7936.76,
+      "prompt_tokens": 9464,
+      "completion_tokens": 1424,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 8952,
+      "reasoning_tokens": 399,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "要点全覆盖且条款引用均可在证据中查证，仅将「48小时自动退款」推演为「可能被自动全额退款」属无明示依据的轻微推断，忠实度略扣。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能直接“拒绝退款”。** 吊牌被剪属于明确的“影响二次销售”情形，您可以据此主张**折价退款（协商）**，但规则并未赋予商家单方拒退的权利；若您无法提供有效举证，则须按不影响二次销售**正常退款**。防尘袋缺失是否单独构成影响二次销售，知识库未明确列举，需结合“是否导致商品无法作为新品出售”判断，或按赠品缺失口径处理（见下方说明）。\n\n## 依据条款\n\n1. **吊牌缺失属于影响二次销售**：判定标准明确列举“吊牌缺失、有明显使用痕迹、洗水标被剪除、包装破损导致商品无法作为新品出售”为影响二次销售的情形 [Wiki:sop_aftersales_resale] [Doc:sop_aftersales_resale_v1#2.1]。\n2. **举证责任在商家**：商家主张商品影响二次销售的，需提供**开箱视频或清晰对比照片** [Wiki:sop_aftersales_resale] [Doc:sop_aftersales_resale_v1#3.1]；**未提供有效举证的，按不影响二次销售处理，需正常退款** [Wiki:sop_aftersales_resale] [Doc:sop_aftersales_resale_v1#3.2]。\n3. **处理方式只有折价协商**：判定影响二次销售的，**可与买家协商折价退款**；买家拒收退回货物的，该货物由商家留置 [Wiki:sop_aftersales_resale] [Doc:sop_aftersales_resale_v1#sec:3]。\n4. **同类工单处置口径**：吊牌剪除争议的处置为“指引商家通过工单上传开箱视频举证，说明折价协商与平台仲裁路径” [Doc:TK-20261128-204#summary]。\n5. **退款时效约束**：商家收到退货后 **48 小时内**确认退款，逾期系统自动退款 [Wiki:sop_aftersales_7days]——折价协商也须在此窗口内推进，否则可能被系统自动全额退款。\n6. **防尘袋缺失（知识库未明确覆盖）**：判定标准中未单独列举“防尘袋缺失”。若防尘袋属于**赠品**，规则为“赠品需一并退回，赠品缺失可按赠品成本扣减退款” [Wiki:sop_aftersales_7days] [Doc:sop_aftersales_7days_v1#3.2]；若属于**包装组成部分**，需证明其缺失导致“包装破损/商品无法作为新品出售”才落入影响二次销售情形 [Doc:sop_aftersales_resale_v1#2.1]。**缺少信息**：防尘袋在您商品中的属性（赠品/原包装配件）及其缺失是否导致无法按新品出售，需您补充确认。\n\n## 建议操作步骤\n\n1. **先固定证据（关键）**：在拆包全程录制**连续、未剪辑的开箱视频**，清晰拍到面单、包裹外观、拆包过程及吊牌被剪、防尘袋缺失的状态；同时补拍**清晰对比照片**（吊牌剪口特写、与新品状态的对比）。无有效举证将直接按正常退款处理 [Doc:sop_aftersales_resale_v1#3.2]。\n2. **通过工单上传举证**：将开箱视频/照片通过售后工单提交，作为主张影响二次销售的凭证 [Doc:TK-20261128-204#summary]。\n3. **与买家协商折价**：以吊牌缺失（及防尘袋问题，若可证明）为依据提出折价方案，保留协商记录；不要以“拒绝退款”作为口径 [Doc:sop_aftersales_resale_v1#sec:3]。\n4. **协商不成走平台仲裁**：向买家说明折价协商与平台仲裁路径，由平台裁定 [Doc:TK-20261128-204#summary]。\n5. **注意时效**：全程在收到退货后 **48 小时内**完成确认或推进协商，避免逾期系统自动退款 [Wiki:sop_aftersales_7days]。\n6. **买家拒收退回货物**：若买家拒绝折价并拒收退回货物，该货物由商家留置 [Doc:sop_aftersales_resale_v1#sec:3]。\n7. **防尘袋部分单独处理**：若确认为赠品，可按赠品成本在退款中扣减 [Doc:sop_aftersales_7days_v1#3.2]；若无法证明其缺失导致无法作为新品出售，不建议单独以此拒退。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_resale",
+        "sop_aftersales_7days"
+      ],
+      "rag_query": "买家退货连衣裙吊牌被剪、防尘袋缺失，影响二次销售能否拒绝退款及需要提交哪些举证材料（开箱视频、照片）",
+      "reason": "需先依据影响二次销售与七天无理由规则判断能否拒退，再检索具体举证材料与操作要求。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_resale_v1#2.1",
+        "Doc:sop_aftersales_resale_v1#3.1",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:sop_aftersales_resale_v1#sec:3",
+        "Doc:TK-20261128-204#summary",
+        "Wiki:sop_aftersales_7days",
+        "Doc:sop_aftersales_7days_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9758580923080444,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 13828,
+      "budget": 16384,
+      "saved_by_masking": 6043,
+      "masked_tool_obs": 3,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 761,
+        "cold": 4141,
+        "history": 7912
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9057,
+        "history": 10486
+      },
+      "truncated_items": [
+        {
+          "layer": "history",
+          "item_id": "turn:1",
+          "dropped_tokens": 119,
+          "reason": "超出 History 配额（阶梯淘汰，起点对齐步长 2）"
+        },
+        {
+          "layer": "history",
+          "item_id": "turn:2",
+          "dropped_tokens": 316,
+          "reason": "超出 History 配额（阶梯淘汰，起点对齐步长 2）"
+        },
+        {
+          "layer": "history",
+          "item_id": "turn:3",
+          "dropped_tokens": 396,
+          "reason": "超出 History 配额（阶梯淘汰，起点对齐步长 2）"
+        },
+        {
+          "layer": "history",
+          "item_id": "turn:4",
+          "dropped_tokens": 2835,
+          "reason": "超出 History 配额（阶梯淘汰，起点对齐步长 2）"
+        }
+      ],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 8878,
+      "session_prefix_ratio": 0.6420306624240671,
+      "session_prefix_sha": "e27104f5fa892dd1",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 5
+    },
+    "duration_ms": 51209.3,
+    "error": ""
+  }
+}

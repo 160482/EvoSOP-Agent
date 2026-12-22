@@ -1,0 +1,83 @@
+{
+  "doc_id": "TK-20261203-304",
+  "doc_type": "ticket",
+  "title": "预售定金不退争议升级",
+  "category": "营销活动",
+  "channel": "电话",
+  "created_at": "2026-12-03 10:41",
+  "merchant_id": "M-90031",
+  "summary": "买家未按时付尾款定金不退，买家扬言举报，商家咨询平台口径",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "10:41:39",
+      "text": "买家定金 100 抵 150，尾款没付，定金不退，他威胁要去 12315 举报我！",
+      "noise": true
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "10:42:36",
+      "text": "您好，请先安抚买家。预售规则明确：未按时支付尾款的，定金不退，这是平台统一规则且有页面明示。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "10:43:16",
+      "text": "页面明示了他还说没看到，咬定说不知道。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "10:44:08",
+      "text": "请您提供商品详情页定金规则截图与明示时间，平台会以此作为履约依据；若页面未明示，则需协商退还。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "10:44:54",
+      "text": "截图有的，我存在电脑里。那万一买家真举报了怎么办？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "10:45:42",
+      "text": "如页面确已明示且流程合规，平台会配合提供规则依据；建议同时给予一次柔性补偿（如无门槛小额券）降低升级概率。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "10:46:29",
+      "text": "行，我发他一张 10 块券，就当息事宁人。哎，做预售真是太累了，明年不搞了。",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "10:47:24",
+      "text": "感谢您的理解与配合。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "10:48:27",
+      "text": "嗯嗯，就这样，挂了啊。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "买家未按时支付尾款，定金按规则不退，买家情绪升级威胁举报。",
+    "action": "确认页面明示有效，建议商家提供小额柔性补偿化解升级。",
+    "related_docs": [
+      "sop_marketing_presale_v1"
+    ]
+  }
+}

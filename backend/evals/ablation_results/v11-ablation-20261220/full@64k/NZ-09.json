@@ -1,0 +1,140 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T11:48:38.678227+00:00",
+  "finished_at": "2026-12-20T11:49:21.654894+00:00",
+  "result": {
+    "qid": "NZ-09",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_resale_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.781171441078186,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14547,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 459,
+        "cold": 2925,
+        "history": 10054
+      },
+      "saved_by_masking": 9039,
+      "masked_tool_obs": 4,
+      "truncated_count": 0,
+      "output_tokens": 1518,
+      "history_input_tokens": 15751,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 11120,
+      "session_prefix_ratio": 0.7644187805045713,
+      "mask_pending_tokens": 2520,
+      "first_token_ms": 8802.49,
+      "ttft_ms": 19741.32,
+      "prompt_tokens": 10495,
+      "completion_tokens": 1843,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 9983,
+      "reasoning_tokens": 849,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "全部陈述都能对应证据摘录或记忆层事实，无编造来源；已覆盖欺诈投诉+仲裁单号、账户限制并评估补偿及 90 天 ≥5 次进入人工审核等要点，但未点明补偿可出自平台基金（记忆层已有该口径），并称补偿主体未载明，略显不足。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n298 元这笔损失，**知识库中没有“直接向某一方索要”的确定规则**；证据中载明的可行路径只有两条，且都需要平台核实或复核后才能有结果：\n\n1. **对仲裁结果不服 → 提交二次申诉**（须在结果下发后 7 日内）；\n2. **提交欺诈投诉单** → 平台核实买家滥用行为后限制其账户并**评估补偿**。\n\n需要特别说明：**补偿是否给、给多少、由谁承担，证据未载明**，不能承诺必然赔付 298 元。另外，“买家称货物已丢弃、拒不退货时货物归属与赔偿责任”这一情形，**知识库未覆盖**，缺少对应规则。\n\n## 依据条款\n\n**一、本案仲裁是否符合仅退款条件**\n\n- 支持仅退款的三类情形：商品存在质量问题凭照片/视频凭证 [Wiki:sop_aftersales_refund_only]（第 2.1 条）；商品金额 ≤ 10 元且退货成本高于商品价值 [Wiki:sop_aftersales_refund_only]（第 2.2 条）；生鲜签收后 24 小时内坏果率超 30% [Wiki:sop_aftersales_refund_only]（第 2.3 条）。\n- 不支持的情形：高价值商品（≥ 1000 元）原则上不支持仅退款 [Wiki:sop_aftersales_refund_only]（第 3.1 条）；买家近 90 天 ≥ 5 次仅退款被驳回属历史滥用，该申请进入人工审核 [Wiki:sop_aftersales_refund_only]（第 3.2 条）。\n- 对照本案：298 元既不落入“≤ 10 元自动支持”，也不属于“≥ 1000 元原则上不支持”，**金额本身不能直接决定结论**，关键在于买家是否提交了质量问题的照片/视频凭证 [Doc:sop_aftersales_refund_only_v1#2.1]。您上传的挂拍图属于商家侧举证，规则未载明其与买家凭证之间的采信优先顺序。\n\n**二、商家申诉通道**\n\n- 商家对仲裁结果不服的，可在结果下发后 7 日内提交二次申诉，平台 3 个工作日复核 [Doc:sop_aftersales_refund_only_v1#sec:3]；对应条款为第 4.1、4.2 条 [Wiki:sop_aftersales_refund_only]。\n\n**三、买家拒不退货的追偿路径**\n\n- 同类工单（平台判定仅退款后买家实际拒退货物、商家损失 298 元）的处置口径为：引导商家提交**欺诈投诉单**，平台核实买家滥用行为后限制其账户并评估补偿 [Doc:TK-20261112-202#summary]。\n\n**四、知识库未覆盖的部分**\n\n- 买家声称“货物已丢弃”后的货物归属、折价或赔偿责任，无对应规则。检索到的“判定影响二次销售的，可折价退款（协商），买家拒收退回货物的，货物留置商家” [Doc:sop_aftersales_resale_v1#sec:3] 针对的是**退货场景下的二次销售判定**，与本案“仅退款不退货”场景不同，不能直接套用。\n\n## 建议操作步骤\n\n1. **先确认申诉窗口是否还在**：核对仲裁结果下发日期，若在 7 日内，立即提交二次申诉，说明买家主张的质量问题缺乏有效凭证、商家已提供挂拍图举证 [Doc:sop_aftersales_refund_only_v1#sec:3]。平台复核时效为 3 个工作日 [Wiki:sop_aftersales_refund_only]。\n2. **同步提交欺诈投诉单**：附上仲裁单号、买家“东西扔了不退了”的沟通记录截图、订单与发货凭证，请求平台核实买家滥用行为并评估补偿 [Doc:TK-20261112-202#summary]。\n3. **补齐举证材料**：挂拍图、发货前商品状态照片/视频、与买家的完整聊天记录，用于支撑“商品无质量问题”与“买家拒不退货”两项事实。\n4. **不要对外承诺赔付结果**：补偿以平台核实结论为准，证据未载明补偿金额、承担主体与到账时限，请以工单回复为准。\n\n**如需进一步判定，还缺少以下信息**：仲裁结果下发日期（决定 7 日申诉期是否届满）、买家提交的质量凭证类型与内容、订单签收时间、是否已提交欺诈投诉单及其单号。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "仅退款判定后货物归属 买家称已丢弃商品 商家货款损失 298元 由谁承担 申诉",
+      "reason": "需对照仅退款仲裁标准，并检索已退款后货物处置与商家货款追回的具体处理口径",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_resale_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.781171441078186,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14547,
+      "budget": 65536,
+      "saved_by_masking": 9039,
+      "masked_tool_obs": 4,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 459,
+        "cold": 2925,
+        "history": 10054
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28148,
+        "history": 61060
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 11120,
+      "session_prefix_ratio": 0.7644187805045713,
+      "session_prefix_sha": "6f8c2a92a6a00a7c",
+      "mask_pending_tokens": 2520,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 78879.3,
+    "error": ""
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:17:16.888063+00:00",
+  "finished_at": "2026-12-20T07:17:48.734037+00:00",
+  "result": {
+    "qid": "MH-09",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 11,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:TK-20261128-204#summary",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_freight_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8717848062515259,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9728,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 459,
+        "cold": 3991,
+        "history": 4105
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1617,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "引用均有依据且无虚构，但将已有《影响二次销售》3.2条判为不能直接适用并称知识库未覆盖举证失败后果，低估了该条对本题的处理路径，且未明确列出清晰对比照片等商家反证材料。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n知识库**未覆盖**「买家以质量问题申请仅退款、商家否认质量问题时应提交哪些证据、举证失败的直接后果」这一具体问题——现有规则只规定了买家一侧的凭证要求（照片/视频）与商家的申诉通道，没有列出商家抗辩的证据清单、举证时限，也没有规定质量争议中商家举证不能时的仲裁默认结论。以下仅列出知识库中可支撑的部分，并标明缺口。\n\n## 依据条款\n\n**1. 买家侧支持仅退款的条件（商家抗辩需针对的认定标准）**\n- 商品存在质量问题的，凭照片、视频凭证支持仅退款 [Wiki:sop_aftersales_refund_only] [Doc:sop_aftersales_refund_only_v1#2.1]；本规则适用于买家申请\"仅退款不退货\"的争议仲裁 [Doc:sop_aftersales_refund_only_v1#sec:2]。\n- 商品金额 ≤ 10 元且退货成本高于商品价值的，系统可自动支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.2]。\n- 生鲜商品签收后 24 小时内坏果率超过 30% 的，支持仅退款 [Wiki:sop_aftersales_refund_only]。\n\n**2. 商家可主张\"不应仅退款\"的情形**\n- 高价值商品（金额 ≥ 1000 元）原则上不支持仅退款，需走退货退款流程 [Wiki:sop_aftersales_refund_only] [Doc:sop_aftersales_refund_only_v1#3.1]。\n- 买家近 90 天内有 ≥ 5 次仅退款申请被驳回的，属历史仅退款滥用，该申请进入人工审核 [Wiki:sop_aftersales_refund_only] [Doc:sop_aftersales_refund_only_v1#3.2]。\n\n**3. 商家不服仲裁结果的救济通道**\n- 可在结果下发后 7 日内提交二次申诉，平台在收到二次申诉后 3 个工作日内完成复核 [Wiki:sop_aftersales_refund_only] [Doc:sop_aftersales_refund_only_v1#sec:3]。\n\n**4. 举证责任的一般原则（注意：适用范围为\"影响二次销售\"判定，非仅退款质量争议）**\n- 商家未提供有效举证的，按不影响二次销售处理，需正常退款 [Doc:sop_aftersales_resale_v1#3.2]。该条可作为\"商家举证不能承担不利后果\"的参考口径，但**不能直接等同于仅退款质量争议的裁决规则**。\n\n**5. 工单经验（非规则条款，仅作处置参考）**\n- 退货商品争议中，指引商家通过工单上传开箱视频举证，并说明折价协商与平台仲裁路径 [Doc:TK-20261128-204#summary]。\n- 若平台已判定仅退款而买家实际拒不退货，引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿 [Doc:TK-20261112-202#summary]。\n- 质量问题退货未投保的，商家承担全部运费，不得以\"未投保\"抗辩 [Doc:sop_aftersales_freight_v1#4.1]。\n\n## 建议操作步骤\n\n1. **先看是否落在\"不支持仅退款\"的硬性条件上**：核对订单金额是否 ≥ 1000 元（可主张走退货退款）[Doc:sop_aftersales_refund_only_v1#3.1]；核对买家近 90 天仅退款被驳回次数是否 ≥ 5 次（可主张转人工审核）[Doc:sop_aftersales_refund_only_v1#3.2]。\n2. **针对买家的质量主张提交反证**：买家侧认定依据是照片/视频凭证 [Doc:sop_aftersales_refund_only_v1#2.1]，商家抗辩应围绕该凭证的真实性与归因提出反证；工单经验中可采用的方式是通过工单上传开箱视频举证 [Doc:TK-20261128-204#summary]。\n3. **若仲裁已支持买家**：在结果下发后 7 日内提交二次申诉，平台 3 个工作日内复核 [Doc:sop_aftersales_refund_only_v1#sec:3]。\n4. **若已判仅退款且买家拒不退货**：提交欺诈投诉单，由平台核实买家滥用行为后限制账户并评估补偿 [Doc:TK-20261112-202#summary]。\n5. **同步核算运费责任**：若最终按质量问题退货处理且未投保，运费由商家承担 [Doc:sop_aftersales_freight_v1#4.1]。\n\n**需补充确认的信息（知识库缺口）**：商家反证的具体材料清单与格式要求、举证提交的时限与入口、质量争议中商家举证不能时仲裁的默认结论、是否需要第三方质检/检测报告。建议就上述缺口向平台规则归口部门确认后再对外答复商家。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "买家以质量问题申请仅退款不退货，商家否认质量问题如何举证抗辩，需提交哪些证据，举证失败后果",
+      "reason": "需先查仅退款仲裁标准，再结合具体举证抗辩与失败后果的场景细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:TK-20261128-204#summary",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_freight_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8717848062515259,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9728,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 459,
+        "cold": 3991,
+        "history": 4105
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9340,
+        "history": 14026
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 58518.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T11:47:33.312171+00:00",
+  "finished_at": "2026-12-20T11:48:11.839531+00:00",
+  "result": {
+    "qid": "NZ-04",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:sop_aftersales_7days_v1#2.2",
+        "Doc:sop_aftersales_7days_v1#3.1",
+        "Doc:sop_aftersales_7days_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9960805773735046,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 17490,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 401,
+        "cold": 4139,
+        "history": 11841
+      },
+      "saved_by_masking": 12638,
+      "masked_tool_obs": 6,
+      "truncated_count": 0,
+      "output_tokens": 1285,
+      "history_input_tokens": 20408,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 12904,
+      "session_prefix_ratio": 0.7377930245854775,
+      "mask_pending_tokens": 3126,
+      "first_token_ms": 10354.47,
+      "ttft_ms": 16583.5,
+      "prompt_tokens": 12556,
+      "completion_tokens": 1487,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 12044,
+      "reasoning_tokens": 570,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖参考要点，正确适用新规并引用证据中存在的公告、工单和条款，建议商家同意退货，且对知识库未覆盖的投诉模板与公告触达问题明确说明无法确认，无编造内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**应当同意该退货申请。** 买家在第 7 天 23:50 提交的申请，按现行规则仍在七天无理由期限内，您此前以“超时”为由拒绝属于适用了已停止适用的旧口径，投诉成立的风险较高，建议立即改为同意。\n\n## 依据条款\n\n1. **现行起算规则（关键）**：七天无理由退货期限自买家**签收商品当日 24:00 起算**，**第 8 日 0 点前（含）仍可提交退货申请** [Wiki:sop_aftersales_7days]。本单签收日为 10 月 30 日，买家在第 7 天 23:50 提交，处于第 8 日 0 点之前，**在期限内**。\n2. **旧口径已停止适用**：原第 2.1 条“自签收商品的次日起算，第 8 日 0 点起不再受理”的条款，已由 2026-11-05 生效的调整公告修改，公告明确“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261105_aftersales_7days#body]。旧条文仅作留档，不得作为现行依据 [Doc:sop_aftersales_7days_v1#2.1]。\n3. **同类工单处置口径一致**：同类“第 7 天 23:50 申请七天无理由争议”工单的根因认定为“起算时间规则已由‘签收次日’改为‘签收当日 24:00’，商家仍按旧口径拒绝退货”，处置为“告知商家新规生效，**引导同意在期限内的退货申请**” [Doc:TK-20261106-201#summary]。\n4. **同意后的退款时效**：商家收到退货后 **48 小时内**确认退款，逾期系统自动退款 [Wiki:sop_aftersales_7days] [Doc:sop_aftersales_7days_v1#4.1]。\n\n## 建议操作步骤\n\n1. **立即在售后工单中将处理结论改为“同意退货”**，不要继续以时效为由抗辩。\n2. **核对是否属于排除类目**：生鲜、定制、贴身衣物等特殊类目不适用七天无理由 [Wiki:sop_aftersales_7days]。若本单商品属上述类目，请先确认后再操作；若不属，则按第 1 步执行。\n3. **核对商家是否承诺更长时效**（如 15 天无理由）：如有承诺，按承诺执行 [Wiki:sop_aftersales_7days] [Doc:sop_aftersales_7days_v1#2.2]。\n4. **收到退货时验货**：确认商品完好、不影响二次销售 [Wiki:sop_aftersales_7days] [Doc:sop_aftersales_7days_v1#3.1]；赠品需一并退回，赠品缺失可按赠品成本扣减退款 [Wiki:sop_aftersales_7days] [Doc:sop_aftersales_7days_v1#3.2]。\n5. **在收到退货后 48 小时内确认退款**，避免触发系统自动退款 [Wiki:sop_aftersales_7days]。\n6. **关于投诉页的长篇投诉内容**：知识库未覆盖投诉工单的具体答复模板、投诉撤销/撤回流程及举证要求，无法给出确定口径；如需处理投诉答复，请补充投诉工单号与投诉类型，或由平台侧按投诉工单流程跟进。\n7. **关于公告触达**：知识库未覆盖公告推送机制与商家订阅设置，无法确认触达方式；建议您在商家后台查看规则公告/规则中心的历史公告，后续以规则中心现行版本为准。\n\n**提示**：本单争议的实质是规则版本适用问题，而非买家是否超时。若后续遇到签收日期跨 2026-11-05 生效日前后的订单，请以现行规则（签收当日 24:00 起算）判断，不要沿用“签收次日”旧口径。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_7days"
+      ],
+      "rag_query": "七天无理由退货 第7天23:50提交 是否超时 起算时点 商家拒绝后被投诉 如何处理 是否需要同意退货退款",
+      "reason": "需先确认七天无理由的时限起算与深夜提交认定规则，再结合具体投诉场景判断是否应同意及后续处理。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:sop_aftersales_7days_v1#2.2",
+        "Doc:sop_aftersales_7days_v1#3.1",
+        "Doc:sop_aftersales_7days_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9960805773735046,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 17490,
+      "budget": 65536,
+      "saved_by_masking": 12638,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 401,
+        "cold": 4139,
+        "history": 11841
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28206,
+        "history": 59896
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 12904,
+      "session_prefix_ratio": 0.7377930245854775,
+      "session_prefix_sha": "3c7d50682f5fffce",
+      "mask_pending_tokens": 3126,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 73133.5,
+    "error": ""
+  }
+}

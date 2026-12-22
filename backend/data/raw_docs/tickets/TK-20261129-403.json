@@ -1,0 +1,83 @@
+{
+  "doc_id": "TK-20261129-403",
+  "doc_type": "ticket",
+  "title": "发票抬头错误换开流程咨询",
+  "category": "支付结算",
+  "channel": "在线客服",
+  "created_at": "2026-11-29 16:44",
+  "merchant_id": "M-73144",
+  "summary": "平台服务费发票抬头开错，商家咨询红冲换开",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "16:44:37",
+      "text": "你好，10 月的服务费发票抬头把公司名写错了，多打了个字，怎么换？",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "16:45:19",
+      "text": "您好，抬头/税号错误支持 1 次免费换开：先红冲原票，再按新抬头开具，红冲后原票失效。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "16:45:45",
+      "text": "红冲要多久？我这月底要给财务对账，急。",
+      "noise": true
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "16:46:16",
+      "text": "红冲实时生效，新票 1 个工作日内以邮件与站内信双通道发送。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "16:46:38",
+      "text": "那我公司的旧票要寄回去吗？电子票没纸质的吧？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "16:47:27",
+      "text": "电子发票无需寄回，红冲即失效。请在发票管理-换开申请中提交新抬头信息。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "16:48:25",
+      "text": "好的，我这就提交。上个月财务还问我说怎么发票总是拖到最后一天，我说你们平台都是 48 小时内开的，是不是？",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "16:48:40",
+      "text": "买家订单发票是申请后 48 小时内，平台服务费发票是月结后 5 个工作日内，两类时效不同哦。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "16:49:13",
+      "text": "明白明白，谢了。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "发票抬头录入错误，需走红冲换开流程。",
+    "action": "说明红冲换开流程、时效与两类发票的时效差异。",
+    "related_docs": [
+      "sop_payment_invoice_v1"
+    ]
+  }
+}

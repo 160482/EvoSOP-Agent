@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:14:17.648303+00:00",
+  "finished_at": "2026-12-20T07:14:43.381916+00:00",
+  "result": {
+    "qid": "RC-04",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1937,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 401,
+        "cold": 0,
+        "history": 363
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 891,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、起算时点与截止时点均与证据 2.1 一致且正确否定旧口径；仅“签收当天不计入7天、从签收次日0点开始计算7天”一句属对原文的推断性改写，原文未如此表述且易与废止口径混淆，故忠实度扣1分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n七天无理由退货期限**从买家签收商品当日 24:00 起算**，并非从签收次日 0 点另行起算；截止时点为**第 8 日 0 点前（含）**，在该时点前仍可提交退货申请 [Wiki:sop_aftersales_7days]。\n\n也就是说，起算点是“签收当天结束的时刻”，并非“签收次日开始”。签收当日 24:00 与次日 0 点在时间上是同一时刻，因此实务中可理解为：**签收当天不计入 7 天，从签收次日 0 点开始计算 7 天，到第 8 日 0 点前（含）截止**。\n\n## 依据条款\n\n- 《七天无理由退货执行规则》2.1：七天无理由退货期限自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请 [Wiki:sop_aftersales_7days]。\n- 同规则 2.2：商家承诺更长时效（如 15 天无理由）的，按商家承诺执行 [Wiki:sop_aftersales_7days]。\n- 同规则 1：特殊类目（生鲜、定制、贴身衣物等）不适用七天无理由退货，需先确认商品是否属于适用范围 [Wiki:sop_aftersales_7days]。\n\n## 建议操作步骤\n\n1. **确认签收时间**：以物流签收记录中的签收日期为准，确定“签收当日”。\n2. **计算起算与截止**：起算点为签收当日 24:00；截止时点为签收日之后的第 8 日 0 点前（含）。例如 1 日签收，则 1 日 24:00 起算，8 日 0 点前（含）仍可提交申请。\n3. **核对商家承诺**：若商家在商品页或客服承诺了更长无理由时效（如 15 天），按承诺时效执行，不按 7 天计算 [Wiki:sop_aftersales_7days]。\n4. **核对类目适用性**：若商品属于生鲜、定制、贴身衣物等特殊类目，不适用七天无理由，需按对应类目规则处理 [Wiki:sop_aftersales_7days]。\n5. **后续环节**：退货需满足商品完好、不影响二次销售（判定参见《影响二次销售的判定标准》），赠品需一并退回；商家收到退货后 48 小时内确认退款，逾期系统自动退款 [Wiki:sop_aftersales_7days]。\n\n> 说明：本次仅检索到《七天无理由退货执行规则》一条知识片段，未检索到其他佐证材料；若涉及具体订单争议（如签收时间认定、类目归属），需补充订单签收记录与商品类目信息后再判定。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_aftersales_7days"
+      ],
+      "rag_query": "七天无理由退货 期限起算 签收次日起算",
+      "reason": "该问题询问七天无理由退货期限的起算规则，属于现行规则定义类问题，应直接检索对应规则词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1937,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 401,
+        "cold": 0,
+        "history": 363
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9398,
+        "history": 17977
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 44860.5,
+    "error": ""
+  }
+}

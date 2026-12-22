@@ -1,0 +1,135 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:31:41.891326+00:00",
+  "finished_at": "2026-12-20T08:32:08.778062+00:00",
+  "result": {
+    "qid": "MH-14",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2785,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 900,
+        "cold": 0,
+        "history": 871
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1000,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1838,
+      "session_prefix_ratio": 0.6599640933572711,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2526.9,
+      "ttft_ms": 7536.6,
+      "prompt_tokens": 1908,
+      "completion_tokens": 965,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 1396,
+      "reasoning_tokens": 311,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖预售缺货支付等额违约金并全额退还定金、赔付代扣导致保证金不足须7日内补缴及逾期限制提现等要点，条款与数值均有证据支持，无虚构来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **预售缺货的定金处理**：商家预售缺货无法发货的，须**向买家支付与定金等额的违约金，并全额退还定金**。虽然定金原则上支付后不支持退款，但缺货违约属于规则明确要求全额退还定金的情形。[Wiki:sop_marketing_presale]\n2. **赔付导致保证金余额不足的影响**：赔付代扣导致保证金余额不足的，商家须在 **7 日内补缴**；**逾期未补缴将被限制提现**。扣罚前系统会向商家推送**站内信与短信双重通知**。[Wiki:sop_compliance_deposit]\n\n## 依据条款\n\n- 《预售定金与尾款规则》4.1：商家预售缺货的，应向买家支付与定金等额的违约金，并全额退还定金。[Wiki:sop_marketing_presale]\n- 《预售定金与尾款规则》2.1：定金支付后不支持退款，七天无理由退货规则不适用于定金（缺货违约按 4.1 特别处理）。[Wiki:sop_marketing_presale]\n- 《店铺保证金规则》3.1：赔付代扣、违规罚款导致保证金余额不足的，须在 7 日内补缴；逾期限制提现。[Wiki:sop_compliance_deposit]\n- 《店铺保证金规则》3.2：保证金扣罚前，系统向商家推送站内信与短信双重通知。[Wiki:sop_compliance_deposit]\n- 保证金缴纳标准按经营类目三级执行：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元；存量店铺续营时须按所属类目标准补齐差额。[Wiki:sop_compliance_deposit]\n\n## 建议操作步骤\n\n1. **核实缺货事实**：确认订单确属预售模式且商家端无法履约，避免误判。\n2. **履行缺货违约义务**：按订单定金金额，向买家支付**等额违约金**，同时**全额退还定金**（两项并行，不可只退不赔）。\n3. **核对保证金余额**：按所属类目标准（3000 / 8000 / 20000 元）核对当前保证金余额是否足以覆盖本次赔付代扣。\n4. **关注扣罚通知**：留意站内信与短信双重通知，确认代扣金额与时间。[Wiki:sop_compliance_deposit]\n5. **7 日内补缴差额**：若代扣后余额不足，务必在 7 日内补缴至类目标准，避免触发**限制提现**。[Wiki:sop_compliance_deposit]\n6. **留存凭证**：保存赔付与退定金的支付记录，便于后续申诉或对账。\n\n> 说明：以上仅覆盖预售缺货的定金处理与保证金补缴后果；若涉及订单价保补差、尾款支付期争议或具体赔付到账时效，知识库未提供对应细则，需另行确认。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "marketing",
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_marketing_presale",
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "",
+      "reason": "问题属于规则定义类（预售定金处理与保证金代扣补缴），分别对应营销预售规则与合规保证金规则，均为现行政策口径，无需检索具体案例。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2785,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 900,
+        "cold": 0,
+        "history": 871
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59076,
+        "history": 113152
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1838,
+      "session_prefix_ratio": 0.6599640933572711,
+      "session_prefix_sha": "18a75dc1722f0142",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 42966.6,
+    "error": ""
+  }
+}

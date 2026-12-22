@@ -1,0 +1,111 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:54:45.372865+00:00",
+  "finished_at": "2026-12-18T03:55:18.181285+00:00",
+  "result": {
+    "qid": "NZ-13",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:TK-20261207-603#summary",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9390998482704163,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14292,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3129,
+        "history": 10792
+      },
+      "saved_by_masking": 11638,
+      "masked_tool_obs": 4,
+      "truncated_count": 0,
+      "output_tokens": 1233,
+      "history_input_tokens": 19397,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "引用来源均可对应证据摘录、无编造，但对基础失的 24 小时补偿时间窗与验签 ±5 分钟窗口（对话记忆已载明）未采用，反而声称“未在本次检索证据中出现”；还遗漏了指数退避总跨度 31 分钟，属于关键数值缺失。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **您引用的“5 分钟重试 5 次”是已废止的旧条款**。自 2026-12-05 起，Webhook 重试已改为指数退避（1/2/4/8/16 分钟共 5 次），12 月 6 日晚的抖动应适用新策略 [Doc:notice_20261205_webhook#body]。\n2. **消息丢失的兜底路径是“消息补偿”接口**：重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取 [Doc:sop_it_webhook_v1#sec:3]。同类工单（网络抖动 20 分钟丢消息）的处置口径也是“同步指数退避新策略 + 消息补偿接口兜底” [Doc:TK-20261207-603#summary]。\n3. **“售后超时”本身的补救规则，知识库未覆盖**——现有规则只覆盖 Webhook 推送重试与消息补偿，没有售后超时后的申诉、免责或时效恢复条款，无法给出确定结论。\n\n## 依据条款\n\n- 适用范围：本规则适用于订单/售后/物流消息通过 Webhook 推送到商家自建系统的失败重试 [Doc:sop_it_webhook_v1#sec:2]。\n- 推送要求：接收端须在 3 秒内返回 2xx，超时或非 2xx 视为推送失败 [Doc:sop_it_webhook_v1#2.1]；推送消息带签名头 `X-Evosop-Signature`，接收端应验签 [Doc:sop_it_webhook_v1#2.2]。\n- 重试队列：失败消息进入重试队列，按先进先出顺序重试 [Doc:sop_it_webhook_v1#3.1]。\n- 现行重试策略：失败后按 1/2/4/8/16 分钟重试共 5 次，**每次重试重新计算签名（时间戳更新）** [Doc:notice_20261205_webhook#body]。\n- 旧条款（已停止适用，仅留档）：固定间隔 5 分钟重试、最多 5 次后丢弃 [Doc:sop_it_webhook_v1#3.2]。\n- 补偿：重试耗尽丢弃的消息可通过开放平台“消息补偿”接口按时间窗拉取 [Doc:sop_it_webhook_v1#sec:3]。\n\n## 建议操作步骤\n\n1. **先核对丢消息时间点**：确认丢失消息的推送失败时间是否落在 12-05 新策略生效之后；若在之后，按指数退避时间轴（1/2/4/8/16 分钟）核对哪些重试本应命中恢复窗口，作为工单举证材料 [Doc:notice_20261205_webhook#body]。\n2. **用消息补偿接口拉取丢失消息**：对重试耗尽被丢弃的售后消息，通过开放平台“消息补偿”接口按时间窗拉取补回 [Doc:sop_it_webhook_v1#sec:3]。\n3. **检查接收端验签逻辑**：确认接收端在 3 秒内返回 2xx [Doc:sop_it_webhook_v1#2.1]，且验签能接受重试时更新后的时间戳（每次重试重新计算签名）[Doc:notice_20261205_webhook#body]，避免补推/重试再次失败。\n4. **售后超时部分另行升级**：因知识库未覆盖售后超时的补救与免责规则，建议就“售后超时”单独提交工单，并补充以下信息以便判定：超时售后单号与超时判定口径、消息丢失时间线截图、补偿接口拉取记录、抖动期间网络侧证据。\n\n**知识缺口提示**：补偿接口的具体时间窗上限、请求参数与调用示例，以及售后超时后的申诉/免责路径，均未在知识库与本次检索证据中出现，需向开放平台文档或对应业务团队确认。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "售后 Webhook 消息丢失 补推/重推机制 网络抖动导致消息未送达 售后超时补救流程",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:TK-20261207-603#summary",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9390998482704163,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14292,
+      "budget": 16384,
+      "saved_by_masking": 11638,
+      "masked_tool_obs": 4,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3129,
+        "history": 10792
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 15603
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 59180.2,
+    "error": ""
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:29:36.902538+00:00",
+  "finished_at": "2026-12-20T07:30:12.833886+00:00",
+  "result": {
+    "qid": "NZ-07",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9655575752258301,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16491,
+      "context_budget": 16491,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15637
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 922,
+      "history_input_tokens": 15637,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "引用《影响二次销售的判定标准》'4.1、4.2'子条款编号（证据摘录只见第4条「处理」，无该编号，属条款号虚构，但内容与原文一致）",
+        "「视频建议从包裹未拆封状态连续拍摄」属证据未提供的操作建议"
+      ],
+      "rationale": "结论与全部参考要点一致、路径与数值无误；仅条款编号（4.1/4.2）转述不精确及少量无依据的拍摄建议，不影响主干。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能直接“拒绝退款”**。吊牌缺失属于影响二次销售的情形，但平台规则给出的处理方式是**协商折价退款**，并非商家单方拒退；而且前提是您**先完成有效举证**——未提供有效举证的，按不影响二次销售处理，需正常退款。\n\n关于防尘袋：现有规则列举的“影响二次销售”情形中**未明确包含防尘袋缺失**（列举的是吊牌缺失、明显使用痕迹、洗水标剪除、包装破损导致无法作为新品出售），因此防尘袋缺失能否单独作为判定依据**无法确定**；但仅“吊牌缺失”一项已可支撑影响二次销售的判定。\n\n## 依据\n\n- **判定标准**（《影响二次销售的判定标准》2.1）：吊牌缺失属于影响二次销售。\n- **举证责任**（同标准 3.1、3.2）：商家主张影响二次销售的，需提供**开箱视频或清晰对比照片**；未提供有效举证的，按不影响二次销售处理，需正常退款。\n- **处理方式**（同标准 4.1、4.2）：判定影响二次销售的，**可与买家协商折价退款**；买家拒收退回货物的，货物由商家留置。\n- **同类工单处置口径**（TK-20261128-204）：吊牌剪除争议中，指引商家**通过工单上传开箱视频举证**，并说明折价协商与平台仲裁路径。\n- **提交渠道**（对话历史中已确认）：通过工单系统上传，**不要通过私人微信等私人渠道传递证据**，以保障双方权益。\n\n## 建议操作\n\n1. **先上传举证**：在售后工单中上传开箱视频（或清晰对比照片），需能体现吊牌缺失、防尘袋缺失的收货状态；视频建议从包裹未拆封状态连续拍摄至商品细节。\n2. **发起折价协商**：举证提交后，与买家协商折价退款金额；不要直接以“拒绝退款”回复买家。\n3. **协商不成走平台仲裁**：买家不接受折价时，申请平台介入仲裁，以您提交的有效开箱视频作为关键证据。\n4. **买家拒收退回货物**：按规则货物由商家留置，按争议流程继续处理。\n5. **防尘袋部分**：因规则未明确列举，建议在举证中一并呈现，但不要单独以“防尘袋缺失”作为拒退理由，以免举证不被支持。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 16491,
+      "budget": 16491,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15637
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 52839.1,
+    "error": ""
+  }
+}

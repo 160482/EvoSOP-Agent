@@ -1,0 +1,147 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:33:48.644906+00:00",
+  "finished_at": "2026-12-20T08:34:42.605393+00:00",
+  "result": {
+    "qid": "NZ-05",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:sop_marketing_priceprotect_v1#2.1",
+        "Doc:sop_marketing_priceprotect_v1#2.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9944871068000793,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 23978,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 548,
+        "cold": 3321,
+        "history": 19095
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1529,
+      "history_input_tokens": 15471,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 20062,
+      "session_prefix_ratio": 0.8366836266577696,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 8513.08,
+      "ttft_ms": 17474.1,
+      "prompt_tokens": 17383,
+      "completion_tokens": 1592,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 17383,
+      "reasoning_tokens": 495,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复事实性陈述均有证据支撑、引用来源真实，且正确排除了已废止的现金条款；但遗漏参考要点「平台券由平台出资、公告未改变商家侧义务」，反而声称知识库未覆盖出资方信息，与对话记忆层中已给出的口径相矛盾，另有「按客诉流程升级处理」等轻微无依据建议。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n不是平台“搞鬼”，而是**规则已调整**：自 2026-11-08 起，大促价保补差**一律以等额平台优惠券形式发放**（不可提现、有效期 90 天），**不再以现金形式退还差价**。买家这 86 元差价按现行规则就是以等额券发放，属于规则变更后的正常执行，不是针对该买家的特殊处理 [Wiki:sop_marketing_priceprotect][Doc:notice_20261108_priceprotect#body]。\n\n需特别注意：**旧的“现金退还至原支付账户”条款已废止，仅作留档，不得再作为现行口径向买家解释**；此前客诉的根因正是商家仍按旧口径解释 [Doc:sop_marketing_priceprotect_v1#4.1][Doc:TK-20261109-301#summary]。\n\n## 依据条款\n\n1. **现行补差方式**：自 2026-11-08 起，大促价保补差一律以等额平台优惠券发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价 [Wiki:sop_marketing_priceprotect]。\n2. **调整公告与变更原因**：废止《大促价保执行规则》第 4.1 条；变更原因为“现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者” [Doc:notice_20261108_priceprotect#body]。\n3. **旧条款已停止适用**：原第 4.1 条“一律以现金形式退还差价至买家原支付账户，实时到账”为留档内容，生效日起旧条款停止适用 [Doc:sop_marketing_priceprotect_v1#4.1][Doc:notice_20261108_priceprotect#body]。\n4. **差价金额口径**（若买家质疑 86 元怎么算的）：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；叠加跨店满减产生的优惠按分摊价计算 [Doc:sop_marketing_priceprotect_v1#3.1][Doc:sop_marketing_priceprotect_v1#3.2]。\n5. **处理流程**：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Doc:sop_marketing_priceprotect_v1#sec:3]。\n6. **异议窗口已关闭**：对补差方式调整有异议的商家，须在 2026-11-08 生效日前通过商家后台提交异议工单；自生效日起按调整后规则执行 [Wiki:sop_marketing_priceprotect][Doc:notice_20261108_priceprotect#body]。\n\n> 说明：关于“补差由谁出资（商家/平台）”的问题，本轮知识库与检索证据中**未覆盖**价保补差的出资方条款，无法给出确定结论；如需向买家说明出资，请先补充该口径的规则依据。\n\n## 建议操作步骤\n\n1. **统一解释口径（可直接对买家说）**：\n   “您这笔 86 元价保差价已按平台现行规则以**等额优惠券**发放，券不可提现、有效期 90 天，下单时可直接抵扣。自 2026-11-08 起价保补差统一改为发券、不再现金退还，原因是原现金通道被批量套利用于刷单，改为定向券是为了保障真实消费者权益。这不是针对您个人的处理。”\n2. **不要承诺现金**：不得向买家承诺现金退还或规则之外的补偿时效；旧现金条款已废止，按旧口径解释会引发二次争议 [Doc:TK-20261109-301#summary]。\n3. **核对金额**：如买家质疑 86 元金额，按“价保期内最低成交价 − 实付单价（不含运费）”复核；若新低价含跨店满减，按分摊价计算 [Doc:sop_marketing_priceprotect_v1#3.1][Doc:sop_marketing_priceprotect_v1#3.2]。\n4. **核对券状态**：确认券已发放、面额等于差价、有效期为 90 天，并告知买家使用方式与到期时间 [Wiki:sop_marketing_priceprotect]。\n5. **确认时效**：价保申请须在商家侧 24 小时内确认后发放；价保期为活动结束后 15 天、自订单支付时间起算（商家承诺更长价保期的从其承诺）[Doc:sop_marketing_priceprotect_v1#sec:3][Doc:sop_marketing_priceprotect_v1#2.1][Doc:sop_marketing_priceprotect_v1#2.2]。\n6. **买家仍不接受时**：如实说明规则已生效、无现金通道，不作规则外承诺；如买家情绪升级，可按客诉流程升级处理，勿自行承诺现金补偿。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_marketing_priceprotect"
+      ],
+      "rag_query": "大促价保差价返还形式 优惠券还是现金 价保赔付方式说明",
+      "reason": "需要援引现行大促价保执行规则解释差价返还形式，同时检索具体场景下差价以优惠券返还的说明口径。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:sop_marketing_priceprotect_v1#2.1",
+        "Doc:sop_marketing_priceprotect_v1#2.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9944871068000793,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 23978,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 548,
+        "cold": 3321,
+        "history": 19095
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59415,
+        "history": 110650
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 20062,
+      "session_prefix_ratio": 0.8366836266577696,
+      "session_prefix_sha": "99fd38bd1191e8cf",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 86239.7,
+    "error": ""
+  }
+}

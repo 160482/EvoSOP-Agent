@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:27:35.976730+00:00",
+  "finished_at": "2026-12-20T07:27:54.943057+00:00",
+  "result": {
+    "qid": "MH-14",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_presale_v1",
+        "sop_compliance_deposit_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9687157869338989,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 667,
+      "context_budget": 667,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 632,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "结论与数值（定金等额违约金、全额退还、7日内补缴、逾期限制提现）均与证据一致且注明依据，未编造；但未明确点出「赔付由平台从商家保证金中代扣」及延迟发货赔付同口径，属轻微覆盖不足。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n1. 商家预售缺货导致无法发货的，应**全额退还买家定金**，并**向买家支付与定金等额的违约金**。  \n2. 若该赔付代扣导致店铺保证金余额不足，商家需在**7日内补缴**；逾期未补缴的，平台将**限制提现**。  \n3. 对话历史中的工单是“买家未按时付尾款、定金不退”的场景，与“商家预售缺货”不是同一情形，不能套用。\n\n**依据**\n- 《预售定金与尾款规则》第4条“缺货违约”：商家预售缺货的，向买家支付定金等额违约金并全额退还定金。该规则适用于预售模式商品（定金膨胀/定金立减）订单。\n- 《店铺保证金规则》第3.1条：赔付代扣、违规罚款导致余额不足的，需在7日内补缴，逾期限制提现。\n- 工单 TK-20261203-304 摘要：买家未按时支付尾款，定金按规则不退；该工单处置为确认页面明示有效并建议小额柔性补偿，属于买家违约场景。\n\n**建议操作**\n1. 先确认订单属于预售模式商品，并核对买家实际支付的定金金额。\n2. 按规则执行：**全额退还定金 + 支付定金等额违约金**，保留退款和赔付记录。\n3. 立即查看保证金余额；若因代扣赔付导致不足，在**7日内完成补缴**，避免逾期被限制提现。\n4. 与买家沟通时明确说明缺货违约处理口径，并保留预售页面已明示定金规则的证据。\n5. 若涉及定金膨胀/定金立减，违约金计算基数是否按实际定金金额，片段未进一步说明；如平台有细化口径，应以平台口径为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 667,
+      "budget": 667,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 35029.2,
+    "error": ""
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:57:33.020842+00:00",
+  "finished_at": "2026-12-20T06:57:50.888475+00:00",
+  "result": {
+    "qid": "MH-07",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_lost_v1",
+        "sop_aftersales_freight_v1",
+        "TK-20261202-205"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9861206412315369,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 711,
+      "context_budget": 711,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 605,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖两条参考要点（物流责任、平台先行垫付、商家发起理赔并申请责任外退货标记），所有引用条款（2.1、3.1、处理流程、TK工单）均见于证据摘录，无虚构内容，附加的核实轨迹建议也与丢失认定标准一致。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论：** 这单应按“退货包裹运输途中丢失”处理：责任归属物流公司；平台先向买家垫付退款；商家对退货运单发起物流理赔，并申请“责任外退货”标记。买家尚未收到退款，应推动平台先行垫付退款。\n\n**依据：**\n- 工单摘要（TK-20261202-205）：退货包裹在运输环节丢失，责任归属物流公司；处置为平台垫付买家退款，商家对退货运单发起物流理赔并申请责任外退货标记。\n- 《包裹丢失认定与理赔规则》第2.1条：物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”，可作丢失认定。\n- 第3.1条：买家或商家可发起理赔；责任方为物流公司时，由平台先行垫付再向物流追偿。\n- 处理流程：商家后台 → 物流管理 → 异常包裹 → 发起理赔 → 平台3个工作日核定。\n\n**建议操作：**\n1. 先核实并留存物流轨迹：派送失败后长期无更新，或物流公司明确答复丢失/无法投递，以满足丢失认定标准。\n2. 推动平台按规则先行垫付买家退款，解决买家未收到退款问题。\n3. 商家在后台按路径发起物流理赔：物流管理 → 异常包裹 → 发起理赔，等待平台3个工作日核定。\n4. 同步申请“责任外退货”标记，便于后续平台向物流公司追偿。\n5. 若轨迹仅显示派送失败、尚未达到丢失认定标准且物流未明确答复丢失，则不能直接按丢失结案，需先按异常包裹继续核实。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 711,
+      "budget": 711,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 32449.2,
+    "error": ""
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:08:13.359854+00:00",
+  "finished_at": "2026-12-20T07:08:39.364703+00:00",
+  "result": {
+    "qid": "MH-18",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Wiki:sop_account_subaccount",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9873282313346863,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9853,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1161,
+        "cold": 3318,
+        "history": 4201
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1341,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "覆盖了全部参考要点且引用来源真实存在，结论正确；仅「锁定仅影响主账号敏感操作与资金操作」的表述略带无依据的兜底推断，与其自身标注的知识库未覆盖略有张力。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **资金操作（提现、保证金）：一律做不了。** 双重限制：① 主账号处于验证失败锁定期间，资金操作全部冻结 [Wiki:sop_account_2fa]；② 资金操作仅主账号可用，子账号一律无权限，即便主账号解锁后子账号也不能代为操作 [Wiki:sop_account_subaccount]。\n2. **非资金类操作：子账号可执行其已被授予的权限范围内的操作**，即订单管理、商品管理、营销管理、售后处理四类中已勾选授予的部分 [Wiki:sop_account_subaccount]。但**知识库未覆盖**\"主账号锁定期间子账号是否可正常登录/操作\"这一连带影响问题，无法给出确定结论。\n\n## 依据条款\n\n- 连续 5 次验证失败，账号锁定 2 小时；解锁后失败次数重新计数 [Wiki:sop_account_2fa]（亦见 [Doc:sop_account_2fa_v1#3.1]）。\n- 账号处于验证失败锁定期间，资金操作全部冻结 [Wiki:sop_account_2fa]（亦见 [Doc:sop_account_2fa_v1#3.2]）。\n- 订单管理、商品管理、营销管理、售后处理四类权限可独立勾选授予子账号 [Wiki:sop_account_subaccount]。\n- 资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Wiki:sop_account_subaccount]（亦见 [Doc:sop_account_subaccount_v1#3.2]）。\n- 二次验证适用于主账号异地登录及改绑手机、改绑银行卡、提现等敏感操作 [Wiki:sop_account_2fa]（亦见 [Doc:sop_account_2fa_v1#sec:2]）。\n- 绑定手机不可用的，可走\"实名信息 + 佐证材料\"人工通道，时效 1 个工作日 [Wiki:sop_account_2fa]（亦见 [Doc:sop_account_2fa_v1#2.2]）。\n- 同类工单处置参考：绑定手机停机导致二次验证失败 5 次锁定，走实名信息 + 佐证材料人工通道加急换绑，并向商家说明锁定影响范围 [Doc:TK-20261209-506#summary]。\n\n**知识库未覆盖、需补充确认的信息：**\n- 主账号被锁定时，子账号的登录与操作是否受连带限制（现有规则仅规定\"资金操作全部冻结\"，未说明子账号非资金操作是否受影响）；\n- 该店铺各子账号当前实际已勾选授予的权限清单（决定具体能承接哪些订单/商品/营销/售后操作）；\n- 主账号绑定手机是否可用（决定是等 2 小时自动解锁，还是走人工通道）。\n\n## 建议操作步骤\n\n1. **先明确告知商家资金红线**：锁定期间提现、保证金等资金操作全部冻结，且子账号本身无任何资金权限，不要尝试用子账号绕过 [Wiki:sop_account_2fa][Wiki:sop_account_subaccount]。\n2. **核对子账号权限清单**：在主账号 → 店员管理 中查看各子账号已勾选的订单管理、商品管理、营销管理、售后处理权限，按已授权范围分派非资金类工作（如售后处理、订单跟进）[Wiki:sop_account_subaccount]。\n3. **确认绑定手机可用性**：\n   - 可用：等待 2 小时锁定自动解除，解锁后失败次数重新计数，再由主账号完成二次验证 [Wiki:sop_account_2fa]；\n   - 不可用（如停机/注销）：走人工通道，提交实名信息与佐证材料，处理时效 1 个工作日 [Wiki:sop_account_2fa]，可参照工单 TK-20261209-506 的加急换绑处置方式 [Doc:TK-20261209-506#summary]。\n4. **向商家说明影响范围**：明确锁定仅影响主账号敏感操作与资金操作，并提示异地登录成功后系统会向原绑定手机推送安全提醒短信 [Wiki:sop_account_2fa]。\n5. **如商家追问子账号在锁定期间能否正常登录操作**：如实说明知识库未覆盖该连带影响规则，需向账号与权限条线确认后再答复，勿自行推断。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_account_2fa",
+        "sop_account_subaccount",
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "主账号异地登录二次验证连续失败5次被锁定2小时，锁定期间子账号可以执行哪些操作，能否进行资金操作或提现",
+      "reason": "需先查二次验证锁定规则、子账号权限范围和提现规则，再结合锁定场景下子账号可执行的操作细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Wiki:sop_account_subaccount",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9873282313346863,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9853,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1161,
+        "cold": 3318,
+        "history": 4201
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58822,
+        "history": 109460
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 48341.3,
+    "error": ""
+  }
+}

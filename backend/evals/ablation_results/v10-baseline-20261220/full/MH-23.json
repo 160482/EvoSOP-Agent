@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:19:07.660365+00:00",
+  "finished_at": "2026-12-20T07:19:27.358722+00:00",
+  "result": {
+    "qid": "MH-23",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_compliance_license"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "TK-20261124-502"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1911,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 381,
+        "cold": 0,
+        "history": 357
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 772,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确引用了 15 天缓冲期、2 个工作日审核自动恢复、临期 30 天提醒等条款，无虚构来源，但遗漏了「缓冲期内下架属合规要求、平台不承担销量损失」这一参考要点，且「缓冲期自下架起算」属证据未明示的轻微推断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n可以恢复，但前提是：**在 15 天缓冲期内完成新证补传并通过平台审核**。仅“正在办理中”不能提前恢复上架；缓冲期内商品仍处于下架状态，补传新证并通过审核后才会自动恢复上架 [Wiki:sop_compliance_license]。\n\n如果新证办下来的时间加上平台审核时间（2 个工作日）超过剩余缓冲期，则本规则未覆盖该情形，需要另行确认。\n\n## 依据条款\n\n- **失效处理**：证照过期未更新的，相关类目商品下架，并保留 **15 天缓冲期** [Wiki:sop_compliance_license]。\n- **恢复条件**：缓冲期内补传新证**并通过审核**的，商品**自动恢复上架** [Wiki:sop_compliance_license]。\n- **处理流程**：商家后台 → 店铺资质 → 上传新证 → 平台 **2 个工作日**审核 → 商品恢复上架 [Wiki:sop_compliance_license]。\n- **核验与提醒**：证照须在有效期内，平台每季度批量核验一次；临期（距到期 ≤ 30 天）系统提前 30 天推送换证提醒 [Wiki:sop_compliance_license]。\n\n## 建议操作步骤\n\n1. **确认剩余缓冲期**：核对商品被下架的日期，计算 15 天缓冲期的剩余天数（缓冲期自下架起算）[Wiki:sop_compliance_license]。\n2. **评估时间是否够用**：新证办结所需天数 + 平台 2 个工作日审核，须落在剩余缓冲期内 [Wiki:sop_compliance_license]。\n3. **新证到手后立即补传**：商家后台 → 店铺资质 → 上传新证 [Wiki:sop_compliance_license]。\n4. **等待审核并确认恢复**：平台 2 个工作日内审核，通过后相关类目商品自动恢复上架，无需另行申请 [Wiki:sop_compliance_license]。\n5. **若预计超出缓冲期**：本规则未规定缓冲期届满后的恢复路径，建议提前联系平台招商或资质对接人确认处理方式；同时可核查此前是否收到过临期换证提醒，以便复盘 [Wiki:sop_compliance_license]。\n\n**需补充确认的信息**：商品具体下架日期（用于计算剩余缓冲期）、新证预计办结日期。缺少这两项无法判断是否能在缓冲期内完成恢复。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_compliance_license"
+      ],
+      "rag_query": "食品经营许可证到期 类目商品下架 新证办理期间 商品恢复",
+      "reason": "问题属于资质证照到期后的失效处理与恢复规则，直接对应资质证照核验与失效处理规则词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_license"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1911,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 381,
+        "cold": 0,
+        "history": 357
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9417,
+        "history": 18015
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 36412.2,
+    "error": ""
+  }
+}

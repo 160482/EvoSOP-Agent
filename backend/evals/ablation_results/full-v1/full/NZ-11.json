@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:25:25.089288+00:00",
+  "finished_at": "2026-12-18T03:26:18.523781+00:00",
+  "result": {
+    "qid": "NZ-11",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:notice_20261118_subaccount#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8027213215827942,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6752,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1575,
+        "history": 4806
+      },
+      "saved_by_masking": 5080,
+      "masked_tool_obs": 7,
+      "truncated_count": 0,
+      "output_tokens": 1041,
+      "history_input_tokens": 8407,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "锁定规则、人工换绑路径及引用来源均真实有据、无编造，但遗漏了佐证材料清单、1 个工作日时效、履约不受影响等关键要点并误称知识库未覆盖，且夹杂子账号数量上限等无关条款引用。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n账号被锁的直接原因是：二次验证默认向主账号绑定手机发送短信验证码，而该手机已注销、验证码无法接收，连续 5 次验证失败触发锁定 [Doc:sop_account_2fa_v1#2.1][Doc:sop_account_2fa_v1#3.1]。锁定期间资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]。由于手机已注销，单纯等待 2 小时自动解锁后仍收不到验证码，无法完成登录，需走人工通道换绑手机号 [Doc:TK-20261209-506#summary]。\n\n## 依据条款\n\n1. **验证方式**：默认短信验证码，发送至主账号绑定手机 [Doc:sop_account_2fa_v1#2.1]。\n2. **适用范围**：主账号异地登录、敏感操作（改绑手机/银行卡/提现）时触发二次验证 [Doc:sop_account_2fa_v1#sec:2]。\n3. **失败锁定**：连续 5 次验证失败锁定 2 小时，解锁后重新计数 [Doc:sop_account_2fa_v1#3.1]。\n4. **锁定影响**：锁定期间资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]。\n5. **同类工单处置**：绑定手机注销导致二次验证失败 5 次触发账号锁定，处置方式为走实名信息 + 佐证材料人工通道加急换绑，并向商家说明锁定影响范围 [Doc:TK-20261209-506#summary]。\n6. **子账号**：子账号须实名（手机号 + 员工真实姓名）[Doc:sop_account_subaccount_v1#2.1]；完成企业认证的店铺子账号上限 50 个，未认证维持 20 个 [Doc:notice_20261118_subaccount#body]。\n\n## 建议操作步骤\n\n1. **提交人工换绑申请**：按同类工单处置路径，走\"实名信息 + 佐证材料\"人工通道申请加急换绑 [Doc:TK-20261209-506#summary]。\n2. **说明影响范围**：在申请中说明双 12 备货受阻、后台无法登录的影响范围，便于评估优先级 [Doc:TK-20261209-506#summary]。\n3. **资金操作预期**：锁定期间提现、保证金等资金操作全部冻结，需等换绑/解锁完成后再操作 [Doc:sop_account_2fa_v1#3.2]。\n4. **备货临时安排**：可让已实名的子账号（手机号 + 员工真实姓名）临时承接部分后台操作 [Doc:sop_account_subaccount_v1#2.1]；但子账号具体可勾选的权限范围，本轮知识库证据未覆盖，需另行确认。\n5. **后续预防**：换绑新手机号完成后再处理旧号，避免再次出现验证码不可达。\n\n## 知识库未覆盖的信息\n\n以下内容在本次知识库与检索证据中无对应条款，无法给出确定答复，建议向人工通道或客服确认：\n\n- 人工换绑通道所需的**佐证材料具体清单**（如身份证、营业执照等）；\n- 人工通道的**处理时效**及是否支持大促加急；\n- 子账号的**权限分级明细**（哪些操作可由子账号执行）。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "绑定手机号已注销无法接收验证码，多次尝试验证失败导致账号被锁定，如何解锁账号并换绑新手机号恢复后台登录（大促备货紧急处理）",
+      "reason": "这是具体账号锁定与换绑手机号的操作处置问题，Wiki 目录中没有相关主题，因此必须走 RAG 检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:notice_20261118_subaccount#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8027213215827942,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6752,
+      "budget": 16384,
+      "saved_by_masking": 5080,
+      "masked_tool_obs": 7,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1575,
+        "history": 4806
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17128
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 101204.8,
+    "error": ""
+  }
+}

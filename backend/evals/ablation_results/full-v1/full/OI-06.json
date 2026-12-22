@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:26:32.995746+00:00",
+  "finished_at": "2026-12-18T03:26:53.442095+00:00",
+  "result": {
+    "qid": "OI-06",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "refuse",
+      "guard_reason": "冷层最高 Rerank 分数 0.0003 低于安全阈值 0.3，强制安全拒答",
+      "max_rerank_score": 0.0003106590884272009,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3914,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1776,
+        "history": 1767
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 185,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确拒答，未编造春节日期或排班表，并说明知识库未覆盖、建议转工单，完全符合期望行为。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "很抱歉，当前知识库无法支持对该问题的可靠回答：\n- 未在已加载的 Wiki 词条与检索证据中找到充分依据（或回复引用未能通过确定性校验）。\n建议：\n1. 确认问题是否属于平台现行规则范围；\n2. 补充更多上下文（如报错截图、订单/工单信息）后重试；\n3. 该问题可转人工或提交工单，由平台规则方进一步确认。\n（本回复为引用校验守卫输出的安全拒答，不包含任何未经核实的结论。）",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "明年春节日期是几月几号 春节放假时间安排 客服团队春节值班表排班 每人休5天",
+      "reason": "该问题问的是具体日期与排班安排，不属于运费险或延迟发货类规则主题，Wiki 目录无相关词条，因此改为通用检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "refuse",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261205_webhook#body",
+        "Doc:TK-20261209-604#summary",
+        "Doc:TK-20261111-401#summary",
+        "Doc:TK-20261121-302#summary",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_compliance_license_v1#sec:2",
+        "Doc:sop_compliance_fakesales_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_compliance_license_v1#2.2",
+        "Wiki:sop_aftersales_freight",
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [
+        "Wiki:sop_aftersales_freight",
+        "Wiki:sop_logistics_delay"
+      ],
+      "max_rerank_score": 0.0003106590884272009,
+      "reason": "冷层最高 Rerank 分数 0.0003 低于安全阈值 0.3，强制安全拒答"
+    },
+    "context_audit": {
+      "total_tokens": 3914,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1776,
+        "history": 1767
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16923
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 39571.3,
+    "error": ""
+  }
+}

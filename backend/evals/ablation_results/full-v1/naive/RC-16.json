@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:04:29.570665+00:00",
+  "finished_at": "2026-12-18T03:04:51.059877+00:00",
+  "result": {
+    "qid": "RC-16",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon",
+        "sop_marketing_coupon_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9849356412887573,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 939,
+      "context_budget": 939,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 786,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复准确引用2026-11-20新规，说明满减与店铺券为互斥关系，并将旧第3.3条明确标注为已废止；但遗漏“退款时按实付比例退回、已核销券不返还（过期前系统退还的除外）”这一关键处理规则，仅称无分摊公式可依，覆盖参考要点不完整。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**：仅凭现有片段，无法确定“店铺优惠券部分”的具体退款金额或分摊算法。可以确定的是：自 **2026-11-20** 起，跨店满减与店铺优惠券已改为**互斥、二选一**，不再允许同时叠加；若订单在该日期后同时使用了二者，应作为异常订单核查。若订单属于生效日前按旧规则叠加的订单，旧规则只明确“先满减、后核券”的结算顺序，退款分摊规则只明确跨店满减优惠按单品分摊退还，**未给出店铺券的退款分摊公式**。\n\n**依据**：\n- 《优惠券与跨店满减叠加关系调整公告》（2026-11-20）：修改原第3.3条，跨店满减与店铺优惠券改为互斥，买家结算时须二选一，不再先满减后核券；生效日起按新规则执行，旧条款停止适用。\n- 原《优惠券叠加与核销规则》第3.3条（已废止/修改）：跨店满减与单张店铺优惠券可同时叠加，结算时先计算满减再核销优惠券。\n- 《跨店满减退款分摊规则》第2.2条：部分退款时，仅退还该单品分摊的优惠部分；第1条适用范围为使用跨店满减优惠的订单发生部分/全部退款时的优惠分摊。\n- 工单 TK-20261121-302：根因为叠加关系已改为互斥、商家话术未同步更新；处置为提供新规生效时间与话术口径，并提示页面明示义务。\n\n**建议操作**：\n1. 先核对该订单的下单/支付时间及适用规则版本。\n2. 若订单在 **2026-11-20 及之后**同时出现跨店满减和店铺券：不要直接按“先满减后核券”计算退款，按异常订单提交营销/工单核查。\n3. 若订单在生效日前按旧规合法叠加：跨店满减部分可按《跨店满减退款分摊规则》处理；店铺券部分因片段未提供分摊公式，需查阅优惠券核销/退款规则或提工单确认后再答复买家。\n4. 对外话术应明确新规生效时间及“互斥二选一”口径，并提示页面明示义务。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 939,
+      "budget": 939,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 38947.3,
+    "error": ""
+  }
+}

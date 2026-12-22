@@ -1,0 +1,81 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:35:53.318352+00:00",
+  "finished_at": "2026-12-18T03:36:50.866235+00:00",
+  "result": {
+    "qid": "NZ-11",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_account_2fa_v1",
+        "sop_account_subaccount_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.8019517064094543,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14868,
+      "context_budget": 14868,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 14235
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 945,
+      "history_input_tokens": 14235,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "「连续5次验证失败锁定 2 小时，解锁后重新计数」中的『解锁后重新计数』在证据摘录与历史摘要中均无对应原文，属无依据补充",
+        "「订单管理/商品管理/营销管理/售后处理四类权限可独立勾选」的具体权限分类未出现在任何证据或历史观测中，属自行补充的细节"
+      ],
+      "rationale": "五个参考要点（人工换绑通道及1个工作日、三项佐证材料、5次失败锁定2小时且资金冻结、履约不受影响与子账号顶班、加急）均覆盖且结论正确、关键处适当保留不确定性，仅两处规则细节（重新计数、子账号四类权限分类）无证据支撑。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：您的情况属于“绑定手机注销 → 异地登录二次验证收不到验证码 → 连续失败 5 次触发账号锁定”。确定可走的是“实名信息 + 佐证材料”人工通道换绑手机，人工时效为 1 个工作日；锁定期间资金操作全部冻结。双12备货能否在 1 个工作日内恢复、加急是否保证赶在双12前，片段和历史均不足以确定，不能承诺。\n\n**依据**：\n- 《商家账号二次验证规则》2.1：默认短信验证码发送至主账号绑定手机；2.2：绑定手机不可用的，走“实名信息 + 佐证材料”人工通道，时效 1 个工作日。\n- 同规则 3.1（对话历史检索结果）：连续 5 次验证失败锁定 2 小时，解锁后重新计数；3.2：锁定期间资金操作全部冻结。\n- 工单 TK-20261209-506：绑定手机注销导致二次验证失败 5 次触发账号锁定；处置为走实名信息 + 佐证材料人工通道加急换绑，并说明锁定影响范围。\n- 对话历史中已告知材料：法人身份证正反面、营业执照照片、近 30 天一笔提现流水截图；已做“双12影响”加急标记，人工通道优先处理。\n- 子账号规则：订单管理/商品管理/营销管理/售后处理四类权限可独立勾选；资金操作（提现、保证金）仅主账号可用，子账号一律无权限。已有子账号可按已勾选权限处理非资金业务，但“主账号锁定期间子账号能否正常登录/操作”片段未明确，无法确定。\n\n**建议操作**：\n1. **不要再反复尝试验证码**，避免继续触发失败计数；直接走人工通道。\n2. **立即提交换绑材料**：法人身份证正反面、营业执照照片、近 30 天一笔提现流水截图，并备注“双12备货、主账号锁定、绑定手机已注销”，申请加急处理。\n3. **让已有子账号运营先顶非资金业务**：按已勾选的订单/商品/营销/售后权限处理备货相关操作；提现、保证金等资金操作不要尝试，锁定期间会冻结。\n4. **若运营还没有子账号或未激活**：片段未说明锁定期间能否由主账号新增/配置子账号，建议同步联系人工通道确认是否可由人工协助开通或临时处理。\n5. **明确影响范围**：锁定期间资金操作冻结；历史口径称商品与订单履约不受影响，但主账号后台登录受限。人工时效为 1 个工作日，加急标记已做，但能否赶在双12前完成无法确定，请按人工通道反馈为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 14868,
+      "budget": 14868,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 14235
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 93401.2,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:31:30.206687+00:00",
+  "finished_at": "2026-12-18T03:31:43.510403+00:00",
+  "result": {
+    "qid": "RC-09",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit",
+        "sop_compliance_deposit_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9294134378433228,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 929,
+      "context_budget": 929,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 421,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确引用2026-11-12生效的分级新规，食品类目8000元及续营补差额均覆盖，明确废止旧5000元条款，无编造来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：按已生效的保证金类目分级新规，食品类目店铺入驻开店需缴纳 **8000 元**保证金；若属于存量店铺续营，则需按新标准补齐差额。\n\n**依据**：\n- 《店铺保证金类目分级实施方案》（2026-11-12 生效）规定：保证金按经营类目三级收取，**食品/美妆类目 8000 元**；存量店铺在续营时补齐差额。\n- 该方案同时废止原《店铺保证金规则》第 5.1 条“全类目统一 5000 元”的旧标准。\n- 《店铺保证金规则》第 2.1 条：新入驻店铺须在开店前一次性足额缴纳保证金。\n\n**建议操作**：\n1. 确认店铺经营类目为“食品/美妆类目”。\n2. 新入驻开店前按 **8000 元**足额缴纳；若是续营店铺，按通知补齐差额。\n3. 若入驻合同仍写 5000 元，需注意新规自 2026-11-12 起执行、旧条款停止适用；如对补缴有异议，可按方案通过商家后台提交异议工单，但生效日起按新规则执行。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 929,
+      "budget": 929,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 24782.6,
+    "error": ""
+  }
+}

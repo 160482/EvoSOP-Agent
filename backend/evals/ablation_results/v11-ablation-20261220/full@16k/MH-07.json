@@ -1,0 +1,153 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:25:16.592236+00:00",
+  "finished_at": "2026-12-20T09:25:50.618335+00:00",
+  "result": {
+    "qid": "MH-07",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Wiki:sop_logistics_lost",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_freight_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9504925608634949,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9148,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 906,
+        "cold": 3251,
+        "history": 3977
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1708,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4937,
+      "session_prefix_ratio": 0.539680804547442,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1743.56,
+      "ttft_ms": 9444.07,
+      "prompt_tokens": 6358,
+      "completion_tokens": 1792,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 6358,
+      "reasoning_tokens": 571,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖物流责任、平台先行垫付、商家发起物流理赔及申请责任外退货标记，并正确引用现行10天/20天时效口径与处理流程，所有引用来源均真实存在，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n该单属于「退货包裹运输途中丢失」场景，责任方为物流公司，处理口径为：**平台先行垫付买家退款，商家对退货运单发起物流理赔并申请责任外退货标记** [Doc:TK-20261202-205#summary]。但能否立即按\"丢失\"立案理赔，需先核实是否满足丢失认定标准与申请时效（停滞满 10 天、未满 20 天）[Wiki:sop_logistics_lost]。\n\n## 依据条款\n\n**1. 责任归属与退款处置**\n- 退货包裹在运输环节丢失，责任归属物流公司；处置为平台垫付买家退款，商家对退货运单发起物流理赔并申请责任外退货标记 [Doc:TK-20261202-205#summary]。\n- 买家或商家均可发起理赔；责任方为物流公司时，由平台先行垫付，再向物流公司追偿 [Wiki:sop_logistics_lost]（第 3.1 条，[Doc:sop_logistics_lost_v1#3.1]）。\n\n**2. 丢失认定标准（需核实命中哪一条）**\n- 物流状态停滞且无任何轨迹更新，或物流公司明确答复\"包裹丢失/破损无法投递\"的，认定为包裹丢失 [Wiki:sop_logistics_lost]（第 2.1 条，[Doc:sop_logistics_lost_v1#2.1]）。\n- 派送异常（派送失败 3 次以上且无买家自提记录）视同疑似丢失 [Wiki:sop_logistics_lost]（第 2.2 条，[Doc:sop_logistics_lost_v1#2.2]）。本单\"派送失败后无轨迹\"是否达到\"3 次以上且无自提记录\"，需以轨迹明细核实。\n\n**3. 理赔金额与红线**\n- 理赔金额按订单实付金额全额赔付，含运费 [Wiki:sop_logistics_lost]（第 3.2 条）。\n- 虚报丢失（实际已签收）按平台欺诈处理，追回赔付并处罚 [Wiki:sop_logistics_lost]（第 3.3 条，[Doc:sop_logistics_lost_v1#3.3]）。\n\n**4. 申请时效（注意新旧口径）**\n- 现行：物流状态停滞满 10 天即可申请，停滞满 20 天不再受理 [Wiki:sop_logistics_lost]（第 4 条）。\n- 原第 3.4 条\"停滞满 15 天\"的旧口径已被 2026-11-15 生效的调整公告修改并停止适用 [Doc:notice_20261115_logistics_lost#body]；旧条款仅作留档，不得作为现行依据。已有工单按旧口径误判被驳回后依新公告重新受理的先例 [Doc:TK-20261116-104#summary]。\n\n**5. 处理流程与时效**\n- 商家后台 → 物流管理 → 异常包裹 → 发起理赔 → 平台 3 个工作日核定 [Wiki:sop_logistics_lost]（第 5 条，[Doc:sop_logistics_lost_v1#sec:3]）。\n\n**6. 不适用条款说明**\n- 《七天无理由退货执行细则》第 4.1 条\"商家收到退货后 48 小时内确认退款\"以商家实际收到退货为前提 [Doc:sop_aftersales_7days_v1#4.1]，本单退货在途丢失、商家未收到货，不适用该条，不应据此要求商家确认退款。\n\n## 建议操作步骤\n\n1. **核实轨迹与时效**：调取退货运单轨迹明细，确认①是否属于\"停滞且无轨迹更新\"或物流公司已明确答复丢失 [Doc:sop_logistics_lost_v1#2.1]；②派送失败次数是否 ≥3 次且无买家自提记录 [Doc:sop_logistics_lost_v1#2.2]；③停滞起始日至今天数是否已满 10 天且未满 20 天 [Doc:notice_20261115_logistics_lost#body]。未满 10 天则暂不受理，满 20 天则不再受理。\n2. **买家侧退款**：按平台先行垫付口径处理买家退款，向买家说明责任方为物流公司、由平台垫付后再向物流追偿 [Doc:TK-20261202-205#summary]。\n3. **商家侧理赔**：引导商家在 商家后台 → 物流管理 → 异常包裹 → 发起理赔，按订单实付金额（含运费）申请赔付 [Doc:sop_logistics_lost_v1#sec:3]；同时申请**责任外退货标记** [Doc:TK-20261202-205#summary]。\n4. **等待核定**：平台 3 个工作日内完成核定 [Doc:sop_logistics_lost_v1#sec:3]，不得向商家承诺规则之外的时效。\n5. **风险提示**：如后续轨迹显示实际已签收，属虚报丢失，将按平台欺诈追回赔付并处罚 [Doc:sop_logistics_lost_v1#3.3]。\n\n**知识库未覆盖/需补充的信息**：本单轨迹的派送失败具体次数、停滞起始日期与已停滞天数、物流公司是否已出具丢失答复、订单实付金额，以及退货包裹是否已实际签收。上述信息缺失时无法确定是否满足立案条件，请先补齐后再给出最终处理结论。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_lost",
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "退货包裹运输途中丢失，物流派送失败后无轨迹，买家未收到退款如何处理",
+      "reason": "既要查包裹丢失的认定与理赔规则，也要查仅退款仲裁标准，并结合具体运单情形对照处理。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Wiki:sop_logistics_lost",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9504925608634949,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9148,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 906,
+        "cold": 3251,
+        "history": 3977
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8909,
+        "history": 11205
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4937,
+      "session_prefix_ratio": 0.539680804547442,
+      "session_prefix_sha": "41017df234000049",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 61965.4,
+    "error": ""
+  }
+}

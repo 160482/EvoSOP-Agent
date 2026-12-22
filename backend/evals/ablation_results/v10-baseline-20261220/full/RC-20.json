@@ -1,0 +1,113 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:15:37.004105+00:00",
+  "finished_at": "2026-12-20T07:16:03.426927+00:00",
+  "result": {
+    "qid": "RC-20",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#3.2",
+        "Doc:sop_it_webhook_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9723208546638489,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7547,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 399,
+        "cold": 2881,
+        "history": 3094
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1571,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖指数退避重试与每次重算签名/更新时间戳的现行规则，明确旧固定间隔条款已废止，并对知识库未覆盖的验签细节如实说明，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **重试时签名不会“失效”，但签名值和时间戳会变化**：平台每次重试都会**重新计算签名，并同步更新签名时间戳**，因此接收端不能沿用首次推送时缓存的签名或时间戳来验签，必须使用**当次请求头 `X-Evosop-Signature` 中的最新签名与时间戳**进行验签 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。\n2. **重试节奏已改为指数退避**：失败后按 **1/2/4/8/16 分钟**各重试一次，共 5 次，耗尽后丢弃该消息；旧的“固定 5 分钟间隔”条款已停止适用 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。\n3. **验签失败的具体处置（时间戳容差窗口、验签失败应返回何种状态码、密钥获取与轮换方式）知识库未覆盖**，无法给出确定规则，需补充信息（见文末）。\n\n## 依据条款\n\n| 事项 | 规则 | 引用 |\n|---|---|---|\n| 适用范围 | 订单、售后、物流消息通过 Webhook 推送至商家自建系统的失败重试 | [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:2] |\n| 推送成功判定 | 接收端须在 **3 秒内返回 2xx**；超时或返回非 2xx 均视为推送失败 | [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#2.1] |\n| 验签义务 | 推送消息带签名头 `X-Evosop-Signature`，接收端应进行验签 | [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#2.2] |\n| 重试队列 | 失败消息进入重试队列，按先进先出顺序重试 | [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#3.1] |\n| 重试策略（现行） | 指数退避：第 1/2/4/8/16 分钟各重试一次，共 5 次，耗尽后丢弃 | [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body] |\n| 签名重算 | **每次重试均重新计算签名，签名时间戳同步更新** | [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body] |\n| 旧条款（已废止） | 原第 3.2 条“固定间隔 5 分钟重试，最多 5 次后丢弃”已停止适用 | [Doc:notice_20261205_webhook#body] [Doc:sop_it_webhook_v1#3.2] |\n| 兜底补偿 | 重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取 | [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:3] |\n\n> 说明：由 2.1 可推导——若接收端因验签失败而返回非 2xx 或超时，该次推送即被判定为失败并进入重试队列 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#2.1]；但“验签失败时应当返回什么状态码”本身知识库未作规定。\n\n## 建议操作步骤\n\n1. **改造验签逻辑**：验签时以**当次请求**的 `X-Evosop-Signature` 头及其携带的时间戳为准，禁止复用首次推送缓存的签名或时间戳（重试会重算签名并更新时间戳）[Wiki:sop_it_webhook]。\n2. **保证 3 秒内响应**：验签与业务处理解耦（先落库或入队，再异步处理），确保 3 秒内返回 2xx，避免因超时被判失败 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#2.1]。\n3. **按新退避窗口排查重试日志**：核对失败重试时间点是否为 1/2/4/8/16 分钟共 5 次；若仍按 5 分钟固定间隔观察，属于沿用已废止旧条款，需同步更新监控与告警口径 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。\n4. **重试耗尽后走补偿**：对已丢弃消息，通过开放平台“消息补偿”接口按时间窗拉取补齐，避免漏单 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:3]。\n5. **提交工单确认未覆盖细节**：就签名算法、时间戳允许偏差、验签失败返回码、密钥获取与轮换方式向平台确认后再固化实现。\n\n## 知识库未覆盖 / 需补充的信息\n\n- 签名算法与密钥获取、轮换方式；\n- 时间戳允许的偏差窗口（时钟漂移容忍度）及超窗后的处理；\n- 验签失败时接收端应返回的状态码规范；\n- 消息补偿接口的具体时间窗长度与调用频率限制。\n\n以上四项在 <wiki_knowledge> 与 <retrieved_evidence> 中均无对应条款，无法给出确定结论。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_it_webhook"
+      ],
+      "rag_query": "Webhook 重试时消息签名是否失效，时间戳变化导致验签失败如何处理",
+      "reason": "需先对照 Webhook 重试规则词条，再结合具体验签失败场景细节检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#3.2",
+        "Doc:sop_it_webhook_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9723208546638489,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7547,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 399,
+        "cold": 2881,
+        "history": 3094
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9395,
+        "history": 15223
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 50565.9,
+    "error": ""
+  }
+}

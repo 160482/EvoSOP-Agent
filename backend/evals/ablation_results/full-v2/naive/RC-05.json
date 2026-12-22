@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:31:10.586407+00:00",
+  "finished_at": "2026-12-18T03:31:28.437764+00:00",
+  "result": {
+    "qid": "RC-05",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect",
+        "sop_marketing_priceprotect_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9970898628234863,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 886,
+      "context_budget": 886,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 610,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "准确覆盖新规：以等额平台券补差、不可提现、有效期90天、不再退现金，并正确引用2026-11-08通知废止旧4.1条与差价计算方式；只是未提到价保期内商品下架或店铺闭店仍须履约的要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**  \n现在大促价保补差**不再退现金**，改为发放**等额平台优惠券**（不可提现、90 天有效）。差价按“价保期内同一商品最低成交价 − 买家实付单价（不含运费）”计算，审核通过后以优惠券形式发放给买家。\n\n**依据**  \n- 《大促价保补差方式调整通知》（2026-11-08 生效）：废止《大促价保执行规则》第 4.1 条“现金退还差价”；变更后为“发放等额平台优惠券（不可提现、90 天有效）”，不再以现金形式退还差价。  \n- 工单 TK-20261109-301（2026-11-09）：双11价保补差由现金改为优惠券，根因是商家仍按旧口径解释；处置为提供新规解释口径与出资说明。  \n- 《大促价保执行规则》第 3.1 条：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）。  \n- 《大促价保执行规则》第 5 条处理流程：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放。\n\n**建议操作**  \n1. 对买家/商家统一按新规解释：补差为等额平台优惠券，不是现金，不可提现，有效期 90 天。  \n2. 具体订单先核对价保期内最低成交价与买家实付单价（不含运费），再按第 3.1 条计算差价；系统比价后由商家 24 小时内确认，确认后发放补差。  \n3. 若商家仍按“现金实时到账”旧口径解释，应纠正为 2026-11-08 生效后的新规则；具体某笔订单是否符合价保条件及最终券额，需结合订单数据确认，现有片段不足以判断。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 886,
+      "budget": 886,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 32454.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:08:10.769155+00:00",
+  "finished_at": "2026-12-20T07:08:46.250901+00:00",
+  "result": {
+    "qid": "MH-17",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_payment_withdraw",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#2.1",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.983650267124176,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8046,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 492,
+        "cold": 3046,
+        "history": 3335
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1540,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "引用的规则、公告与工单来源均真实存在，数值与现行/废止口径正确，仅\"提交工单催办\"\"无需重复发起\"等建议性表述无证据依据；主要扣分在于将参考要点中的\"审核通过后按提现流程重新发起、失败才进入自动重试\"处理路径判为知识库未覆盖，遗漏该关键衔接环节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **审核期间资金是冻结的**：换绑银行卡属于风控触发情形，提现会进入人工审核；审核期间资金冻结在平台账户，商户可见但不可提现 [Wiki:sop_payment_withdraw][Doc:sop_payment_withdraw_v1#3.1][Doc:sop_payment_withdraw_v1#3.2]。\n2. **审核时效为 1-3 个工作日**：如果已经“好几天”，需要按工作日口径核对是否已超出该时效 [Wiki:sop_payment_withdraw][Doc:sop_payment_withdraw_v1#3.1]。\n3. **自动重试规则（现行）**：提现失败后系统自动重试 **5 次**，每次间隔 10 分钟；资金于 **T+2 日内到账**（含一道资金风控复核），该条自 2026-11-10 起执行 [Wiki:sop_payment_withdraw][Doc:notice_20261110_withdraw#body]。旧规则“重试 3 次、T+1 到账”已随公告废止，不再适用 [Doc:notice_20261110_withdraw#body]。\n4. **“审核通过后是否会自动重试或自动重新发起提现”这一点，知识库未覆盖**：现有规则只分别规定了“风控人工审核（1-3 个工作日）”与“提现失败自动重试（5 次、间隔 10 分钟、T+2 到账）”，未明确二者在审核通过后的衔接方式；相关工单的处置口径也仅为“解释风控审核流程与新版重试/到账时效，等待审核结果” [Doc:TK-20261111-401#summary]。因此无法给出确定结论，缺少的信息是：**风控审核通过后提现单是否自动续跑/自动重新发起的机制说明**。\n\n## 依据条款\n\n| 事项 | 规则内容 | 出处 |\n|---|---|---|\n| 风控触发情形 | 账号异动、换绑银行卡、交易异常等触发风控的提现进入人工审核，时效 1-3 个工作日 | [Wiki:sop_payment_withdraw][Doc:sop_payment_withdraw_v1#3.1] |\n| 审核期间资金状态 | 风控审核期间资金冻结在平台账户，商户可见不可提 | [Wiki:sop_payment_withdraw][Doc:sop_payment_withdraw_v1#3.2] |\n| 重试与到账时效（现行） | 自动重试 5 次、间隔 10 分钟；T+2 日内到账（含资金风控复核），2026-11-10 起执行 | [Wiki:sop_payment_withdraw][Doc:notice_20261110_withdraw#body] |\n| 旧条款已废止 | 原“重试 3 次、T+1 到账”条款停止适用 | [Doc:notice_20261110_withdraw#body] |\n| 同类工单口径 | 换绑银行卡触发风控人工审核，商家对审核时效与重试机制的叠加关系存在理解偏差，处置为解释流程与新版时效、等待审核结果 | [Doc:TK-20261111-401#summary] |\n| 可提现余额口径 | 可提现余额 = 已结算金额 − 待售后金额 − 违规冻结金额 | [Wiki:sop_payment_withdraw][Doc:sop_payment_withdraw_v1#2.1] |\n| 银行卡信息错误例外 | 因银行卡信息错误导致的失败不占用自动重试次数，修正后可重新发起 | [Wiki:sop_payment_withdraw][Doc:sop_payment_withdraw_v1#sec:3] |\n\n## 建议操作步骤\n\n1. **核对审核时长**：按工作日计算，确认自提现进入风控审核起是否已超过 1-3 个工作日 [Doc:sop_payment_withdraw_v1#3.1]。\n2. **向商家说明资金状态**：审核期间资金为“可见不可提”，并非扣划或丢失，无需重复发起提现 [Doc:sop_payment_withdraw_v1#3.2]。\n3. **纠正重试次数口径**：明确告知现行规则为 5 次重试、间隔 10 分钟、T+2 到账，避免商家按旧规则（3 次/T+1）误判剩余机会 [Doc:notice_20261110_withdraw#body][Doc:TK-20261208-405#summary]。\n4. **若已超 3 个工作日**：提交支付结算类工单催办审核进度，并在工单中注明“换绑银行卡触发风控、已超 1-3 个工作日时效” [Doc:sop_payment_withdraw_v1#3.1][Doc:TK-20261111-401#summary]。\n5. **审核通过后的衔接动作**：因知识库未覆盖“审核通过后是否自动重试/自动重新发起”，请以审核结果通知为准；如审核通过后提现单未继续处理，建议提交工单由支付结算侧确认处理方式，不要自行承诺“会自动重试”。\n6. **区分例外情形**：若失败原因实为银行卡信息填写错误，则不占用自动重试次数，商户修正信息后可重新发起提现 [Wiki:sop_payment_withdraw][Doc:sop_payment_withdraw_v1#sec:3]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "商家换绑银行卡后提现风控审核 审核期间资金是否冻结 审核完成后是否自动重试提现",
+      "reason": "问题既涉及商家提现规则，又涉及换绑银行卡后风控审核场景下的冻结与自动重试细节，需规则与具体操作说明对照。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_withdraw",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#2.1",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.983650267124176,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8046,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 492,
+        "cold": 3046,
+        "history": 3335
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59468,
+        "history": 111024
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 63279.7,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:03:59.443327+00:00",
+  "finished_at": "2026-12-18T03:04:13.356546+00:00",
+  "result": {
+    "qid": "RC-07",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261110_withdraw",
+        "sop_payment_withdraw_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9995966553688049,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 988,
+      "context_budget": 988,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 832,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖现行规则的重试5次、间隔10分钟、T+2到账，并明确旧条款已废止，所有引用均有证据支持，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n按现行规则（2026-11-10 起生效）：提现失败后系统自动重试 **5 次**，每次间隔 **10 分钟**，资金于 **T+2** 到账（较原规则增加一道资金风控复核）。\n\n> 注意：旧规则为「重试 3 次、间隔 10 分钟、T+1 到账」，自 2026-11-10 起已停止适用。若商家仍按旧规则判断剩余重试机会，会产生误判。\n\n## 依据\n\n- 《商家提现重试与到账时效调整公告》（notice，2026-11-10）：修改《商家提现规则》第 2.3 条，重试次数由 3 次调整为 **5 次**（每次间隔 10 分钟），到账时效由 T+1 调整为 **T+2**（增加资金风控复核）；变更原因为银行通道升级后 T+1 达成率下降。公告明确「生效日起按新规则执行，旧条款同时停止适用」。\n- 原《商家提现规则》2.3 条（sop，2026-03-20）：提现失败后自动重试 3 次、间隔 10 分钟、T+1 到账——该条款已被上述公告修改并留档。\n- 工单 TK-20261111-401：换绑银行卡触发提现风控人工审核，客服已按新版重试/到账时效（T+2、5 次）解释。\n- 工单 TK-20261208-405：商家按旧规则（3 次）误判剩余机会，客服同步新规重试次数（5 次）与耗尽后资金回退机制。\n- 《商家提现规则》4. 失败处理（sop）：**银行卡信息错误导致的失败不占用重试次数**，修正后可重新发起。\n\n## 建议操作\n\n1. 向商家说明现行口径为「5 次 / 间隔 10 分钟 / T+2 到账」，并提示旧规则已失效，避免其按 3 次误判剩余机会。\n2. 若失败原因是银行卡信息错误，明确告知该情形不占用重试次数，修正信息后可重新发起提现。\n3. 若提现因换绑银行卡进入风控人工审核，需说明风控审核与自动重试是两套机制，到账时间以审核结果为准，不要承诺具体时点。\n4. 重试次数耗尽后的资金回退机制在片段中仅被提及、未给出细则，如需向商家说明具体回退路径与时效，建议先核对最新版《商家提现规则》全文或转支付结算工单确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 988,
+      "budget": 988,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 24651.7,
+    "error": ""
+  }
+}

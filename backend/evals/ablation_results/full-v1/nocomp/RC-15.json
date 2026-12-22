@@ -1,0 +1,113 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:11:23.825726+00:00",
+  "finished_at": "2026-12-18T03:11:52.857470+00:00",
+  "result": {
+    "qid": "RC-15",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:notice_20261120_coupon#body",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.1",
+        "Doc:sop_marketing_coupon_v2#3.2",
+        "Doc:sop_marketing_coupon_v2#sec:2",
+        "Doc:sop_marketing_fullreduce_v1#sec:2",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9949789643287659,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3425,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1523,
+        "history": 1531
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1639,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、生效日期、互斥及结算二选一口径均与证据一致，且明确旧条款已废止，引用来源均真实存在。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能叠加。** 自 **2026-11-20** 起，跨店满减与店铺优惠券已改为**互斥**，买家结算时须**二选一**，不再按“先计算满减、再核销优惠券”的顺序叠加计算 [Doc:notice_20261120_coupon#body]。原《优惠券叠加与核销规则》第 3.3 条“可同时叠加使用、先满减后核券”的旧口径已停止适用 [Doc:notice_20261120_coupon#body]。\n\n> 说明：本问题在 Wiki_Index 中无对应词条（索引仅含运费险、延迟发货两条），以下结论全部依据检索证据给出。\n\n## 依据条款\n\n1. **现行规则（互斥）**：《优惠券与跨店满减叠加关系调整公告》（生效日期 2026-11-20）修改《优惠券叠加与核销规则》第 3.3 条，变更后规则为“跨店满减与店铺优惠券改为互斥，买家结算时须二选一，不再先满减后核券”；变更原因为叠加折上折导致到手价击穿成本 [Doc:notice_20261120_coupon#body]。\n2. **旧条款已废止**：原第 3.3 条“跨店满减活动与单张店铺优惠券可同时叠加使用，结算时先计算满减再核销优惠券”仅作为原文留档，公告明确“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261120_coupon#body][Doc:sop_marketing_coupon_v2#3.3]。\n3. **同类争议已有处置口径**：工单《满减与优惠券叠加失效争议》（2026-11-21）根因即为“优惠券与跨店满减叠加关系已改为互斥，商家话术未同步更新”，处置为“提供新规生效时间与话术口径，提示页面明示义务” [Doc:TK-20261121-302#summary]。\n4. **未被本次公告修改、仍然有效的相邻条款**：\n   - 同一订单最多使用 1 张平台券 + 1 张店铺券 [Doc:sop_marketing_coupon_v2#3.1]；\n   - 店铺券与商品券互斥，不可同时使用 [Doc:sop_marketing_coupon_v2#3.2]；\n   - 规则适用范围为平台券、店铺券、商品券的领取、叠加与核销 [Doc:sop_marketing_coupon_v2#sec:2]。\n5. **关联计算口径（非叠加问题本身）**：\n   - 使用跨店满减的订单发生部分或全部退款时，优惠分摊适用《跨店满减退款分摊规则》 [Doc:sop_marketing_fullreduce_v1#sec:2]；\n   - 大促价保补差中，叠加跨店满减产生的优惠按分摊价计算 [Doc:sop_marketing_priceprotect_v1#3.2]；相关工单确认买家差价算法正确，并同步补差方式为新规口径（平台券） [Doc:TK-20261126-303#summary]。\n\n## 建议操作步骤\n\n1. **统一话术**：对买家/商家客服口径改为“跨店满减与店铺优惠券互斥，结算时二选一”，并说明新规自 2026-11-20 生效、旧“先满减后核券”口径已停用 [Doc:notice_20261120_coupon#body][Doc:TK-20261121-302#summary]。\n2. **页面明示**：在活动页/结算页明示互斥关系与生效时间，履行提示义务，避免买家按旧规则预期下单后产生争议 [Doc:TK-20261121-302#summary]。\n3. **结算与优惠计算**：结算环节不再执行“先满减再核券”的叠加计算，仅按买家所选其一计算；同订单仍受“1 张平台券 + 1 张店铺券”上限约束，店铺券与商品券仍互斥 [Doc:notice_20261120_coupon#body][Doc:sop_marketing_coupon_v2#3.1][Doc:sop_marketing_coupon_v2#3.2]。\n4. **异议处理**：公告规定异议工单须在生效日前通过商家后台提交，生效日起按新规则执行；若商家现提出异议，已过公告载明的提交时点，需按现行规则解释 [Doc:notice_20261120_coupon#body]。\n5. **退款/价保场景**：涉及满减订单退款按《跨店满减退款分摊规则》分摊 [Doc:sop_marketing_fullreduce_v1#sec:2]；价保补差按分摊价计算，补差方式按新规口径（平台券）执行 [Doc:sop_marketing_priceprotect_v1#3.2][Doc:TK-20261126-303#summary]。\n\n**知识缺口提示**：检索证据未给出“互斥后买家选择满减或选择店铺券时，各自的具体金额计算公式/优先级判定细则”，也未给出公告生效日（2026-11-20）之前已下单订单的过渡处理规则；如需精确到公式或历史订单追溯，请补充对应规则文档。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "跨店满减与店铺优惠券叠加使用规则 结算顺序与优惠计算方式",
+      "reason": "Wiki 目录仅含运费险与延迟发货两个主题，无促销优惠相关词条，需走 RAG 检索具体叠加规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261120_coupon#body",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.1",
+        "Doc:sop_marketing_coupon_v2#3.2",
+        "Doc:sop_marketing_coupon_v2#sec:2",
+        "Doc:sop_marketing_fullreduce_v1#sec:2",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9949789643287659,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3425,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1523,
+        "history": 1531
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113337
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 55024.6,
+    "error": ""
+  }
+}

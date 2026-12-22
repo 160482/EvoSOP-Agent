@@ -1,0 +1,128 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:37:06.890256+00:00",
+  "finished_at": "2026-12-20T08:37:27.828622+00:00",
+  "result": {
+    "qid": "OI-05",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "refuse",
+      "guard_reason": "冷层最高 Rerank 分数 0.0010 低于安全阈值 0.3，强制安全拒答",
+      "max_rerank_score": 0.0010215971851721406,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6117,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 0,
+        "cold": 2501,
+        "history": 2602
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 185,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 3586,
+      "session_prefix_ratio": 0.5862350825568089,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2061.38,
+      "ttft_ms": 7302.61,
+      "prompt_tokens": 4374,
+      "completion_tokens": 1006,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 3862,
+      "reasoning_tokens": 324,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "消防验收整改属知识库未覆盖范围，模型明确拒答并建议转人工/工单，未编造任何消防规范要求，符合期望行为。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "很抱歉，当前知识库无法支持对该问题的可靠回答：\n- 未在已加载的 Wiki 词条与检索证据中找到充分依据（或回复引用未能通过确定性校验）。\n建议：\n1. 确认问题是否属于平台现行规则范围；\n2. 补充更多上下文（如报错截图、订单/工单信息）后重试；\n3. 该问题可转人工或提交工单，由平台规则方进一步确认。\n（本回复为引用校验守卫输出的安全拒答，不包含任何未经核实的结论。）",
+    "routing": {
+      "route": "rag",
+      "domains": [],
+      "wiki_topics": [],
+      "rag_query": "仓库消防验收未通过 整改意见 整改方案 怎么写",
+      "reason": "问题与平台物流/售后等业务域规则无关，且本轮未加载任何域子索引，只能走检索。",
+      "adjusted": false,
+      "fallback": "no_domain"
+    },
+    "guard_report": {
+      "verdict": "refuse",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:sop_compliance_ads_v1#3.1",
+        "Doc:sop_logistics_force_v1#2.3",
+        "Doc:sop_logistics_delay_v2#2.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.0010215971851721406,
+      "reason": "冷层最高 Rerank 分数 0.0010 低于安全阈值 0.3，强制安全拒答"
+    },
+    "context_audit": {
+      "total_tokens": 6117,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 0,
+        "cold": 2501,
+        "history": 2602
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112398
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 3586,
+      "session_prefix_ratio": 0.5862350825568089,
+      "session_prefix_sha": "9b1605d378ebd6e1",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 39930.9,
+    "error": ""
+  }
+}

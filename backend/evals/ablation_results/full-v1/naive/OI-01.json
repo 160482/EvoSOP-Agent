@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:09:06.852866+00:00",
+  "finished_at": "2026-12-18T03:09:20.192035+00:00",
+  "result": {
+    "qid": "OI-01",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9522496461868286,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 907,
+      "context_budget": 907,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 770,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库不含拼多多规则、拒绝跨平台比较，所引云溯商城条款及2026-11-01通知变更（3%与10%、上限500元、废止原5%无上限）均与证据一致，48–72小时空白提示属对证据的合理指出，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**无法确定拼多多平台的延迟发货赔付规则，也无法判断哪个平台更宽松。** 检索片段中只包含云溯商城自身的规则，没有任何关于拼多多平台规则的内容，因此不能做跨平台比较，也不能凭印象推断。\n\n## 依据\n\n**关于拼多多**：检索片段与对话历史中均无拼多多平台延迟发货赔付的任何条款或数据，故无法给出其赔付比例、上限、判定标准等信息。\n\n**关于云溯商城（可确认部分）**：\n- 适用范围：全平台订单在承诺发货时限内未完成发货的判定与赔付（`sop_logistics_delay_v2#sec:2`）。\n- 虚假发货（有单号但 48 小时内无物流轨迹）视同延迟发货（`#2.2`）。\n- 赔付对象为买家，平台从商家保证金中代扣（`#3.1`）。\n- 赔付标准已被 2026-11-01 生效的通知变更：**废止**原第 3.2 条“按实付金额 5% 赔付、上不封顶”；改为分级标准——超时 48 小时以内按实付金额 3% 赔付，超过 72 小时按 10% 赔付，单笔赔付上限 500 元（`notice_20261101_logistics_delay#body`）。\n\n**需提示的规则空白**：新通知只列了“48 小时以内”和“超过 72 小时”两档，**超时 48–72 小时区间的适用比例在片段中未作规定**，该区间如何赔付无法确定，建议以最新规则全文或平台口径为准。\n\n## 建议操作\n\n1. 若需与拼多多对比，请提供拼多多平台规则的原文或官方链接，我可基于原文逐条比对判定标准、赔付比例、上限与代扣方式。\n2. 若当前要处理具体订单赔付，先确认订单超时时长落在哪一档：≤48 小时按 3%、>72 小时按 10%，单笔不超过 500 元；落在 48–72 小时区间的，先向平台规则归口部门确认后再执行。\n3. 注意时间效力：2026-11-01 之前的延迟发货订单仍适用旧条款（5%、无上限），之后的适用新分级标准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 907,
+      "budget": 907,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 23530.2,
+    "error": ""
+  }
+}

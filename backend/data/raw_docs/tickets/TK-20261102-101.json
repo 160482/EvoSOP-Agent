@@ -1,0 +1,91 @@
+{
+  "doc_id": "TK-20261102-101",
+  "doc_type": "ticket",
+  "title": "台风红色预警延迟发货赔付争议",
+  "category": "物流履约",
+  "channel": "在线客服",
+  "created_at": "2026-11-02 10:23",
+  "merchant_id": "M-88921",
+  "summary": "受台风红色预警影响延迟发货，买家投诉要求赔付，商家咨询免责路径",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "10:23:34",
+      "text": "你好你好，在吗？想问一下延迟发货赔付的事。",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "10:24:17",
+      "text": "您好，云溯客服为您服务，请问遇到什么问题呢？",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "10:25:00",
+      "text": "是这样的，我们这边在泉州，台风红色预警，仓库停工三天，发了货的都压着，现在买家投诉延迟发货要赔钱。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "merchant",
+      "ts": "10:25:19",
+      "text": "这个台风真的太大了，百年一遇，去年那个台风都没这么大，损失惨重啊。",
+      "noise": true
+    },
+    {
+      "turn": 5,
+      "speaker": "agent",
+      "ts": "10:26:21",
+      "text": "收到。请问您是否已在商家后台完成不可抗力报备，并上传了气象红色预警凭证？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "merchant",
+      "ts": "10:26:49",
+      "text": "啊？还要报备吗？没弄。那现在补还来得及吗？",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "agent",
+      "ts": "10:26:59",
+      "text": "可以的。按规则应在 24 小时内报备，您现在补报并上传气象部门红色预警截图或政府红头文件，审核通过后报备时段内的延迟不纳入赔付。",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "merchant",
+      "ts": "10:27:07",
+      "text": "好的好的，我马上传。对了顺便问下，隔壁店铺说的那个双十一跨店满减怎么凑单最划算？",
+      "noise": true
+    },
+    {
+      "turn": 9,
+      "speaker": "agent",
+      "ts": "10:27:54",
+      "text": "这个问题建议您查看营销活动页面的凑单说明，或联系您的类目运营。我们先处理报备事宜好吗？",
+      "noise": false
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "10:28:14",
+      "text": "行行行，马上弄，谢谢谢谢。",
+      "noise": true
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "台风红色预警属不可抗力，商家未在 24 小时内完成报备，导致延迟发货订单进入赔付流程。",
+    "action": "引导商家补报不可抗力并上传红色预警凭证；审核通过后赔付申诉原路退回。",
+    "related_docs": [
+      "sop_logistics_delay_v2",
+      "sop_logistics_force_v1"
+    ]
+  }
+}

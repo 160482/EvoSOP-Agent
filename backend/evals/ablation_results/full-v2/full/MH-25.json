@@ -1,0 +1,113 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T04:00:56.445066+00:00",
+  "finished_at": "2026-12-18T04:01:34.238339+00:00",
+  "result": {
+    "qid": "MH-25",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:sop_compliance_ads_v1#sec:2",
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:sop_compliance_ads_v1#3.3",
+        "Doc:TK-20261204-503#summary",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:notice_20261112_deposit#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8671573400497437,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7326,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3537,
+        "history": 3418
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1556,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复全部事实性陈述均可在证据摘录中找到依据，也诚实说明知识库未覆盖申诉入口和扣罚退还规则；但遗漏参考要点中的「15 日内提交申诉、5 个工作日复核」时限，属关键数值缺失。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **定性依据**：商品详情页宣传内容属于虚假宣传合规管理范围；\"伪造检测报告\"明确列入虚假宣传认定标准 [Doc:sop_compliance_ads_v1#sec:2][Doc:sop_compliance_ads_v1#2.3]。扣罚 1000 元对应\"重复违规\"处罚梯度（商品下架 + 保证金扣罚 1000 元）[Doc:sop_compliance_ads_v1#3.2]；若被认定为情节严重（引发消费者群体投诉），则为保证金扣罚 5000 元起并限流 [Doc:sop_compliance_ads_v1#3.3]。因此需先确认本次处罚适用的是哪一档梯度。\n\n2. **申诉流程**：知识库**未收录正式的申诉流程条款**，仅有一条同类工单的处置先例可参考：受理申诉材料后转合规复核，复核期间处罚维持但暂不升级 [Doc:TK-20261204-503#summary]。具体申诉入口、材料清单、复核时限等，知识库未覆盖。\n\n3. **扣罚的 1000 元能否退还**：知识库**未覆盖\"扣罚保证金在申诉成功后是否退还\"的规则**，无法给出确定结论。现有退还条款仅针对**退店退还**场景（申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]；退还路径为原支付账户，到账时效 T+7 [Doc:sop_compliance_deposit_v1#4.2]），并不等同于扣罚撤销后的退款机制。缺少的关键信息包括：合规复核结论、扣罚是否已最终生效、是否存在扣罚撤销/退还的专门条款。\n\n## 依据条款\n\n- 虚假宣传适用范围（标题、主图、详情页、直播口播）：[Doc:sop_compliance_ads_v1#sec:2]\n- 认定标准第 2.3 条：虚构对比数据、伪造检测报告的：[Doc:sop_compliance_ads_v1#2.3]\n- 处罚梯度第 3.2 条：重复违规——商品下架 + 保证金扣罚 1000 元：[Doc:sop_compliance_ads_v1#3.2]\n- 处罚梯度第 3.3 条：情节严重（引发消费者群体投诉）——保证金扣罚 5000 元起并限流：[Doc:sop_compliance_ads_v1#3.3]\n- 保证金扣罚前系统推送站内信与短信双重通知：[Doc:sop_compliance_deposit_v1#3.2]\n- 同类工单处置先例（检测报告争议）：受理申诉材料转合规复核，复核期间处罚维持但暂不升级：[Doc:TK-20261204-503#summary]\n- 退店退还：30 天公示期、处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]；原支付账户、T+7 到账 [Doc:sop_compliance_deposit_v1#4.2]\n- 保证金标准已按类目分级（普通类目 3000 元、食品/美妆 8000 元、医疗器械/大家电 20000 元），原\"全类目统一 5000 元\"的第 5.1 条已废止 [Doc:notice_20261112_deposit#body]\n\n## 建议操作步骤\n\n1. **核对处罚通知**：查看站内信与短信双重通知 [Doc:sop_compliance_deposit_v1#3.2]，确认处罚所依据的梯度条款（首次/重复违规/情节严重）及扣罚金额构成。\n2. **准备真实性证明材料**：检测报告原件、出具机构资质、报告编号可验真渠道、委托检测合同等，用于证明报告真实、非伪造。\n3. **提交申诉转合规复核**：参照同类工单处置方式，提交申诉材料转合规复核；复核期间处罚维持但暂不升级 [Doc:TK-20261204-503#summary]。具体申诉入口与材料清单知识库未覆盖，建议通过商家后台合规工单渠道确认。\n4. **就扣罚退还单独确认**：由于知识库未覆盖扣罚退还规则，申诉时一并明确询问\"若复核认定报告真实，已扣罚的 1000 元保证金是否退还及退还路径\"，以合规复核结论为准。\n5. **如考虑退店**：退店退还适用 30 天公示期、处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]，原支付账户 T+7 到账 [Doc:sop_compliance_deposit_v1#4.2]；保证金标准按现行类目分级执行 [Doc:notice_20261112_deposit#body]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "商品详情页检测报告被认定伪造 扣除1000保证金 申诉流程 保证金能否退还",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_compliance_ads_v1#sec:2",
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:sop_compliance_ads_v1#3.3",
+        "Doc:TK-20261204-503#summary",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:notice_20261112_deposit#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8671573400497437,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7326,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3537,
+        "history": 3418
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 15187
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 70016.5,
+    "error": ""
+  }
+}

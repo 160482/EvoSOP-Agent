@@ -1,0 +1,111 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:39:29.038840+00:00",
+  "finished_at": "2026-12-18T03:39:50.275933+00:00",
+  "result": {
+    "qid": "RC-19",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#3.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9986448884010315,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6539,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3136,
+        "history": 3032
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1312,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确给出指数退避 1/2/4/8/16 分钟共 5 次及每次重算签名，并明确旧固定 5 分钟条款已废止，所有引用均有证据依据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自 **2026-12-05** 起，Webhook 推送失败后的重试策略已由“固定 5 分钟间隔”改为**指数退避**：失败后按 **1 / 2 / 4 / 8 / 16 分钟** 的间隔重试，**共 5 次**，每次重试都会**重新计算签名（更新时间戳）**；5 次重试耗尽后，该消息会被丢弃 [Doc:notice_20261205_webhook#body]。原“固定间隔 5 分钟、最多重试 5 次”的旧条款已随公告生效停止适用 [Doc:sop_it_webhook_v1#3.2][Doc:notice_20261205_webhook#body]。\n\n> 说明：Wiki 词条索引（仅含运费险、延迟发货两个词条）未覆盖 Webhook 重试主题，以下结论均来自检索证据。\n\n## 依据条款\n\n1. **现行重试策略（新规）**：推送失败重试改为指数退避，失败后按 1/2/4/8/16 分钟重试共 5 次，每次重试重新计算签名（时间戳更新）；生效日期 2026-12-05，旧第 3.2 条同时停止适用 [Doc:notice_20261205_webhook#body]。\n2. **旧条款（已废止，仅留档）**：Webhook 推送失败后按固定间隔 5 分钟重试，最多重试 5 次后丢弃该消息 [Doc:sop_it_webhook_v1#3.2]。\n3. **“推送失败”的判定标准**：接收端须在 3 秒内返回 2xx；超时或非 2xx 视为推送失败 [Doc:sop_it_webhook_v1#2.1]。\n4. **重试队列顺序**：失败消息进入重试队列，按先进先出（FIFO）顺序重试 [Doc:sop_it_webhook_v1#3.1]。\n5. **签名要求**：推送消息带签名头（X-Evosop-Signature），接收端应验签；因每次重试会重新计算签名，验签需使用最新时间戳 [Doc:sop_it_webhook_v1#2.2][Doc:notice_20261205_webhook#body]。\n6. **重试耗尽后的兜底**：重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取 [Doc:sop_it_webhook_v1#sec:3]。\n7. **适用范围**：适用于订单/售后/物流消息通过 Webhook 推送到商家自建系统的失败重试 [Doc:sop_it_webhook_v1#sec:2]。\n8. **相关案例佐证**：曾有商家自建系统网络抖动 20 分钟，因旧固定间隔策略恢复能力不足导致消息重试耗尽被丢弃，处置为同步指数退避新策略与消息补偿接口兜底方案 [Doc:TK-20261207-603#summary]。\n\n## 建议操作步骤\n\n1. **按新策略核对重试时间线**：确认失败消息的重试节点为 1/2/4/8/16 分钟（累计约 31 分钟窗口），而非旧的每 5 分钟一次；若商家仍按旧口径判断，需同步新规口径 [Doc:notice_20261205_webhook#body]。\n2. **排查接收端失败原因**：检查接收端是否在 3 秒内返回 2xx，超时或非 2xx 均计为失败 [Doc:sop_it_webhook_v1#2.1]。\n3. **检查验签逻辑**：确认接收端使用每次重试携带的最新签名头（X-Evosop-Signature）与时间戳验签，避免因沿用首次签名导致验签失败 [Doc:sop_it_webhook_v1#2.2][Doc:notice_20261205_webhook#body]。\n4. **重试耗尽的消息走补偿**：对已丢弃的消息，通过开放平台“消息补偿”接口按时间窗拉取补齐 [Doc:sop_it_webhook_v1#sec:3]。\n5. **长时故障场景**：若网络抖动时长可能超过重试窗口（约 31 分钟），提前准备消息补偿兜底方案，并关注重试队列 FIFO 顺序对消息时序的影响 [Doc:sop_it_webhook_v1#3.1][Doc:TK-20261207-603#summary]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "Webhook 推送失败 重试策略 重试间隔 重试次数 平台通知回调",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#3.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9986448884010315,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6539,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3136,
+        "history": 3032
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 111752
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 40051.2,
+    "error": ""
+  }
+}

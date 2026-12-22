@@ -1,0 +1,125 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:19:18.751048+00:00",
+  "finished_at": "2026-12-20T07:19:56.963202+00:00",
+  "result": {
+    "qid": "MH-25",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 13,
+      "citations": [
+        "Wiki:sop_compliance_ads",
+        "Doc:sop_compliance_ads_v1#sec:3",
+        "Doc:TK-20261204-503#summary",
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#sec:2",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:sop_compliance_ads_v1#3.1",
+        "Doc:sop_compliance_ads_v1#3.3",
+        "Wiki:sop_compliance_deposit",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#4.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9542957544326782,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9383,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1364,
+        "cold": 2754,
+        "history": 4092
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1598,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心时限、复核期间处置及检测报告核验材料均覆盖，并正确指出扣款返还缺少明确规则；仅“商家后台申诉入口”等提交渠道细节属无直接证据的建议性推断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **申诉流程是明确的**：商家可在收到处罚通知后 **15 日内**提交申诉材料，平台在 **5 个工作日内**完成复核 [Wiki:sop_compliance_ads][Doc:sop_compliance_ads_v1#sec:3]。已有同类工单（检测报告争议）的处置方式为：受理申诉材料并转合规复核，**复核期间处罚维持但暂不升级** [Doc:TK-20261204-503#summary]。\n2. **“扣掉的 1000 元能否退还”在知识库中没有明确条款**：现行规则只规定了认定标准、处罚梯度与申诉时限，**未规定申诉成功后已扣保证金的退还机制**，因此无法给出确定答复，需以合规复核结论及平台后续通知为准（详见下文“知识缺口”）。\n\n## 依据条款\n\n**（1）为什么会被认定并扣 1000 元**\n- 认定标准：虚构对比数据、**伪造检测报告**的，认定为虚假宣传 [Wiki:sop_compliance_ads][Doc:sop_compliance_ads_v1#2.3]。该规则适用于商品标题、主图、**详情页**及直播口播中的宣传内容 [Wiki:sop_compliance_ads][Doc:sop_compliance_ads_v1#sec:2]，详情页展示检测报告属于其适用范围。\n- 处罚梯度：**重复违规**的，处以商品下架 + 保证金扣罚 1000 元 [Wiki:sop_compliance_ads][Doc:sop_compliance_ads_v1#3.2]；首次且情节轻微为“下架整改 + 警告” [Wiki:sop_compliance_ads][Doc:sop_compliance_ads_v1#3.1]；情节严重（如引发消费者群体投诉）为保证金扣罚 5000 元起并限流 [Wiki:sop_compliance_ads][Doc:sop_compliance_ads_v1#3.3]。\n  → 本次 1000 元扣罚对应的是“重复违规”档，若商家认为应属“首次轻微”档，可在申诉中一并提出梯度适用异议。\n\n**（2）申诉时限与复核时限**\n- 商家可在处罚通知后 15 日内提交申诉材料，平台于 5 个工作日内完成复核 [Wiki:sop_compliance_ads][Doc:sop_compliance_ads_v1#sec:3]。\n\n**（3）保证金扣罚的程序与补缴**\n- 保证金扣罚前，系统向商家推送**站内信与短信双重通知** [Wiki:sop_compliance_deposit][Doc:sop_compliance_deposit_v1#3.2]。\n- 赔付代扣、违规罚款导致保证金余额不足的，须在 **7 日内补缴**；逾期**限制提现** [Wiki:sop_compliance_deposit]。\n- 注意：检索结果中出现的“全类目统一 5000 元”条款 [Doc:sop_compliance_deposit_v1#5.1] 已被 2026-11-12 生效的类目分级方案废止 [Doc:notice_20261112_deposit#body][Wiki:sop_compliance_deposit]，不作为现行依据。\n\n## 建议操作步骤\n\n1. **核对处罚通知与通知记录**：确认处罚通知的送达时间（站内信 + 短信双重通知 [Wiki:sop_compliance_deposit]），据此计算 15 日申诉截止日，避免逾期。\n2. **在 15 日内提交申诉材料**：通过商家后台申诉入口/合规工单提交，核心是证明报告真实性，建议包含：检测报告原件或可核验版本、出具机构的资质与联系方式、报告编号可查询路径、商品与报告的对应关系说明；若主张处罚梯度适用有误（应属首次轻微而非重复违规），在材料中单列说明 [Wiki:sop_compliance_ads]。\n3. **等待复核**：平台 5 个工作日内完成复核 [Wiki:sop_compliance_ads]；复核期间处罚维持、暂不升级 [Doc:TK-20261204-503#summary]，无需重复提交。\n4. **处理保证金余额**：若扣罚后余额不足，7 日内补缴，避免触发限制提现 [Wiki:sop_compliance_deposit]。\n5. **关于 1000 元退还**：向合规复核渠道明确询问“复核认定报告真实、撤销处罚后，已扣 1000 元是否原路退回及到账时效”，以书面答复为准。\n\n## 知识缺口说明\n\n知识库**未覆盖**“申诉成功/处罚撤销后，已扣保证金是否退还、退还路径与时效”的规则。现行《店铺保证金规则》仅规定退店退还路径为原支付账户、到账时效 T+7 [Wiki:sop_compliance_deposit][Doc:sop_compliance_deposit_v1#4.2]，该条针对**退店**场景，不能直接套用于违规扣罚的返还。要给出确定结论，还需补充：①合规复核结论（是否撤销处罚）；②平台关于违规扣罚返还的专门条款或工单处置口径。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_compliance_ads",
+        "sop_compliance_deposit",
+        "sop_compliance_license"
+      ],
+      "rag_query": "商品详情页放置正规机构检测报告被判伪造 虚假宣传处罚扣除保证金1000元 申诉流程与保证金能否退还",
+      "reason": "需先用虚假宣传认定与保证金规则确定处罚依据，再结合具体扣款场景查申诉与退还细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_ads",
+        "Doc:sop_compliance_ads_v1#sec:3",
+        "Doc:TK-20261204-503#summary",
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#sec:2",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:sop_compliance_ads_v1#3.1",
+        "Doc:sop_compliance_ads_v1#3.3",
+        "Wiki:sop_compliance_deposit",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#4.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9542957544326782,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9383,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1364,
+        "cold": 2754,
+        "history": 4092
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8461,
+        "history": 13483
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 69032.9,
+    "error": ""
+  }
+}

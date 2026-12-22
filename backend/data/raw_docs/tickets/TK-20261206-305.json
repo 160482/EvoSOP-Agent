@@ -1,0 +1,91 @@
+{
+  "doc_id": "TK-20261206-305",
+  "doc_type": "ticket",
+  "title": "店铺券过期未核销咨询退还",
+  "category": "营销活动",
+  "channel": "在线客服",
+  "created_at": "2026-12-06 15:50",
+  "merchant_id": "M-61299",
+  "summary": "商家咨询已领取未使用的店铺券过期后成本是否返还",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "15:50:22",
+      "text": "我上个月发了一批店铺券，好多买家领了没用，过期作废了，这个钱退我吗？",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "15:51:01",
+      "text": "您好，已领取未核销且过期的店铺券，券成本在过期后 T+5 自动返还商家账户。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "15:51:21",
+      "text": "自动返还？我怎么没看到？",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "15:52:21",
+      "text": "请查账单“营销费用-券成本”科目，返还记录在过期日 T+5 生成；若未看到，可提供券 ID 我为您提单核查。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "15:52:35",
+      "text": "哦，我只看了总账没分科目，可能是我没注意。对了，券成本能不能开票？",
+      "noise": true
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "15:53:00",
+      "text": "营销费用类的开票请在月结后通过发票管理申请，服务费发票会汇总该科目。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "15:53:39",
+      "text": "懂了，谢了啊。",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "merchant",
+      "ts": "15:54:25",
+      "text": "你们这个账单科目的名字起得太隐晦了，我找了好久。",
+      "noise": true
+    },
+    {
+      "turn": 9,
+      "speaker": "agent",
+      "ts": "15:54:52",
+      "text": "不客气，请问还有其他问题吗？",
+      "noise": false
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "15:55:25",
+      "text": "没了没了。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "商家误以为过期券成本不返还，实际为 T+5 自动返还需按科目查询。",
+    "action": "说明券成本返还时效与账单科目位置。",
+    "related_docs": [
+      "sop_marketing_coupon_v2",
+      "sop_payment_invoice_v1"
+    ]
+  }
+}

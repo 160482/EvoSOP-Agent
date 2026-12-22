@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:57:38.551682+00:00",
+  "finished_at": "2026-12-20T06:58:15.047246+00:00",
+  "result": {
+    "qid": "MH-08",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days",
+        "sop_aftersales_7days_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9965072274208069,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 982,
+      "context_budget": 982,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 632,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "时效归属（签收当日 24:00 起算、第 7 天在期限内）与赠品处理（可按成本扣减退款、不能仅因缺失拒绝）均正确，引用来源全部存在且内容一致、无编造；仅遗漏参考要点中“商家收货后 48 小时内确认退款、逾期自动退款”的流程，故扣 1 分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- **时效**：按现行公告规则，签收后第 7 天申请七天无理由退货，**未超过期限**（第 8 日 0 点前含仍可提交），不能按旧“签收次日”口径认定超时。但具体是否适用新规，需确认申请发生在 **2026-11-05 生效后**；若在生效前，片段不足以判断当时口径。\n- **赠品缺失**：商品完好但赠品用掉未退回，**不能仅以此直接拒绝退货**；可按**赠品成本扣减退款**。\n\n**依据**\n- `notice_20261105_aftersales_7days#body`：2026-11-05 起，七天无理由期限改为自签收商品**当日 24:00 起算**，**第 8 日 0 点前（含）**仍可提交退货申请；旧“签收次日”条款停止适用。\n- `TK-20261106-201#summary`：第 7 天 23:50 申请，商家按旧口径拒绝引发投诉；处置为告知新规生效，引导同意期限内退货申请。\n- `sop_aftersales_7days_v1#3.2`：赠品需一并退回，**赠品缺失可按赠品成本扣减退款**。\n- `sop_aftersales_7days_v1#2.2`：商家承诺更长时效的，按商家承诺执行。\n\n**建议操作**\n1. 核对签收日期、申请具体时间及是否在 2026-11-05 后；若在生效后且为第 7 天申请，按新规**不应认定超时**。\n2. 若在期限内，**同意退货申请**，不要仅因赠品缺失拒绝。\n3. 赠品未退回的，按**赠品成本**核算并扣减退款，保留成本凭证和沟通记录。\n4. 若商家承诺更长无理由时效，按承诺执行；若申请发生在公告生效前，需按当时有效规则另行复核。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 982,
+      "budget": 982,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 65729.3,
+    "error": ""
+  }
+}

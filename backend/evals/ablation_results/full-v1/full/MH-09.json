@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:22:27.654590+00:00",
+  "finished_at": "2026-12-18T03:23:03.343903+00:00",
+  "result": {
+    "qid": "MH-09",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:TK-20261128-204#summary",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_freight_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.7631672620773315,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3939,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1775,
+        "history": 1793
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1385,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复中的陈述均能在证据摘录中逐条对应，并如实说明知识库未覆盖举证清单与举证失败后果，没有编造；但因此遗漏了参考要点中的商家举证抗辩（开箱视频或清晰对比照片）与举证失败后的处理路径，准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n现有知识库**只能部分回答**该问题：\n\n1. **可以确认**：买家以“商品存在质量问题”申请仅退款不退货，属于《仅退款仲裁标准》的适用范围；买家主张质量问题需凭照片/视频凭证，平台才支持仅退款 [Doc:sop_aftersales_refund_only_v1#sec:2] [Doc:sop_aftersales_refund_only_v1#2.1]。商家抗辩时可参照工单举证路径（如通过工单上传开箱视频）提交反证 [Doc:TK-20261128-204#summary]；若买家存在近 90 天 ≥ 5 次仅退款被驳回的滥用记录，案件应进入人工审核 [Doc:sop_aftersales_refund_only_v1#3.2]。\n2. **知识库未覆盖**：商家反证的具体举证清单、举证时限、举证责任分配，以及“举证失败”的直接裁决后果（是否自动支持仅退款、是否自动判商家承担运费等），现有片段均无对应条款。这部分无法给出确定结论，需补充《仅退款仲裁标准》中关于商家举证与举证不能后果的条款，以及仲裁流程/时限规则。\n\n## 依据条款\n\n| 事项 | 条款内容 | 引用 |\n|---|---|---|\n| 适用范围 | 适用于买家申请“仅退款不退货”的争议仲裁 | [Doc:sop_aftersales_refund_only_v1#sec:2] |\n| 支持仅退款的条件 | 商品存在质量问题的，凭照片/视频凭证支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.1] |\n| 不支持/转人工的情形 | 买家历史仅退款滥用（近 90 天 ≥ 5 次被驳回）进入人工审核 | [Doc:sop_aftersales_refund_only_v1#3.2] |\n| 举证操作参考 | 退货商品争议中，指引商家通过工单上传开箱视频举证，并说明折价协商与平台仲裁路径 | [Doc:TK-20261128-204#summary] |\n| 误判后的救济 | 平台判定仅退款后买家实际拒退货物、仲裁存在误判的，引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿 | [Doc:TK-20261112-202#summary] |\n| 运费承担（若最终按质量问题处理） | 质量问题退货未投保的，商家承担全部运费，不得以“未投保”抗辩 | [Doc:sop_aftersales_freight_v1#4.1] |\n\n## 建议操作步骤\n\n1. **核对买家凭证**：确认买家是否已提供照片/视频凭证及其指向的具体质量问题点——这是平台支持仅退款的前提条件 [Doc:sop_aftersales_refund_only_v1#2.1]；若买家无凭证，可据此提出抗辩。\n2. **提交商家反证**：参照工单举证做法，通过工单上传开箱视频等可视化证据，说明商品交付状态与买家主张不符 [Doc:TK-20261128-204#summary]。（具体应提交的证据类型与提交时限，知识库未覆盖，建议向平台仲裁口径确认。）\n3. **核查买家滥用记录**：查询该买家近 90 天仅退款被驳回次数，若 ≥ 5 次，主张案件进入人工审核 [Doc:sop_aftersales_refund_only_v1#3.2]。\n4. **关注运费口径**：若仲裁最终认定属质量问题，未投保情形下运费由商家承担，不要以“未投保”作为抗辩理由 [Doc:sop_aftersales_freight_v1#4.1]。\n5. **判后救济**：若平台已判定仅退款而买家实际拒不退货，提交欺诈投诉单，由平台核实后限制买家账户并评估补偿 [Doc:TK-20261112-202#summary]。\n\n> 提示：关于“举证失败会怎样”（是否直接支持仅退款、是否影响店铺判责），知识库未覆盖，无法给出确定结论；请补充仲裁标准中商家举证责任与举证不能后果条款后再行判定。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "买家以质量问题申请仅退款不退货，商家认为无质量问题，如何举证抗辩及举证失败后果",
+      "reason": "目录中无质量问题仅退款举证相关主题，需检索具体操作与后果细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:TK-20261128-204#summary",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_freight_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.7631672620773315,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3939,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1775,
+        "history": 1793
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16942
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 65939.6,
+    "error": ""
+  }
+}

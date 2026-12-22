@@ -1,0 +1,105 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:12:34.977941+00:00",
+  "finished_at": "2026-12-18T03:13:14.450356+00:00",
+  "result": {
+    "qid": "MH-02",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:TK-20261102-101#summary",
+        "Doc:notice_20261101_logistics_delay#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.938542902469635,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5121,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1635,
+        "history": 2360
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1584,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖24小时报备、报备时段免责及申诉原路退回等要点，引用来源均真实；仅“仓库停工证明”等操作建议在证据中无直接依据，属轻微外推。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**是否仍需赔付，取决于“报备是否在事件发生后 24 小时内完成”**，仅上传气象预警截图并不等于免责成立：\n\n1. **若已在 24 小时内完成不可抗力报备且审核通过**：报备起止时间内的发货延迟**不纳入赔付**，即泉州仓库停工三天期间产生的延迟订单无需赔付 [Wiki:sop_logistics_delay][Doc:sop_logistics_force_v1#3.1]。\n2. **若未在 24 小时内报备**：该批延迟订单会进入赔付流程，需按现行分级标准赔付 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n3. **之前已被扣的赔付能否退回**：可以走补报路径——在商家后台补报不可抗力并上传红色预警凭证，**审核通过后赔付申诉原路退回** [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n\n## 依据条款\n\n| 事项 | 规则 | 出处 |\n|---|---|---|\n| 不可抗力报备时限 | 因不可抗力导致的延迟，商家应在 **24 小时内**完成报备 | [Wiki:sop_logistics_delay] 第7条 |\n| 免责范围 | 报备成功后，**报备起止时间内**的发货延迟不纳入赔付 | [Doc:sop_logistics_force_v1#3.1] |\n| 未报备后果 | 台风红色预警属不可抗力，但未在 24 小时内报备的，延迟订单进入赔付流程 | [Doc:TK-20261102-101#summary] |\n| 补报处置 | 引导商家补报不可抗力并上传红色预警凭证；审核通过后赔付申诉原路退回 | [Doc:TK-20261102-101#summary]、[Wiki:sop_logistics_delay] 实战判例 |\n| 现行赔付标准 | 超时 48 小时以内按实付金额 3%；超时超过 72 小时按 10%；单笔上限 500 元（原 5% 无上限条款已废止） | [Wiki:sop_logistics_delay] 第5条、[Doc:notice_20261101_logistics_delay#body] |\n| 赔付对象与代扣 | 赔付对象为买家，款项由平台从商家保证金代扣 | [Wiki:sop_logistics_delay] 第4条 |\n| 申诉通道 | 商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 | [Wiki:sop_logistics_delay] 第9条 |\n\n## 建议操作步骤\n\n1. **先核对报备时间戳**：确认不可抗力报备的提交时间是否在台风事件发生后 24 小时内，以及报备的起止时间是否完整覆盖泉州仓库停工的三天。只有落在报备起止时间内的延迟才适用免责 [Doc:sop_logistics_force_v1#3.1]。\n2. **若报备及时且已通过**：向买家说明该时段延迟属不可抗力免责范围，无需赔付；对已扣款项提交申诉要求退回。\n3. **若报备超时或未报备**：立即在商家后台**补报不可抗力**，上传台风红色预警凭证（气象部门红色预警截图）及仓库停工证明，走「交易管理 → 延迟发货申诉」通道，平台 3 个工作日内反馈；审核通过后已扣赔付原路退回 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n4. **逐单核对扣款金额**：按现行分级标准复核——超时 48 小时以内应为实付金额 3%、超时超过 72 小时为 10%、单笔不超过 500 元；若发现按已废止的 5% 无上限旧标准扣款，可一并提出异议 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。\n5. **注意买家侧时限**：买家需在订单超时后 15 日内发起赔付申请，核对争议订单是否在申请时限内 [Wiki:sop_logistics_delay] 第6条。\n\n## 知识库未覆盖 / 需补充确认的信息\n\n- **报备是否在 24 小时内完成**：这是免责成立与否的唯一关键判定点，当前信息未提供报备提交时间，无法直接给出“是否需要赔付”的确定结论。\n- **超时 48–72 小时区间的赔付比例**：现行规则只规定了“48 小时以内 3%”与“超过 72 小时 10%”，中间区间（48–72 小时）的适用标准知识库未覆盖，需向平台规则部门确认。\n- **《不可抗力报备与免责规则》全文**：知识库仅检索到第 3.1 条免责范围片段，报备的具体材料清单、审核时限、补报是否受次数/时效限制等细则未覆盖，建议调取该规则全文后再定操作细节。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "台风红色预警 泉州仓库停工三天 已报备气象预警截图 延迟发货订单是否仍需赔付 之前已扣赔付能否退回",
+      "reason": "需依据延迟发货判定与赔付规则，并结合台风停工报备的具体场景判断免责与退赔。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:TK-20261102-101#summary",
+        "Doc:notice_20261101_logistics_delay#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.938542902469635,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5121,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1635,
+        "history": 2360
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59215,
+        "history": 111893
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 63033.1,
+    "error": ""
+  }
+}

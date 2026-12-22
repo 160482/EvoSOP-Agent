@@ -1,0 +1,174 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:28:26.953688+00:00",
+  "finished_at": "2026-12-20T09:28:51.598566+00:00",
+  "result": {
+    "qid": "NZ-04",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:notice_20261218_return_pickup#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9785745143890381,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 13810,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 788,
+        "cold": 4236,
+        "history": 7772
+      },
+      "saved_by_masking": 12638,
+      "masked_tool_obs": 6,
+      "truncated_count": 5,
+      "output_tokens": 1301,
+      "history_input_tokens": 20408,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 8740,
+      "session_prefix_ratio": 0.6328747284576394,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1789.23,
+      "ttft_ms": 5945.05,
+      "prompt_tokens": 9597,
+      "completion_tokens": 1275,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 9085,
+      "reasoning_tokens": 369,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、条款与数值均与证据一致且覆盖全部要点，仅多引用了与本次退货时效无关的「揽收 24 小时」公告（来源存在、属冗余引用，不构成虚构）。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**应当同意。** 买家在第 7 天 23:50 提交退货申请，仍在现行规则允许的申请期限内，商家按“超时”拒绝属于沿用已废止的旧口径，投诉成立的风险很高，建议立即撤销拒绝并同意该退货申请。\n\n## 依据条款\n\n1. **现行起算规则（关键）**：七天无理由退货期限自买家**签收商品当日 24:00** 起算，**第 8 日 0 点前（含）仍可提交**退货申请 [Wiki:sop_aftersales_7days]。买家第 7 天 23:50 提交，处于期限内。\n2. **规则变更来源**：该口径由 2026-11-05 生效的《关于七天无理由退货起算时间的调整公告》确立，明确修改了原第 2.1 条，生效日起按新规则执行、旧条款停止适用 [Doc:notice_20261105_aftersales_7days#body]。\n3. **旧口径已失效**：检索到的“自签收商品的次日起算，第 8 日 0 点起不再受理”属被修改的旧条款原文留档，**不得作为现行规则依据** [Doc:sop_aftersales_7days_v1#2.1]。\n4. **同类工单处置口径一致**：同类争议工单的根因即为“起算时间规则已由签收次日改为签收当日 24:00，商家仍按旧口径拒绝”，处置为告知商家新规生效、引导同意在期限内的退货申请 [Doc:TK-20261106-201#summary]。\n5. **同意后的退款时效**：商家收到退货后 **48 小时内**确认退款，逾期系统自动退款 [Wiki:sop_aftersales_7days]（同 [Doc:sop_aftersales_7days_v1#4.1]）。\n6. **退货条件**：商品需完好、不影响二次销售 [Wiki:sop_aftersales_7days]；赠品需一并退回，赠品缺失可按赠品成本扣减退款 [Wiki:sop_aftersales_7days]。\n7. **例外情形**：若商家曾承诺更长时效（如 15 天无理由），按商家承诺执行 [Wiki:sop_aftersales_7days]；生鲜、定制、贴身衣物等特殊类目不适用七天无理由 [Wiki:sop_aftersales_7days]——若本单属上述情形，需另行核对后再定。\n\n## 建议操作步骤\n\n1. **撤销拒绝、同意申请**：在售后工单中撤回“超时拒绝”处理，改为同意退货退款，并向买家说明按现行“签收当日 24:00 起算”口径其申请在期限内。\n2. **同步更正内部口径**：核对店铺客服/审单话术是否仍在使用“签收次日起算”的旧标准，统一更新为现行规则，避免同类投诉重复发生。\n3. **跟踪退货寄回**：提醒买家按流程寄回商品；退货上门揽收方面，现行规则为买家预约后快递员 **24 小时内上门**（原 48 小时条款已废止）[Doc:notice_20261218_return_pickup#body]。\n4. **收货验货**：签收退货时核验商品是否完好、是否影响二次销售，以及赠品是否一并退回；赠品缺失可按赠品成本扣减退款 [Wiki:sop_aftersales_7days]。\n5. **按时限确认退款**：收到退货后 **48 小时内**完成确认退款，避免逾期触发系统自动退款 [Wiki:sop_aftersales_7days]。\n6. **投诉工单回复**：在投诉单中说明已按 2026-11-05 生效的新起算规则重新处理并同意退货，附上处理截图作为举证。\n\n> 提示：以上时效均以规则明示为准，请勿向买家承诺规则之外的时效；若本单涉及特殊类目或商家曾承诺更长无理由期限，请补充信息后再核定。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_7days",
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "七天无理由退货 第7天深夜提交 退货申请时限如何计算 商家以超时拒绝被投诉 仲裁判定",
+      "reason": "需按七天无理由规则核对退货申请时限（含具体时刻）的认定标准，并结合同类投诉仲裁案例细节判断是否应同意。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:notice_20261218_return_pickup#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9785745143890381,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 13810,
+      "budget": 16384,
+      "saved_by_masking": 12638,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 788,
+        "cold": 4236,
+        "history": 7772
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9028,
+        "history": 10373
+      },
+      "truncated_items": [
+        {
+          "layer": "history",
+          "item_id": "turn:1",
+          "dropped_tokens": 416,
+          "reason": "超出 History 配额（阶梯淘汰，起点对齐步长 2）"
+        },
+        {
+          "layer": "history",
+          "item_id": "turn:2",
+          "dropped_tokens": 410,
+          "reason": "超出 History 配额（阶梯淘汰，起点对齐步长 2）"
+        },
+        {
+          "layer": "history",
+          "item_id": "turn:3",
+          "dropped_tokens": 314,
+          "reason": "超出 History 配额（阶梯淘汰，起点对齐步长 2）"
+        },
+        {
+          "layer": "history",
+          "item_id": "turn:4",
+          "dropped_tokens": 306,
+          "reason": "超出 History 配额（阶梯淘汰，起点对齐步长 2）"
+        },
+        {
+          "layer": "history",
+          "item_id": "turn:5",
+          "dropped_tokens": 3154,
+          "reason": "超出 History 配额（阶梯淘汰，起点对齐步长 2）"
+        }
+      ],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 8740,
+      "session_prefix_ratio": 0.6328747284576394,
+      "session_prefix_sha": "8afc4ba3e9bf277c",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 6
+    },
+    "duration_ms": 45004.3,
+    "error": ""
+  }
+}

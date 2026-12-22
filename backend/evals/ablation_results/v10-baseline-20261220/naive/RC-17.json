@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:56:16.603392+00:00",
+  "finished_at": "2026-12-20T06:56:29.676686+00:00",
+  "result": {
+    "qid": "RC-17",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway",
+        "sop_api_gateway_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.998723566532135,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 866,
+      "context_budget": 866,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 446,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型准确覆盖现行60 QPS阈值与429必须携带Retry-After头等要点，并正确说明旧4.1条已废止，所有依据均来自证据摘录。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：按最新生效通知口径，开放平台单应用限流阈值为 **60 QPS**；触发限流返回 **429 状态码**，且响应必须携带 **Retry-After 头（秒）**，客户端应按该值退避重试。大促期间还可能按预案动态下调，并提前 72 小时站内信公告。\n\n**依据**：\n- 《开放平台网关限流阈值与响应调整通知》（2026-12-01）废止原《开放平台 API 网关限流规则》第 4.1 条，变更为：单应用限流阈值下调为 **60 QPS**；**429 响应必须携带 Retry-After 头（秒）**。\n- 原 SOP 第 4.1 条“100 QPS、429 不附加额外头信息”已被该通知明确废止，不再适用。\n- SOP 第 2.1 条：按应用（app_key）维度限流，不按接口细分（大促预案除外）。\n- SOP 第 4.2 条：大促期间按预案动态下调，提前 72 小时站内信公告。\n\n**建议操作**：\n- 客户端遇到 429 时读取 `Retry-After`，按该秒数退避重试，不要立即重试。\n- 若持续触发限流，可按 SOP 处理建议提交工单并附业务说明申请配额提升。\n- 大促前关注站内信公告，确认是否有临时下调预案。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 866,
+      "budget": 866,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 24629.4,
+    "error": ""
+  }
+}

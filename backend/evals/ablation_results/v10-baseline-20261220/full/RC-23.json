@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:15:53.719648+00:00",
+  "finished_at": "2026-12-20T07:16:12.655084+00:00",
+  "result": {
+    "qid": "RC-23",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_api_gateway"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1988,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 422,
+        "cold": 0,
+        "history": 393
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 948,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "完整覆盖全部参考要点（60 QPS、Retry-After 退避、大促提前72小时公告、工单申请配额），未引用已废止的100 QPS或无头信息口径，并正确说明双12具体数值知识库未覆盖；仅建议步骤中\"调用接口分布\"等细节为证据外的轻微延伸。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **常规阈值**：自 2026-12-01 起，单应用（app_key）限流阈值为 **60 QPS**，读接口与写接口**共享**该应用级配额，不按接口细分 [Wiki:sop_api_gateway]。\n2. **双12 期间的具体阈值，知识库未给出确定数值**：大促期间阈值按**预案动态下调**，并提前 **72 小时**通过站内信公告 [Wiki:sop_api_gateway]。因此双12 的实际阈值需以你们收到的站内信公告或对应大促预案为准，本知识库未收录该预案内容。\n3. **有加配额通道**：持续触发限流的应用，可通过**工单提交业务说明申请配额提升** [Wiki:sop_api_gateway]。\n\n## 依据条款\n\n- 限流维度：按应用（app_key）维度限流，不按接口细分；大促预案另有规定的除外 [Wiki:sop_api_gateway]。\n- 常规阈值：读接口与写接口共享应用级配额 [Wiki:sop_api_gateway]。\n- 阈值与响应契约：自 2026-12-01 起单应用限流阈值为 60 QPS；触发限流时返回 429 状态码，且响应必须携带 `Retry-After` 头（单位为秒）[Wiki:sop_api_gateway]。\n- 大促调整：大促期间按预案动态下调阈值，并提前 72 小时通过站内信公告 [Wiki:sop_api_gateway]。\n- 处理建议：客户端遇到 429 应按响应头中 `Retry-After` 的值退避重试；持续触发限流的应用可通过工单提交业务说明申请配额提升 [Wiki:sop_api_gateway]。\n\n## 建议操作步骤\n\n1. **确认双12 实际阈值**：检索大促前 72 小时内下发的站内信公告 / 大促预案，确认本次下调后的 QPS 数值（知识库未覆盖该数值，需以公告为准）。\n2. **核对客户端退避逻辑**：确认遇到 429 时是否严格按响应头 `Retry-After`（秒）退避重试，而非固定间隔重试或立即重试 [Wiki:sop_api_gateway]。\n3. **排查配额争用**：由于读、写接口共享同一 app_key 的应用级配额，需排查是否有非核心读请求（如轮询、批量同步）挤占写接口配额，必要时错峰或降频。\n4. **申请配额提升**：若按公告阈值与退避策略调整后仍持续触发 429，通过工单提交业务说明（业务场景、峰值 QPS 预估、调用接口分布）申请配额提升 [Wiki:sop_api_gateway]。\n5. **补充信息需求**：若需给出双12 的确切阈值，请提供本次大促预案或站内信公告原文；当前知识库仅覆盖常规阈值 60 QPS 与大促下调机制，未覆盖具体大促数值。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_api_gateway"
+      ],
+      "rag_query": "API 网关 429 限流阈值 配额提升申请",
+      "reason": "问题询问开放平台 API 网关限流阈值与配额申请通道，属现行规则类，直接对应 sop_api_gateway 词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_api_gateway"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1988,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 422,
+        "cold": 0,
+        "history": 393
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9374,
+        "history": 17929
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 34128.4,
+    "error": ""
+  }
+}

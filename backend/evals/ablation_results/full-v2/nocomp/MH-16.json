@@ -1,0 +1,109 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T04:00:09.467048+00:00",
+  "finished_at": "2026-12-18T04:00:32.332273+00:00",
+  "result": {
+    "qid": "MH-16",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_payment_split_v1#3.1",
+        "Doc:sop_payment_split_v1#3.2",
+        "Doc:TK-20261207-404#summary",
+        "Doc:sop_payment_split_v1#sec:2",
+        "Doc:sop_payment_split_v1#2.2",
+        "Doc:sop_payment_split_v1#2.1",
+        "Doc:sop_payment_split_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9895955920219421,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 4996,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2251,
+        "history": 2374
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1231,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "完整覆盖30天上限、售后完结前自动延迟、超时按原比例执行并短信通知、T+1生成分账指令及加速售后完结的处置口径，全部引用均见于证据，且明确指出知识库未覆盖逾期处罚等责任划分，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **最长延迟时限：30 天。** 联营订单存在未完结售后时，分账会自动延迟至售后完结；但延迟分账最长 30 天，超时后系统自动按原始比例执行分账，并短信通知各方 [Doc:sop_payment_split_v1#3.1] [Doc:sop_payment_split_v1#3.2]。\n2. **“拖着不处理”的后果：** 知识库仅覆盖到“超时自动按原始比例执行并短信通知各方”这一自动执行机制 [Doc:sop_payment_split_v1#3.2]，并有工单处置口径印证（说明 30 天上限与自动执行机制，引导加速售后完结）[Doc:TK-20261207-404#summary]。**知识库未覆盖**商家逾期不处理售后是否产生额外处罚、违约责任或对供应商催款的赔付责任划分，因此无法给出确定结论。\n\n## 依据条款\n\n- 适用范围：本规则适用于一件代发、联营、供应商分账等资金分账场景，联营订单在适用范围内 [Doc:sop_payment_split_v1#sec:2]。\n- 延迟触发：订单存在未完结售后的，分账自动延迟至售后完结 [Doc:sop_payment_split_v1#3.1]。\n- 延迟上限与自动执行：延迟分账最长 30 天，超时自动按原始比例执行并短信通知各方 [Doc:sop_payment_split_v1#3.2]。\n- 分账指令生成时点（背景参考）：分账指令在订单确认收货后 T+1 生成 [Doc:sop_payment_split_v1#2.2]；分账比例以商家与分账方签署的协议为准，平台仅按指令执行 [Doc:sop_payment_split_v1#2.1]。\n- 同类工单处置口径：联营订单售后未完结触发延迟分账，供应商催款压力传导给商家；处置为说明延迟分账 30 天上限与自动执行机制，引导加速售后完结 [Doc:TK-20261207-404#summary]。\n- 区分另一类异常：若为分账失败（账户异常/限额），资金挂账“待分账”科目，次日凌晨自动重试 [Doc:sop_payment_split_v1#sec:3]；这与“售后未完结导致的延迟分账”不是同一情形，不要混用。\n\n## 建议操作步骤\n\n1. **确认延迟原因**：核对订单是否确实因“未完结售后”触发延迟分账 [Doc:sop_payment_split_v1#3.1]；若实际是账户异常或限额导致的分账失败，则按挂账“待分账”、次日凌晨自动重试的口径处理 [Doc:sop_payment_split_v1#sec:3]。\n2. **向供应商说明机制**：告知分账延迟至售后完结，且最长 30 天，超时系统自动按原始比例执行并短信通知各方 [Doc:sop_payment_split_v1#3.2] [Doc:TK-20261207-404#summary]，以缓解催款压力传导。\n3. **加速售后完结**：推动售后尽快结案，售后完结后分账即可继续 [Doc:sop_payment_split_v1#3.1] [Doc:TK-20261207-404#summary]。\n4. **核对分账比例口径**：如供应商对金额有异议，说明分账比例以商家与分账方签署的协议为准，平台仅按指令执行 [Doc:sop_payment_split_v1#2.1]。\n5. **需补充确认的信息**（知识库未覆盖部分）：该订单售后未完结的具体原因与预计完结时间、是否已临近或超过 30 天上限、商家与分账方协议中是否有逾期处理的约定条款；如需判定逾期不处理的处罚或责任划分，请补充上述信息或走人工升级确认。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "联营订单 售后未完结 分账延迟 最长结算时限 逾期未处理后果 供应商催款",
+      "reason": "目录中仅有运费险与延迟发货两条规则，均不涉及分账结算时限，需检索具体场景下的分账延迟规则与后果。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_payment_split_v1#3.1",
+        "Doc:sop_payment_split_v1#3.2",
+        "Doc:TK-20261207-404#summary",
+        "Doc:sop_payment_split_v1#sec:2",
+        "Doc:sop_payment_split_v1#2.2",
+        "Doc:sop_payment_split_v1#2.1",
+        "Doc:sop_payment_split_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9895955920219421,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 4996,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2251,
+        "history": 2374
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112641
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 43691.9,
+    "error": ""
+  }
+}

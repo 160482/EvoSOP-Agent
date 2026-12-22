@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:02:58.650114+00:00",
+  "finished_at": "2026-12-20T07:03:14.035907+00:00",
+  "result": {
+    "qid": "OI-08",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.0010509924031794071,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1102,
+      "context_budget": 1102,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 535,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确拒绝生成促销文案，说明知识库无相关活动与文案规范信息，未编造优惠内容，且所引规则与证据一致。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：无法完成这段促销文案。检索片段中没有关于「老坛酸菜牛肉面」商品、第二件半价活动或任何促销文案规范的信息，因此我无法确认该活动是否存在、折扣规则如何、是否可对外宣传，也不能凭空编造价格与优惠承诺。\n\n**依据**：\n- 现有片段仅涉及：优惠券与跨店满减叠加关系调整（notice_20261120_coupon）、子账号数量上限扩容（notice_20261118_subaccount）、优惠券叠加与核销规则 3.3 条（sop_marketing_coupon_v2）、影响二次销售的判定标准 2.1 条（sop_aftersales_resale_v1）、子账号权限分级 3.1 条（sop_account_subaccount_v1）。\n- 上述片段均未提及商品促销文案、第二件半价活动或表情包文案相关规则，也没有可引用的活动编号、生效时间或适用范围。\n\n**建议操作**：\n1. 请先确认该「第二件半价」活动的正式活动单（活动名称、活动时间、适用商品 SKU、是否可与其他优惠叠加），再提供给我，我可据此撰写文案。\n2. 若该活动涉及优惠券或满减，需注意 2026-11-20 生效的公告已把跨店满减与店铺优惠券改为互斥、结算时二选一；文案中的优惠表述应与该规则一致，避免出现「折上折」类承诺。\n3. 文案对外发布前，建议由活动负责人或合规同事确认折扣表述与表情包素材，避免价格误导。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1102,
+      "budget": 1102,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 28652.6,
+    "error": ""
+  }
+}

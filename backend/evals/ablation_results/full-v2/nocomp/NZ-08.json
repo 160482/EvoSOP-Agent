@@ -1,0 +1,117 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:44:21.633368+00:00",
+  "finished_at": "2026-12-18T03:45:40.353023+00:00",
+  "result": {
+    "qid": "NZ-08",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_freight_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9825711846351624,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 20364,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2666,
+        "history": 17327
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1460,
+      "history_input_tokens": 14579,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "结论、垫付追偿、理赔口径与10/20天时效均与证据一致，无编造；但遗漏参考要点中的理赔材料清单（商品价值凭证/进价单或销售记录），且\"责任外退货标记不计入退货率\"的引用挂靠到冷层工单摘要而非其实际出处（对话记忆层），略有转述不精确。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **责任归属**：退货包裹在运输环节丢失，责任方为物流公司，不由商家承担 [Doc:TK-20261202-205#summary]。\n2. **买家退款**：责任方为物流公司时，由**平台先行垫付**买家退款，再向物流公司追偿，商家无需自行退款 [Doc:sop_logistics_lost_v1#3.1][Doc:TK-20261202-205#summary]。\n3. **货物损失（衣服）**：商家就**退货运单**发起物流理赔追偿，理赔金额按**订单实付金额全额赔付，含运费** [Doc:sop_logistics_lost_v1#3.2][Doc:TK-20261202-205#summary]。\n4. **申请时效**：物流状态停滞**满 10 天即可申请**，**满 20 天不再受理** [Doc:notice_20261115_logistics_lost#body]。本案 11 月 30 日派送失败后无轨迹，需尽快在满 20 天前提交。\n\n## 依据条款\n\n- **丢失认定**：物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递” [Doc:sop_logistics_lost_v1#2.1]；派送异常（派送失败 3 次以上且无买家自提记录）视同疑似丢失 [Doc:sop_logistics_lost_v1#2.2]。本案属“派送失败后无轨迹”，建议同时核对派送失败次数是否达 3 次以上。\n- **垫付与追偿**：买家或商家均可发起理赔，责任方为物流公司时由平台先行垫付再向物流追偿 [Doc:sop_logistics_lost_v1#3.1]；工单口径为“平台垫付买家退款；商家对退货运单发起物流理赔并申请责任外退货标记” [Doc:TK-20261202-205#summary]。\n- **赔付口径**：理赔金额按订单实付金额全额赔付，含运费 [Doc:sop_logistics_lost_v1#3.2]。\n- **时效**：原第 3.4 条“停滞满 15 天”已被 2026-11-15 生效公告修改为“满 10 天可申请、满 20 天不再受理” [Doc:sop_logistics_lost_v1#3.4][Doc:notice_20261115_logistics_lost#body]。\n- **处理流程**：商家后台 → 物流管理 → 异常包裹 → 发起理赔 → 平台 3 个工作日核定 [Doc:sop_logistics_lost_v1#sec:3]。\n- **风险提示**：虚报丢失（实际已签收）按平台欺诈处理，追回赔付并处罚 [Doc:sop_logistics_lost_v1#3.3]。\n- **退款时效条款不适用**：“商家收到退货后 48 小时内确认退款”以商家实际签收退货为前提 [Doc:sop_aftersales_7days_v1#4.1]，本案商家未收到退货，故不适用，退款走平台垫付路径。\n\n## 建议操作步骤\n\n1. **核对认定证据**：调取退货运单完整轨迹，确认派送失败次数与停滞起始时间（11 月 30 日），留存截图 [Doc:sop_logistics_lost_v1#2.1][Doc:sop_logistics_lost_v1#2.2]。\n2. **发起物流理赔**：商家后台 → 物流管理 → 异常包裹 → 发起理赔，上传退货运单与轨迹凭证，等待平台 3 个工作日核定 [Doc:sop_logistics_lost_v1#sec:3]。\n3. **申请责任外退货标记**：同步对该退货单申请责任外退货标记，避免计入店铺退货率 [Doc:TK-20261202-205#summary]。\n4. **确认退款路径**：向买家说明退款由平台先行垫付，商家侧不重复退款 [Doc:sop_logistics_lost_v1#3.1]。\n5. **卡住时效**：务必在物流停滞满 20 天前提交理赔申请，逾期不予受理 [Doc:notice_20261115_logistics_lost#body]。\n\n## 知识库未覆盖的部分\n\n- **货物成本损失的独立赔付口径**：知识库仅规定“按订单实付金额全额赔付，含运费” [Doc:sop_logistics_lost_v1#3.2]，未明确商家货损是否可按进货成本另行主张或与订单实付金额赔付并行，需向平台理赔核定环节确认。\n- **“责任外退货标记”的具体操作入口路径**：工单仅提及该处置动作 [Doc:TK-20261202-205#summary]，知识库未收录入口位置与审核时效。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "退货包裹派送失败后无物流轨迹 认定丢失 退款处理 货物损失赔付 承担规则",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9825711846351624,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 20364,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2666,
+        "history": 17327
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112235
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 151992.6,
+    "error": ""
+  }
+}

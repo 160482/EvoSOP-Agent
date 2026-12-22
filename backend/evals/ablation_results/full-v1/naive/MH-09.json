@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:05:44.890005+00:00",
+  "finished_at": "2026-12-18T03:06:08.938138+00:00",
+  "result": {
+    "qid": "MH-09",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_refund_only_v1",
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.8262155055999756,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 704,
+      "context_budget": 704,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 661,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复严格依据检索片段且未编造来源，但遗漏了商家需提供开箱视频/对比照片举证、以及举证失败按不影响二次销售正常退款这两项关键参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**  \n检索片段未规定商家针对“质量问题仅退款不退货”的具体举证清单、抗辩流程，也未明确“举证失败”的确定后果。可确定的是：买家主张质量问题并凭照片/视频凭证的，仲裁标准支持仅退款；若买家存在历史仅退款滥用情形，可进入人工审核；若仲裁误判且买家拒不退货，可走欺诈投诉与补偿评估路径。\n\n**依据**  \n- 《仅退款仲裁标准》2.1：商品存在质量问题的，凭照片/视频凭证支持仅退款。  \n- 《仅退款仲裁标准》3.2：买家历史仅退款滥用（近90天≥5次被驳回）进入人工审核。  \n- 工单 TK-20261112-202：仅退款仲裁存在误判、买家滥用且拒不退货的，引导商家提交欺诈投诉单，平台核实后限制账户并评估补偿。  \n- 《运费险理赔与运费承担规则》4.1：质量问题退货未投保的，商家承担全部运费，不得以“未投保”抗辩。  \n- 片段未列明商家反证材料类型，也未规定“举证失败”的具体处理结果。\n\n**建议操作**  \n1. 先要求买家提供质量问题照片/视频凭证；商家抗辩材料按平台提交入口要求上传，片段未列明具体清单，不宜自行推定。  \n2. 核查买家近90天仅退款被驳回次数是否≥5次；如达到，主张进入人工审核。  \n3. 若仲裁支持仅退款后买家实际拒不退货，提交欺诈投诉单，由平台核实是否滥用并评估补偿。  \n4. 若涉及质量问题退货且未投保，注意运费承担规则；但“举证失败”的确定后果需以平台仲裁页面/客服规则为准，现有片段无法确定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 704,
+      "budget": 704,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 39799.2,
+    "error": ""
+  }
+}

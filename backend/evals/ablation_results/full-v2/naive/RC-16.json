@@ -1,0 +1,80 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:31:54.191061+00:00",
+  "finished_at": "2026-12-18T03:32:14.147870+00:00",
+  "result": {
+    "qid": "RC-16",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon",
+        "sop_marketing_coupon_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9849356412887573,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 595,
+      "context_budget": 595,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 488,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 1.0,
+      "fabrications": [
+        "将已废止的《优惠券叠加与核销规则》3.3“跨店满减与店铺优惠券可同时叠加、结算时先计算满减再核销优惠券”作为现行依据引用"
+      ],
+      "rationale": "未覆盖现行互斥及退款按实付比例、已核销券不返还的要点，反而把已废止的叠加条款当作依据，并将店铺券退款处理说成无法确定。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**：目前只能确定跨店满减部分按单品分摊计算；**店铺优惠券在退款时如何分摊/退还，检索片段没有给出明确规则，无法确定具体算法**。\n\n**依据**：\n- 《优惠券叠加与核销规则》3.3：跨店满减与单张店铺优惠券可同时叠加，结算时**先计算满减再核销优惠券**。\n- 《跨店满减退款分摊规则》3.1：**单品退款金额 = 单品实付价 - 该单品分摊的满减优惠**。\n- 同规则2.2：部分退款时，**仅退还该单品分摊的优惠部分**。\n- 同规则适用范围：适用于使用跨店满减优惠的订单发生部分/全部退款时的优惠分摊。\n- 片段未包含店铺券退款分摊或退还计算条款，因此不能据此推算店铺券部分。\n\n**建议操作**：\n1. 先按《跨店满减退款分摊规则》计算该单品分摊的满减优惠及对应退款金额。\n2. 店铺券部分不要自行按比例推算，需查看该店铺券的核销/退款规则或后台退款明细确认。\n3. 若为部分退款，重点核对：该单品分摊满减、店铺券是否已核销、店铺券是否支持部分退款/是否按分摊退还；规则不明确时转运营或平台确认后再操作。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 595,
+      "budget": 595,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 32164.5,
+    "error": ""
+  }
+}

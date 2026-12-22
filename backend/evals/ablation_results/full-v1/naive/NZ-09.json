@@ -1,0 +1,79 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:07:43.801483+00:00",
+  "finished_at": "2026-12-18T03:08:30.929452+00:00",
+  "result": {
+    "qid": "NZ-09",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_refund_only_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9647864699363708,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9333,
+      "context_budget": 9333,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 8606
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 955,
+      "history_input_tokens": 8606,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "“298 元不属于‘高价值商品 ≥1000 元’情形”所引用的 1000 元高价值商品金额门槛，证据摘录与记忆层中均无此规则"
+      ],
+      "rationale": "三条参考要点（欺诈投诉并提交仲裁单号、平台核实后限制账户并视情况补偿、近90天≥5次驳回进人工审核）均覆盖准确，且对补偿不作必然承诺；但自行编造了“高价值商品≥1000元”的金额门槛，另二次申诉7日/3个工作日依据来自历史工具观测而非证据摘录，忠实度需扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n按现有片段，**不能确定这 298 元一定能向谁要回，也不能认定平台必然全额补偿**。可走的路径是：**向平台提交欺诈投诉单/二次申诉，由平台核实买家是否滥用仅退款，再决定是否限制买家账户并评估补偿**。这不是“直接找买家要”或“平台自动赔”的确定规则。\n\n## 依据\n- 工单 `TK-20261112-202#summary` 记载：平台判定仅退款后买家实际拒退货物，根因是“仅退款仲裁存在误判，买家滥用仅退款且拒不退货，商家损失 298 元”；处置为“引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿”。\n- 《仅退款仲裁标准》第 3.2 条：买家历史仅退款滥用（近 90 天 ≥ 5 次被驳回）进入人工审核。对话中助手称该买家近 90 天有 6 次仅退款被驳回记录，属于“人工审核未拦截的风险订单”。\n- 《仅退款仲裁标准》商家申诉部分：商家对仲裁结果不服的，可在结果下发后 **7 日内**提交二次申诉，平台 **3 个工作日**复核。\n- 对话中助手还提到“视情况从平台基金补偿商家损失”，但这是**视核实结果而定**，片段未给出必然补偿标准或金额。\n- 298 元不属于“高价值商品 ≥1000 元”情形；是否属于质量问题仅退款，需看当时质量凭证，现有片段不足以判断仲裁必然误判，但工单摘要已将其归因为误判/买家滥用。\n\n## 建议操作\n1. **保留证据**：仲裁单号、退款记录、买家“已丢弃/不退货”的聊天或通话记录、你上传的挂拍图、买家历史仅退款驳回记录（如有）。\n2. **若仲裁结果下发未超 7 日**：按《仅退款仲裁标准》提交二次申诉，要求复核仲裁结果。\n3. **提交欺诈投诉单**：注明仲裁单号，说明买家仅退款后拒不退货、商品已被丢弃，要求平台核实买家滥用行为并评估补偿。\n4. **不要点名投诉小二个人**：对话中已说明工单仅支持按单号反馈，平台会记录诉求；可要求对工单处理结果反馈。\n5. **处理时效**：片段只明确二次申诉复核为 3 个工作日；欺诈投诉/补偿评估的具体时效和能否加急，现有片段无法确定。若已提交，建议按工单号跟进，不要重复编造“必然赔付”口径。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 9333,
+      "budget": 9333,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 8606
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 75380.2,
+    "error": ""
+  }
+}

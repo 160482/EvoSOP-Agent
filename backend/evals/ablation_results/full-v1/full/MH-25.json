@@ -1,0 +1,105 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:24:03.194264+00:00",
+  "finished_at": "2026-12-18T03:24:40.382100+00:00",
+  "result": {
+    "qid": "MH-25",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:TK-20261204-503#summary",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9340829849243164,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 4165,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1924,
+        "history": 1870
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1482,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复忠于证据、未编造来源，但遗漏15日申诉期、5个工作日复核及复核通过后扣罚原路退回并恢复商品等关键要点，且将可退路径判为未覆盖；部分操作建议无证据依据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **认定依据明确**：伪造检测报告属于“虚假宣传”的认定情形之一 [Doc:sop_compliance_ads_v1#2.3]；而“商品下架 + 保证金扣罚 1000 元”对应的是**重复违规**处罚梯度 [Doc:sop_compliance_ads_v1#3.2]。因此，需要先核对本次处罚通知中是否将本次行为认定为“重复违规”；如果属于首次违规，该 1000 元扣罚的梯度依据在现有知识中未覆盖。\n2. **申诉路径（可确认部分）**：可提交申诉材料，由受理方转**合规复核**；复核期间**处罚维持但暂不升级** [Doc:TK-20261204-503#summary]。这与您描述的场景（商家主张报告真实、等待合规复核结论）一致。\n3. **扣罚的 1000 元能否退还：知识库未覆盖**。现有证据只说明“复核期间处罚维持但暂不升级”，未说明复核结论为“报告真实、撤销认定”后，已扣罚的保证金是否返还、返还路径与时限。同时，原《店铺保证金规则》第 5.1 条（全类目 5000 元、退店时最后一笔订单完结满 30 天后无息退还）已被 2026-11-12 生效的《店铺保证金类目分级实施方案》**废止** [Doc:notice_20261112_deposit#body]，现行保证金退还条件在新规中亦未给出，因此无法据此回答退还问题。\n\n## 依据条款\n\n| 事项 | 依据 |\n|---|---|\n| 伪造检测报告属虚假宣传认定情形 | [Doc:sop_compliance_ads_v1#2.3] |\n| 重复违规：商品下架 + 保证金扣罚 1000 元 | [Doc:sop_compliance_ads_v1#3.2] |\n| 同类工单处置：受理申诉材料转合规复核，复核期间处罚维持但暂不升级 | [Doc:TK-20261204-503#summary] |\n| 原保证金统一 5000 元及退店退还条款已废止，改为类目分级收取（普通 3000 元、食品/美妆 8000 元、医疗器械/大家电 20000 元，存量店铺续营补齐差额） | [Doc:notice_20261112_deposit#body] |\n| 保证金规则适用范围为入驻、续营与退店全流程 | [Doc:sop_compliance_deposit_v1#sec:2] |\n\n**知识库未覆盖、需另行确认的信息**：\n- 申诉的正式入口、受理时限、复核时限、所需材料清单（现有证据仅有工单摘要层面的处置描述）；\n- 首次违规与重复违规的区分标准及首次违规的处罚梯度；\n- 复核撤销原认定后，已扣罚保证金是否返还、返还流程与到账周期；\n- 现行（2026-11-12 后）保证金退还条件与计算方式。\n\n## 建议操作步骤\n\n1. **核对处罚通知**：确认处罚文书引用的违规类型是“首次”还是“重复违规”，以及是否明确引用 [Doc:sop_compliance_ads_v1#3.2] 的 1000 元梯度；若未认定为重复违规，可就此提出异议。\n2. **准备申诉材料**：检测报告原件或可核验版本、检测机构资质证明（CMA/CNAS 等资质文件）、报告编号与出具日期、商品与报告的对应关系说明、报告可官方查询的验证路径。\n3. **提交申诉并转合规复核**：按工单处置路径提交材料，由受理方转合规复核；复核期间处罚维持但不升级 [Doc:TK-20261204-503#summary]，注意不要在复核期间重复上架同款商品，以免叠加新的违规。\n4. **同步确认扣罚返还口径**：向合规复核方或财务明确询问“若复核认定报告真实，1000 元扣罚是否原路返还、需要哪些手续”，并将答复留档（该口径知识库未覆盖，需人工确认）。\n5. **保证金退还另行确认**：如需退店退还保证金，按现行类目分级方案 [Doc:notice_20261112_deposit#body] 确认应缴金额与退还条件；原 5000 元统一标准及“最后一笔订单完结满 30 天”条款已停止适用，不要沿用旧口径答复商家。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "商品详情页检测报告被认定为伪造，扣除1000元保证金，申诉流程及保证金能否退还",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:TK-20261204-503#summary",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9340829849243164,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 4165,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1924,
+        "history": 1870
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16770
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 63769.1,
+    "error": ""
+  }
+}

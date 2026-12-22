@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:21:26.842880+00:00",
+  "finished_at": "2026-12-18T03:21:53.116654+00:00",
+  "result": {
+    "qid": "RC-25",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:notice_20261118_subaccount#body",
+        "Doc:TK-20261119-505#summary",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#2.2",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#2.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9588828086853027,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2928,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1280,
+        "history": 1277
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1292,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "主要结论、数值与红线均正确且未把废止条款当现行规则，但漏掉认证免费及审核1个工作日两项要点，并含“升级至账号与权限管理侧”等轻微无依据处置建议。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **子账号扩容**：旧规则中“每家店铺最多 20 个子账号、超出需联系商务经理特批”的条款已于 2026-11-18 被公告废止。现行规则为：**完成企业认证的店铺，子账号上限提升至 50 个；未完成企业认证的店铺维持 20 个**。因此，双 11 扩编客服时，应先完成企业认证，再新增子账号，无需走商务经理特批 [Doc:notice_20261118_subaccount#body]；工单处置也印证了这一路径 [Doc:TK-20261119-505#summary]。\n2. **财务子账号代为提现**：**不可以**。资金操作（提现、保证金）仅主账号可用，子账号一律无权限，即使该子账号是财务岗、即使主账号出差期间也一样 [Doc:sop_account_subaccount_v1#3.2]。\n\n## 依据条款\n\n- 《子账号数量上限扩容公告》（生效日期 2026-11-18）：废止《子账号开设与权限规则》第 2.2 条；变更后规则为“完成企业认证的店铺子账号上限提升至 50 个；未认证店铺维持 20 个”；变更原因为“双 11 后商家团队扩编需求集中，扩容以企业认证为前提” [Doc:notice_20261118_subaccount#body]。\n- 被废止的旧条款原文（仅留档，不再适用）：“每家店铺最多可开设 20 个子账号，超出需求需联系商务经理特批” [Doc:sop_account_subaccount_v1#2.2]。\n- 《子账号开设与权限规则》第 3.2 条：资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Doc:sop_account_subaccount_v1#3.2]。\n- 工单《子账号开满 20 个扩容咨询》（2026-11-19）：根因为“子账号达到旧上限 20 个，商家不了解扩容新规”；处置为“引导完成企业认证以提升上限至 50，明确资金权限红线” [Doc:TK-20261119-505#summary]。\n- 补充：新增子账号须实名（手机号 + 员工真实姓名）[Doc:sop_account_subaccount_v1#2.1]；操作路径为“主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活” [Doc:sop_account_subaccount_v1#sec:3]。\n- 补充：若主账号自行提现且单日超过 50 万，需提前 1 个工作日预约大额通道 [Doc:sop_payment_withdraw_v1#2.2]。\n\n## 建议操作步骤\n\n**A. 客服扩编（子账号扩容）**\n1. 确认店铺是否已完成企业认证：未认证的店铺上限仍为 20 个，需先完成企业认证；认证后上限自动提升至 50 个 [Doc:notice_20261118_subaccount#body]。\n2. 由主账号进入“店员管理 → 新增子账号”，逐个录入员工手机号与真实姓名完成实名 [Doc:sop_account_subaccount_v1#2.1][Doc:sop_account_subaccount_v1#sec:3]。\n3. 按岗位配置权限，员工手机验证激活后即可使用 [Doc:sop_account_subaccount_v1#sec:3]。\n4. 向商家明确告知：不要再按旧规则“联系商务经理特批”，该条款已废止 [Doc:notice_20261118_subaccount#body]。\n\n**B. 出差期间提现需求**\n1. 明确回复财务子账号无法代为提现，这是权限红线，不可通过配置权限绕过 [Doc:sop_account_subaccount_v1#3.2]。\n2. 替代方案：由主账号本人操作提现；若单日金额超过 50 万，提前 1 个工作日预约大额通道 [Doc:sop_payment_withdraw_v1#2.2]。\n3. 若主账号确实无法操作，需升级至账号与权限管理侧确认是否有其他合规路径；现有知识库未覆盖“主账号不可用时的资金操作代办”场景，缺少该流程的规则依据，请勿自行承诺。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "客服子账号数量上限 20 个如何扩容；出差期间财务子账号能否代为提现 子账号提现权限",
+      "reason": "Wiki 目录仅有运费险与延迟发货规则，不涉及子账号配额与提现操作，需转向知识库检索具体操作与限制。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261118_subaccount#body",
+        "Doc:TK-20261119-505#summary",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#2.2",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#2.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9588828086853027,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2928,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1280,
+        "history": 1277
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17421
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 44421.0,
+    "error": ""
+  }
+}

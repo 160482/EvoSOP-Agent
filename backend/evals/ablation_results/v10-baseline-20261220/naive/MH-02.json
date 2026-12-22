@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:57:10.834479+00:00",
+  "finished_at": "2026-12-20T06:57:30.347125+00:00",
+  "result": {
+    "qid": "MH-02",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_force_v1",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9940589666366577,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 738,
+      "context_budget": 738,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 551,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "结论与参考要点一致，引用规则和工单均有依据，但未将“24小时内报备”作为明确操作要点突出，关键时限覆盖略不足。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 若你的不可抗力报备已**审核通过**，且报备起止时间覆盖泉州仓库停工三天，则**报备起止时间内的延迟发货订单不纳入赔付**。\n- 之前已被扣的赔付**不能直接确定可退**：需属于报备起止时间内，并按工单处置路径完成补报/申诉且审核通过后，才可按“赔付申诉原路退回”处理；若报备未成功或订单不在报备时间内，则无法确定免责。\n\n**依据**\n- 《不可抗力报备与免责规则》3.1：报备成功后，报备起止时间内的发货延迟不纳入赔付。\n- 工单 TK-20261102-101 摘要：台风红色预警属不可抗力；商家未在24小时内完成报备，导致延迟发货订单进入赔付流程；处置为引导商家补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回。\n- 《延迟发货判定与赔付规则》3.2：延迟发货订单一律按该笔订单实付金额的5%支付违约赔付，上不封顶；3.1：赔付对象为买家，平台从商家保证金中代扣。\n\n**建议操作**\n1. 先核对报备是否已**审核通过**，以及报备起止时间是否完整覆盖停工三天。\n2. 对报备期间内已进入赔付流程的订单，按工单路径提交不可抗力补报/赔付申诉，并上传红色预警凭证。\n3. 审核通过后，按工单处置说明申请赔付原路退回；若报备未通过或订单不在报备起止时间内，则需按延迟发货赔付规则处理。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 738,
+      "budget": 738,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 33984.0,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:07:12.519512+00:00",
+  "finished_at": "2026-12-18T03:08:13.254120+00:00",
+  "result": {
+    "qid": "NZ-05",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect",
+        "sop_marketing_priceprotect_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9658821225166321,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 10061,
+      "context_budget": 10061,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 9047
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 940,
+      "history_input_tokens": 9047,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "规则、生效日、原因与券使用均准确且来源可溯，但遗漏并误称无法确认“平台券由平台出资、公告未改变商家侧义务”这一已明确要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**：不是平台“搞鬼”，而是价保补差方式已按 2026-11-08 生效的公告统一调整：补差由现金改为**等额平台优惠券**（不可提现、90 天有效）。86 元差价本身的计算口径未变，只是发放形式变了。但“86 元具体怎么算出来的”以及“出资方是谁”，现有片段不足以确认，需另行核实。\n\n**依据**\n- 《大促价保补差方式调整通知》（notice，生效 2026-11-08）：废止《大促价保执行规则》第 4.1 条（原“一律以现金形式退还差价至买家原支付账户，实时到账”）；变更后为“价保补差改为发放等额平台优惠券（不可提现、90 天有效），不再以现金形式退还差价”。变更原因：现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者。\n- 工单 TK-20261109-301《价保补差方式争议（现金改券）》：根因是“价保补差规则已由现金改为等额平台券，商家仍按旧口径向买家解释”；处置为“向商家提供新规解释口径与出资说明”。\n- 差价口径（《大促价保执行规则》3.1）：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；工单 TK-20261126-303 另确认新低价含跨店满减分摊时需计入分摊优惠。\n- 注意：片段中**没有**出资方（平台/商家）的具体规则条文，仅有“提供出资说明”的处置记录，因此出资归属无法依据现有片段确定；异议工单须在生效日前提交，现已过生效日，按新规执行。\n\n**建议操作**\n1. 对买家解释口径：说明 11 月 8 日起价保补差统一改为等额平台券，原因是原现金通道被批量套利刷单，为保障真实消费者权益；券不可提现、90 天有效，可正常下单抵扣，金额与现金补差等额（本例 86 元）。\n2. 若买家质疑 86 元金额：按“价保期内最低成交价 − 实付单价（不含运费）”复核，注意新低价含跨店满减分摊的要计入；具体订单数值请以系统比价结果为准，我这边无法核实该单明细。\n3. 若买家坚持要现金：明确告知旧现金条款已废止、现行规则无现金补差通道，不要按旧口径承诺现金；如仍有争议，走营销活动工单升级处理。\n4. 出资方问题：请以商家后台的出资说明/账单科目为准，现有片段无法给出确定结论，建议提交工单向营销活动侧确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 10061,
+      "budget": 10061,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 9047
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 80973.0,
+    "error": ""
+  }
+}

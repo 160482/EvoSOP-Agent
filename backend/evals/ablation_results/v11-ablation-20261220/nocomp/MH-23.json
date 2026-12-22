@@ -1,0 +1,133 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:32:46.367091+00:00",
+  "finished_at": "2026-12-20T08:33:06.613074+00:00",
+  "result": {
+    "qid": "MH-23",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_compliance_license"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "TK-20261124-502"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1752,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 381,
+        "cold": 0,
+        "history": 357
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 719,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1321,
+      "session_prefix_ratio": 0.7539954337899544,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2752.17,
+      "ttft_ms": 7424.03,
+      "prompt_tokens": 1187,
+      "completion_tokens": 915,
+      "cached_tokens": 768,
+      "cache_miss_tokens": 419,
+      "reasoning_tokens": 401,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复完整准确覆盖缓冲期15天、补传新证2个工作日审核后自动恢复、临期30天推送提醒等要点且引用无误，仅遗漏「平台不承担销量损失」这一参考要点，故准确率扣1分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n可以恢复，但**前提是补传新证并通过平台审核**，且必须在 **15 天缓冲期**内完成。在您拿到新证并上传审核通过之前，商品仍处于下架状态，不会自动恢复；只要新证能在缓冲期内办下来并审核通过，商品会自动恢复上架，无需重新发布。\n\n## 依据条款\n\n- 证照过期未更新的，相关类目商品下架，并保留 **15 天缓冲期** [Wiki:sop_compliance_license]（第 3.1 条）\n- 缓冲期内补传新证并通过审核的，商品**自动恢复上架** [Wiki:sop_compliance_license]（第 3.2 条）\n- 处理流程为：商家后台 → 店铺资质 → 上传新证 → 平台 **2 个工作日**审核 → 商品恢复上架 [Wiki:sop_compliance_license]（第 4 条）\n- 证照临期（距到期 ≤ 30 天）时系统会提前 30 天推送换证提醒，平台每季度批量核验一次 [Wiki:sop_compliance_license]（第 2.1、2.2 条）\n\n## 建议操作步骤\n\n1. **先确认缓冲期剩余天数**：从证照过期日开始计算 15 天缓冲期，核对您的新证预计办下时间是否落在缓冲期内。\n2. **新证到手后立即上传**：路径为「商家后台 → 店铺资质 → 上传新证」[Wiki:sop_compliance_license]。\n3. **预留审核时间**：平台审核需 2 个工作日，请把这段时间计入缓冲期，避免卡在缓冲期末尾上传导致审核未完成 [Wiki:sop_compliance_license]。\n4. **审核通过后核对商品状态**：通过后商品应自动恢复上架，可自行检查类目商品是否已恢复；若未恢复，凭审核通过记录联系平台核实。\n\n**需提示的不确定点**：知识库仅规定「保留 15 天缓冲期」，**未覆盖缓冲期届满后仍未补传新证的处理方式**（如是否延长下架、是否影响店铺其他类目等）。若您的新证预计办下时间可能超过缓冲期，建议尽快联系平台确认，此部分缺少规则依据，无法给出确定结论。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_compliance_license"
+      ],
+      "rag_query": "食品经营许可证到期 类目商品下架 换证期间恢复上架",
+      "reason": "该问题问的是资质证照失效与换证期间商品能否恢复这一规则定义，应查阅合规经营域中的资质证照核验与失效处理规则。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_license"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1752,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 381,
+        "cold": 0,
+        "history": 357
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59587,
+        "history": 114174
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1321,
+      "session_prefix_ratio": 0.7539954337899544,
+      "session_prefix_sha": "4d766bcea33261e3",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 36797.7,
+    "error": ""
+  }
+}

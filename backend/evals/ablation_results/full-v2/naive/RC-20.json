@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:32:11.547999+00:00",
+  "finished_at": "2026-12-18T03:32:28.175727+00:00",
+  "result": {
+    "qid": "RC-20",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook",
+        "sop_it_webhook_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9823164343833923,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 797,
+      "context_budget": 797,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 596,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确引用升级公告的指数退避 1/2/4/8/16 分钟共 5 次、每次重试重新计算签名并更新时间戳，明确指出旧固定 5 分钟条款已废止不适用，对验签失败处置明确说明知识库未覆盖而未编造，并给出不越界的排障建议。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：Webhook 失败重试时，签名不是“失效后继续沿用旧签名”，而是**每次重试都会重新计算签名并更新时间戳**；接收端应按每次请求携带的签名头重新验签。至于“时间戳变了导致验签失败”的具体处理流程，检索片段**没有规定**，无法确定平台或接收端的标准处置规则。\n\n**依据**：\n- 2026-12-05 生效的《Webhook 推送重试策略升级公告》修改《消息推送 Webhook 重试规则》第 3.2 条：推送失败重试改为指数退避，按 **1/2/4/8/16 分钟**重试共 **5 次**，且**每次重试重新计算签名（时间戳更新）**。\n- 原第 3.2 条“固定间隔 5 分钟重试，最多重试 5 次后丢弃该消息”已被修改，生效日起旧条款停止适用。\n- 《消息推送 Webhook 重试规则》第 2.2 条：推送消息带签名头 **X-Evosop-Signature**，接收端应验签。\n- 片段未提供验签失败时的重试、容错、时间戳容忍窗口或人工处理规则。\n\n**建议操作**：\n1. 确认当前是否已过 **2026-12-05**；生效后按新重试规则处理。\n2. 接收端每次收到重试请求时，读取本次请求的 **X-Evosop-Signature** 和对应时间戳重新验签，不要复用首次推送的旧签名。\n3. 若因时间戳变化验签失败，先核对签名头、消息体、签名算法/密钥配置及服务器时钟是否一致，并保留请求日志。\n4. 具体“验签失败后是否重试、如何补偿、时间戳允许偏差多少”在现有片段中无法确定，建议向平台侧确认，不要自行按旧规则或猜测的容忍窗口处理。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 797,
+      "budget": 797,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 31105.5,
+    "error": ""
+  }
+}

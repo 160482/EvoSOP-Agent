@@ -1,0 +1,103 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:24:50.072524+00:00",
+  "finished_at": "2026-12-18T03:25:32.099494+00:00",
+  "result": {
+    "qid": "NZ-07",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 3,
+      "citations": [
+        "Doc:TK-20261128-204#summary",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:notice_20261105_aftersales_7days#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9340155124664307,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7823,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1926,
+        "history": 5526
+      },
+      "saved_by_masking": 6111,
+      "masked_tool_obs": 6,
+      "truncated_count": 0,
+      "output_tokens": 966,
+      "history_input_tokens": 9689,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "引用来源均真实存在且内容与证据一致，无虚构来源；但遗漏参考要点中“商家未提供有效举证按不影响二次销售处理、需正常退款”的关键处理路径及“清晰对比照片”的举证方式，且对视频应含内容的表述属轻微推断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**不建议直接单方面拒绝退款。** 吊牌剪除、防尘袋缺失属于“影响二次销售”的争议情形，平台口径是**先举证、再折价协商**，协商不成走平台仲裁，而不是商家自行拒退 [Doc:TK-20261128-204#summary]。同时需注意退款确认时效，避免因超时被系统自动退款 [Doc:sop_aftersales_7days_v1#4.1]。\n\n## 依据条款\n\n1. **同类工单处置口径**：退货商品吊牌缺失影响二次销售时，争议焦点为**举证与折价协商**；处置方式为指引商家通过工单上传开箱视频举证，并说明折价协商与平台仲裁路径 [Doc:TK-20261128-204#summary]。\n2. **退款确认时效**：商家收到退货后应在 **48 小时内**确认退款，逾期系统自动退款 [Doc:sop_aftersales_7days_v1#4.1]。因此不能以“等协商结果”为由长期挂起不处理。\n3. **退货期限口径（如涉及时效争议）**：七天无理由退货期限自买家签收商品**当日 24:00** 起算，第 8 日 0 点前（含）仍可提交退货申请；旧“签收次日”口径已废止 [Doc:notice_20261105_aftersales_7days#body]。若买家在期限内提交，不宜以超时效为由拒退。\n\n**知识库未覆盖的部分**：本次检索片段中**没有**“影响二次销售的判定标准”正式条款原文，因此以下两点无法给出确定结论，需另行核实规则原文：\n- 防尘袋缺失是否单独构成“影响二次销售”；\n- 折价比例的具体计算标准（如按吊牌/配件缺失折价多少）。\n\n## 建议操作步骤\n\n1. **固定证据**：通过**工单系统**上传开箱视频（勿通过私人渠道发送），视频应能体现包裹完整性、吊牌剪除与防尘袋缺失状态 [Doc:TK-20261128-204#summary]。\n2. **发起折价协商**：在工单中说明商品现状，向买家提出折价退款方案并留存沟通记录 [Doc:TK-20261128-204#summary]。\n3. **协商不成转仲裁**：买家不接受折价方案的，按争议流程提交平台仲裁，由平台依据举证材料判定 [Doc:TK-20261128-204#summary]。\n4. **卡住时效节点**：在收到退货后 48 小时内完成确认或提交仲裁/争议流程，避免触发系统自动退款 [Doc:sop_aftersales_7days_v1#4.1]。\n5. **补充核实**：就防尘袋缺失的判定与折价比例，建议向平台规则原文或规则咨询入口确认后再对外报价，避免口径偏差。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "买家退货商品吊牌已剪、防尘袋缺失，卖家能否拒绝退款及如何举证（开箱视频、退货验收凭证）",
+      "reason": "问题属于具体退货验收与举证操作细节，现有 Wiki 目录无直接对应规则，需检索案例与操作指引。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:TK-20261128-204#summary",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:notice_20261105_aftersales_7days#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9340155124664307,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7823,
+      "budget": 16384,
+      "saved_by_masking": 6111,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1926,
+        "history": 5526
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16780
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 78295.7,
+    "error": ""
+  }
+}

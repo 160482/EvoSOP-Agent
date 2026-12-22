@@ -1,0 +1,146 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T11:48:08.550359+00:00",
+  "finished_at": "2026-12-20T11:48:48.071985+00:00",
+  "result": {
+    "qid": "NZ-06",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_logistics_return_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8295858502388,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16971,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 430,
+        "cold": 3104,
+        "history": 12328
+      },
+      "saved_by_masking": 11667,
+      "masked_tool_obs": 9,
+      "truncated_count": 0,
+      "output_tokens": 1285,
+      "history_input_tokens": 20519,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 13380,
+      "session_prefix_ratio": 0.788403747569383,
+      "mask_pending_tokens": 3944,
+      "first_token_ms": 9577.17,
+      "ttft_ms": 17573.88,
+      "prompt_tokens": 12267,
+      "completion_tokens": 1600,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 11755,
+      "reasoning_tokens": 688,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "引用条款均有依据、无编造，但未按参考要点指出「3 天仍在正常时效内（一般 1-3 个工作日到账）」，反而称工单未给时效、不建议向买家承诺，属遗漏且与工单「到账延迟处于正常时效内」的结论贴合不足，其余超保额责任划分与索要凭证、协商折中处理路径均正确。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**1）运费险到账时效：知识库未覆盖具体天数，无法判断\"三天未到账\"是否异常。** 规则只明确\"退货完成（商家签收）后，运费险自动理赔，额度以保单为准（默认首重 10 元）\"[Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.1]，**未载明理赔到账的具体时效（工作日/自然日天数）**。此前对话中\"一般 1-3 个工作日到账\"的说法在知识库与检索证据中均无出处，请勿据此向买家承诺；工单 TK-20261120-203 仅提及\"运费险到账延迟处于正常时效内\"，同样未给出天数 [Doc:TK-20261120-203#summary]。\n\n**2）超保额部分（18 元 − 10 元 = 8 元）：按责任划分，谁的责任谁承担。** 商家责任（质量、错发、漏发）由商家承担，买家责任（七天无理由、拍错）由买家承担 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.2]。因此这 8 元由谁出，取决于本单退货原因的责任归属，**不能仅凭买家口头主张\"质量问题\"就直接判给商家**。\n\n## 依据条款\n\n- 运费险在商家签收退货后自动理赔，额度以保单为准（默认首重 10 元）[Doc:sop_aftersales_freight_v1#2.1]。\n- 超出保额部分按责任划分：商家责任商家承担，买家责任买家承担 [Doc:sop_aftersales_freight_v1#2.2]。\n- 责任类型参照：商家责任为质量、错发、漏发 [Doc:sop_aftersales_freight_v1#3.1]；买家原因为七天无理由、拍错 [Doc:sop_aftersales_freight_v1#3.2]。**需说明**：上述两条位于规则\"未投保订单\"章节，证据未明确其是否直接适用于已投保订单的超保额划分，仅可作为责任类型的参照口径。\n- 同类工单处置口径：说明理赔时效与超保额责任划分，并引导商家向买家索要质量凭证 [Doc:TK-20261120-203#summary]。\n- 买家原因退货的运费由买家承担，有运费险的先走运费险 [Doc:sop_logistics_return_v1#sec:3]。\n\n## 建议操作步骤\n\n1. **先查理赔状态**：在售后/保单页核对该订单运费险的保单额度（是否为首重 10 元）与理赔进度，确认是否已触发自动理赔、是否处于待补件或失败状态。\n2. **不承诺到账天数**：因规则未载明到账时效，向买家说明\"签收后自动理赔、额度以保单为准\"，具体到账时间以保单/理赔页面显示为准；如系统显示已超期或理赔失败，再提工单核查。\n3. **确定 8 元差额责任方**：核对退货原因字段——\n   - 若为七天无理由/拍错等买家原因：8 元由买家承担 [Doc:sop_aftersales_freight_v1#2.2][Doc:sop_aftersales_freight_v1#3.2]；\n   - 若主张质量问题/错发/漏发：需买家提供照片、视频等质量凭证，凭证成立则 8 元由商家承担 [Doc:sop_aftersales_freight_v1#2.2][Doc:sop_aftersales_freight_v1#3.1]；无凭证时不要直接认责，可先协商折中处理。\n4. **留档**：将凭证、责任判定与沟通记录留存，避免后续仲裁时无举证。\n\n**缺少的信息**（如需进一步判定，请补充）：本单运费险保单的理赔状态与到账时效标准、退货原因字段的实际取值、买家是否已提供质量凭证。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "运费险到账时效 理赔多久到账 保额不足差额由谁承担 顺丰运费超过保额",
+      "reason": "运费险的保额上限、理赔到账时效和超额运费承担均属于《运费险理赔与运费承担规则》的定义，但还须结合该用户三天未到账、18 元运费超出 10 元保额的具体情形进行对照。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_logistics_return_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8295858502388,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 16971,
+      "budget": 65536,
+      "saved_by_masking": 11667,
+      "masked_tool_obs": 9,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 430,
+        "cold": 3104,
+        "history": 12328
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28181,
+        "history": 60884
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 13380,
+      "session_prefix_ratio": 0.788403747569383,
+      "session_prefix_sha": "d164646b8ed19555",
+      "mask_pending_tokens": 3944,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 71953.8,
+    "error": ""
+  }
+}

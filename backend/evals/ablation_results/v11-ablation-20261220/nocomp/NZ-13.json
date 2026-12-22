@@ -1,0 +1,145 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:35:48.821922+00:00",
+  "finished_at": "2026-12-20T08:36:45.028958+00:00",
+  "result": {
+    "qid": "NZ-13",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:TK-20261207-603#summary",
+        "Wiki:sop_aftersales_refund_only"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.991597592830658,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 28036,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 786,
+        "cold": 2923,
+        "history": 23313
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1178,
+      "history_input_tokens": 19779,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 24282,
+      "session_prefix_ratio": 0.8661007276358967,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 4228.56,
+      "ttft_ms": 16356.75,
+      "prompt_tokens": 20584,
+      "completion_tokens": 1823,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 20072,
+      "reasoning_tokens": 977,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复事实均能在证据摘录中查证、无虚构来源，但遗漏“共 5 次总跨度 31 分钟”“补偿接口单次最多 24 小时”“验签时间戳窗口 ±5 分钟”三个关键数值（其中 24 小时为对话历史中已确认的事实却被告知无依据），并冗余引用了与问题无关的仅退款仲裁申诉条款。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **已丢弃的售后 Webhook 消息只能通过开放平台“消息补偿”接口按时间窗拉取补回**，这是规则中唯一明示的兜底通道 [Wiki:sop_it_webhook][Doc:sop_it_webhook_v1#sec:3]。\n2. **12 月 5 日起重试策略已升级为指数退避（1/2/4/8/16 分钟共 5 次）**，您提到的“5 分钟间隔重试 5 次”是已废止的旧条款，不再适用 [Doc:notice_20261205_webhook#body]。\n3. **“因消息推送失败导致售后超时”的免责或时效顺延规则，知识库未覆盖**，无法给出确定结论；需另行向平台确认，且不得向商家承诺规则之外的时效。\n\n## 依据条款\n\n- 重试策略：推送失败后按指数退避重试，第 1/2/4/8/16 分钟各重试一次，共 5 次，重试耗尽后丢弃该消息 [Wiki:sop_it_webhook]；旧“固定间隔 5 分钟重试 5 次”条款已废止留档 [Doc:notice_20261205_webhook#body]。\n- 消息补偿：重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取 [Wiki:sop_it_webhook][Doc:sop_it_webhook_v1#sec:3]。\n- 适用范围：订单、售后、物流消息的 Webhook 失败重试均适用本规则 [Doc:sop_it_webhook_v1#sec:2]。\n- 推送要求：接收端须在 3 秒内返回 2xx，超时或非 2xx 均视为推送失败 [Wiki:sop_it_webhook][Doc:sop_it_webhook_v1#2.1]。\n- 签名：每次重试均重新计算签名，签名时间戳同步更新 [Wiki:sop_it_webhook]。\n- 同类工单处置口径：网络抖动超时导致消息丢弃的，处置为“同步指数退避新策略 + 消息补偿接口兜底” [Doc:TK-20261207-603#summary]。\n\n## 建议操作步骤\n\n1. **先补数据**：调用开放平台“消息补偿”接口，按时间窗拉取 12 月 6 日晚抖动时段被丢弃的售后消息，补入本地处理队列并优先处理已临近超时的工单。\n   - 注：知识库仅写明“按时间窗拉取”，**未规定时间窗的具体时长与可拉取的消息类型范围**，请以开放平台接口文档为准，或提工单确认（此前对话中提到的“24 小时窗口”在知识库中无依据，请勿据此规划）。\n2. **修接收端**：确认接收端在 3 秒内返回 2xx，避免恢复后再次被判为推送失败 [Doc:sop_it_webhook_v1#2.1]。\n3. **改验签逻辑**：按“每次重试重新计算签名、时间戳同步更新”适配验签，避免重试消息因时间戳变化被误拒 [Wiki:sop_it_webhook]。\n4. **售后超时部分**：知识库未覆盖“推送失败导致售后超时”的免责/顺延规则，建议提交工单至平台确认是否存在补救通道；对商家沟通时不要承诺规则外的时效。\n5. **若已产生仅退款仲裁结果且商家不服**：可在结果下发后 7 日内提交二次申诉，平台在收到申诉后 3 个工作日内完成复核 [Wiki:sop_aftersales_refund_only]——但该通道仅针对仲裁结果本身，不等同于对消息丢失导致超时的免责。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_it_webhook",
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "售后 Webhook 消息推送失败丢失 补推重试机制 售后处理超时 补救措施",
+      "reason": "需要先查 Webhook 重试/补推规则与售后超时判定标准，再对照具体丢消息场景的补推操作与工单补救细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:TK-20261207-603#summary",
+        "Wiki:sop_aftersales_refund_only"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.991597592830658,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 28036,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 786,
+        "cold": 2923,
+        "history": 23313
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59195,
+        "history": 110597
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 24282,
+      "session_prefix_ratio": 0.8661007276358967,
+      "session_prefix_sha": "859c1b6af29bd655",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 84528.9,
+    "error": ""
+  }
+}

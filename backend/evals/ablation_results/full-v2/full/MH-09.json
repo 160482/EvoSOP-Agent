@@ -1,0 +1,117 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:51:06.257419+00:00",
+  "finished_at": "2026-12-18T03:52:27.644402+00:00",
+  "result": {
+    "qid": "MH-09",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 12,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:TK-20261128-204#summary",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:TK-20261112-202#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9553224444389343,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6458,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3052,
+        "history": 3035
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 2060,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": null,
+      "accuracy": null,
+      "fabrications": [],
+      "rationale": "",
+      "judge_model": "",
+      "degraded": true,
+      "degrade_reason": "LLM-as-a-Judge 调用失败，降级为仅确定性校验：LLM 返回空 content（reasoning 模型可能被 max_tokens 截断，finish_reason=length），请增大 max_tokens"
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true
+    },
+    "answer": "## 结论\n\n1. **买家的举证门槛**：买家以「商品存在质量问题」申请仅退款不退货的，**凭照片/视频凭证即可支持仅退款**，即买家的举证形式要求较低（照片/视频即可）[Doc:sop_aftersales_refund_only_v1#2.1]。商家要抗辩，需提交**反证**推翻该质量主张。\n2. **商家如何举证**：知识库**未收录**仅退款质量争议中商家举证的专门条款（无举证材料清单、举证时限、是否需第三方质检报告等规定）。可参照的仅有工单处置实践：**通过工单上传开箱视频举证**[Doc:TK-20261128-204#summary]，以及**向买家索要质量凭证**以固定争议事实[Doc:TK-20261120-203#summary]。\n3. **举证失败的后果**：知识库中唯一明确的「未有效举证」后果条款出自《影响二次销售的判定标准》——**商家未提供有效举证的，按不影响二次销售处理，需正常退款**[Doc:sop_aftersales_resale_v1#3.2]。该条**适用于二次销售争议，并非仅退款质量争议的直接条款**，只能作为「举证不利由商家承担退款后果」的参照原则，不能直接援引为仅退款仲裁的裁判依据。\n4. **抗辩可用的其他抗辩点**（若事实符合）：高价值商品（≥1000 元）原则上不支持仅退款，需走退货退款[Doc:sop_aftersales_refund_only_v1#3.1]；买家近 90 天 ≥5 次仅退款被驳回的，进入人工审核[Doc:sop_aftersales_refund_only_v1#3.2]。\n\n## 依据条款\n\n| 事项 | 条款 |\n|---|---|\n| 适用范围：买家申请「仅退款不退货」的争议仲裁 | [Doc:sop_aftersales_refund_only_v1#sec:2] |\n| 质量问题凭照片/视频凭证支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.1] |\n| 金额 ≤10 元且退货成本高于商品价值，系统可自动支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.2] |\n| 生鲜签收 24 小时内坏果率超 30% 支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.3] |\n| 高价值（≥1000 元）原则上不支持仅退款 | [Doc:sop_aftersales_refund_only_v1#3.1] |\n| 买家历史仅退款滥用（近 90 天 ≥5 次被驳回）进入人工审核 | [Doc:sop_aftersales_refund_only_v1#3.2] |\n| 商家未提供有效举证的，按不影响二次销售处理，需正常退款（二次销售场景） | [Doc:sop_aftersales_resale_v1#3.2] |\n| 商家不服仲裁结果，结果下发后 7 日内提交二次申诉，平台 3 个工作日复核 | [Doc:sop_aftersales_refund_only_v1#sec:3] |\n| 质量问题退货未投保的，商家承担全部运费，不得以「未投保」抗辩 | [Doc:sop_aftersales_freight_v1#4.1] |\n| 工单实践：指引商家通过工单上传开箱视频举证 | [Doc:TK-20261128-204#summary] |\n| 工单实践：引导商家向买家索要质量凭证 | [Doc:TK-20261120-203#summary] |\n| 工单实践：仅退款仲裁误判且买家拒不退货，引导提交欺诈投诉单 | [Doc:TK-20261112-202#summary] |\n\n## 建议操作步骤\n\n1. **先核对是否落入「自动支持仅退款」区间**：订单金额是否 ≤10 元且退货成本高于商品价值[Doc:sop_aftersales_refund_only_v1#2.2]；是否生鲜且签收 24 小时内坏果率超 30%[Doc:sop_aftersales_refund_only_v1#2.3]。若落入，抗辩空间极小，建议直接按规则处理。\n2. **核对商品价值**：若订单商品 ≥1000 元，主张原则上不支持仅退款、应走退货退款[Doc:sop_aftersales_refund_only_v1#3.1]。\n3. **核对买家历史**：若买家近 90 天 ≥5 次仅退款被驳回，主张该单进入人工审核[Doc:sop_aftersales_refund_only_v1#3.2]。\n4. **固定反证**：通过工单上传**开箱视频**（收货、拆包、商品状态完整链路）[Doc:TK-20261128-204#summary]；同时向买家索要质量凭证（照片/视频原件、拍摄时间、商品批次）[Doc:TK-20261120-203#summary]，用于比对买家凭证与实物是否一致。\n5. **注意运费风险**：若最终认定为质量问题退货且未投保运费险，运费由商家全额承担，不得以「未投保」抗辩[Doc:sop_aftersales_freight_v1#4.1]。\n6. **仲裁结果不利时的救济**：在结果下发后 **7 日内**提交二次申诉，平台 3 个工作日内复核[Doc:sop_aftersales_refund_only_v1#sec:3]；若属仲裁误判且买家拒不退货，提交**欺诈投诉单**，平台核实买家滥用行为后限制其账户并评估补偿[Doc:TK-20261112-202#summary]。\n\n## 知识库未覆盖的部分\n\n以下问题在 <wiki_knowledge> 与 <retrieved_evidence> 中**均无对应条款**，无法给出确定口径，建议向平台规则/仲裁侧确认：\n\n- 仅退款质量争议中**商家举证的材料清单与形式要求**（是否必须开箱视频、是否需第三方质检报告）；\n- 商家举证的**时限**（提交反证的截止节点）；\n- 商家举证失败在**仅退款质量争议**中的直接后果条款（现有 [Doc:sop_aftersales_resale_v1#3.2] 仅针对二次销售争议）；\n- 买家照片/视频凭证的**采信标准**（拍摄时间、清晰度、是否需连续未剪辑）。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "买家以质量问题申请仅退款不退货，商家如何举证抗辩 质量问题举证责任 举证失败后果 仅退款判定",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:TK-20261128-204#summary",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:TK-20261112-202#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9553224444389343,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6458,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3052,
+        "history": 3035
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 15721
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 145322.7,
+    "error": ""
+  }
+}

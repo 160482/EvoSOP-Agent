@@ -1,0 +1,121 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:06:42.638815+00:00",
+  "finished_at": "2026-12-20T07:07:25.918507+00:00",
+  "result": {
+    "qid": "MH-07",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Wiki:sop_logistics_lost",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Wiki:sop_logistics_return"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_freight_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9686266183853149,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9377,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1262,
+        "cold": 2824,
+        "history": 4118
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1736,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、时效新旧口径、理赔流程与垫付追偿均准确覆盖参考要点；仅「平台先行垫付」误标注为冷层 sec:3（处理流程段落），内容实际出自温层 3.1，属转述引用不精确，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n该单属于**退货包裹运输途中丢失**，责任方为物流公司，按现行《包裹丢失认定与理赔规则》处理：**先由平台垫付买家退款，商家再对退货运单发起物流理赔并申请责任外退货标记** [Doc:TK-20261202-205#summary]。但能否立即受理理赔，取决于两个待核实事实：**派送失败次数是否达到 3 次以上**、**物流停滞天数是否落在 10～20 天窗口内** [Wiki:sop_logistics_lost]。\n\n---\n\n## 依据条款\n\n**1. 丢失认定**\n- 物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”的，认定为包裹丢失 [Wiki:sop_logistics_lost]（对应 [Doc:sop_logistics_lost_v1#2.1]）。\n- 派送异常（**派送失败 3 次以上且无买家自提记录**）视同疑似丢失 [Wiki:sop_logistics_lost]（对应 [Doc:sop_logistics_lost_v1#2.2]）。\n- 本单“派送失败后无轨迹”需先核对派送失败次数是否 ≥ 3 次，才能按疑似丢失口径受理。\n\n**2. 申请时效（注意新旧口径）**\n- 现行：物流状态停滞**满 10 天即可申请，满 20 天不再受理** [Wiki:sop_logistics_lost]（对应 [Doc:notice_20261115_logistics_lost#body]）。\n- 旧条款“停滞满 15 天”已于 2026-11-15 公告生效日起停止适用 [Doc:notice_20261115_logistics_lost#body]（旧文留档见 [Doc:sop_logistics_lost_v1#3.4]）。已有工单因按旧口径判断被系统驳回、后依新公告重新受理 [Doc:TK-20261116-104#summary]。\n\n**3. 赔付与垫付**\n- 买家或商家均可发起理赔；责任方为物流公司时，**由平台先行垫付，再向物流公司追偿** [Wiki:sop_logistics_lost]（对应 [Doc:sop_logistics_lost_v1#sec:3]）。\n- 理赔金额按**订单实付金额全额赔付，含运费** [Wiki:sop_logistics_lost]。\n- 虚报丢失（实际已签收）按平台欺诈处理，追回赔付并处罚 [Wiki:sop_logistics_lost]（对应 [Doc:sop_logistics_lost_v1#3.3]）。\n\n**4. 处理流程**\n- 商家后台 → 物流管理 → 异常包裹 → 发起理赔 → 平台 **3 个工作日**核定 [Wiki:sop_logistics_lost]（对应 [Doc:sop_logistics_lost_v1#sec:3]）。\n\n**5. 运费承担（部分覆盖）**\n- 买家原因退货由买家承担运费；已投保运费险的，先按《运费险理赔与运费承担规则》理赔 [Wiki:sop_logistics_return]。\n- ⚠️ 知识库未覆盖：**退货包裹在运输途中丢失时，运费险是否赔付、以及“责任外退货标记”的具体申请入口与判定标准**，现有片段仅有工单处置描述 [Doc:TK-20261202-205#summary]，无对应规则条款，需向平台物流/售后口径确认。\n\n---\n\n## 建议操作步骤\n\n1. **核实轨迹事实**：导出退货运单完整物流轨迹，确认①派送失败次数是否 ≥ 3 次且无买家自提记录 [Wiki:sop_logistics_lost]；②最后一次轨迹更新距今的停滞天数。\n2. **判断时效窗口**：\n   - 停滞 < 10 天：暂不受理，登记后到期再提；\n   - 停滞 10～20 天：立即受理；\n   - 停滞 > 20 天：按现行规则不再受理 [Wiki:sop_logistics_lost]，需走其他协商/申诉路径（知识库未覆盖该情形处置口径）。\n3. **买家侧先行安抚与垫付**：向买家说明责任归属物流公司，由平台先行垫付退款，避免商家与买家互相推诿 [Doc:TK-20261202-205#summary][Wiki:sop_logistics_lost]。\n4. **商家后台发起理赔**：路径为 商家后台 → 物流管理 → 异常包裹 → 发起理赔，等待平台 3 个工作日核定 [Wiki:sop_logistics_lost]；赔付口径为订单实付金额全额（含运费）[Wiki:sop_logistics_lost]。\n5. **同步申请责任外退货标记**：对退货运单发起物流理赔的同时申请责任外退货标记，避免该单计入商家责任 [Doc:TK-20261202-205#summary]。\n6. **运费险部分单独核对**：若订单已投保运费险，按《运费险理赔与运费承担规则》另行核对 [Wiki:sop_logistics_return]；该场景下运费险与丢失赔付是否叠加，知识库未覆盖，建议提交工单向平台确认。\n7. **留证防欺诈风险**：保留物流轨迹截图与物流公司答复记录；若后续发现实际已签收，将按平台欺诈处理并追回赔付 [Wiki:sop_logistics_lost]。\n\n**需补充确认的信息**：派送失败具体次数、最后轨迹更新时间、订单实付金额、是否投保运费险。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_lost",
+        "sop_aftersales_refund_only",
+        "sop_logistics_return"
+      ],
+      "rag_query": "退货包裹运输途中丢失 派送失败后无轨迹 买家未收到退款 如何处理 理赔与退款仲裁",
+      "reason": "既要查包裹丢失认定/理赔规则与仅退款仲裁标准，又要检索该具体场景的操作处理细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Wiki:sop_logistics_lost",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Wiki:sop_logistics_return"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9686266183853149,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9377,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1262,
+        "cold": 2824,
+        "history": 4118
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58736,
+        "history": 109802
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 80163.4,
+    "error": ""
+  }
+}

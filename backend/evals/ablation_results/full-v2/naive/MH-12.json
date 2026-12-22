@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:33:18.142636+00:00",
+  "finished_at": "2026-12-18T03:33:26.679519+00:00",
+  "result": {
+    "qid": "MH-12",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_fullreduce_v1",
+        "sop_marketing_coupon_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9934085607528687,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 635,
+      "context_budget": 635,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 345,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "完整覆盖分摊比例、退款计算和不追回三项要点，数值与条款引用均与证据一致，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n只退 A 商品时，退款金额为 **48 元**；B 商品分摊的满减优惠 **不会被追回**。\n\n**依据**\n- 跨店满减优惠按各商品实付金额占比分摊到单品（《跨店满减退款分摊规则》2.1）。\n- 本单 A 60 元、B 90 元，每满 100 减 30，示例中 A 分摊 12 元、B 分摊 18 元。\n- 单品退款金额 = 单品实付价 - 该单品分摊的满减优惠（3.1），因此 A 退款 = 60 - 12 = **48 元**。\n- 退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回（3.2）。本单退 A 后剩余 B 为 90 元，虽不再满足每满 100 的门槛，但 B 已分摊的 18 元优惠仍保留。\n\n**建议操作**\n按 **48 元** 为 A 商品发起退款；B 商品按原分摊优惠继续执行，不做优惠追回。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 635,
+      "budget": 635,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 15363.8,
+    "error": ""
+  }
+}

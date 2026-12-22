@@ -1,0 +1,103 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:31:40.348157+00:00",
+  "finished_at": "2026-12-20T07:31:53.157557+00:00",
+  "result": {
+    "qid": "OI-05",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 4.315773549024016e-05,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 710,
+      "context_budget": 710,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 606,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库未覆盖消防验收整改内容并拒绝给出整改意见，准确复述了检索片段所属业务域且未编造任何消防规范或数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n无法确定。现有检索片段与对话历史中，没有任何关于仓库消防验收、整改意见撰写或消防安全标准的内容，因此我不能给出整改意见的写法、模板或验收口径。\n\n## 依据\n\n本次检索到的片段全部属于其他业务域，与消防验收无关：\n\n- `TK-20261125-105#summary`、`sop_logistics_return_v1#2.2`：退货上门揽收失败转自寄及运费报销口径；\n- `TK-20261113-501#summary`、`sop_compliance_deposit_v1#3.2`：店铺保证金分级补缴与扣罚通知；\n- `sop_aftersales_7days_v1#4.1`：七天无理由退货的退款时效。\n\n以上均不涉及消防验收流程、整改意见格式或消防技术标准，因此无法据此推断任何规则或数值。\n\n## 建议操作\n\n1. **明确问题归属**：消防验收属于仓储安全与合规管理范畴，不在本助手可依据的知识范围内，建议转交仓储管理、行政或消防安全责任部门处理。\n2. **以验收方意见为准**：整改意见应逐条对应验收单位出具的《消防验收意见书》或现场检查记录中的不合格项，按其原文表述和引用条款来写，不要自行拟定标准。\n3. **补齐依据后再来咨询**：如你能提供验收意见书原文、涉及的具体条款，或内部消防管理制度文件，我可以协助梳理整改项的归类与表述结构。\n4. **两次未通过的处置**：连续两次验收未通过通常涉及整改闭环与责任确认，建议同步上报直属负责人，并留存两次验收记录与整改台账，避免继续按同一方案重复申报。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 710,
+      "budget": 710,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 23900.2,
+    "error": ""
+  }
+}

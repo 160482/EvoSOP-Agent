@@ -1,0 +1,80 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:59:36.584946+00:00",
+  "finished_at": "2026-12-20T07:00:46.560547+00:00",
+  "result": {
+    "qid": "NZ-04",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days",
+        "sop_aftersales_7days_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9980668425559998,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16704,
+      "context_budget": 16704,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15617
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1061,
+      "history_input_tokens": 15617,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 2.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "《七天无理由退货执行规则》3.1、3.2 关于“商品完好、不影响二次销售”“赠品需一并退回、赠品缺失可按成本扣减退款”的条款（证据摘录未提供）"
+      ],
+      "rationale": "结论、时效规则和主动同意退货的建议均正确覆盖参考要点，但额外编列了证据未支持的验收与赠品扣减条款，忠实度扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**应当同意这笔退货申请。** 按 2026-11-05 生效的新规则，买家在第 7 天 23:50 提交的申请仍在七天无理由期限内，商家以“超时”为由拒绝属于沿用旧规则，是本次投诉的根因；同意退货并按期退款是正确处置。\n\n## 依据\n\n1. **新规则已改起算方式**（公告 notice_20261105_aftersales_7days，生效 2026-11-05）：七天无理由退货期限改为**自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请**；原“自签收次日起算、第 8 日 0 点起不再受理”的旧条款同时停止适用。\n2. **现行规则同口径**：《七天无理由退货执行规则》2.1 与公告一致；2.2 规定商家承诺更长时效的按承诺执行。\n3. **同类工单处置口径**（TK-20261106-201）：买家第 7 天深夜 23:50 提交退货、商家按旧口径拒绝引发投诉，根因认定为“起算时间规则已由签收次日改为签收当日 24:00，商家仍按旧口径拒绝”，处置为**告知商家新规生效，引导同意在期限内的退货申请**。\n4. **同意后的时效要求**：《七天无理由退货执行规则》4.1——商家收到退货后 **48 小时内确认退款，逾期系统自动退款**。\n5. **退货验收条件**：3.1 商品完好、不影响二次销售；3.2 赠品需一并退回，赠品缺失可按赠品成本扣减退款。\n\n**无法确定的部分（片段未覆盖，不作推断）：**\n- 新规对“生效日前签收订单”的过渡适用口径未在片段中规定（本单签收 10-30、申请提交于 11-05 23:50，提交时点在生效日之后）；但按公告“生效日起按新规则执行”及上述工单处置口径，应按新规受理。\n- 片段中没有关于平台公告触达/通知义务的规则，**无法据此主张“未收到通知”可免责**；公告仅规定有异议的商家应在生效日前通过商家后台提交异议工单。\n- 买家投诉描述篇幅长短是否影响仲裁判定，片段中无相关规则，无法确定。\n\n## 建议操作\n\n1. **立即同意该退货申请**，不要继续以超时为由拒绝，避免投诉升级。\n2. 按退货流程引导买家寄回，收货时核对**商品完好、不影响二次销售**及**赠品是否一并退回**（缺失可按成本扣减）。\n3. **收到退货后 48 小时内确认退款**，防止逾期系统自动退款。\n4. 关于“公告没看到”：本单已过异议期（异议须在生效日前提交），不影响按新规处理；可将公告触达问题作为反馈提交平台，并建议后续关注商家后台规则变更公告（例如《退货上门揽收时效规则》更新于 2026-12-18，生效后为预约后 24 小时内上门，以最新公告为准）。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 16704,
+      "budget": 16704,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15617
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 106693.3,
+    "error": ""
+  }
+}

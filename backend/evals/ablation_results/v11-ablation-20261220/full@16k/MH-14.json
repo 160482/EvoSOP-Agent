@@ -1,0 +1,151 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:26:21.398116+00:00",
+  "finished_at": "2026-12-20T09:26:53.216159+00:00",
+  "result": {
+    "qid": "MH-14",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Doc:sop_marketing_presale_v1#2.1",
+        "Wiki:sop_compliance_deposit",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_marketing_presale_v1#2.2",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_compliance_deposit_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9069005846977234,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7857,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 900,
+        "cold": 2570,
+        "history": 3373
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1632,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4340,
+      "session_prefix_ratio": 0.5523736795214459,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1444.57,
+      "ttft_ms": 8604.15,
+      "prompt_tokens": 5662,
+      "completion_tokens": 1707,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 5662,
+      "reasoning_tokens": 565,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "核心结论（定金等额违约金+全额退还、7日内补缴逾期限制提现）均正确且有证据支撑，来源引用真实；但未直接把\"赔付由平台从保证金代扣\"作为预售缺货的同口径结论，仅以延迟发货条款旁证并称\"未明示代扣路径\"，属处理路径表述不完整；另\"以实际支付定金金额为准\"为无明示依据的推断，且引用T+7退还到账时效未注意第5.2条相关退还时限条款已停止适用。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **预售缺货的定金处理**：商家预售缺货无法发货的，须**向买家支付与定金等额的违约金，并全额退还定金**。需注意：定金在一般情形下\"支付后不支持退款、七天无理由不适用\"，但**缺货违约属于例外**，此时定金必须全额退还，不能援引\"定金不退\"条款。[Wiki:sop_marketing_presale] [Doc:sop_marketing_presale_v1#sec:3] [Doc:sop_marketing_presale_v1#2.1]\n2. **保证金余额不足的影响**：因赔付代扣导致保证金余额不足的，商家须在**7 日内补缴，逾期将被限制提现**；扣罚前系统会向商家推送**站内信与短信双重通知**。[Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#3.1] [Doc:sop_compliance_deposit_v1#3.2]\n\n## 依据条款\n\n**一、预售缺货的定金与违约金**\n- 《预售定金与尾款规则》4.1：商家预售缺货的，应向买家支付与定金等额的违约金，并全额退还定金。[Wiki:sop_marketing_presale] [Doc:sop_marketing_presale_v1#sec:3]\n- 《预售定金与尾款规则》2.1：定金支付后不支持退款，七天无理由退货规则不适用于定金——该条为一般规则，缺货违约情形按 4.1 特别条款处理。[Wiki:sop_marketing_presale] [Doc:sop_marketing_presale_v1#2.1]\n- 《预售定金与尾款规则》2.2：定金膨胀比例以商品详情页明示为准（如 100 抵 200），计算\"与定金等额\"的违约金时以实际支付定金金额为准。[Wiki:sop_marketing_presale] [Doc:sop_marketing_presale_v1#2.2]\n- 适用范围确认：本规则适用于预售模式商品（定金膨胀、定金立减）的订单处理。[Wiki:sop_marketing_presale] [Doc:sop_marketing_presale_v1#sec:2]\n\n**二、保证金补缴与扣罚**\n- 《店铺保证金规则》3.1：赔付代扣、违规罚款导致保证金余额不足的，须在 7 日内补缴；逾期限制提现。[Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#3.1]\n- 《店铺保证金规则》3.2：保证金扣罚前，系统向商家推送站内信与短信双重通知。[Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#3.2]\n- 赔付代扣机制参考：《延迟发货判定与赔付规则》3.1 明确延迟发货赔付对象为买家、平台从商家保证金中代扣。[Doc:sop_logistics_delay_v2#3.1]\n- 若商家后续申请退店：《店铺保证金规则》4.1 规定申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还。[Wiki:sop_compliance_deposit] [Doc:sop_compliance_deposit_v1#4.1]\n\n**三、知识库未覆盖的部分（需补充确认）**\n- 预售缺货违约金**是否直接从保证金代扣**，知识库仅在延迟发货规则中明确\"从保证金代扣\"，预售缺货条款未明示代扣路径，建议以商家后台实际扣款通知为准。\n- 预售缺货是否**同时构成延迟发货**并叠加延迟发货赔付，知识库未作规定，无法给出确定结论。\n- 保证金余额不足时**除限制提现外的其他处置措施**（如是否影响店铺经营、活动报名），知识库未覆盖。\n\n## 建议操作步骤\n\n1. **确认缺货事实**：核对订单是否为预售模式商品（定金膨胀/定金立减），确认商家确实无法发货。\n2. **向买家履约**：按商品详情页明示的定金金额，向买家支付**与定金等额的违约金**，并**全额退还定金**；不得以\"定金支付后不支持退款\"为由拒退。\n3. **自查保证金余额**：在商家后台查看保证金账户余额，确认赔付代扣后是否低于所属类目标准（普通类目 3000 元 / 食品美妆 8000 元 / 医疗器械大家电 20000 元）。[Wiki:sop_compliance_deposit]\n4. **7 日内补缴**：若余额不足，务必在 7 日内补足，避免逾期触发提现限制；补缴前留意站内信与短信双重通知。[Wiki:sop_compliance_deposit]\n5. **留存凭证**：保存缺货说明、与买家沟通记录及赔付/退款凭证，以备后续申诉或核查。\n6. **如计划退店**：需先处理完结全部售后与赔付，再进入 30 天公示期，退还路径为原支付账户、到账时效 T+7。[Wiki:sop_compliance_deposit]",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing",
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_marketing_presale",
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "预售缺货无法发货 定金退还处理 赔付从保证金代扣 余额不足补缴与限制提现",
+      "reason": "定金处理属预售规则、赔付扣款属保证金规则（已加载域子索引可答），但缺货无法发货的具体处置细节需检索物流履约场景补充。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Doc:sop_marketing_presale_v1#2.1",
+        "Wiki:sop_compliance_deposit",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_marketing_presale_v1#2.2",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_compliance_deposit_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9069005846977234,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7857,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 900,
+        "cold": 2570,
+        "history": 3373
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8906,
+        "history": 11896
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4340,
+      "session_prefix_ratio": 0.5523736795214459,
+      "session_prefix_sha": "35fa43ffb6447e86",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 55717.9,
+    "error": ""
+  }
+}

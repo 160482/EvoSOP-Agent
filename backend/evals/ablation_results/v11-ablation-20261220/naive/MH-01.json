@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:26:26.066258+00:00",
+  "finished_at": "2026-12-20T07:26:44.531074+00:00",
+  "result": {
+    "qid": "MH-01",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_delay_v2",
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9984904527664185,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 915,
+      "context_budget": 915,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 612,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确认定虚假发货视同延迟发货，并正确引用第2.2条及2026-11-01新赔付分级标准（3%/10%、上限500元），同时指出48至72小时档位证据未覆盖，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：算延迟发货。填了快递单号但 48 小时内无物流轨迹，属于“虚假发货”，按规则视同延迟发货。赔付标准要看该订单/赔付申请适用的是旧规则还是 2026-11-01 生效的新规则，并且要确认实际超时时长。\n\n**依据**：\n- 《延迟发货判定与赔付规则》第 2.2 条：虚假发货（有单号但 48 小时内无物流轨迹）视同延迟发货。\n- 同规则第 3.1 条：赔付对象为买家，平台从商家保证金中代扣。\n- 同规则第 3.3 条：买家需在订单超时后 15 日内发起赔付申请。\n- 2026-11-01 通知废止原第 3.2 条“按实付金额 5%、上不封顶”；变更后为分级标准：超时 48 小时以内按实付金额 3% 赔付；超过 72 小时按 10% 赔付；单笔赔付上限 500 元。\n\n**建议操作**：\n1. 先核对订单超时时间、物流轨迹时间、买家申请时间，确认是否在超时后 15 日内申请。\n2. 确认适用规则：若在 2026-11-01 前适用旧规则，按实付金额 5%、上不封顶；若在 2026-11-01 起适用新规则，按分级标准且单笔上限 500 元。\n3. 若适用新规则且超时在 48 小时以内，按 3% 且不超过 500 元；若超过 72 小时，按 10% 且不超过 500 元。\n4. 若实际超时在“超过 48 小时但未超过 72 小时”区间，检索片段未给出对应档位，无法确定具体比例，建议提交平台/商家后台工单确认后再处理。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 915,
+      "budget": 915,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 33137.4,
+    "error": ""
+  }
+}

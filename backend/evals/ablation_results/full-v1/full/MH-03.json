@@ -1,0 +1,113 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:21:32.079229+00:00",
+  "finished_at": "2026-12-18T03:22:22.317789+00:00",
+  "result": {
+    "qid": "MH-03",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.972113311290741,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 4938,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1562,
+        "history": 2250
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1280,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖未按期报备不免责的根因、补报备申诉路径、新分级赔付标准及15日申请时限，所有引用均有证据支持且主动标注知识库未明确事项。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**有补救路径，但不是自动免赔。** 台风红色预警属于不可抗力；规则要求商家在事件发生后 **24 小时内**完成报备，未在 24 小时内报备是本次延迟发货进入赔付流程的根因。实战判例显示，商家可以**补报不可抗力并上传红色预警凭证**，审核通过后，报备起止时间内的发货延迟不纳入赔付，已进入赔付流程的赔付申诉可原路退回。但补报备能否通过由平台审核决定，知识库未明确补报备的最晚时限或“必然通过”条件。[Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]\n\n## 依据条款\n\n1. **不可抗力例外要求 24 小时内报备**：因不可抗力导致的延迟，商家应在 24 小时内完成报备，处理标准参见《不可抗力报备与免责规则》。[Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.1]\n2. **报备要求**：不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备。[Doc:sop_logistics_force_v1#2.1]\n3. **免责范围**：报备成功后，报备起止时间内的发货延迟不纳入赔付。[Doc:sop_logistics_force_v1#3.1]\n4. **判例与工单处置**：台风红色预警属不可抗力，商家未在 24 小时内完成报备，导致延迟发货订单进入赔付流程；处置为引导商家补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回。[Doc:TK-20261102-101#summary][Wiki:sop_logistics_delay]\n5. **若未获免责，仍按延迟发货赔付处理**：赔付对象为买家，赔付款项由平台从商家保证金中代扣；现行赔付标准为超时 48 小时以内按实付金额 3%、超过 72 小时按 10%，单笔上限 500 元；原“5% 且上不封顶”条款已被废止。[Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1][Doc:notice_20261101_logistics_delay#body]\n6. **买家申请时限**：买家需在订单超时后 15 日内发起赔付申请。[Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.3]\n7. **申诉流程**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈。[Wiki:sop_logistics_delay]\n\n## 建议操作步骤\n\n1. **立即补报不可抗力**：在商家后台补报台风不可抗力，上传台风红色预警凭证，以及能证明事件发生地、发生时间、影响范围的材料，并说明未在 24 小时内报备的原因。\n2. **同步发起延迟发货申诉**：进入“商家后台 → 交易管理 → 延迟发货申诉”，上传同一套不可抗力凭证和订单延迟说明，关联买家已发起的赔付申请。\n3. **跟进平台审核**：平台通常在 3 个工作日内反馈；审核通过后，确认报备起止时间内的延迟不纳入赔付，已进入赔付流程的申诉原路退回。\n4. **若审核驳回**：按现行分级赔付标准处理并保留凭证；如对审核结果有异议，按平台申诉流程补充材料。\n5. **后续机制**：建立不可抗力事件 24 小时内报备的内部控制，避免再次因逾期报备导致免责失败。\n\n**知识库未覆盖的信息**：补报备的最晚时限、补报备审核的具体标准及除红色预警凭证外的完整材料清单，知识库未明确；需以平台审核反馈为准。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "台风停工 未在24小时内报备 延迟发货 买家申请赔付 现在补报备是否可行 能否免赔",
+      "reason": "问题既涉及延迟发货赔付与报备时限的现行规则，又涉及台风停工逾期补报备的具体场景处理。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.972113311290741,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 4938,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1562,
+        "history": 2250
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9045,
+        "history": 15808
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 91219.4,
+    "error": ""
+  }
+}

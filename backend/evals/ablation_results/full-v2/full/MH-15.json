@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:52:03.955949+00:00",
+  "finished_at": "2026-12-18T03:52:36.318273+00:00",
+  "result": {
+    "qid": "MH-15",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:TK-20261129-403#summary",
+        "Doc:sop_payment_invoice_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9794792532920837,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5647,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2586,
+        "history": 2690
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1274,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确引用了1次免费换开、先红冲且原票失效、两类发票时效及全额退款限制等证据，未编造来源；仅遗漏“电子发票无需寄回”这一参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **换开可行性**：平台服务费发票抬头写错属于「抬头/税号错误」情形，支持 **1 次免费换开**，但必须**先红冲原票**再换开 [Doc:sop_payment_invoice_v1#3.1]。红冲后原票失效，新票以**邮件 + 站内信双通道**发送 [Doc:sop_payment_invoice_v1#3.2]。\n2. **开票时效**：\n   - 平台服务费发票：**月结后 5 个工作日内**可开具 [Doc:sop_payment_invoice_v1#2.1]；\n   - 买家订单发票：**买家申请后 48 小时内**开具（商家自营部分）[Doc:sop_payment_invoice_v1#2.2]。\n3. **知识库未覆盖部分**：发票红冲/换开的**具体后台操作入口路径**、以及**红冲后新票重新开具的具体时效**，现有知识片段中均未给出，无法给出确定数值。\n\n## 依据条款\n\n| 事项 | 条款 | 引用 |\n|---|---|---|\n| 适用范围（平台服务费发票 + 买家订单商品发票） | 《电子发票开具规则》1. 适用范围 | [Doc:sop_payment_invoice_v1#sec:2] |\n| 平台服务费发票开具时效 | 第 2.1 条：月结后 5 个工作日内可开具 | [Doc:sop_payment_invoice_v1#2.1] |\n| 买家订单发票开具时效 | 第 2.2 条：买家申请后 48 小时内开具（商家自营部分） | [Doc:sop_payment_invoice_v1#2.2] |\n| 抬头/税号错误换开 | 第 3.1 条：支持 1 次免费换开，需先红冲原票 | [Doc:sop_payment_invoice_v1#3.1] |\n| 红冲后处理 | 第 3.2 条：原票失效，新票邮件与站内信双通道发送 | [Doc:sop_payment_invoice_v1#3.2] |\n| 同类工单处置口径 | 发票抬头录入错误需走红冲换开流程，需向商家说明红冲换开流程、时效及两类发票时效差异 | [Doc:TK-20261129-403#summary] |\n\n## 建议操作步骤\n\n1. **核对错误类型**：确认是抬头（或税号）录入错误，属于可换开范围 [Doc:sop_payment_invoice_v1#3.1]。\n2. **先红冲原票**：对 10 月已开具的服务费发票发起红冲，红冲完成后原票失效 [Doc:sop_payment_invoice_v1#3.1][Doc:sop_payment_invoice_v1#3.2]。\n3. **提交换开申请**：按「1 次免费换开」额度提交换开，务必在提交前逐字复核新抬头/税号——该免费额度仅 1 次，用尽后再次出错的处理规则知识库未覆盖 [Doc:sop_payment_invoice_v1#3.1]。\n4. **告知商家接收方式**：新票将以邮件与站内信双通道发送，请商家留意查收 [Doc:sop_payment_invoice_v1#3.2]。\n5. **时效口径答复**：向商家说明平台服务费发票为月结后 5 个工作日内可开具、买家订单发票为买家申请后 48 小时内开具（商家自营部分）[Doc:sop_payment_invoice_v1#2.1][Doc:sop_payment_invoice_v1#2.2]；但**红冲换开这张新票的具体出具时效**知识库未覆盖，建议以工单形式向发票/结算侧确认后再答复商家，避免承诺错误时效。\n6. **补充提示**：若该笔订单已全额退款则不可开票，部分退款按实付金额开票（本场景为服务费发票，一般不涉及，仅作口径备查）[Doc:sop_payment_invoice_v1#4.1]。\n\n**需补充的信息**：发票红冲/换开的后台操作入口、红冲换开新票的出具时效、免费换开次数用尽后的处理规则——以上均未在知识库中检索到，建议向结算/发票业务方确认。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "服务费发票抬头写错 换开流程 重开；买家订单发票与平台服务费发票开票时效",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:TK-20261129-403#summary",
+        "Doc:sop_payment_invoice_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9794792532920837,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5647,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2586,
+        "history": 2690
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16148
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 59511.2,
+    "error": ""
+  }
+}

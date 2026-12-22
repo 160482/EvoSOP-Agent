@@ -1,0 +1,79 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:05:45.721998+00:00",
+  "finished_at": "2026-12-18T03:06:06.858283+00:00",
+  "result": {
+    "qid": "MH-11",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_priceprotect_v1",
+        "sop_marketing_fullreduce_v1",
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9123616814613342,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1021,
+      "context_budget": 1021,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 638,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "差价37元、满减按实付占比分摊、2026-11-08起改为等额平台券（不可提现、90天有效）三个要点均覆盖且与证据一致，无编造；对跨生效时点仅提示核实，未虚构口径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**  \n按你给出的口径，价保差价应为 **37 元**：`250 -（228 - 15）= 37 元`。补差方式按现行新规应为 **等额平台优惠券**，不是现金；但需先确认价保申请时间是否在 **2026-11-08** 新规生效之后。\n\n**依据**  \n- 《大促价保执行规则》3.2：叠加跨店满减产生的优惠按分摊价计算；《跨店满减退款分摊规则》2.1：满减优惠按各商品实付金额占比分摊到单品。本题已给出跨店满减分摊 **15 元**，应计入新低价口径，即新低价为 `228 - 15 = 213 元`。  \n- 工单 TK-20261126-303：价保差价基数需计入跨店满减分摊优惠，并确认买家差价算法正确、补差方式为新规口径（平台券）。  \n- 通知 notice_20261108：自 **2026-11-08** 起废止原第4.1条现金补差，改为发放 **等额平台优惠券（不可提现、90天有效）**，不再以现金退还差价；生效日起按新规则执行。  \n- 工单 TK-20261109-301：价保补差规则已由现金改为等额平台券，商家仍按旧口径解释会产生争议。\n\n**建议操作**  \n1. 先核实该价保申请的提交时间：若在 **2026-11-08 及之后**，按 **37 元等额平台优惠券** 发放，并告知不可提现、90天有效。  \n2. 若申请发生在 **2026-11-08 之前**，片段不足以确定跨生效时点的具体适用口径，建议按当时适用规则核实处理，不要直接套用新规或旧现金口径。  \n3. 留存跨店满减分摊 **15 元** 的计算依据，按“实付250元－新低价213元＝37元”向买家/商家解释。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1021,
+      "budget": 1021,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 39111.8,
+    "error": ""
+  }
+}

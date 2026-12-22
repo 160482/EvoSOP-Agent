@@ -1,0 +1,137 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:51:21.642775+00:00",
+  "finished_at": "2026-12-20T08:51:57.309261+00:00",
+  "result": {
+    "qid": "MH-03",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_logistics_force",
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3680,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 1344,
+        "cold": 0,
+        "history": 1322
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1556,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 2281,
+      "session_prefix_ratio": 0.6198369565217391,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3238.29,
+      "ttft_ms": 12997.49,
+      "prompt_tokens": 2404,
+      "completion_tokens": 1739,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 1892,
+      "reasoning_tokens": 679,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "覆盖全部参考要点且数值、条款与处理路径正确；仅个别操作建议（如附停工证明、驳回后再次申诉）证据未明示，属轻微外推，无实质编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**还有补救空间，但补救方式不是“让这笔订单免责”，而是“补报备 + 申诉，争取已产生的赔付原路退回”。**\n\n- 逾期未在 24 小时内报备的，**该笔订单本身不享受不可抗力免责**，这一点无法通过事后补报备来追溯改变 [Wiki:sop_logistics_force]。\n- 但规则明确：**已产生的赔付，待商家申诉后原路退回** [Wiki:sop_logistics_force]；实战判例也印证了这条路径：台风红色预警期间延迟发货申诉被驳回，根因是未在事件发生后 24 小时内完成报备，处置方式为**在商家后台补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回** [Wiki:sop_logistics_delay]。\n- 因此**现在补报备是可行的**，但能否退回取决于平台审核是否通过，不能承诺必然成功。\n\n## 依据条款\n\n1. **报备时限**：不可抗力发生地的商家应在事件发生后 24 小时内，于商家后台完成不可抗力报备 [Wiki:sop_logistics_force]。\n2. **逾期后果**：未按期完成报备的，相关订单不享受免责 [Wiki:sop_logistics_force]；延迟发货规则同样将“24 小时内完成报备”作为不可抗力例外的前提 [Wiki:sop_logistics_delay]。\n3. **报备材料**：需上传官方证明材料，可为气象部门红色预警截图、政府红头文件或物流公司停运公告**之一** [Wiki:sop_logistics_force]。\n4. **已产生赔付的处理**：已产生的赔付，待商家申诉后原路退回 [Wiki:sop_logistics_force]。\n5. **免责范围**：报备成功后，**报备起止时间内**发生的发货延迟不纳入赔付 [Wiki:sop_logistics_force]——注意这是面向后续订单的免责，不覆盖已逾期未报备的订单。\n6. **赔付标准（供核对金额）**：原“一律按实付金额 5%、上不封顶”已废止；超时 48 小时以内按实付金额 3%，超时超过 72 小时按 10%，单笔上限 500 元 [Wiki:sop_logistics_delay]。若超时落在 48–72 小时区间，规则无对应条款，**不推定适用比例**，仅能答复单笔上限 500 元并提示等待规则补充 [Wiki:sop_logistics_delay]。\n7. **买家侧时限**：买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **立即补报备**：商家后台 → 物流管理 → 不可抗力报备 → 上传材料 [Wiki:sop_logistics_force]。\n   - 材料优先选**气象部门红色预警截图**（判例中即以此通过）、政府红头文件或物流公司停运公告，三者之一即可 [Wiki:sop_logistics_force]。\n   - 报备起止时间尽量与台风影响窗口、停工证明一致，因为免责只覆盖“报备起止时间内”的延迟 [Wiki:sop_logistics_force]。\n2. **等待审核**：平台在 **2 个工作日内**完成审核 [Wiki:sop_logistics_force]。\n3. **同步发起赔付申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 **3 个工作日内**反馈 [Wiki:sop_logistics_delay]。\n   - 申诉时说明“台风不可抗力 + 已补报备 + 报备审核编号”，并附上预警凭证与停工证明。\n4. **核对赔付金额是否合规**：按第 6 条分级标准复核；若超时落在 48–72 小时区间，不要接受任何被推定的比例，只按“单笔上限 500 元”口径沟通并等待规则补充 [Wiki:sop_logistics_delay]。\n5. **若申诉被驳回**：确认驳回理由是否为“未在 24 小时内报备”；若是，按判例路径补齐报备与凭证后再次申诉 [Wiki:sop_logistics_delay]。\n\n**需要提醒商家的两点**：一是补报备只能争取已产生赔付的退回，**不能使该笔订单恢复免责资格** [Wiki:sop_logistics_force]；二是后续若仍有台风影响订单，务必在事件发生后 24 小时内完成报备，避免重复踩坑 [Wiki:sop_logistics_force]。\n\n**知识库未覆盖的部分**：补报备的最晚可受理期限、补报备审核不通过后的二次救济渠道，以及 48–72 小时区间的赔付比例，规则均未规定，无法给出确定答复 [Wiki:sop_logistics_delay]。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "logistics",
+        "payment"
+      ],
+      "wiki_topics": [
+        "sop_logistics_force",
+        "sop_logistics_delay"
+      ],
+      "rag_query": "",
+      "reason": "问题核心是不可抗力报备逾期是否仍可免责及补报备是否有效，属现行规则判定，物流域子索引中不可抗力报备规则与延迟发货赔付规则可直接回答。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_force",
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3680,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 1344,
+        "cold": 0,
+        "history": 1322
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 15679,
+        "history": 34635
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 2281,
+      "session_prefix_ratio": 0.6198369565217391,
+      "session_prefix_sha": "f2d1b6fa95fd4a30",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 62668.9,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:58:29.817435+00:00",
+  "finished_at": "2026-12-20T06:58:46.908515+00:00",
+  "result": {
+    "qid": "MH-17",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_payment_withdraw_v1",
+        "notice_20261110_withdraw"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9921277761459351,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 922,
+      "context_budget": 922,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 538,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复引用条款均属实、无编造，也正确说明冻结与1-3个工作日、5次重试和T+2时效，但未覆盖“审核通过后按提现流程重新发起、失败才进入自动重试”的关键处理路径，并称无法确定自动重试。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n1. **审核期间资金会冻结**：风控审核期间资金冻结在平台账户，商户可见但不可提现。\n2. **审核完是否会自动重试，无法确定**：现有片段只说明“提现失败后系统自动重试”的新规则，未明确风控人工审核结束后是否必然触发自动重试，也未明确审核与重试的叠加顺序。\n\n**依据**\n- 《商家提现规则》第3.2条：风控审核期间资金冻结在平台账户，商户可见不可提。\n- 第3.1条：换绑银行卡等触发风控的提现进入人工审核，时效为 **1-3个工作日**。\n- 2026-11-10生效公告：提现失败自动重试次数调整为 **5次**、每次间隔10分钟，到账时效由T+1调整为 **T+2**；该规则修改的是“提现失败后自动重试”条款。\n- 工单摘要仅说明：换绑银行卡触发风控人工审核，商家对审核时效与重试机制的叠加关系理解有误，处置为解释流程与新版重试/到账时效并等待审核结果；未给出“审核完成后一定自动重试”的结论。\n\n**建议操作**\n- 先核实该笔提现的审核状态及进入审核时间；若已超过 **1-3个工作日**，建议升级至支付结算/风控审核工单核查。\n- 向商家说明：审核期间资金冻结、可见不可提；审核时效为1-3个工作日。\n- 对“审核完是否自动重试”不要直接承诺，建议以审核结果和后台实际状态为准；如审核通过后仍失败，再按现行规则核对自动重试次数与到账时效。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 922,
+      "budget": 922,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 29346.2,
+    "error": ""
+  }
+}

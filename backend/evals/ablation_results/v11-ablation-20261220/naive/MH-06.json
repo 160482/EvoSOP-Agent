@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:26:50.322172+00:00",
+  "finished_at": "2026-12-20T07:27:09.623595+00:00",
+  "result": {
+    "qid": "MH-06",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261115_logistics_lost",
+        "sop_logistics_lost_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9384883046150208,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 723,
+      "context_budget": 723,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 504,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖新时效满10天、平台先行垫付、按实付金额含运费全额赔付三个要点，引用来源均可在证据摘录中对应，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：可以申请理赔。按片段中 2026-11-15 公告的新口径，丢失理赔申请时效已缩短为“物流状态停滞满 10 天”，当前停滞 11 天已满足时效；理赔金额按订单实付金额全额赔付，含运费。\n\n**依据**：\n- 工单 `TK-20261116-104#summary` 显示：11-15 公告已将时效缩短为 10 天，并按“停滞满 10 天”口径重新受理；旧口径为停滞满 15 天。\n- 《包裹丢失认定与理赔规则》3.2 条：理赔金额按订单实付金额全额赔付，含运费。\n- 3.1 条：责任方为物流公司时，由平台先行垫付再向物流追偿。\n- 2.1 条：认定标准为物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”。\n\n**建议操作**：\n1. 按“停滞满 10 天”的新公告口径提交丢失理赔申请，并附物流停滞、无轨迹更新的证据；如物流已明确答复丢失/无法投递，也一并提交。\n2. 理赔金额按订单实付金额全额申请，包含运费。\n3. 若系统仍按旧 15 天口径驳回，引用 11-15 公告及工单 `TK-20261116-104` 的处置口径申请人工复核。\n4. 责任方为物流公司时，由平台先行垫付后再向物流追偿。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 723,
+      "budget": 723,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 35268.0,
+    "error": ""
+  }
+}

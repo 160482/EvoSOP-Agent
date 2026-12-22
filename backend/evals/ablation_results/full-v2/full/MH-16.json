@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T04:00:56.443762+00:00",
+  "finished_at": "2026-12-18T04:01:28.510861+00:00",
+  "result": {
+    "qid": "MH-16",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_payment_split_v1#3.1",
+        "Doc:sop_payment_split_v1#3.2",
+        "Doc:sop_payment_split_v1#2.1",
+        "Doc:TK-20261207-404#summary",
+        "Doc:sop_payment_split_v1#sec:2",
+        "Doc:sop_payment_split_v1#2.2",
+        "Doc:sop_payment_split_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9884545803070068,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5029,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2267,
+        "history": 2391
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1387,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖参考要点（售后未完结自动延迟、最长30天超时自动按原比例执行并短信通知、确认收货后T+1生成分账指令、引导加速售后完结），所有引用均来自证据摘录，对知识库未覆盖事项也如实说明，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **最长延迟时限：30 天。** 联营订单存在未完结售后时，分账会自动延迟至售后完结；但延迟分账最长 30 天，超时后系统自动按原始比例执行分账，并短信通知各方 [Doc:sop_payment_split_v1#3.1][Doc:sop_payment_split_v1#3.2]。\n2. **“拖着不处理”的后果：** 知识库中**没有**针对商家拖延处理售后设置处罚、违约金或供应商催款赔付的条款；现有规则只说明超时后系统会自动按原始比例执行分账并短信通知各方 [Doc:sop_payment_split_v1#3.2]。也就是说，拖延不会让分账无限期挂起，但也不会因拖延而改变分账比例；分账比例以商家与分账方签署的协议为准，平台仅按指令执行 [Doc:sop_payment_split_v1#2.1]。\n3. 该场景已有同类工单处置先例：向供应商说明延迟分账 30 天上限与自动执行机制，并引导加速售后完结 [Doc:TK-20261207-404#summary]。\n\n## 依据条款\n\n| 条款 | 内容 | 引用 |\n|---|---|---|\n| 适用范围 | 适用于一件代发、联营、供应商分账等资金分账场景（本单属联营，适用） | [Doc:sop_payment_split_v1#sec:2] |\n| 延迟触发 | 订单存在未完结售后的，分账自动延迟至售后完结 | [Doc:sop_payment_split_v1#3.1] |\n| 延迟上限 | 延迟分账最长 30 天，超时自动按原始比例执行并短信通知各方 | [Doc:sop_payment_split_v1#3.2] |\n| 分账指令生成 | 分账指令在订单确认收货后 T+1 生成 | [Doc:sop_payment_split_v1#2.2] |\n| 分账比例 | 以商家与分账方签署的协议为准，平台仅按指令执行 | [Doc:sop_payment_split_v1#2.1] |\n| 异常处理 | 分账失败（账户异常/限额）的，资金挂账“待分账”科目，次日凌晨自动重试 | [Doc:sop_payment_split_v1#sec:3] |\n| 同类工单处置 | 说明 30 天上限与自动执行机制，引导加速售后完结 | [Doc:TK-20261207-404#summary] |\n\n**知识库未覆盖的信息（需另行确认）：**\n- 30 天延迟的**起算时点**（从分账指令生成日、售后发起日还是其他节点起算）规则未明确 [Doc:sop_payment_split_v1#3.2]；\n- 商家拖延处理售后是否另有考核、处罚或对供应商的补偿责任，知识库无相关条款；\n- 供应商催款场景下的对外话术与赔付口径，除上述工单处置摘要外无正式规则。\n\n## 建议操作步骤\n\n1. **核实订单状态**：确认该联营订单是否确因“未完结售后”触发延迟分账，并核对分账指令生成时间（确认收货后 T+1）[Doc:sop_payment_split_v1#3.1][Doc:sop_payment_split_v1#2.2]。\n2. **向供应商说明机制**：明确延迟分账最长 30 天，超时后系统自动按原始比例执行并短信通知各方，无需人工催办 [Doc:sop_payment_split_v1#3.2][Doc:TK-20261207-404#summary]。\n3. **推动售后尽快完结**：这是唯一能提前解除延迟的动作；售后完结后分账即自动恢复执行 [Doc:sop_payment_split_v1#3.1][Doc:TK-20261207-404#summary]。\n4. **核对分账比例**：如供应商对金额有异议，以商家与分账方签署的协议为准，平台仅按指令执行 [Doc:sop_payment_split_v1#2.1]。\n5. **排查是否属分账失败**：若超时后仍未到账，检查是否因账户异常或限额导致分账失败；此类资金挂账“待分账”科目，次日凌晨自动重试 [Doc:sop_payment_split_v1#sec:3]。\n6. **确认起算日**：因规则未明确 30 天起算时点，涉及具体到期日争议时，建议向支付结算侧确认该订单的延迟起算日 [Doc:sop_payment_split_v1#3.2]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "联营订单 售后未完结 分账延迟 最长时限 逾期未处理后果 供应商催款",
+      "reason": "目录中两个词条均不涉及联营订单分账时限与逾期后果，需检索具体规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_payment_split_v1#3.1",
+        "Doc:sop_payment_split_v1#3.2",
+        "Doc:sop_payment_split_v1#2.1",
+        "Doc:TK-20261207-404#summary",
+        "Doc:sop_payment_split_v1#sec:2",
+        "Doc:sop_payment_split_v1#2.2",
+        "Doc:sop_payment_split_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9884545803070068,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5029,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2267,
+        "history": 2391
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16467
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 60522.0,
+    "error": ""
+  }
+}

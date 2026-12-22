@@ -1,0 +1,111 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:49:10.962605+00:00",
+  "finished_at": "2026-12-18T03:49:51.358943+00:00",
+  "result": {
+    "qid": "RC-18",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:TK-20261206-602#summary",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:TK-20261202-601#summary",
+        "Doc:sop_api_gateway_v1#4.1",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#sec:2",
+        "Doc:notice_20261205_webhook#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9829080104827881,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7584,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3762,
+        "history": 3451
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1735,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心结论、60 QPS 阈值与 Retry-After 退避契约均正确，且正确排除已废止旧条款；仅“随机抖动、记录请求 ID”等操作建议超出证据明示范围，但不构成规则编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n收到 429 后，客户端**不应立即重试**，而应按以下优先级处理：\n\n1. **读取响应头 `Retry-After`（秒），按该值退避后再重试**——这是 2026-12-01 起生效的强制响应契约 [Doc:notice_20261201_apigateway#body]；\n2. **若响应未携带 `Retry-After`**（属于网关侧违约，已知存在该缺陷），客户端临时以**指数退避兜底**，同时向网关团队提单核查 [Doc:TK-20261206-602#summary]；\n3. **持续触发限流时**，除退避外应降低请求频率（如轮询拉单降频），并提交「工单 + 业务说明」申请配额提升 [Doc:sop_api_gateway_v1#sec:3][Doc:TK-20261202-601#summary]。\n\n⚠️ 注意：现行单应用限流阈值为 **60 QPS**，旧规则中「100 QPS、429 响应不附加额外头信息」的第 4.1 条已于 2026-12-01 废止，不可再作为判断依据 [Doc:notice_20261201_apigateway#body]。\n\n---\n\n## 依据条款\n\n| 事项 | 现行规则 | 来源 |\n|---|---|---|\n| 限流阈值 | 单应用限流阈值下调为 **60 QPS** | [Doc:notice_20261201_apigateway#body] |\n| 429 响应契约 | 429 响应**必须携带 `Retry-After` 头（秒）**，客户端应按该值退避重试 | [Doc:notice_20261201_apigateway#body] |\n| 旧条款失效 | 原《开放平台 API 网关限流规则》第 4.1 条（100 QPS、不附加额外头信息）被废止，生效日起停止适用 | [Doc:notice_20261201_apigateway#body]、[Doc:sop_api_gateway_v1#4.1]（原文留档） |\n| 通用处理建议 | 客户端遇到 429 应读取响应头中的限流提示字段并退避重试；持续触发限流的应用可申请配额提升（工单 + 业务说明） | [Doc:sop_api_gateway_v1#sec:3] |\n| 限流维度 | 按应用（app_key）维度限流，不按接口细分（大促预案除外） | [Doc:sop_api_gateway_v1#2.1] |\n| 适用范围 | 适用于商家自研系统/ISV 通过开放平台调用云溯商城 API 的限流管理 | [Doc:sop_api_gateway_v1#sec:2] |\n| 已知异常 | 部分接口 429 响应缺失 `Retry-After` 头，违反 12-01 公告响应契约，疑似网关版本未全量发布；临时建议客户端指数退避兜底 | [Doc:TK-20261206-602#summary] |\n| 同类工单处置口径 | 告知新阈值与 `Retry-After` 契约，建议读取退避头 + 降频 + 申请配额提升 | [Doc:TK-20261202-601#summary] |\n\n**知识库未覆盖的部分**（无法给出确定数值，需另行确认）：\n- 客户端重试的**最大重试次数上限**、指数退避的**倍数/基数/抖动参数**、单次退避的**最大等待时长**——现有证据仅要求「按 `Retry-After` 退避」，未规定重试次数与算法参数；\n- 配额提升的**审批时效与可提升上限**；\n- 429 之外的其他限流响应码或降级策略。\n\n> 特别提示：检索片段中出现的「指数退避 1/2/4/8/16 分钟、共 5 次」属于《消息推送 Webhook 重试规则》的推送重试策略 [Doc:notice_20261205_webhook#body]，**不适用于 API 429 的客户端重试**，请勿混用。\n\n---\n\n## 建议操作步骤\n\n1. **解析响应头**：捕获 429 后先读 `Retry-After`（单位：秒），按其值 sleep 后再发起重试，不要立即重发 [Doc:notice_20261201_apigateway#body]。\n2. **缺失头时的兜底**：若 `Retry-After` 缺失，启用客户端指数退避（含随机抖动）作为临时兜底，避免重试风暴；同时记录接口名、时间、请求 ID，向网关团队提交核查工单 [Doc:TK-20261206-602#summary]。\n3. **定位限流维度**：确认是否为同一 `app_key` 下所有接口同时受限（按应用维度限流，非按接口细分），据此判断是整体调用量超阈值而非单接口异常 [Doc:sop_api_gateway_v1#2.1]。\n4. **降频**：核查是否存在高频轮询拉单等调用方式，在新 60 QPS 阈值下主动降频/合并请求 [Doc:TK-20261202-601#summary]。\n5. **申请配额提升**：若降频后仍持续触发限流，通过工单提交业务说明申请配额提升 [Doc:sop_api_gateway_v1#sec:3]。\n6. **大促前预案**：大促期间限流维度可能按预案细分，建议提前评估调用量并预留配额申请时间 [Doc:sop_api_gateway_v1#2.1]。\n\n如需确定重试次数上限与退避参数的具体取值，请补充说明调用场景（自研系统/ISV、接口类型、大促是否适用预案），或向开放平台网关团队确认——当前知识库未覆盖该部分规则。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "API 429 限流 客户端重试策略 退避算法 重试上限 请求频率限制处理",
+      "reason": "问题属于具体报错与客户端重试处理细节，且 Wiki 目录中的运费险与延迟发货主题均与 API 限流无关，因此只能走 RAG 检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:TK-20261206-602#summary",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:TK-20261202-601#summary",
+        "Doc:sop_api_gateway_v1#4.1",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#sec:2",
+        "Doc:notice_20261205_webhook#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9829080104827881,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7584,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3762,
+        "history": 3451
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 14964
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 66662.7,
+    "error": ""
+  }
+}

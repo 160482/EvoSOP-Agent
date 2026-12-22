@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:28:08.336893+00:00",
+  "finished_at": "2026-12-20T07:28:32.442371+00:00",
+  "result": {
+    "qid": "MH-21",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_it_webhook_v1",
+        "notice_20261205_webhook"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9885039925575256,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 821,
+      "context_budget": 821,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1009,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复忠实于证据，正确覆盖接入要求、新旧重试规则及签名重算，但遗漏了“重试耗尽消息可通过消息补偿接口按时间窗拉取”这一关键处理路径，且称补拉未规定。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**1）接入硬性要求（片段明确规定的两条）**\n- 接收端必须在 **3 秒内返回 2xx**；超时或返回非 2xx 均视为推送失败。\n- 推送消息带有签名头 **X-Evosop-Signature**，接收端**应当验签**。\n\n**2）推送失败的重试策略（取决于生效日期）**\n- 自 **2026-12-05** 起：改为**指数退避**，失败后按 **1/2/4/8/16 分钟**重试，**共 5 次**；旧条款（固定 5 分钟间隔、最多 5 次后丢弃）自生效日起停止适用。\n- 2026-12-05 之前：按原规则**固定间隔 5 分钟**重试，最多 5 次后丢弃该消息。\n- 两种规则下，重试次数用尽后都会**丢弃该消息**。\n\n**3）重试时的签名处理**\n- 新规则明确：**每次重试重新计算签名（时间戳更新）**，因此接收端验签时不能缓存或复用首次签名，应按每次请求的签名头重新验签。\n- 旧规则下重试时签名如何处理，片段未说明，**无法确定**。\n\n## 依据\n\n- `sop_it_webhook_v1#sec:2`：适用范围为订单/售后/物流消息通过 Webhook 推送到商家自建系统的失败重试。\n- `sop_it_webhook_v1#2.1`：接收端须在 3 秒内返回 2xx；超时或非 2xx 视为推送失败。\n- `sop_it_webhook_v1#2.2`：推送消息带签名头（X-Evosop-Signature），接收端应验签。\n- `sop_it_webhook_v1#3.2`（旧条款原文）：固定间隔 5 分钟重试，最多 5 次后丢弃。\n- `notice_20261205_webhook#body`：2026-12-05 生效，修改第 3.2 条为指数退避 1/2/4/8/16 分钟共 5 次，每次重试重新计算签名（时间戳更新）；旧条款停止适用；对调整有异议可在生效日前通过商家后台提交异议工单。\n\n## 建议操作\n\n1. **接口侧**：把接收端处理逻辑控制在 3 秒内返回 2xx，避免同步做重活；超时/非 2xx 会被判失败并触发重试。\n2. **验签侧**：实现 X-Evosop-Signature 验签，且**每次请求独立验签**（新规则下重试会更新时间戳并重算签名），不要复用首次签名结果。\n3. **重试窗口**：按指数退避（1/2/4/8/16 分钟，共 5 次）规划告警与补偿；若你的系统在 2026-12-05 前已上线，需同步把固定 5 分钟的逻辑改为指数退避。\n4. **消息丢失兜底**：5 次重试后消息会被丢弃，建议自行评估对账/补拉机制（片段未规定幂等与补拉要求，属工程实践建议，非平台规则）。\n5. 若对本次策略调整有异议，按公告可在生效日前通过商家后台提交异议工单。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 821,
+      "budget": 821,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 42993.2,
+    "error": ""
+  }
+}

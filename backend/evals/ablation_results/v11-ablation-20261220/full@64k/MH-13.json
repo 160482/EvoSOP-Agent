@@ -1,0 +1,138 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:03:12.404685+00:00",
+  "finished_at": "2026-12-20T09:03:43.165037+00:00",
+  "result": {
+    "qid": "MH-13",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Wiki:sop_marketing_priceprotect"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2682,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 851,
+        "cold": 0,
+        "history": 817
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1822,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1789,
+      "session_prefix_ratio": 0.6670395227442207,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1620.92,
+      "ttft_ms": 8831.46,
+      "prompt_tokens": 1885,
+      "completion_tokens": 1902,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 1373,
+      "reasoning_tokens": 540,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "《预售定金与尾款规则》标注为“更新 2026-09-01”，证据摘录中无此日期依据"
+      ],
+      "rationale": "定金不退、缺货例外、降价按价保补差及优惠券90天有效等要点均准确覆盖，仅编造了预售规则的更新日期这一无关细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**问题一：买家付了定金但未付尾款，定金能否退还？**\n- 原则上**不能退**：定金支付后不支持退款，且未按时支付尾款的，定金不予退还；七天无理由退货规则也不适用于定金。[Wiki:sop_marketing_presale]\n- **例外**：若缺货责任在商家（预售缺货），商家应向买家支付**与定金等额的违约金**，并**全额退还定金**。[Wiki:sop_marketing_presale]\n\n**问题二：尾款支付期内商品降价如何处理？**\n- 按**价保规则补差**处理。[Wiki:sop_marketing_presale]\n- 但需注意：现行《大促价保执行规则》的适用范围是**大促（618、双11、双12）期间标有“价保”标识的商品**；若该预售商品不属于大促价保商品，则价保规则不适用，知识库未覆盖此类情形的补差依据。[Wiki:sop_marketing_priceprotect]\n\n## 依据条款\n\n**定金与尾款（《预售定金与尾款规则》，更新 2026-09-01）**\n1. 定金支付后不支持退款，七天无理由退货规则不适用于定金（2.1）。[Wiki:sop_marketing_presale]\n2. 定金膨胀比例以商品详情页明示为准，如 100 抵 200（2.2）。[Wiki:sop_marketing_presale]\n3. 尾款支付期为定金支付成功后第 2 天 0 点起 72 小时（3.1）。[Wiki:sop_marketing_presale]\n4. 未按时支付尾款的，定金不予退还，**商家不得追讨差价**（3.2）。[Wiki:sop_marketing_presale]\n5. 尾款支付期内商品降价的，按价保规则补差（3.3）。[Wiki:sop_marketing_presale]\n6. 商家预售缺货的，应向买家支付与定金等额的违约金，并全额退还定金（4.1）。[Wiki:sop_marketing_presale]\n\n**价保补差（《大促价保执行规则》，更新 2026-11-08，现行生效）**\n1. 适用范围：大促（618、双11、双12）期间标有“价保”标识的商品（1）。[Wiki:sop_marketing_priceprotect]\n2. 价保期为活动结束后 15 天，商家可承诺更长价保期；价保期自订单支付时间起算（2）。[Wiki:sop_marketing_priceprotect]\n3. 差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；因叠加跨店满减产生的优惠按分摊价计算（3）。[Wiki:sop_marketing_priceprotect]\n4. **自 2026-11-08 起，大促价保补差一律以等额平台优惠券形式发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价**（4）。[Wiki:sop_marketing_priceprotect]\n5. 价保期内商品下架或店铺闭店的，商家仍需履行价保义务（4）。[Wiki:sop_marketing_priceprotect]\n6. 处理流程：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放（5）。[Wiki:sop_marketing_priceprotect]\n7. 对补差方式调整有异议的，可在 2026-11-08 生效日前通过商家后台提交异议工单；自生效日起按调整后的规则执行（6）。[Wiki:sop_marketing_priceprotect]\n\n## 建议操作步骤\n\n**针对定金未付尾款的咨询**\n1. 先核对订单状态：确认尾款支付期是否已过（定金支付成功后第 2 天 0 点起 72 小时）。[Wiki:sop_marketing_presale]\n2. 若买家超期未付尾款：告知定金不予退还，且商家不得向买家追讨差价。[Wiki:sop_marketing_presale]\n3. 若订单实际是商家缺货导致无法履约：按缺货违约处理，向买家支付与定金等额的违约金并全额退还定金，不要按“超期未付尾款”处理。[Wiki:sop_marketing_presale]\n4. 若买家主张“七天无理由退定金”：说明该规则不适用于定金。[Wiki:sop_marketing_presale]\n\n**针对尾款期内降价的咨询**\n1. 先确认商品是否属于大促期间标有“价保”标识的商品；若不是，价保规则不适用，知识库未覆盖该情形的补差依据，需另行确认。[Wiki:sop_marketing_priceprotect]\n2. 若属于价保商品：核对是否在价保期内（活动结束后 15 天，自订单支付时间起算）。[Wiki:sop_marketing_priceprotect]\n3. 按“价保期内同一商品最低成交价 − 买家实付单价（不含运费）”计算差价；涉及跨店满减的按分摊价计算。[Wiki:sop_marketing_priceprotect]\n4. 补差以**等额平台优惠券**发放（不可提现、有效期 90 天），不要向买家承诺现金退还差价。[Wiki:sop_marketing_priceprotect]\n5. 流程上由买家在价保期内一键申请、系统自动比价，商家须在 **24 小时内确认**后发放补差。[Wiki:sop_marketing_priceprotect]\n6. 若商品在价保期内已下架或店铺闭店，仍需履行价保义务。[Wiki:sop_marketing_priceprotect]\n\n**知识库未覆盖的部分**：跨店满减的具体分摊方式（规则仅指向《跨店满减退款分摊规则》，该规则内容未在本次检索中出现）；非大促价保商品在尾款期内降价的补差依据；预售订单“订单支付时间”在价保期起算中的具体认定口径。以上需补充相应规则后再给出确定答复。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_marketing_presale",
+        "sop_marketing_priceprotect"
+      ],
+      "rag_query": "预售定金 未付尾款 定金退还 尾款期降价 价保",
+      "reason": "问题属于预售定金与尾款、降价价保的现行规则咨询，营销域子索引中有对应主题词条，直接查规则即可。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Wiki:sop_marketing_priceprotect"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2682,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 851,
+        "cold": 0,
+        "history": 817
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27764,
+        "history": 69815
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1789,
+      "session_prefix_ratio": 0.6670395227442207,
+      "session_prefix_sha": "b521500c0a74453b",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 57733.3,
+    "error": ""
+  }
+}

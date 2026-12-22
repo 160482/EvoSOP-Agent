@@ -1,0 +1,107 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:10:14.985933+00:00",
+  "finished_at": "2026-12-18T03:10:41.160587+00:00",
+  "result": {
+    "qid": "RC-04",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#2.2",
+        "Doc:sop_aftersales_7days_v1#sec:2",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9973529577255249,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3246,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1459,
+        "history": 1416
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1276,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确给出新规“签收当日24:00起算、第8日0点前（含）可申请”，明确旧“签收次日”条款已废止，所有引用均有证据支持且无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**现行规则：自买家签收商品当日 24:00 起算**，即签收当天即计入第 1 天；第 8 日 0 点前（含）仍可提交退货申请。原“签收次日”起算的旧口径已停止适用 [Doc:notice_20261105_aftersales_7days#body]。\n\n> 说明：本问题在 Wiki 词条中未覆盖（现有 Wiki 仅含运费险、延迟发货两个词条），以下结论均依据检索到的公告与工单证据。\n\n## 依据条款\n\n1. **规则变更（现行有效）**：《关于七天无理由退货起算时间的调整公告》（生效日期 2026-11-05）修改《七天无理由退货执行细则》第 2.1 条，变更后规则为“七天无理由退货期限改为自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请”；变更原因为原“签收次日”起算与买家直觉存在偏差、客诉率偏高 [Doc:notice_20261105_aftersales_7days#body]。\n\n2. **旧条款已废止**：原第 2.1 条“自买家签收商品的次日起算，第 8 日 0 点起不再受理退货申请”已被留档并停止适用；公告明确“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261105_aftersales_7days#body]。检索到的《七天无理由退货执行细则》2.1 条文本（2026-03-15 版本）为旧口径，不应再作为判定依据 [Doc:sop_aftersales_7days_v1#2.1]。\n\n3. **同类争议已有处置先例**：工单《第 7 天 23:50 申请七天无理由争议》（2026-11-06）根因认定为“起算时间规则已由‘签收次日’改为‘签收当日 24:00’，商家仍按旧口径拒绝退货”，处置为告知商家新规生效、引导同意在期限内的退货申请 [Doc:TK-20261106-201#summary]。\n\n4. **两项并行适用条件**：\n   - 商家承诺更长时效（如 15 天无理由）的，按商家承诺执行 [Doc:sop_aftersales_7days_v1#2.2]；\n   - 适用范围限于支持七天无理由退货的商品，生鲜、定制、贴身衣物等特殊类目除外 [Doc:sop_aftersales_7days_v1#sec:2]。\n\n## 建议操作步骤\n\n1. **判定口径切换**：对 2026-11-05 及之后处理的退货申请，一律按“签收当日 24:00 起算”核算时效，不再使用“签收次日”口径 [Doc:notice_20261105_aftersales_7days#body]。\n2. **复核商家拒绝记录**：排查商家以“超过时效”为由拒绝的工单，若按新口径仍在第 8 日 0 点前（含）提交，应引导商家同意退货申请 [Doc:TK-20261106-201#summary]。\n3. **先核对两项前置条件**：确认商品是否属于支持七天无理由的类目（排除生鲜、定制、贴身衣物等）[Doc:sop_aftersales_7days_v1#sec:2]；确认商家是否有更长时效承诺，如有则按承诺执行 [Doc:sop_aftersales_7days_v1#2.2]。\n4. **退款环节衔接**：商家同意退货后，按“收到退货后 48 小时内确认退款，逾期系统自动退款”跟进 [Doc:sop_aftersales_7days_v1#4.1]。\n\n**知识缺口提示**：公告仅明确“生效日起按新规则执行”，未说明**生效日前已签收订单**的过渡衔接安排；若涉及 2026-11-05 前签收的跨生效日订单，现有知识不足以给出确定结论，建议向规则归口部门确认后再处置。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "七天无理由退货期限起算时间 签收次日还是签收当天",
+      "reason": "问的是七天无理由退货期限从何时起算的规则，现有 Wiki 目录仅有运费险与延迟发货两条，均无相关词条，故需走 RAG 检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#2.2",
+        "Doc:sop_aftersales_7days_v1#sec:2",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9973529577255249,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3246,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1459,
+        "history": 1416
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113436
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 49410.3,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:57:49.663279+00:00",
+  "finished_at": "2026-12-20T06:58:14.105033+00:00",
+  "result": {
+    "qid": "MH-10",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_freight_v1",
+        "sop_aftersales_refund_only_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9781695604324341,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 726,
+      "context_budget": 726,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1074,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "规则引用与责任划分准确，但遗漏了“无凭证时建议协商折中”的处理建议，且对凭证不足仅强调不直接认责。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **超出保额的 8 元由谁承担，取决于退货原因对应的责任方**：若质量问题成立（商家责任），这 8 元由**商家**承担；若质量问题不成立、属于买家责任（如无理由退货），则由**买家**承担。运费险只按保单额度赔付（默认首重 10 元），不会因为寄顺丰 18 元就全额赔付。\n2. **商家能否以“质量问题”为由抗辩**：现有片段只支持一个动作：向买家索要质量凭证；**没有**任何片段规定质量问题的举证标准、认定流程或商家可以单方否定的规则，因此“怎么抗辩”无法给出确定结论。\n3. 需特别注意：若该单**未投保**且属质量问题退货，商家须承担**全部**运费，且**不得以“未投保”抗辩**。\n\n## 依据\n\n- 《运费险理赔与运费承担规则》2.1：退货完成（商家签收）后运费险自动理赔，额度以保单为准（默认首重 10 元）。→ 18 元中仅按保单额度赔付，差额 8 元进入责任划分。\n- 同规则 2.2：超出保额部分按责任划分，商家责任商家承担，买家责任买家承担。\n- 同规则 3.1：未投保订单，商家责任（质量、错发、漏发）退货运费全额由商家承担。\n- 同规则 4.1：质量问题退货未投保的，商家承担全部运费，不得以“未投保”抗辩。\n- 工单 TK-20261120-203 摘要：根因之一为“超出保额部分责任需按退货原因划分”；处置为“说明理赔时效与超保额责任划分，引导商家向买家索要质量凭证”。\n\n## 建议操作\n\n1. **先确认保单与到账状态**：核对保单额度（是否为首重 10 元）、退货是否已签收；签收后理赔在正常时效内未到账属正常，先按 2.1 走理赔，不要先承诺垫付。\n2. **锁定退货原因定性**：以订单退货原因字段和买家提交的凭证为准，判断是“质量问题（商家责任）”还是“买家原因”。定性决定 8 元归属。\n3. **向买家索要质量凭证**：按工单处置要求，请买家提供能体现质量问题的照片或视频等凭证；凭证不足时，不要直接按质量问题认责。**具体举证标准与认定口径片段中未规定，需向售后规则归口确认后再答复买家。**\n4. **分场景答复口径**：\n   - 质量问题成立：商家承担 8 元差额（未投保场景则承担全额 18 元），且不得以“未投保”拒付。\n   - 质量问题不成立：向买家说明超出保额部分按买家责任由其自行承担。\n5. **不要做的事**：不要以“运费险只赔 10 元”或“未投保”为由拒付质量问题退货的运费；不要在凭证未核实前单方否定买家的质量问题主张。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 726,
+      "budget": 726,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 41644.9,
+    "error": ""
+  }
+}

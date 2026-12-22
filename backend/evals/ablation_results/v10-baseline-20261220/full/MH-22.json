@@ -1,0 +1,106 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:19:02.895819+00:00",
+  "finished_at": "2026-12-20T07:19:30.963989+00:00",
+  "result": {
+    "qid": "MH-22",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Doc:notice_20261120_coupon#body",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9846212863922119,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8079,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 765,
+        "cold": 2682,
+        "history": 3459
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1383,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复覆盖互斥二选一、2026-11-20生效、页面/话术明示及同单券数量等全部要点，正确区分现行新规与已废止旧条款，并对知识库未覆盖的纠纷责任判定明确说明无法确定，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **客服话术口径**：跨店满减与店铺优惠券**互斥，不能一起用**，买家结算时须**二选一**，不再采用\"先算满减再核销优惠券\"的旧方式。该规则自 **2026-11-20** 起生效，旧条款已同时停止适用 [Wiki:sop_marketing_coupon][Doc:notice_20261120_coupon#body]。\n2. **页面未写清引发纠纷的判定**：知识库中仅有同类工单的处置口径——**向商家提供新规生效时间与话术口径，并提示页面明示义务** [Doc:TK-20261121-302#summary]；**知识库未覆盖\"页面未明示时纠纷责任如何划分/是否赔付\"的具体判定条款**，无法给出确定结论。\n\n## 依据条款\n\n- 现行《优惠券叠加与核销规则》3.3：跨店满减活动与店铺优惠券互斥，买家结算时须二选一，不可叠加使用，不再采用先计算满减后核销优惠券的方式 [Wiki:sop_marketing_coupon]。\n- 《优惠券与跨店满减叠加关系调整公告》：生效日期 2026-11-20，修改第 3.3 条；变更原因为叠加折上折导致到手价击穿成本；原 3.3 条（\"可同时叠加、先满减后核券\"）已废止留档；生效日起按新规则执行，旧条款停止适用 [Doc:notice_20261120_coupon#body]。\n- 旧版 3.3 条（可叠加、先满减后核券）为 2026-07-15 版本内容，已被上述公告修改，**不得再作为话术依据** [Doc:sop_marketing_coupon_v2#3.3]。\n- 同类工单《满减与优惠券叠加失效争议》根因：叠加关系已改为互斥，商家话术未同步更新；处置：提供新规生效时间与话术口径，提示页面明示义务 [Doc:TK-20261121-302#summary]。\n- 可一并告知买家的其他现行口径：同一订单最多使用 1 张平台券 + 1 张店铺券 [Wiki:sop_marketing_coupon]；店铺券与商品券互斥，不可同时使用 [Wiki:sop_marketing_coupon]；券不可抵扣运费 [Wiki:sop_marketing_coupon]；退款时按实付比例退回，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]。\n\n## 建议操作步骤\n\n1. **统一话术**（拍前咨询直接照此回复）：\n   - \"跨店满减和店铺优惠券目前是互斥的，结算时只能选其中一个使用，不能叠加，也不再是先满减再减券。该规则自 2026-11-20 起执行。\"\n   - 如买家提及\"以前可以叠加\"：说明旧规则已废止，2026-11-20 起按新规则执行 [Doc:notice_20261120_coupon#body]。\n   - 如同单还涉及平台券/商品券：按\"最多 1 张平台券 + 1 张店铺券\"\"店铺券与商品券互斥\"\"券不抵运费\"口径补充说明 [Wiki:sop_marketing_coupon]。\n2. **页面明示**：在活动页/商品详情/结算页显著位置标注\"跨店满减与店铺券二选一，不可叠加\"，并同步更新客服快捷话术，避免沿用旧口径 [Doc:TK-20261121-302#summary]。\n3. **纠纷处理**：若已发生\"页面未写清\"类纠纷，可参照同类工单处置方式，向买家说明新规生效时间与口径、核查页面是否已明示；**具体责任划分与赔付标准知识库未覆盖**，建议升级至营销活动/合规条线确认后再答复买家。\n4. **待补充确认的信息**（当前知识不足）：\n   - 页面未明示时纠纷的责任归属与赔付判定规则；\n   - 平台券与跨店满减能否叠加（现行 3.3 仅明确\"跨店满减与店铺优惠券\"互斥，未就平台券作出规定）[Wiki:sop_marketing_coupon]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_marketing_coupon",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "跨店满减与店铺券叠加使用 页面未说明 优惠叠加纠纷判定 客服话术",
+      "reason": "既需查询优惠券叠加与跨店满减现行规则，又需检索页面未明示时的纠纷判定与客服话术场景细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Doc:notice_20261120_coupon#body",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9846212863922119,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8079,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 765,
+        "cold": 2682,
+        "history": 3459
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9050,
+        "history": 14741
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 51594.2,
+    "error": ""
+  }
+}

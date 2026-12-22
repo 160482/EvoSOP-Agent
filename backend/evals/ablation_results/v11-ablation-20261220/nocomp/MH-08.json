@@ -1,0 +1,145 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:30:44.881747+00:00",
+  "finished_at": "2026-12-20T08:31:14.891573+00:00",
+  "result": {
+    "qid": "MH-08",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#3.2",
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_freight_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9851555228233337,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 10452,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 761,
+        "cold": 4197,
+        "history": 4480
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1718,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 5435,
+      "session_prefix_ratio": 0.5199961729812476,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2566.62,
+      "ttft_ms": 10255.85,
+      "prompt_tokens": 7277,
+      "completion_tokens": 1815,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 6765,
+      "reasoning_tokens": 638,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、时效起算、赠品扣减与48小时退款时效均与参考要点及证据一致，引用来源真实，无编造规则或数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **时效未超**：第 7 天提交的七天无理由退货申请仍在受理期限内，商家不能以“超过时效”为由拒绝。\n2. **不能仅因赠品未退回而拒绝退货**，但**可以按赠品成本扣减退款**；商品本身完好、不影响二次销售的，应正常退款。\n3. 若商家主张商品“影响二次销售”，须自行举证；未提供有效举证的，按不影响二次销售处理。\n\n## 依据条款\n\n**关于时效起算**\n- 现行规则：七天无理由退货期限自买家**签收商品当日 24:00** 起算，**第 8 日 0 点前（含）**仍可提交退货申请 [Wiki:sop_aftersales_7days]（第 2.1 条）。\n- 该口径由 2026-11-05 生效的调整公告确立，原“签收次日”起算的旧条款已停止适用 [Doc:notice_20261105_aftersales_7days#body]。旧细则第 2.1 条（“自签收次日起算”）仅作留档，不得作为现行依据 [Doc:sop_aftersales_7days_v1#2.1]。\n- 同类工单佐证：买家第 7 天深夜提交退货、商家按旧口径拒绝引发投诉，处置口径为“告知商家新规生效，引导同意在期限内的退货申请” [Doc:TK-20261106-201#summary]。\n- 若商家自行承诺更长时效（如 15 天无理由），按商家承诺执行 [Wiki:sop_aftersales_7days]（第 2.2 条）。\n\n**关于赠品**\n- 赠品需一并退回，**赠品缺失可按赠品成本扣减退款** [Wiki:sop_aftersales_7days]（第 3.2 条）[Doc:sop_aftersales_7days_v1#3.2]。规则给出的是“扣减”而非“拒绝退货”。\n\n**关于商品完好与二次销售判定**\n- 退货条件为商品完好、不影响二次销售 [Wiki:sop_aftersales_7days]（第 3.1 条）。\n- 属于影响二次销售的情形：吊牌缺失、有明显使用痕迹、洗水标被剪除、包装破损导致无法作为新品出售；不属于的情形：合理试穿（无污渍、无异味）、外包装轻微挤压 [Wiki:sop_aftersales_resale]（第 2.1、2.2 条）。\n- 举证责任：商家主张影响二次销售的，需提供开箱视频或清晰对比照片；未提供有效举证的，按不影响二次销售处理，需正常退款 [Wiki:sop_aftersales_resale]（第 3.1、3.2 条）。\n- 判定影响二次销售的，可与买家协商折价退款 [Wiki:sop_aftersales_resale]（第 4.1 条）。\n\n**其他相关**\n- 商家收到退货后 48 小时内确认退款，逾期系统自动退款 [Wiki:sop_aftersales_7days]（第 4.1 条）。\n- 未投保运费险的订单，因七天无理由产生的退货运费由买家承担 [Doc:sop_aftersales_freight_v1#3.2]。\n\n## 建议操作步骤\n\n1. **先核类目**：确认商品不属于生鲜、定制、贴身衣物等不适用七天无理由的特殊类目 [Wiki:sop_aftersales_7days]（第 1 条）；若属特殊类目，则不适用本流程。\n2. **核签收时间**：按“签收当日 24:00 起算、第 8 日 0 点前（含）”复核，第 7 天申请在期限内，应受理，不得以超时拒绝。\n3. **验收商品**：按二次销售判定标准核验；如认为存在吊牌缺失、明显使用痕迹等情形，**先留存开箱视频或清晰对比照片**，否则按不影响二次销售处理并正常退款。\n4. **处理赠品**：要求买家退回赠品；赠品确实缺失的，按赠品成本从退款中扣减，并在退款说明中列明扣减项与金额，不要直接拒绝整单退货。\n5. **时效内确认退款**：收到退货后 48 小时内确认退款，避免触发系统自动退款。\n6. **运费口径**：未投保订单的七天无理由退货运费由买家承担；已投保的按运费险规则处理。\n\n## 知识库未覆盖 / 需补充确认的信息\n\n- **赠品“已使用”是否单独构成“影响二次销售”**：知识库仅规定赠品缺失可按成本扣减，未明确赠品被使用（如已拆封、已消耗）是否另行构成影响二次销售，需按商品主品的实际状态判定。\n- **赠品成本的具体核定口径**（按赠品标价、采购成本还是活动折算价）知识库未给出，需以商家后台可举证的赠品成本凭证为准。\n- 若买家拒收退回货物，规则规定该货物由商家留置 [Wiki:sop_aftersales_resale]（第 4.2 条）；具体场景是否适用需结合实际情况确认。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_7days",
+        "sop_aftersales_resale"
+      ],
+      "rag_query": "七天无理由退货 签收后第7天申请 时效起算 商品完好 赠品已使用未退回 能否拒绝退货或扣款",
+      "reason": "既要查七天无理由时效与赠品缺失对二次销售判定的现行规则，又需结合具体场景细节判断能否拒退或扣款。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#3.2",
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_freight_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9851555228233337,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 10452,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 761,
+        "cold": 4197,
+        "history": 4480
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59227,
+        "history": 109422
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 5435,
+      "session_prefix_ratio": 0.5199961729812476,
+      "session_prefix_sha": "05a47cedbd209eff",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 56373.1,
+    "error": ""
+  }
+}

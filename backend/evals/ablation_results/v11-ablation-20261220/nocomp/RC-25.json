@@ -1,0 +1,153 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:29:47.897829+00:00",
+  "finished_at": "2026-12-20T08:30:23.176892+00:00",
+  "result": {
+    "qid": "RC-25",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 11,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Doc:notice_20261118_subaccount#body",
+        "Doc:TK-20261119-505#summary",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:TK-20261209-506#summary",
+        "Wiki:sop_payment_withdraw",
+        "Doc:sop_payment_withdraw_v1#2.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9295142889022827,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7237,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 849,
+        "cold": 2308,
+        "history": 3066
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 2093,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4031,
+      "session_prefix_ratio": 0.5569987563907697,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3065.62,
+      "ttft_ms": 8785.83,
+      "prompt_tokens": 5496,
+      "completion_tokens": 2059,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 5496,
+      "reasoning_tokens": 471,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复正确引用了认证后 50 个、未认证 20 个，并说明旧 20 个上限条款已废止；资金操作仅主账号、子账号无权限，还妥善处理了提现旧版口径冲突。但遗漏参考要点中的“认证免费、审核 1 个工作日、通过后自动提升”，并误称审核时长未覆盖；另有“自动提升”这一细节的出处标注略不精确。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**问题一（子账号开满 20 个如何扩编）**：20 个是**未完成企业认证**店铺的上限；完成企业认证后上限提升至 **50 个**，无需再走\"商务经理特批\"（该旧条款已废止）。请先确认店铺企业认证状态，未认证的走认证流程即可扩容。\n\n**问题二（出差时让财务子账号代提现）**：**不可以**。提现属于资金操作，**仅主账号可用，子账号一律无权限**，无论该子账号是否命名为\"财务\"。出差期间需由主账号本人操作提现，并完成二次验证。\n\n---\n\n## 依据条款\n\n### 一、子账号数量上限\n- 已完成企业认证的店铺，每家店铺最多可开设 **50 个**子账号；未完成企业认证的店铺，最多 **20 个**；本条自 2026-11-18 起执行 [Wiki:sop_account_subaccount]（第 3.1、3.2、3.3 条）。\n- 原\"每家店铺最多 20 个、超出需联系商务经理特批\"的旧条款（原第 2.2 条）已被《子账号数量上限扩容公告》**废止**，自 2026-11-18 起按新规则执行，旧条款停止适用 [Doc:notice_20261118_subaccount#body]。故\"联系商务经理特批\"不再是现行路径。\n- 同类工单处置口径一致：子账号达到旧上限 20 个的，引导完成企业认证以提升上限至 50，并明确资金权限红线 [Doc:TK-20261119-505#summary]。\n\n### 二、子账号提现权限\n- 资金操作（提现、保证金）**仅主账号可用，子账号一律无权限** [Wiki:sop_account_subaccount]（第 5.2 条），同条款亦见 [Doc:sop_account_subaccount_v1#3.2]。\n- 子账号可独立勾选的权限仅限订单管理、商品管理、营销管理、售后处理四类，不含资金类 [Wiki:sop_account_subaccount]（第 5.1 条）。\n\n### 三、出差期间主账号提现的验证要求\n- 主账号异地登录、敏感操作（改绑手机/银行卡/**提现**）时需二次验证 [Doc:sop_account_2fa_v1#sec:2]。\n- 默认验证方式为短信验证码，发送至**主账号绑定手机** [Doc:sop_account_2fa_v1#2.1]；绑定手机不可用的，走\"实名信息 + 佐证材料\"人工通道，时效 1 个工作日 [Doc:sop_account_2fa_v1#2.2]。\n- 二次验证失败达锁定后，**锁定期间资金操作全部冻结** [Doc:sop_account_2fa_v1#3.2]（参考工单：绑定手机停机导致验证失败 5 次触发锁定，处置为走人工通道加急换绑 [Doc:TK-20261209-506#summary]）。\n\n### 四、提现的其他现行约束（供出差安排参考）\n- 单日提现上限 50 万元，超过需**提前 1 个工作日**预约大额通道 [Wiki:sop_payment_withdraw]（第 3 条）。\n- 触发风控（账号异动、换绑银行卡、交易异常）的提现进入人工审核，时效 1-3 个工作日；审核期间资金冻结在平台账户，商户可见不可提 [Wiki:sop_payment_withdraw]（第 5、6 条）。\n- 提现失败后系统自动重试 **5 次**、每次间隔 10 分钟，资金于 **T+2 日内**到账（含一道资金风控复核），本条自 2026-11-10 起执行 [Wiki:sop_payment_withdraw]（第 4 条）。检索片段中\"重试 3 次、T+1 到账\"为 2026-03-20 旧版口径 [Doc:sop_payment_withdraw_v1#2.3]，与现行规则冲突，**以生效日期最新的现行规则为准**。\n- 因银行卡信息错误导致的提现失败不占用自动重试次数，修正后可重新发起 [Wiki:sop_payment_withdraw]（第 7 条）。\n\n---\n\n## 建议操作步骤\n\n**A. 子账号扩编（双 11 客服扩编）**\n1. 在商家后台核对店铺**企业认证状态**。\n2. 若**未认证**：先完成企业认证，认证通过后上限自动提升至 50 个 [Wiki:sop_account_subaccount]（第 3.1 条）。\n3. 若**已认证**：直接按流程开设——主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 [Wiki:sop_account_subaccount]（第 6 条）。\n4. 每个子账号须实名登记**员工手机号 + 员工真实姓名** [Wiki:sop_account_subaccount]（第 2 条）；权限仅勾选订单管理/商品管理/营销管理/售后处理四类 [Wiki:sop_account_subaccount]（第 5.1 条）。\n5. 向商家说明：子账号删除后其名下操作日志仍保留 180 天 [Wiki:sop_account_subaccount]（第 4 条）。\n\n**B. 出差期间的提现安排**\n1. 明确告知商家：**财务子账号无法代提现**，资金操作仅主账号可用 [Wiki:sop_account_subaccount]（第 5.2 条）；不要为\"代提现\"目的开设或授权子账号。\n2. 由主账号本人操作提现；出差前确认**主账号绑定手机可正常接收短信验证码**（默认验证方式）[Doc:sop_account_2fa_v1#2.1]。\n3. 若绑定手机在出差期间不可用：提前走\"实名信息 + 佐证材料\"人工通道办理，时效 1 个工作日 [Doc:sop_account_2fa_v1#2.2]；避免反复尝试触发失败锁定导致资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]。\n4. 若预计单日提现超过 50 万元，**提前 1 个工作日**预约大额通道 [Wiki:sop_payment_withdraw]（第 3 条）。\n5. 若提现进入风控人工审核，按 1-3 个工作日时效告知商家，审核期间资金可见不可提 [Wiki:sop_payment_withdraw]（第 5、6 条）；到账时效按现行 T+2 日内口径说明 [Wiki:sop_payment_withdraw]（第 4 条），勿承诺规则之外的时效。\n\n---\n\n**知识库未覆盖部分**：企业认证的具体办理入口、所需材料与审核时长，以及\"大额通道\"的预约入口，本次检索片段中均无对应条款，如需向商家给出操作路径，请另行查询合规经营域（保证金/资质证照）或支付结算域的相关规则。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "account",
+        "payment"
+      ],
+      "wiki_topics": [
+        "sop_account_subaccount",
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "子账号数量上限已满20个 如何扩编 财务子账号能否操作提现 出差期间提现权限",
+      "reason": "需要同时对照子账号开设上限与提现权限的现行规则，以及具体扩编和代办提现场景的操作细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Doc:notice_20261118_subaccount#body",
+        "Doc:TK-20261119-505#summary",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:TK-20261209-506#summary",
+        "Wiki:sop_payment_withdraw",
+        "Doc:sop_payment_withdraw_v1#2.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9295142889022827,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7237,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 849,
+        "cold": 2308,
+        "history": 3066
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59122,
+        "history": 111081
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4031,
+      "session_prefix_ratio": 0.5569987563907697,
+      "session_prefix_sha": "05b28076ccce86db",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 64622.6,
+    "error": ""
+  }
+}

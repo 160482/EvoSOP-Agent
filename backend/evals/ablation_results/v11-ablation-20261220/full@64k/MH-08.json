@@ -1,0 +1,149 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:02:09.647876+00:00",
+  "finished_at": "2026-12-20T09:02:47.241385+00:00",
+  "result": {
+    "qid": "MH-08",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#3.2",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#2.2",
+        "Doc:sop_aftersales_7days_v1#3.1",
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:sop_aftersales_freight_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9925009608268738,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 10405,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 761,
+        "cold": 4174,
+        "history": 4456
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1468,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 5411,
+      "session_prefix_ratio": 0.5200384430562229,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 8513.52,
+      "ttft_ms": 18738.05,
+      "prompt_tokens": 7277,
+      "completion_tokens": 1789,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 6765,
+      "reasoning_tokens": 715,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心结论、时效口径、赠品扣款及退款时效均与证据一致且覆盖全部参考要点；仅结尾“以订单赠品标价/成本凭证为准”属轻微无明文依据的延伸建议，不影响主要判断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **时效未超**：按现行规则，七天无理由期限自买家**签收当日 24:00** 起算，第 8 日 0 点前（含）仍可提交申请。买家在第 7 天申请，仍在期限内，**不能以超时效为由拒绝** [Wiki:sop_aftersales_7days][Doc:notice_20261105_aftersales_7days#body]。\n2. **不能整单拒绝退款**：主商品完好、不影响二次销售的，符合七天无理由退货条件；赠品缺失不构成拒退理由，**只能按赠品成本扣减退款** [Wiki:sop_aftersales_7days][Doc:sop_aftersales_7days_v1#3.2]。\n3. **扣款范围限于赠品成本**，不得据此扣减主商品价款或拒退主商品货款。\n\n## 依据条款\n\n- **起算时间（现行）**：七天无理由退货期限自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请 [Wiki:sop_aftersales_7days]。该口径由 2026-11-05 生效的调整公告确立，原“签收次日起算”条款已停止适用，不得再作为拒绝依据 [Doc:notice_20261105_aftersales_7days#body]；同类争议工单的处置口径亦为引导商家同意期限内的退货申请 [Doc:TK-20261106-201#summary]。\n- **商家承诺更长时效的**（如 15 天无理由），按商家承诺执行 [Wiki:sop_aftersales_7days][Doc:sop_aftersales_7days_v1#2.2]。\n- **退货条件**：商品完好、不影响二次销售即可退货 [Wiki:sop_aftersales_7days][Doc:sop_aftersales_7days_v1#3.1]。\n- **赠品处理**：赠品需一并退回，赠品缺失可按赠品成本扣减退款 [Wiki:sop_aftersales_7days][Doc:sop_aftersales_7days_v1#3.2]。\n- **举证责任**：若商家主张商品（含赠品状态）影响二次销售，须提供开箱视频或清晰对比照片；未提供有效举证的，按不影响二次销售处理，需正常退款 [Wiki:sop_aftersales_resale]。\n- **退款时效**：商家收到退货后 48 小时内确认退款，逾期系统自动退款 [Wiki:sop_aftersales_7days][Doc:sop_aftersales_7days_v1#4.1]。\n- **运费**：未投保订单中，因买家原因（七天无理由）产生的退货运费由买家承担 [Doc:sop_aftersales_freight_v1#3.2]。\n\n## 建议操作步骤\n\n1. **先核类目**：确认该商品不属于生鲜、定制、贴身衣物等不适用七天无理由的特殊类目 [Wiki:sop_aftersales_7days]；若属特殊类目，则不适用本流程。\n2. **核时效**：以订单签收时间按“签收当日 24:00 起算、第 8 日 0 点前（含）”核算，第 7 天申请在期限内，应正常受理，勿按旧口径拒退 [Doc:notice_20261105_aftersales_7days#body]。\n3. **核商品状态**：确认主商品完好、吊牌/洗水标齐全、无明显使用痕迹；如需主张影响二次销售，须留存开箱视频或清晰对比照片，否则按不影响二次销售处理 [Wiki:sop_aftersales_resale]。\n4. **处理赠品**：同意退货申请，在退款时**按赠品成本扣减**相应金额，并在退款说明中列明扣减项目与金额；不得以赠品缺失为由拒绝整单退款 [Wiki:sop_aftersales_7days]。\n5. **时效与运费**：收到退货后 48 小时内确认退款（逾期系统自动退款）[Wiki:sop_aftersales_7days]；未投保订单的退货运费按买家原因由买家承担 [Doc:sop_aftersales_freight_v1#3.2]。\n6. **留档**：保存签收时间截图、商品与赠品开箱/对比影像、扣款明细，以备后续售后仲裁举证。\n\n> 说明：知识库未规定“赠品已使用”情形下的额外扣减标准或拒退情形，仅明确“赠品缺失可按赠品成本扣减”；若赠品成本金额存在争议，需以订单赠品标价/成本凭证为准，知识库未覆盖该计价细则。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_7days",
+        "sop_aftersales_resale"
+      ],
+      "rag_query": "七天无理由退货 签收后第7天申请是否超时效 赠品已使用未退回 商品完好 能否拒绝退款或扣除赠品价款",
+      "reason": "需用七天无理由规则判断时效起算与赠品缺失是否影响二次销售，属规则与具体场景对照的复合问题。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#3.2",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#2.2",
+        "Doc:sop_aftersales_7days_v1#3.1",
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:sop_aftersales_freight_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9925009608268738,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 10405,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 761,
+        "cold": 4174,
+        "history": 4456
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27865,
+        "history": 66012
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 5411,
+      "session_prefix_ratio": 0.5200384430562229,
+      "session_prefix_sha": "93e81015d1a5d6d8",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 71377.8,
+    "error": ""
+  }
+}

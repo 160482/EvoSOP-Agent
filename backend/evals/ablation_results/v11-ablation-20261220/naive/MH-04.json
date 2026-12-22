@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:26:43.068758+00:00",
+  "finished_at": "2026-12-20T07:27:04.549943+00:00",
+  "result": {
+    "qid": "MH-04",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_address_v1",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.998384952545166,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 659,
+      "context_budget": 659,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 612,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复对拦截流程、24小时响应及买家原因承担新增运费的表述有据且对不明确事项作了保留，无编造；但未覆盖拦截费由发起方承担、买家地址错误导致发货失败不计延迟发货及发货前每日限3次自助改址等参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 订单已交给快递揽收后，不能按“发货前地址修改”直接自助改址；需联系商家走**快递拦截流程**，拦截后重新发货。\n- 商家端收到拦截请求后应在 **24 小时内响应**，逾期视为同意拦截。\n- 拦截/改址产生的**新增运费**：若属于买家填写错误等买家原因，由买家承担；若并非买家原因，或涉及快递拦截费的具体标准，现有片段不足以确定。\n\n**依据**\n- 工单摘要：订单已揽收后买家申请改址，需走快递拦截流程；处置为说明拦截流程与运费承担划分，**买家填写错误由买家承担新增运费**。\n- 《发货前地址修改规则》2.2：订单已进入发货流程的，需联系商家拦截包裹后重新发货。\n- 同规则第4条：商家端收到拦截请求后 **24 小时内响应，逾期视为同意拦截**。\n- 《退货上门揽收与自寄规则》仅说明买家原因退货由买家承担运费、有运费险先走运费险；该条针对退货，不能直接等同于改址拦截费用规则。\n\n**建议操作**\n1. 立即在商家端提交/确认拦截请求，并联系快递核实包裹是否可拦截。\n2. 在 24 小时内完成响应，避免逾期被视为同意拦截。\n3. 与买家确认正确地址及改址原因；如确认为买家填写错误，告知新增运费由买家承担。\n4. 拦截成功后重新发货；若拦截失败或产生其他费用，因片段未给出规则，建议先与快递及平台确认后再向买家说明，不要自行承诺费用标准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 659,
+      "budget": 659,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 34837.8,
+    "error": ""
+  }
+}

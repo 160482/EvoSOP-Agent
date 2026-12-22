@@ -1,0 +1,150 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:35:31.451863+00:00",
+  "finished_at": "2026-12-20T08:36:42.145230+00:00",
+  "result": {
+    "qid": "NZ-11",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:notice_20261118_subaccount#body",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.6561232805252075,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 23788,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 384,
+        "cold": 3519,
+        "history": 18871
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1317,
+      "history_input_tokens": 15251,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 19840,
+      "session_prefix_ratio": 0.8340339667059021,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3403.44,
+      "ttft_ms": 11751.76,
+      "prompt_tokens": 17446,
+      "completion_tokens": 1560,
+      "cached_tokens": 17152,
+      "cache_miss_tokens": 294,
+      "reasoning_tokens": 583,
+      "attempts": 2
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复所引条款均可在证据中找到依据，无虚构来源或规则；但遗漏了关键要点——佐证材料具体清单（法人身份证正反面、营业执照照片、近 30 天提现流水截图）、大促影响可加急优先处理以及商品与订单履约不受影响的说明，另有“自最后一次失败起满 2 小时解锁”等细微推断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **账号锁定是验证失败触发的临时锁定，不是永久封禁**：连续 5 次验证失败锁定 2 小时，解锁后失败次数重新计数 [Wiki:sop_account_2fa]（第 4 条）[Doc:sop_account_2fa_v1#3.1]。\n2. **绑定手机已注销、收不到验证码，正确路径是走人工验证通道**：提供实名信息并提交佐证材料，人工通道处理时效为 **1 个工作日** [Wiki:sop_account_2fa]（第 3 条）[Doc:sop_account_2fa_v1#2.2]。同类工单（绑定手机停机/注销导致锁定）的处置口径也是\"走实名信息 + 佐证材料人工通道换绑，并说明锁定影响范围\" [Doc:TK-20261209-506#summary]。\n3. **锁定期间资金操作全部冻结**（提现、保证金等），但这是资金维度的限制 [Wiki:sop_account_2fa]（第 5 条）[Doc:sop_account_2fa_v1#3.2]。\n4. **关于\"让运营顶一下\"**：本次加载的知识中只能确认子账号须实名开设（员工手机号 + 真实姓名）、开设流程为\"主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活\" [Doc:sop_account_subaccount_v1#2.1] [Doc:sop_account_subaccount_v1#sec:3]，以及子账号数量上限（企业认证 50 个 / 未认证 20 个）[Doc:notice_20261118_subaccount#body]。**子账号具体可勾选哪些权限类别、资金权限归属，本次检索证据未覆盖**，无法给出确定结论，需另行核对《子账号开设与权限规则》权限分级条款。\n5. **时效说明**：人工通道时效以规则明示的 1 个工作日为准，我无法承诺规则之外的更快时效。\n\n## 依据条款\n\n- 二次验证默认短信验证码发送至主账号绑定手机 [Wiki:sop_account_2fa]（第 2 条）[Doc:sop_account_2fa_v1#2.1]；绑定手机不可用走人工通道，时效 1 个工作日 [Doc:sop_account_2fa_v1#2.2]。\n- 连续 5 次失败锁定 2 小时、解锁后重新计数 [Doc:sop_account_2fa_v1#3.1]；锁定期间资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]。\n- 适用范围包含主账号异地登录及改绑手机、改绑银行卡、提现等敏感操作 [Wiki:sop_account_2fa]（第 1 条）[Doc:sop_account_2fa_v1#sec:2]。\n- 同类工单处置口径 [Doc:TK-20261209-506#summary]。\n\n## 建议操作步骤\n\n1. **先等锁定自然解除**：自最后一次失败起满 2 小时即解锁，解锁后失败次数清零 [Doc:sop_account_2fa_v1#3.1]；解锁后不要再反复点\"获取验证码\"，因为手机已注销，继续尝试只会再次触发锁定。\n2. **立即提交人工通道申请**：准备实名信息 + 佐证材料，走人工验证通道完成身份核验并换绑新手机号，时效 1 个工作日 [Doc:sop_account_2fa_v1#2.2]。\n3. **换绑完成后重新登录**：新手机号生效后，异地登录的二次验证短信将发送至新绑定手机 [Wiki:sop_account_2fa]（第 2 条）。\n4. **双12 期间的过渡安排**：可让运营使用已开设的子账号处理日常操作（子账号须实名、由主账号在\"店员管理\"中配置权限并激活）[Doc:sop_account_subaccount_v1#2.1] [Doc:sop_account_subaccount_v1#sec:3]；但子账号可勾选的具体权限类别本次知识未覆盖，请先在后台核对权限分级条款后再分配，涉及资金类操作需等主账号解锁后由主账号处理 [Doc:sop_account_2fa_v1#3.2]。\n5. **后续预防**：手机号变更前先在后台完成换绑，避免再次出现验证码不可达。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "account",
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_account_2fa"
+      ],
+      "rag_query": "绑定手机号已注销 收不到验证码 多次尝试后账号被锁 解锁流程 换绑手机号 二次验证 大促备货无法登录后台",
+      "reason": "需依据二次验证与换绑规则，同时检索账号被锁后解锁及换绑手机号的具体处置流程。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:notice_20261118_subaccount#body",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.6561232805252075,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 23788,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 384,
+        "cold": 3519,
+        "history": 18871
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59580,
+        "history": 110779
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 19840,
+      "session_prefix_ratio": 0.8340339667059021,
+      "session_prefix_sha": "9f5bf94b3b75c87a",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 117413.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:05:45.166921+00:00",
+  "finished_at": "2026-12-18T03:06:10.654022+00:00",
+  "result": {
+    "qid": "MH-10",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_freight_v1",
+        "sop_aftersales_refund_only_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9782442450523376,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 726,
+      "context_budget": 726,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 709,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "结论与运费承担、超保额按责任划分及不得以未投保抗辩均正确且有依据，但遗漏了质量凭证需照片/视频及无凭证时协商折中的处理路径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 若核实确属**质量问题（商家责任）**：运费险按保单赔付 10 元后，**超出保额的 8 元由商家承担**。\n- 若核实**非质量问题（买家责任）**：超出保额的 8 元由买家承担。\n- 仅凭“买家以质量问题退货”不能直接认定商家责任；需按退货原因/质量凭证核实后划分。\n- 商家不能以“未投保”抗辩质量问题；但片段未给出具体的质量抗辩流程或举证标准，**无法确定商家应如何具体抗辩**。\n\n**依据**\n- 《运费险理赔与运费承担规则》2.2：超出保额部分按责任划分，商家责任商家承担，买家责任买家承担。\n- 同规则 2.1：退货完成（商家签收）后运费险自动理赔，额度以保单为准，默认首重 10 元。\n- 同规则 4.1：质量问题退货未投保的，商家承担全部运费，不得以“未投保”抗辩。\n- 同规则 3.1：未投保订单中商家责任（质量、错发、漏发）退货运费全额由商家承担。\n- 工单 TK-20261120-203 摘要：超保额部分责任需按退货原因划分，处置为说明理赔时效与超保额责任划分，并引导商家向买家索要质量凭证。\n\n**建议操作**\n1. 先确认退货已由商家签收，并核对运费险理赔是否在正常时效内到账。\n2. 向买家索要并核验质量问题凭证，明确退货原因；不要仅凭买家单方主张认定责任。\n3. 若凭证核实为质量问题：商家承担超出保额的 8 元；若为非质量问题/买家责任：由买家承担该 8 元。\n4. 商家抗辩时应围绕“退货原因是否确为质量问题”及质量凭证核验展开；具体抗辩话术、举证材料类型和认定标准，现有片段不足以确定，建议按平台售后举证要求进一步确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 726,
+      "budget": 726,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 43010.1,
+    "error": ""
+  }
+}

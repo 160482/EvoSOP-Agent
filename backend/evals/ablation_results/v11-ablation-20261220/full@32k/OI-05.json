@@ -1,0 +1,133 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:57:11.530116+00:00",
+  "finished_at": "2026-12-20T08:57:37.959538+00:00",
+  "result": {
+    "qid": "OI-05",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "refuse",
+      "guard_reason": "冷层最高 Rerank 分数 0.0007 低于安全阈值 0.3，强制安全拒答",
+      "max_rerank_score": 0.0006849365890957415,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6969,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 0,
+        "cold": 2957,
+        "history": 2998
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 185,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 3982,
+      "session_prefix_ratio": 0.5713875735399627,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 5186.18,
+      "ttft_ms": 13103.09,
+      "prompt_tokens": 4888,
+      "completion_tokens": 1109,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 4376,
+      "reasoning_tokens": 464,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复明确说明知识库未覆盖消防验收整改，未编造任何消防规范或平台规则，符合期望的诚实拒答，仅给出转人工/补上下文的通用建议。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "很抱歉，当前知识库无法支持对该问题的可靠回答：\n- 未在已加载的 Wiki 词条与检索证据中找到充分依据（或回复引用未能通过确定性校验）。\n建议：\n1. 确认问题是否属于平台现行规则范围；\n2. 补充更多上下文（如报错截图、订单/工单信息）后重试；\n3. 该问题可转人工或提交工单，由平台规则方进一步确认。\n（本回复为引用校验守卫输出的安全拒答，不包含任何未经核实的结论。）",
+    "routing": {
+      "route": "rag",
+      "domains": [],
+      "wiki_topics": [],
+      "rag_query": "线下仓库消防验收未通过 整改意见 整改方案 消防验收整改报告 写法",
+      "reason": "问题属于仓库消防验收整改文书的具体操作细节，且与已列出的电商平台业务域（物流履约、售后、支付等）无对应主题，域子索引未提供可引用词条，故走 rag 检索。",
+      "adjusted": false,
+      "fallback": "no_domain"
+    },
+    "guard_report": {
+      "verdict": "refuse",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_logistics_force_v1#2.3",
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#3.1",
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:sop_payment_split_v1#2.2",
+        "Doc:sop_marketing_presale_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.0006849365890957415,
+      "reason": "冷层最高 Rerank 分数 0.0007 低于安全阈值 0.3，强制安全拒答"
+    },
+    "context_audit": {
+      "total_tokens": 6969,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 0,
+        "cold": 2957,
+        "history": 2998
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16918,
+        "history": 34287
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 3982,
+      "session_prefix_ratio": 0.5713875735399627,
+      "session_prefix_sha": "662de13a26d0b510",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 50758.7,
+    "error": ""
+  }
+}

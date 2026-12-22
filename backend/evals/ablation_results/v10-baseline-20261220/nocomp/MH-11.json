@@ -1,0 +1,118 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:07:25.919903+00:00",
+  "finished_at": "2026-12-20T07:08:10.767471+00:00",
+  "result": {
+    "qid": "MH-11",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary",
+        "Wiki:sop_marketing_fullreduce",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.2",
+        "Doc:sop_marketing_priceprotect_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9863242506980896,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9262,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 876,
+        "cold": 3188,
+        "history": 4025
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1291,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "差价37元、跨店满减按实付占比分摊、2026-11-08起改发等额90天不可提现平台券等要点均正确且全部有证据支持，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **差价应按 37 元计算**：现价需按跨店满减分摊后的价格计入最低成交价，即 228 − 15 = 213 元；差价 = 买家实付单价 250 − 213 = **37 元**（不含运费）。\n2. **补差形式为等额平台优惠券**（不可提现、有效期 90 天），**不再以现金退还**——原“现金补差”条款已于 2026-11-08 废止。\n3. 前提是：该订单商品属于大促（618/双11/双12）期间标有“价保”标识的商品，且买家申请仍在价保期内（价保期为活动结束后 15 天，自订单支付时间起算）。10 月支付的订单需先核实申请时点是否仍在价保期内。\n\n## 依据条款\n\n- 差价公式：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）[Wiki:sop_marketing_priceprotect]；同 [Doc:sop_marketing_priceprotect_v1#3.1]。\n- 满减分摊计入最低成交价：因叠加跨店满减产生的优惠，按分摊价计算 [Wiki:sop_marketing_priceprotect]；同 [Doc:sop_marketing_priceprotect_v1#3.2]。工单亦确认“价保差价基数需计入跨店满减分摊优惠”[Doc:TK-20261126-303#summary]。\n- 分摊算法：满减优惠按各商品实付金额占比分摊到单品 [Wiki:sop_marketing_fullreduce]；同 [Doc:sop_marketing_fullreduce_v1#2.1]。\n- 补差方式：自 2026-11-08 起，大促价保补差一律以等额平台优惠券形式发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价 [Wiki:sop_marketing_priceprotect]；调整通知明确废止原第 4.1 条“现金退还至原支付账户”的旧条款 [Doc:notice_20261108_priceprotect#body]。旧口径工单已提示商家话术需同步新规 [Doc:TK-20261109-301#summary]。\n- 价保期内商品下架或店铺闭店的，商家仍需履行价保义务 [Doc:sop_marketing_priceprotect_v1#4.2]。\n- 处理流程：买家一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Doc:sop_marketing_priceprotect_v1#sec:3]。\n\n## 建议操作步骤\n\n1. **核实适用范围与时效**：确认商品在大促期间标有“价保”标识，并按订单支付时间与活动结束时间核算价保期（活动结束后 15 天）；若已超期，则不适用价保补差。\n2. **核对实付单价口径**：确认 250 元为该商品单品实付单价（不含运费）；若订单含多件商品，需按单品实付价核算。\n3. **计算差价**：最低成交价按分摊后到手价 228 − 15 = 213 元计，差价 = 250 − 213 = **37 元**。\n4. **按新规发放补差**：以等额平台优惠券（37 元、不可提现、有效期 90 天）发放，向买家说明自 2026-11-08 起已由现金改为平台券，避免按旧口径解释引发争议。\n5. **时限与留痕**：在系统比价后 24 小时内完成确认；若商品已下架或店铺闭店，仍需履行价保义务。\n6. **异议处理**：商家如对补差方式调整有异议，仅可在 2026-11-08 生效日前提交的异议工单范围内处理；生效日起一律按新规执行 [Wiki:sop_marketing_priceprotect]。\n\n> 说明：知识库未覆盖“最低成交价”在非满减场景（如店铺券、直降）下的具体口径，以及 2026-11-20 起满减与店铺券互斥后对价保比价基数的进一步影响；如本案涉及店铺券等其他优惠，需补充信息后再判定。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_marketing_priceprotect",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "大促价保 差价计算基数 跨店满减分摊是否计入 实付价与到手价 补差形式 现金还是券",
+      "reason": "差价基数与补差形式需查价保规则，跨店满减分摊如何计入需对照满减分摊规则，属规则+具体场景的多跳问题。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary",
+        "Wiki:sop_marketing_fullreduce",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.2",
+        "Doc:sop_marketing_priceprotect_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9863242506980896,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9262,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 876,
+        "cold": 3188,
+        "history": 4025
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59104,
+        "history": 110158
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 86834.2,
+    "error": ""
+  }
+}

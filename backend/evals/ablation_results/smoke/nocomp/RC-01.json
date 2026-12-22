@@ -1,0 +1,101 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T02:19:45.167930+00:00",
+  "finished_at": "2026-12-18T02:20:07.533879+00:00",
+  "result": {
+    "qid": "RC-01",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1857,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 0,
+        "history": 731
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1134,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确引用了分级赔付标准（48小时内3%、超72小时10%、上限500元），指出60小时处于规则空白区间且5%无依据，未把已废止的5%旧条款当作现行规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**无法依据现有规则给出 60 小时超时的确定赔付比例。** 买家主张的 5% 在规则中没有对应条款；同时，60 小时正好落在规则分级标准的空白区间（超过 48 小时但未超过 72 小时），知识库未覆盖该情形，需向平台规则归口确认后再答复买家。[Wiki:sop_logistics_delay]\n\n## 依据条款\n\n1. **发货时限判定**：以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准。需先确认该单确实以首次揽收扫描时间计算超时 60 小时。[Wiki:sop_logistics_delay]\n2. **赔付分级标准**（第 5 条）：\n   - 超时 48 小时以内：按实付金额 3% 赔付；\n   - 超时超过 72 小时：按实付金额 10% 赔付；\n   - 单笔赔付上限 500 元。[Wiki:sop_logistics_delay]\n   \n   60 小时既不满足“48 小时以内”，也不满足“超过 72 小时”，**规则未定义 48～72 小时区间的赔付比例**，因此 5% 无条款支撑，3% 与 10% 亦不能直接套用。\n3. **赔付对象与代扣**：赔付对象为买家，款项由平台从商家保证金中代扣。[Wiki:sop_logistics_delay]\n4. **申请时限**：买家需在订单超时后 15 日内发起赔付申请，需核对是否在时限内。[Wiki:sop_logistics_delay]\n5. **例外情形**：若属不可抗力，商家应在 24 小时内完成报备（参见《不可抗力报备与免责规则》）；若因买家收货地址填写错误导致发货失败，不纳入延迟发货判定。[Wiki:sop_logistics_delay]\n6. **虚假发货**：若有物流单号但 48 小时内无物流轨迹，视同延迟发货，需一并核查轨迹。[Wiki:sop_logistics_delay]\n\n## 建议操作步骤\n\n1. **核实事实**：调取订单详情页“承诺发货时间”与物流单号首次揽收扫描时间，确认超时时长确为 60 小时；同时检查是否存在“有单号 48 小时无轨迹”的虚假发货情形。[Wiki:sop_logistics_delay]\n2. **排查例外**：确认是否存在不可抗力（如有，核查商家是否已在事件发生后 24 小时内报备）或买家收货地址错误情形。[Wiki:sop_logistics_delay]\n3. **暂不承诺比例**：向买家说明 60 小时处于规则未明确的分级区间，5% 无条款依据，暂按平台核定结果处理，避免自行承诺 3%/5%/10% 中任一比例。\n4. **上报确认**：将该单（超时 60 小时、实付金额、是否在 15 日申请时限内）提交平台规则/赔付归口核定适用比例，并注意单笔赔付上限 500 元。[Wiki:sop_logistics_delay]\n5. **商家侧留痕**：如后续产生赔付争议，可走商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈。[Wiki:sop_logistics_delay]\n6. **补充知识缺口**：建议向规则维护方反馈第 5 条缺少“超过 48 小时至 72 小时（含）”区间的赔付标准，以便后续有明确依据。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货 60 小时 赔付标准 订单金额 5%",
+      "reason": "用户问的是现行延迟发货赔付标准，属规则类问题，直接查延迟发货判定与赔付规则词条即可。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1857,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 0,
+        "history": 731
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59215,
+        "history": 113430
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 40818.9,
+    "error": ""
+  }
+}

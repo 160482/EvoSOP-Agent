@@ -1,0 +1,84 @@
+{
+  "doc_id": "TK-20261125-105",
+  "doc_type": "ticket",
+  "title": "退货上门揽收两次失败转自寄",
+  "category": "物流履约",
+  "channel": "在线客服",
+  "created_at": "2026-11-25 14:30",
+  "merchant_id": "M-61299",
+  "summary": "买家退货预约上门揽收两次失败，咨询转自寄的运费报销",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "14:30:57",
+      "text": "买家退货，快递员约了两次都没来，买家在骂我，我找谁说理去？",
+      "noise": true
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "14:31:40",
+      "text": "您好，非常抱歉给您带来困扰。揽收失败两次的，买家可转自寄退货。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "14:32:39",
+      "text": "转自寄的话运费谁出？这单是买家的原因退货，没有运费险。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "14:33:27",
+      "text": "买家原因退货运费由买家承担；平台补贴运费的退货，自寄报销上限为揽收运费的等值金额，需要买家提供运单和支付凭证。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "14:33:57",
+      "text": "那报销是退给买家还是给我？我可不想再垫了。",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "14:34:22",
+      "text": "报销直接退给实际垫付方，即买家自寄时退买家，与您的店铺资金无关。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "14:34:49",
+      "text": "哦那行。顺便说下，你们快递员这服务质量真该管管，两次放鸽子！上次发ems也是这样！",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "14:35:14",
+      "text": "已记录您的反馈并向物流侧同步，我们会督促揽收服务质量。请问还有其他需要吗？",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "14:35:54",
+      "text": "没了。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "上门揽收连续两次失败，需按规则转自寄并明确报销口径。",
+    "action": "引导买家转自寄退货，说明报销上限与凭证要求。",
+    "related_docs": [
+      "sop_logistics_return_v1",
+      "sop_aftersales_freight_v1"
+    ]
+  }
+}

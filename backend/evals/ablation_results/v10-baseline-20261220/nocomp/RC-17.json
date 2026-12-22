@@ -1,0 +1,101 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:04:56.107309+00:00",
+  "finished_at": "2026-12-20T07:05:14.917138+00:00",
+  "result": {
+    "qid": "RC-17",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_api_gateway"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1972,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 422,
+        "cold": 0,
+        "history": 377
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 687,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖参考要点（60 QPS、429 需携带 Retry-After 秒级头、按头值退避重试），全部依据均来自 sop_api_gateway 证据摘录，未沿用已废止的 100 QPS/无附加头旧口径，且对知识库未覆盖的细分限流值与工单审批时限明确说明无依据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自 2026-12-01 起，开放平台**单应用（app_key）限流阈值为 60 QPS**；触发限流时返回 **429 状态码**，且响应**必须携带 Retry-After 头（单位为秒）** [Wiki:sop_api_gateway]。\n\n## 依据条款\n\n1. **限流维度**：按应用（app_key）维度限流，不按接口细分；大促预案另有规定的除外 [Wiki:sop_api_gateway]。\n2. **配额共享**：读接口与写接口共享应用级配额，即 60 QPS 是读写合计的应用级总量，而非每个接口各自 60 QPS [Wiki:sop_api_gateway]。\n3. **阈值与响应契约**：自 2026-12-01 起单应用限流阈值为 60 QPS；触发限流返回 429，响应必须携带 Retry-After 头（单位：秒）[Wiki:sop_api_gateway]。\n4. **大促例外**：大促期间按预案动态下调阈值，并提前 72 小时通过站内信公告，因此大促期间实际阈值可能低于 60 QPS，需以站内信公告为准 [Wiki:sop_api_gateway]。\n\n## 建议操作步骤\n\n1. **核对当前生效阈值**：确认是否处于大促预案期，查看站内信公告中的动态阈值，避免按 60 QPS 误判 [Wiki:sop_api_gateway]。\n2. **客户端退避重试**：遇到 429 时，按响应头中 Retry-After 的值退避重试，不要立即重试或固定间隔重试 [Wiki:sop_api_gateway]。\n3. **排查配额占用**：由于读写接口共享应用级配额，需统计该 app_key 下所有接口的合计调用量，定位是否有非核心接口挤占配额 [Wiki:sop_api_gateway]。\n4. **申请配额提升**：若持续触发限流，通过工单提交业务说明申请配额提升 [Wiki:sop_api_gateway]。\n\n> 说明：知识库仅覆盖上述阈值与响应契约，未给出各具体接口的细分限流值、配额提升的审批时限与上限，如需这些信息请补充相应规则来源。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_api_gateway"
+      ],
+      "rag_query": "",
+      "reason": "问题询问开放平台单应用限流阈值与触发限流时的返回内容，属现行规则与标准定义，Wiki 目录中 sop_api_gateway 直接对应。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_api_gateway"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1972,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 422,
+        "cold": 0,
+        "history": 377
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59544,
+        "history": 114088
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 30645.7,
+    "error": ""
+  }
+}

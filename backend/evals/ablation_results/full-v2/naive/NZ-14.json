@@ -1,0 +1,76 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:36:23.494544+00:00",
+  "finished_at": "2026-12-18T03:37:11.876731+00:00",
+  "result": {
+    "qid": "NZ-14",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_it_dashboard_v1",
+        "TK-20261209-604"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9799173474311829,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 17618,
+      "context_budget": 17618,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 16925
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 744,
+      "history_input_tokens": 16925,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": null,
+      "accuracy": null,
+      "fabrications": [],
+      "rationale": "",
+      "judge_model": "",
+      "degraded": true,
+      "degrade_reason": "LLM-as-a-Judge 调用失败，降级为仅确定性校验：LLM 返回空 content（reasoning 模型可能被 max_tokens 截断，finish_reason=length），请增大 max_tokens"
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true
+    },
+    "answer": "## 结论\n\n**不正常。** 即使按大促期间的放宽口径，40 分钟也已超标，属于需要提工单排查的异常延迟。\n\n**对账先用订单明细 CSV 作为临时口径**，不要用当前看板数字直接对账。\n\n## 依据\n\n- 《数据看板延迟与口径规则》第 2.1 条：实时看板延迟标准 **≤ 5 分钟**；离线报表 T+1 上午 10 点前产出。\n- 同规则第 2.2 条：大促期间实时看板延迟标准**放宽至 ≤ 15 分钟**，提前公告。\n- 同规则第 4 条异常处理：看板延迟超标的，**先查系统公告（是否大促放宽），再提工单，IT 值班 30 分钟内响应**。\n- 工单 TK-20261209-604《看板数据延迟 40 分钟对账不平》：大促预热期数据链路积压导致看板延迟，**40 分钟 > 15 分钟放宽口径**，处置为提交 IT 值班加急工单，并**建议临时使用订单明细 CSV 对账**。\n- 口径提醒（同规则第 3 条）：支付口径以支付成功时间为准、不含风控拦截订单；退款口径为退款成功当日从当日交易中扣减（非追溯）。用 CSV 对账时按此口径核对，避免把口径差异误判为数据缺失。\n\n## 建议操作\n\n1. **先查系统公告**，确认当前是否处于大促放宽窗口及公告的放宽口径（规则要求的第一步）。\n2. **确认/跟进加急工单**：对话中已提交加急工单（IT-20261209-887），按规则 IT 值班应在 30 分钟内响应，请留意站内信进度。\n3. **今晚对账用订单明细 CSV**：以明细为准核对交易与退款，注意上述支付/退款口径。\n4. **看板追平后再复核差异**：看板恢复后与 CSV 结果比对，若仍有差异，把差异明细补到工单里请 IT 值班核查。\n\n补充说明：关于“追平后是否会自动回补数据”，当前检索片段中没有明确的规则条文，此前对话中的相关说法无法在此核实，建议以工单回复或系统公告为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 17618,
+      "budget": 17618,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 16925
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 66577.5,
+    "error": ""
+  }
+}

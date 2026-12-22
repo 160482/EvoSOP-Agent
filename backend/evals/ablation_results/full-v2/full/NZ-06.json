@@ -1,0 +1,111 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:53:44.339381+00:00",
+  "finished_at": "2026-12-18T03:54:45.371468+00:00",
+  "result": {
+    "qid": "NZ-06",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.882368803024292,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14112,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 3072,
+        "history": 10239
+      },
+      "saved_by_masking": 8425,
+      "masked_tool_obs": 6,
+      "truncated_count": 0,
+      "output_tokens": 1186,
+      "history_input_tokens": 15152,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "模型对运费险的触发条件、超保额责任划分和质量凭证的处置路径均引用准确、无编造，但明确否认1-3个工作日到账的说法，并称“无法判定三天是否超时”；遗漏了“3天属正常时效”的关键结论，且有关时效的表述与它自己引用的工单根因“处于正常时效内”略有矛盾，因此准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**问题一（运费险三天未到账）**：运费险的触发条件是\"退货完成（商家签收）\"，签收后系统自动理赔，额度以保单为准（默认首重 10 元）[Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.1]。但**知识库未覆盖运费险的具体到账时效天数**，因此无法判定\"三天未到账\"是否已超时；此前\"1-3 个工作日到账\"的说法无知识库依据，予以更正。同类工单的根因记录为\"运费险到账延迟处于正常时效内\"，处置口径为向商家说明理赔时效 [Doc:TK-20261120-203#summary]。\n\n**问题二（超出保额 8 元谁承担）**：超出保额部分按责任划分——商家责任（质量、错发、漏发）由商家承担，买家责任（七天无理由、拍错）由买家承担 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.2]。本单已投保（保额 10 元），不适用\"未投保订单\"相关条款；需先确认退货原因才能定责。\n\n## 依据条款\n\n1. 退货完成（商家签收）后，运费险自动理赔，额度以保单为准（默认首重 10 元）[Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.1]。\n2. 超出保额部分按责任划分：商家责任商家承担，买家责任买家承担 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.2]。\n3. 未投保订单中，属商家责任（质量、错发、漏发）的退货运费全额由商家承担；属买家原因（七天无理由、拍错）的由买家承担 [Doc:sop_aftersales_freight_v1#3.1][Doc:sop_aftersales_freight_v1#3.2]（本单已投保，仅作责任划分口径参照）。\n4. 同类工单处置：说明理赔时效与超保额责任划分，并引导商家向买家索要质量凭证 [Doc:TK-20261120-203#summary]。\n\n## 建议操作步骤\n\n1. **核实签收状态**：确认商家是否已在系统内签收退货——签收是运费险自动理赔的触发前提 [Wiki:sop_aftersales_freight]；若尚未签收，需先完成签收。\n2. **核实保单与理赔状态**：查看该订单保单额度（是否为首重 10 元）及理赔流水；若已签收且理赔长时间未到账，建议提交工单核查（知识库未给出具体时效阈值，无法自行判定超时）。\n3. **确认退货原因以定责 8 元差额**：\n   - 属质量问题/错发/漏发（商家责任）→ 超出保额的 8 元由商家承担 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.2]；\n   - 属七天无理由/拍错（买家原因）→ 8 元由买家承担 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.2]。\n4. **若买家主张质量问题但无凭证**：按同类工单口径引导商家向买家索要质量凭证后再定责 [Doc:TK-20261120-203#summary]；凭证不足时建议协商处理，避免争议升级。\n\n**知识库未覆盖的信息**：运费险理赔的具体到账时效标准（天数）、本单实际签收时间与保单明细。如需判定是否超时，请补充上述信息或转工单核查。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "运费险理赔到账时效 退货完成后多久到账 实际运费高于保额 差额由谁承担 顺丰运费",
+      "reason": "既需运费险理赔与运费承担的现行规则，也需对照保额不足、超时未到账的具体场景细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.882368803024292,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14112,
+      "budget": 16384,
+      "saved_by_masking": 8425,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 3072,
+        "history": 10239
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9373,
+        "history": 15005
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 113512.0,
+    "error": ""
+  }
+}

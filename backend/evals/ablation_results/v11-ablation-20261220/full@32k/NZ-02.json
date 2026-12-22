@@ -1,0 +1,148 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:54:26.901687+00:00",
+  "finished_at": "2026-12-20T08:55:02.104497+00:00",
+  "result": {
+    "qid": "NZ-02",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:sop_logistics_delay_v2#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9750584363937378,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14937,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 2799,
+        "history": 10144
+      },
+      "saved_by_masking": 12244,
+      "masked_tool_obs": 6,
+      "truncated_count": 0,
+      "output_tokens": 1422,
+      "history_input_tokens": 18640,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 11098,
+      "session_prefix_ratio": 0.7429872129611033,
+      "mask_pending_tokens": 1350,
+      "first_token_ms": 1463.76,
+      "ttft_ms": 10416.95,
+      "prompt_tokens": 10575,
+      "completion_tokens": 1655,
+      "cached_tokens": 5888,
+      "cache_miss_tokens": 4687,
+      "reasoning_tokens": 661,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "核心赔付数值、500元上限、旧5%标准已废止及申诉路径均正确且引证可核验；仅遗漏“买家申请已在流程中不可撤回”，并补充了证据未明示的证明材料类型。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **按现行标准，这笔 19800 元订单延迟两天，赔付应为 500 元**：按 3% 计算为 594 元，但受单笔 500 元上限约束，实际封顶 500 元。此前对话中提到的“一律按实付金额 5% 赔付、上不封顶”是**已废止的旧标准**，不再适用，此前答复有误，特此更正。\n2. **能否与买家私下协商少赔：知识库未覆盖该问题**，没有条款支持商家与买家私下协商减免赔付。赔付对象为买家、款项由平台从商家保证金代扣，属平台流程；如认为存在免责情形，应走平台申诉通道而非私下协商。\n\n## 依据条款\n\n- 现行赔付标准为分级执行：超时 48 小时以内按实付金额 3% 赔付；超时超过 72 小时按 10% 赔付；**单笔赔付金额上限 500 元** [Wiki:sop_logistics_delay]。\n- 原“一律按实付金额 5%、上不封顶”条款已被 2026-11-01 生效的通知废止，仅作留档，不得作为现行依据 [Doc:notice_20261101_logistics_delay#body]；旧条款原文见 [Doc:sop_logistics_delay_v2#3.2]。\n- 发货时限以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#2.1]）。\n- 赔付对象为买家，赔付款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#3.1]）。\n- 例外情形：因不可抗力导致的延迟，商家应在 24 小时内完成报备，报备成功后报备起止时间内的延迟不纳入赔付 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#4.1]、[Doc:sop_logistics_force_v1#3.1]）；买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#4.2]）。\n- 申诉通道：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#sec:3]）。\n- 边界提示：规则仅定义“48 小时以内 3%”与“超 72 小时 10%”，**48–72 小时区间无条款，不推定适用比例**，仅能答复单笔上限 500 元并提示等待规则补充 [Wiki:sop_logistics_delay]（实战判例 2026-12-18）。若您的订单超时恰好 48 小时，属“48 小时以内”区间；若实际超时落在 48–72 小时之间，则比例无条款可依，但 500 元上限仍适用。\n\n## 建议操作步骤\n\n1. **核对超时时长**：在商家后台查看该单“承诺发货时间”与物流单号首次揽收扫描时间，确认超时是否在 48 小时以内（若在 48–72 小时区间，按上述边界口径处理）。\n2. **核对扣款金额**：按 3% 计算为 594 元，超出上限，应扣 500 元；如系统实际扣款 990 元，属按已废止旧标准（5%）计扣，可在商家后台提交申诉并附本规则条款。\n3. **如有免责情形**：若延迟由不可抗力导致，立即在商家后台补报不可抗力并上传官方证明材料（气象部门红色预警截图、政府红头文件或物流公司停运公告），审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_force_v1#3.1]）；注意报备须在事件发生后 24 小时内完成，逾期不享受免责。\n4. **不要私下与买家协商减免**：赔付由平台代扣代付，私下协商无规则依据；有异议一律走“商家后台 → 交易管理 → 延迟发货申诉”通道。\n5. **后续预防**：高客单订单优先保障发货，避免触发赔付。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货两天赔付金额计算标准 高客单订单 能否与买家私下协商少赔",
+      "reason": "扣多少属于延迟发货判定与赔付规则的现行标准（查 sop_logistics_delay），而私下协商少赔涉及具体场景与合规红线，需再用 rag 检索具体处置细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:sop_logistics_delay_v2#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9750584363937378,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14937,
+      "budget": 32768,
+      "saved_by_masking": 12244,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 2799,
+        "history": 10144
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16028,
+        "history": 32673
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 11098,
+      "session_prefix_ratio": 0.7429872129611033,
+      "session_prefix_sha": "11a83a3f2822d69f",
+      "mask_pending_tokens": 1350,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 60132.9,
+    "error": ""
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:54:29.529374+00:00",
+  "finished_at": "2026-12-18T03:55:09.181881+00:00",
+  "result": {
+    "qid": "NZ-12",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:TK-20261202-601#summary",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:TK-20261206-602#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9572740793228149,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14746,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3116,
+        "history": 11259
+      },
+      "saved_by_masking": 11705,
+      "masked_tool_obs": 4,
+      "truncated_count": 0,
+      "output_tokens": 1368,
+      "history_input_tokens": 19836,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "阈值下调、Retry-After、工单提额等要点均有证据支持，但遗漏了开启 Webhook 替代轮询及轮询间隔 5 秒调到 15 秒并按状态过滤的建议，并误称这些实施细节知识库未覆盖。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n12 月 1 日起，开放平台单应用限流阈值已由 100 QPS 下调为 60 QPS，旧的第 4.1 条（100 QPS、响应体不附加额外头信息）已废止 [Doc:notice_20261201_apigateway#body]。因此，您 ERP 在 90 QPS 峰值下频繁收到 429，属于新阈值下的正常限流，并非接口故障 [Doc:TK-20261202-601#summary]。同时，429 响应现在**必须携带 Retry-After 头（秒）**，客户端应按该值退避重试 [Doc:notice_20261201_apigateway#body]。持续触发限流的应用，可通过工单并附业务说明申请配额提升 [Doc:sop_api_gateway_v1#sec:3]。\n\n## 依据条款\n\n1. **阈值与响应契约变更**：单应用限流阈值下调为 60 QPS；429 响应必须携带 Retry-After 头（秒），客户端应按该值退避重试；原 100 QPS 条款废止 [Doc:notice_20261201_apigateway#body]。\n2. **限流维度**：按应用（app_key）维度限流，不按接口细分（大促预案除外）[Doc:sop_api_gateway_v1#2.1]；读接口与写接口**共享**应用级配额 [Doc:sop_api_gateway_v1#3.1]。也就是说，订单同步（读）与其它写接口共用这 60 QPS，并非订单同步单独享有 60 QPS。\n3. **大促期间可能进一步下调**：大促期间按预案动态下调，提前 72 小时站内信公告 [Doc:sop_api_gateway_v1#4.2]。双 12 前需留意站内信，峰值规划要留余量。\n4. **处理建议**：客户端遇到 429 应读取响应头中的限流提示字段并退避重试；持续触发限流的应用可申请配额提升（工单 + 业务说明）[Doc:sop_api_gateway_v1#sec:3]。\n5. **同类工单处置口径**：网关阈值 100→60 QPS 全局下调，商家轮询拉单方式在新阈值下触发限流；处置为告知新阈值与 Retry-After 契约，建议读取退避头 + 降频 + 申请配额提升 [Doc:TK-20261202-601#summary]。\n6. **风险提示（Retry-After 可能缺失）**：已有商家反馈部分接口 429 响应未带 Retry-After 头，与 12-01 公告承诺不符，疑似网关版本未全量发布；处置为受理网关团队核查工单，临时建议客户端指数退避兜底 [Doc:TK-20261206-602#summary]。\n\n## 建议操作步骤\n\n1. **改代码读取 Retry-After**：429 时解析响应头 Retry-After（秒），按该值退避后再重试，替换现有固定 1 秒重试逻辑 [Doc:notice_20261201_apigateway#body][Doc:sop_api_gateway_v1#sec:3]。\n2. **加兜底退避**：若个别接口 429 未返回 Retry-After，改用指数退避兜底，避免重试风暴；同时提交工单请网关团队核查该接口的响应契约 [Doc:TK-20261206-602#summary]。\n3. **降频与削峰**：将轮询拉单改为增量拉取、拉长轮询间隔、错峰调度，把峰值压到 60 QPS 以内；注意读接口与写接口共享配额，需整体核算 [Doc:sop_api_gateway_v1#3.1][Doc:TK-20261202-601#summary]。\n4. **申请配额提升**：提交工单并附业务说明（大促峰值约 90 QPS、订单同步场景、预估调用量），申请配额提升 [Doc:sop_api_gateway_v1#sec:3]。\n5. **关注大促预案公告**：留意站内信，大促期间阈值可能按预案进一步动态下调（提前 72 小时公告），据此调整双 12 的同步窗口与限流预案 [Doc:sop_api_gateway_v1#4.2]。\n\n补充说明：关于\"改造 Webhook 需要多久\"\"轮询间隔具体调到多少\"等实施细节，当前知识库未覆盖，需以开放平台接入文档或工单答复为准。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "订单同步接口 429 限流 QPS 配额 大促期间接口调用频率限制 排查与提额申请",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:TK-20261202-601#summary",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:TK-20261206-602#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9572740793228149,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14746,
+      "budget": 16384,
+      "saved_by_masking": 11705,
+      "masked_tool_obs": 4,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3116,
+        "history": 11259
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 15609
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 72248.5,
+    "error": ""
+  }
+}

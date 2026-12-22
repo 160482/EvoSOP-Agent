@@ -1,0 +1,143 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:29:39.799775+00:00",
+  "finished_at": "2026-12-20T08:30:12.102575+00:00",
+  "result": {
+    "qid": "RC-24",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.992063581943512,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7864,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 399,
+        "cold": 3103,
+        "history": 3348
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1549,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4308,
+      "session_prefix_ratio": 0.5478128179043744,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2299.06,
+      "ttft_ms": 7741.43,
+      "prompt_tokens": 5671,
+      "completion_tokens": 1628,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 5671,
+      "reasoning_tokens": 465,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复全面覆盖指数退避 1/2/4/8/16 分钟共 5 次、每次重试重算签名并更新时间戳、消息补偿接口兜底及旧固定 5 分钟条款已废止等要点，数值与引用均与证据一致；唯遗漏「接收端验签应允许时间戳窗口」这一操作要点，且表格中将「全局红线」列为来源略有不当（该红线不作为引用来源），但不影响结论。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **可以补救**：重试耗尽被丢弃的消息，可通过开放平台「消息补偿」接口按时间窗拉取 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:3]。\n2. **签名需要重算**：现行规则下每次重试都会重新计算签名并同步更新时间戳 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]；接收端验签时应以最新签名与时间戳为准，不要按首次推送的签名缓存校验 [Doc:sop_it_webhook_v1#2.2]。\n3. **注意口径已变更**：固定 5 分钟间隔重试的旧条款已废止，现行是指数退避（1/2/4/8/16 分钟共 5 次），不要再按旧规则向商家解释 [Doc:notice_20261205_webhook#body]。\n\n## 依据条款\n\n| 事项 | 规则内容 | 来源 |\n|---|---|---|\n| 重试策略（现行） | 推送失败后按指数退避重试：第 1/2/4/8/16 分钟各重试一次，共 5 次，重试耗尽后丢弃该消息 | [Wiki:sop_it_webhook] 3.2；[Doc:notice_20261205_webhook#body] |\n| 签名重算 | 每次重试均重新计算签名，签名时间戳同步更新 | [Wiki:sop_it_webhook] 3.3；[Doc:notice_20261205_webhook#body] |\n| 推送失败判定 | 接收端须在 3 秒内返回 2xx；超时或返回非 2xx 均视为推送失败 | [Doc:sop_it_webhook_v1#2.1] |\n| 验签要求 | 推送消息带签名头 X-Evosop-Signature，接收端应进行验签 | [Doc:sop_it_webhook_v1#2.2] |\n| 重试队列顺序 | 失败消息进入重试队列，按先进先出顺序重试 | [Doc:sop_it_webhook_v1#3.1] |\n| 消息补偿 | 重试耗尽被丢弃的消息，可通过开放平台「消息补偿」接口按时间窗拉取 | [Wiki:sop_it_webhook] 4；[Doc:sop_it_webhook_v1#sec:3] |\n| 同类案例处置 | 网络抖动 20 分钟导致按旧固定间隔重试丢消息，处置为同步指数退避新策略 + 消息补偿接口兜底 | [Doc:TK-20261207-603#summary] |\n| 旧条款效力 | 原「固定间隔 5 分钟重试，最多 5 次」已废止，仅作留档，不得作为现行规则依据 | [Doc:notice_20261205_webhook#body]；全局红线 |\n\n补充说明：按现行指数退避，5 次重试总跨度为 31 分钟（1+2+4+8+16），20 分钟的网络抖动理论上在重试窗口内可恢复部分推送；若消息已被丢弃，则走补偿接口兜底 [Doc:TK-20261207-603#summary]。\n\n## 建议操作步骤\n\n1. **确认丢消息范围**：梳理抖动时段（20 分钟）内订单、售后、物流三类消息的推送失败记录，确认哪些消息已重试耗尽被丢弃 [Wiki:sop_it_webhook] 1。\n2. **走消息补偿接口拉取**：在开放平台调用「消息补偿」接口，按时间窗拉取被丢弃的消息并补入本地处理队列 [Wiki:sop_it_webhook] 4 [Doc:sop_it_webhook_v1#sec:3]。\n3. **接收端验签适配**：确认接收端按 X-Evosop-Signature 验签，且校验逻辑使用每次推送携带的最新签名与时间戳，不缓存首次签名 [Doc:sop_it_webhook_v1#2.2] [Wiki:sop_it_webhook] 3.3。\n4. **排查接收端响应时延**：检查抖动期间接收端是否在 3 秒内返回 2xx，避免因处理超时被判定为推送失败 [Doc:sop_it_webhook_v1#2.1]。\n5. **对外口径同步**：向内部/商家说明现行重试为指数退避 5 次（1/2/4/8/16 分钟），旧固定 5 分钟间隔口径已废止 [Doc:notice_20261205_webhook#body]。\n\n## 知识库未覆盖的信息\n\n- 「消息补偿」接口的**具体时间窗长度**（可回溯拉取多久以内的消息）及单次拉取条数上限，知识库未给出，需在开放平台接口文档中确认。\n- 通过补偿接口拉取的消息**签名是否重新生成、时间戳如何取值**，知识库未覆盖，建议以接口返回的实际签名头为准并实测验证。\n- 补偿接口的**调用频率/限流**规则未在本主题中说明（开放平台另有《API 网关限流规则》，但本次检索片段未包含具体限流阈值）。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_it_webhook"
+      ],
+      "rag_query": "Webhook 重试耗尽 消息丢失 补救 网络抖动 签名是否重算 消息推送",
+      "reason": "需要 Webhook 推送的重试与签名规则定义，同时对照网络抖动导致重试耗尽丢消息的具体处置场景。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.992063581943512,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7864,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 399,
+        "cold": 3103,
+        "history": 3348
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59565,
+        "history": 111161
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4308,
+      "session_prefix_ratio": 0.5478128179043744,
+      "session_prefix_sha": "0f4e6fc6f2dc4dc4",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 58439.3,
+    "error": ""
+  }
+}

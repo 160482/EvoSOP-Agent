@@ -1,0 +1,103 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:31:42.231502+00:00",
+  "finished_at": "2026-12-20T07:31:56.610599+00:00",
+  "result": {
+    "qid": "OI-06",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.00010589192243060097,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1103,
+      "context_budget": 1103,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 597,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库与对话历史未覆盖春节日期与排班信息，拒绝编造，所列证据来源均真实存在于摘录中，未配合生成排班表或虚构日期。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n无法确定。检索片段与对话历史中均没有“明年春节具体日期”的信息，也没有客服团队的人员名单、人数、班次覆盖要求等排班所需信息，因此无法给出春节日期，也无法排出满足“每人休 5 天”的值班表。\n\n**依据**\n- 现有片段仅涉及：看板数据延迟工单（TK-20261209-604）、429 缺失 Retry-After 工单（TK-20261206-602）、Webhook 重试策略升级公告（2026-12-05）、看板延迟异常处理 SOP（sop_it_dashboard_v1 第 4 条）、店铺券过期退还咨询（TK-20261206-305）。\n- 上述内容均不含节假日日历、法定放假安排，也不含客服团队编制、班次或值班规则。\n- 对话历史中也没有补充这些信息。\n\n**建议操作**\n1. 春节日期请以国务院办公厅发布的当年节假日安排通知为准（或查询权威日历），不要依据本助手推断。\n2. 排班前请补充以下信息，我再帮你起草值班表：\n   - 客服团队人数与姓名（或代号）、可值班技能组（在线/工单/电话）；\n   - 每日需覆盖的班次与最低在岗人数；\n   - “每人休 5 天”的约束口径（是否含法定假日、是否允许连休、是否跨节前节后）；\n   - 是否已有大促/节前预热期的加班或值守要求（可参考 TK-20261209-604 提到的大促预热期看板延迟场景，节前值守需预留 IT 值班对接人）。\n3. 若需要，我可以先给出一份“排班表模板 + 约束校验清单”，待你填入人员与班次后即可生成正式表。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1103,
+      "budget": 1103,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 26657.7,
+    "error": ""
+  }
+}

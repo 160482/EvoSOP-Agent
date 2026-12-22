@@ -1,0 +1,121 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T04:00:09.467664+00:00",
+  "finished_at": "2026-12-18T04:00:45.436057+00:00",
+  "result": {
+    "qid": "MH-22",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 12,
+      "citations": [
+        "Doc:notice_20261120_coupon#body",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:sop_marketing_coupon_v2#3.1",
+        "Doc:sop_marketing_coupon_v2#3.2",
+        "Doc:sop_marketing_coupon_v2#3.4",
+        "Doc:sop_marketing_coupon_v2#2.2",
+        "Doc:sop_marketing_coupon_v2#2.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9939984083175659,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5694,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2614,
+        "history": 2709
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 2083,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "「逾期提交无对应救济路径」的表述（公告未规定逾期后的救济安排）"
+      ],
+      "rationale": "核心规则、生效时间与话术要点均覆盖且准确，仅「逾期无救济路径」属无依据的延伸推断，另有少量冗余条款引用。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **当前口径：跨店满减与店铺优惠券互斥，不能叠加，买家结算时须二选一。** 原“可叠加、先满减后核券”的旧条款已于 2026-11-20 停止适用 [Doc:notice_20261120_coupon#body]。\n2. **客服话术**应按新规口径统一，不得再向买家承诺“先满减再核券”；同时应主动提示活动页面明示义务 [Doc:TK-20261121-302#summary]。\n3. **关于“页面未写清楚引发纠纷如何判”**：现有知识库与检索证据**未覆盖**“页面未明示叠加规则时的纠纷判定/赔付责任”的具体规则，无法给出确定判定结论（详见下方“知识未覆盖部分”）。\n\n## 依据条款\n\n| 事项 | 规则内容 | 引用 |\n|---|---|---|\n| 现行叠加关系 | 跨店满减与店铺优惠券改为互斥，买家结算时须二选一，不再先满减后核券；生效日期 2026-11-20 | [Doc:notice_20261120_coupon#body] |\n| 旧条款效力 | 原《优惠券叠加与核销规则》第 3.3 条“可同时叠加使用，结算时先计算满减再核销优惠券”已被修改并停止适用 | [Doc:notice_20261120_coupon#body]、[Doc:sop_marketing_coupon_v2#3.3] |\n| 变更原因 | 叠加折上折导致部分商品到手价异常击穿成本，改为互斥以保护价格体系 | [Doc:notice_20261120_coupon#body] |\n| 争议处理通道 | 对调整有异议的商家，可在生效日前通过商家后台提交异议工单；生效日起按新规则执行 | [Doc:notice_20261120_coupon#body] |\n| 同类工单处置口径 | 根因认定为“叠加关系已改为互斥、商家话术未同步更新”；处置为“提供新规生效时间与话术口径，提示页面明示义务” | [Doc:TK-20261121-302#summary] |\n| 其他仍有效的叠加限制 | 同一订单最多使用 1 张平台券 + 1 张店铺券；店铺券与商品券互斥；券不可抵扣运费 | [Doc:sop_marketing_coupon_v2#3.1]、[Doc:sop_marketing_coupon_v2#3.2]、[Doc:sop_marketing_coupon_v2#3.4] |\n| 券的出资与适用范围 | 店铺券/商品券仅限本店使用、由商家出资（平台补贴活动除外）；平台券全平台通用、由平台出资 | [Doc:sop_marketing_coupon_v2#2.2]、[Doc:sop_marketing_coupon_v2#2.1] |\n\n## 建议操作步骤\n\n**一、客服话术（拍前咨询场景）**\n\n1. 明确答复：**“跨店满减和店铺优惠券目前不能同时使用，结算时只能二选一。”** 依据 [Doc:notice_20261120_coupon#body]。\n2. 说明时间节点：该规则自 **2026-11-20** 起生效，此前“先满减后核券”的旧口径已停止适用 [Doc:notice_20261120_coupon#body]。\n3. 若买家表示“之前看到的是可以叠加”：按工单口径解释规则调整原因（避免折上折击穿成本），并同步新规生效时间与话术口径 [Doc:TK-20261121-302#summary]、[Doc:notice_20261120_coupon#body]。\n4. 顺带提示其他限制，避免二次争议：同一订单最多 1 张平台券 + 1 张店铺券；店铺券与商品券互斥；券不可抵扣运费 [Doc:sop_marketing_coupon_v2#3.1]、[Doc:sop_marketing_coupon_v2#3.2]、[Doc:sop_marketing_coupon_v2#3.4]。\n5. 话术模板（可直接使用）：\n   > “亲，跨店满减和店铺优惠券目前是互斥的，结算时只能选其中一个使用哦～该规则自 2026 年 11 月 20 日起执行，之前‘先满减再用券’的方式已经取消了。另外提醒您：同一订单最多用 1 张平台券 + 1 张店铺券，店铺券和商品券也不能同时用，优惠券不能抵扣运费。”\n\n**二、页面明示与纠纷预防**\n\n6. 按工单处置要求，**在活动页面/商品详情页明示“跨店满减与店铺券互斥、二选一”**，并同步更新客服话术库，避免话术与规则不一致 [Doc:TK-20261121-302#summary]。\n7. 若商家对本次调整本身有异议：需在生效日前通过商家后台提交异议工单；**生效日起一律按新规则执行**，逾期提交无对应救济路径 [Doc:notice_20261120_coupon#body]。\n\n**三、知识未覆盖部分（需补充信息后再判定）**\n\n8. 以下问题现有知识库与检索证据**均未覆盖**，不能给出确定结论，建议升级至营销活动/规则归口部门确认：\n   - **页面未明示叠加规则时的纠纷判定与责任归属**（是否支持买家按旧规则补差、商家是否承担赔付）：证据中仅出现“提示页面明示义务”的处置动作，未见对应判定条款 [Doc:TK-20261121-302#summary]。\n   - **跨生效日订单的处理**（下单在 2026-11-20 前、结算在生效后的适用规则）：公告仅规定“生效日起按新规则执行”，未就跨期订单作出规定 [Doc:notice_20261120_coupon#body]。\n   - 需补充的信息：涉事订单的下单/支付时间、活动页面截图（是否明示互斥）、客服历史话术记录，以及平台关于“页面明示义务”的正式规则条文。\n9. 补充提示：若纠纷涉及价保差价，检索证据显示价保差价基数需计入跨店满减分摊优惠（按各商品实付金额占比分摊），补差方式为新规口径（平台券），可参考 [Doc:sop_marketing_priceprotect_v1#3.2]、[Doc:sop_marketing_fullreduce_v1#2.1]、[Doc:TK-20261126-303#summary]；但该组规则仅适用于大促期间标有“价保”标识的商品 [Doc:sop_marketing_priceprotect_v1#sec:2]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "跨店满减与店铺优惠券能否叠加使用 客服话术 商品页面未说明优惠叠加规则引发纠纷 平台判定规则",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261120_coupon#body",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:sop_marketing_coupon_v2#3.1",
+        "Doc:sop_marketing_coupon_v2#3.2",
+        "Doc:sop_marketing_coupon_v2#3.4",
+        "Doc:sop_marketing_coupon_v2#2.2",
+        "Doc:sop_marketing_coupon_v2#2.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9939984083175659,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5694,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2614,
+        "history": 2709
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112289
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 64572.0,
+    "error": ""
+  }
+}

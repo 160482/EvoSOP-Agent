@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:59:37.909348+00:00",
+  "finished_at": "2026-12-18T03:59:53.235710+00:00",
+  "result": {
+    "qid": "MH-25",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_ads_v1",
+        "TK-20261204-503"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9859811067581177,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 685,
+      "context_budget": 685,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 817,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖申诉时限、复核周期及复核期间处罚维持暂不升级，并正确说明退款规则证据不足；仅“检测报告原始文件”一项表述不够明确，补充的材料清单略超参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n- **申诉流程可以确定**：需在处罚通知后 15 日内提交申诉材料，平台在 5 个工作日内完成复核；复核期间处罚维持，但暂不升级。\n- **扣罚的 1000 元能否退还，现有片段无法确定**：检索片段中没有关于“复核通过后保证金是否退还、如何退还”的规则，不能给出确定答复。\n\n## 依据\n\n1. **申诉时限与复核周期**（sop_compliance_ads_v1#sec:3，《虚假宣传认定与处罚》第 4 条 申诉）：商家可在处罚通知后 **15 日内**提交申诉材料，平台 **5 个工作日**复核。\n2. **当前工单状态**（TK-20261204-503#summary，2026-12-04）：该工单为“虚假宣传处罚申诉（检测报告争议）”，商品被认定伪造检测报告扣罚 1000 元，商家主张报告真实；处置为**已受理申诉材料并转合规复核，告知复核期间处罚维持但暂不升级**。\n3. **认定依据**（sop_compliance_ads_v1#2.3）：虚构对比数据、伪造检测报告属于虚假宣传认定标准第 2.3 条情形。\n4. **处罚梯度**（sop_compliance_ads_v1#3.2 / 3.3）：重复违规为商品下架 + 保证金扣罚 1000 元；情节严重（引发消费者群体投诉）为保证金扣罚 5000 元起并限流。片段中**未包含**“首次违规”的处罚标准，也**未包含**保证金退还规则。\n\n## 建议操作\n\n1. **核对时限**：确认处罚通知日期，确保申诉材料在通知后 15 日内提交；若已受理（如本工单），保留受理凭证。\n2. **补充证据**：针对“报告真实”的主张，提交检测机构资质证明、报告编号及可核验渠道、委托检测合同/发票、送检样品与商品对应关系等，便于合规在 5 个工作日内复核。\n3. **关注复核结论**：复核期间处罚维持但不升级；结论出来后按结论执行。\n4. **关于退款**：请直接向合规复核或工单渠道确认“复核通过后 1000 元保证金是否原路退回、退回时限”，现有规则片段不足以判断，勿以本答复作为退款依据。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 685,
+      "budget": 685,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 26774.5,
+    "error": ""
+  }
+}

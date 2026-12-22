@@ -1,0 +1,152 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:00:37.277350+00:00",
+  "finished_at": "2026-12-20T09:01:24.117769+00:00",
+  "result": {
+    "qid": "RC-21",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 11,
+      "citations": [
+        "Wiki:sop_payment_withdraw",
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#2.2",
+        "Doc:sop_payment_withdraw_v1#2.1",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9897416830062866,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7115,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 492,
+        "cold": 2606,
+        "history": 3003
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1617,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 3963,
+      "session_prefix_ratio": 0.5569922698524244,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 10883.42,
+      "ttft_ms": 19713.32,
+      "prompt_tokens": 5381,
+      "completion_tokens": 1987,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 4869,
+      "reasoning_tokens": 741,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型准确指出“3 次重试/T+1 到账”为已废止旧条款，现行规则为 5 次重试（每次间隔 10 分钟）、T+2 到账；同时完整说明本单提现进入风控人工审核，时效 1-3 个工作日，审核期间资金冻结在平台账户、商户可见不可提，并在审核通过后按提现流程执行；所有引用来源均见于证据摘录，仅在额外补充额度、余额、银行卡错误例外等内容时略显冗余，但未编造规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n商家所说的“自动重试 3 次、T+1 到账”是**已废止的旧条款**，自 2026-11-10 起不再适用；现行规则为**自动重试 5 次（每次间隔 10 分钟）、T+2 日内到账（含一道资金风控复核）** [Wiki:sop_payment_withdraw] [Doc:notice_20261110_withdraw#body]。\n\n但本单的关键不在于重试次数，而在于**该笔提现已进入风控人工审核**：触发风控（账号异动、换绑银行卡、交易异常等）的提现进入人工审核，审核时效为 **1-3 个工作日**，审核期间资金冻结在平台账户、商户可见不可提 [Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#3.1] [Doc:sop_payment_withdraw_v1#3.2]。同类工单的处置口径也是：向商家解释风控审核流程与新版重试/到账时效（T+2、5 次），并等待审核结果 [Doc:TK-20261111-401#summary]。\n\n## 依据条款\n\n1. **旧条款已废止**：原《商家提现规则》第 2.3 条“自动重试 3 次、T+1 到账”已被 2026-11-10 生效的《商家提现重试与到账时效调整公告》修改，公告明确“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261110_withdraw#body]。旧条款原文仅作留档，不得作为现行规则依据 [Doc:sop_payment_withdraw_v1#2.3]。\n2. **现行重试与到账时效**：提现失败后系统自动重试 5 次，每次间隔 10 分钟；资金于 T+2 日内到账（含一道资金风控复核），本条自 2026-11-10 起执行 [Wiki:sop_payment_withdraw]。\n3. **风控审核时效**：出现账号异动、换绑银行卡、交易异常等风控触发情形的提现，进入人工审核，审核时效为 1-3 个工作日 [Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#3.1]。\n4. **风控期间资金状态**：风控审核期间，资金冻结在平台账户，商户可见不可提 [Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#3.2]。\n5. **重试次数的例外**：因银行卡信息错误导致的提现失败不占用自动重试次数，商户修正后可重新发起提现 [Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#sec:3]。\n6. **额度校验**：单日提现上限 50 万元，本单 12 万元未超限，无需提前 1 个工作日预约大额通道 [Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#2.2]。\n7. **可提现余额口径**（如需核对冻结金额）：可提现余额 = 已结算金额 − 待售后金额 − 违规冻结金额 [Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#2.1]。\n\n## 建议操作步骤\n\n1. **先纠正口径**：向商家说明“3 次 / T+1”为 2026-11-10 前旧规，现行是 5 次重试、T+2 到账；商家按旧规判断“超时未到账”属预期偏差，同类工单已按此口径解释 [Doc:TK-20261117-402#summary] [Doc:TK-20261208-405#summary]。\n2. **确认提现发起日期**：以 2026-11-10 为分界判断适用版本——生效日前的申请按旧规，生效日起按新规 [Doc:notice_20261110_withdraw#body]。本单需补充提现发起的具体日期。\n3. **定位风控触发原因**：核查是否属于账号异动、换绑银行卡、交易异常等情形（换绑银行卡是同类工单的典型触发原因）[Doc:TK-20261111-401#summary] [Doc:sop_payment_withdraw_v1#3.1]。\n4. **告知资金状态与时效**：审核期间资金冻结在平台账户、商户可见不可提；审核时效 1-3 个工作日，**不得向商家承诺规则之外的到账时间** [Wiki:sop_payment_withdraw] [Doc:sop_payment_withdraw_v1#3.2]。\n5. **等待审核结果后再谈重试**：审核通过后按现行规则执行（失败自动重试 5 次、T+2 到账）；若失败原因为银行卡信息错误，则不占用重试次数，商户修正后可重新发起 [Wiki:sop_payment_withdraw]。\n6. **需补充确认的信息**：知识库未明确“风控人工审核”与“自动重试 5 次”的先后衔接细节（审核期间是否暂停重试计数、审核通过后是否自动重新发起），该部分请以审核结果与支付结算工单口径为准，勿自行推断。\n\n**知识库未覆盖部分**：风控审核与自动重试机制的叠加/衔接细则、以及本单具体审核进度，现有知识未给出确定规则，需补充提现发起日期、风控触发类型与审核单号后进一步核实。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "payment",
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "商家提现失败 风控审核 自动重试次数 T+1 到账 提现流程",
+      "reason": "既需确认现行提现规则中的审核与重试流程（含时效口径），又需检索提现失败进风控审核这类具体场景的处理说明。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_withdraw",
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#2.2",
+        "Doc:sop_payment_withdraw_v1#2.1",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9897416830062866,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7115,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 492,
+        "cold": 2606,
+        "history": 3003
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28106,
+        "history": 68025
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 3963,
+      "session_prefix_ratio": 0.5569922698524244,
+      "session_prefix_sha": "3decb51084d312e9",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 85808.5,
+    "error": ""
+  }
+}

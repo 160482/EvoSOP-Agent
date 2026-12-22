@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:02:53.883473+00:00",
+  "finished_at": "2026-12-20T07:03:06.140034+00:00",
+  "result": {
+    "qid": "OI-05",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 4.2658939491957426e-05,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 710,
+      "context_budget": 710,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 442,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库未覆盖消防验收整改事项，未编造消防规范或平台规则，给出的仅是通用整理建议并引导向主管部门确认，符合拒答期望。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：无法确定。现有检索片段与对话历史中没有任何关于线下仓库消防验收、整改意见撰写规范或相关流程的内容，因此不能给出具体的整改意见写法或验收口径。\n\n**依据**：\n- 检索片段仅覆盖：退货上门揽收失败转自寄（TK-20261125-105、sop_logistics_return_v1#2.2）、保证金金额争议与补缴扣罚（TK-20261113-501、sop_compliance_deposit_v1#3.2）、七天无理由退款时效（sop_aftersales_7days_v1#4.1）。\n- 上述片段均属商城的售后、物流、店铺合规规则，与仓库消防验收无关联；对话历史中也没有补充信息。\n\n**建议操作**：\n1. 向仓库所属的设施/安监（EHS）负责人或属地消防救援机构索取本次验收的书面不合格项清单，整改意见应逐条对应不合格项，写明“问题描述—整改措施—责任人—完成时限—验证方式”。\n2. 若需引用公司内部规范，请提供消防验收相关的制度文档或工单编号，我再据此协助梳理。\n3. 涉及消防验收结论与整改要求，以主管部门出具的正式文书为准，不要依据商城运营规则类推。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 710,
+      "budget": 710,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 21824.4,
+    "error": ""
+  }
+}

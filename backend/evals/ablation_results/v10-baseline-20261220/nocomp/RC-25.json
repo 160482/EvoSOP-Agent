@@ -1,0 +1,104 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:05:49.301587+00:00",
+  "finished_at": "2026-12-20T07:06:09.316322+00:00",
+  "result": {
+    "qid": "RC-25",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261118_subaccount"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2844,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 849,
+        "cold": 0,
+        "history": 822
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1045,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "覆盖企业认证50个/未认证20个、实名要求及子账号无资金权限等要点，但遗漏企业认证免费、审核1个工作日及通过后自动提升的流程细节，无虚构来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **子账号 20 个已满能否继续开**：取决于店铺是否已完成企业认证。已完成企业认证的店铺上限为 50 个，可继续新增；未完成企业认证的店铺上限为 20 个，无法再开，需先完成企业认证 [Wiki:sop_account_subaccount]。\n2. **财务子账号能否代为提现**：不能。资金操作（提现、保证金）仅主账号可用，子账号一律无权限，出差场景不构成例外 [Wiki:sop_account_subaccount]。知识库未覆盖\"主账号无法操作时的提现代理/授权\"规则，如需该能力请另行确认。\n\n## 依据条款\n\n- 数量上限：已完成企业认证的店铺每家最多 50 个子账号；未完成企业认证的店铺每家最多 20 个；该条自 2026-11-18 起执行 [Wiki:sop_account_subaccount]。\n- 权限分级：订单管理、商品管理、营销管理、售后处理四类权限可独立勾选授予子账号；资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Wiki:sop_account_subaccount]。\n- 提现相关约束（供主账号操作时参考）：可提现余额 = 已结算金额 − 待售后金额 − 违规冻结金额；单日提现上限 50 万元，超额需提前 1 个工作日预约大额通道；提现失败系统自动重试 5 次、每次间隔 10 分钟，资金 T+2 日内到账（含一道资金风控复核）；出现账号异动、换绑银行卡、交易异常等风控触发情形进入人工审核，时效 1–3 个工作日，审核期间资金冻结在平台账户、可见不可提；因银行卡信息错误导致的失败不占用自动重试次数，修正后可重新发起 [Wiki:sop_payment_withdraw]。\n\n## 建议操作步骤\n\n**子账号扩编**\n1. 先确认店铺企业认证状态：已认证 → 上限 50 个，可直接继续新增；未认证 → 上限 20 个，需先完成企业认证后再扩编 [Wiki:sop_account_subaccount]。\n2. 新增路径：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 [Wiki:sop_account_subaccount]。\n3. 客服子账号按需勾选订单管理、商品管理、营销管理、售后处理权限，**不要**指望通过子账号承接资金操作 [Wiki:sop_account_subaccount]。\n4. 子账号须实名开设，登记员工手机号与员工真实姓名 [Wiki:sop_account_subaccount]。\n\n**出差期间的提现安排**\n1. 提现只能由主账号发起，财务子账号无法代办 [Wiki:sop_account_subaccount]。\n2. 建议出差前由主账号完成提现；若预计单日超过 50 万元，提前 1 个工作日预约大额通道 [Wiki:sop_payment_withdraw]。\n3. 若出差期间触发风控（账号异动、换绑银行卡、交易异常），提现会进入 1–3 个工作日人工审核且资金冻结，请预留时间窗口 [Wiki:sop_payment_withdraw]。\n4. 若确需他人代为操作，知识库未覆盖主账号授权代理提现的规则，建议向平台客服或招商经理确认是否存在合规替代方案。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_account_subaccount",
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "",
+      "reason": "问题涉及子账号数量上限与权限、提现操作授权，均属现行规则，直接查阅子账号规则与商家提现规则即可。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2844,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 849,
+        "cold": 0,
+        "history": 822
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59122,
+        "history": 113244
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 36964.2,
+    "error": ""
+  }
+}

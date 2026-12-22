@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:32:46.061325+00:00",
+  "finished_at": "2026-12-18T03:33:05.121635+00:00",
+  "result": {
+    "qid": "MH-05",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_return_v1",
+        "sop_aftersales_freight_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9902319312095642,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 659,
+      "context_budget": 659,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 593,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "事实陈述均有证据支持，无编造来源；覆盖转自寄、买家承担/运费险、商家责任全额报销等要点，但遗漏参考要点中“平台补贴运费的自寄报销上限为揽收运费等值金额”这一关键数值，仅称无法确定。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 两次上门揽收失败，可按规则转为自寄退货。\n- 转自寄运费由谁承担，**现有片段不足以直接确定**：需先核实退货原因及揽收失败责任归属。若属买家原因退货，由买家承担，有运费险的先走运费险；若属商家责任退货，自寄运费全额报销，但需提供运单与支付凭证。\n- 片段提到“报销上限与凭证要求”，但**未给出具体上限数值**，不能向买家承诺具体金额。\n\n**依据**\n- 《退货上门揽收与自寄规则》第2.2条：揽收失败（地址超区/两次无人）可转自寄。\n- 同规则第4条：买家原因退货由买家承担运费，有运费险的先走运费险。\n- 同规则第3.2条：商家责任导致的退货，自寄运费全额报销，需提供运单与支付凭证。\n- 工单摘要：上门揽收连续两次失败，需按规则转自寄并明确报销口径；处置为引导买家转自寄，说明报销上限与凭证要求。\n\n**建议操作**\n1. 先安抚买家情绪，说明已记录两次揽收失败，避免冲突升级。\n2. 核实两次预约失败的具体记录及退货原因，判断是“地址超区/两次无人”还是快递员未上门，并确认责任归属。\n3. 按第2.2条引导买家转自寄，并提前告知需保留运单与支付凭证。\n4. 责任归属确认后按费用规则处理：买家原因走运费险或买家承担；商家责任则全额报销。\n5. 具体报销上限需查规则原文或工单口径后再告知，当前片段无法确定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 659,
+      "budget": 659,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 34306.2,
+    "error": ""
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:06:45.420755+00:00",
+  "finished_at": "2026-12-20T07:07:44.569664+00:00",
+  "result": {
+    "qid": "MH-08",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.99433833360672,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9624,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 761,
+        "cold": 3557,
+        "history": 4133
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 472,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "时效与赠品扣款要点正确且均有依据，但遗漏了商家收到退货后48小时内确认退款、逾期系统自动退款这一参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **时效是否超期**：按现行规则，七天无理由退货期限自买家**签收商品当日 24:00** 起算，**第 8 日 0 点前（含）**仍可提交退货申请。[Wiki:sop_aftersales_7days] 因此，若“签收后第 7 天”的提交时间在第 8 日 0 点前（含），**不超期**；若已超过第 8 日 0 点，则超期。不能按旧“签收次日”口径拒绝。[Doc:notice_20261105_aftersales_7days#body][Doc:TK-20261106-201#summary]\n2. **赠品未退回能否拒绝或扣款**：商品完好且不影响二次销售的，符合七天无理由退货条件；赠品需一并退回，**赠品缺失可按赠品成本扣减退款**。[Wiki:sop_aftersales_7days][Doc:sop_aftersales_7days_v1#3.2] 规则规定的处理路径是“按赠品成本扣减”，知识库未赋予仅因赠品已使用未退回而拒绝整单退货的依据。\n\n## 依据条款\n\n- 七天无理由退货期限：自签收商品当日 24:00 起算，第 8 日 0 点前（含）可提交；商家承诺更长时效的按承诺执行。[Wiki:sop_aftersales_7days]\n- 起算时间调整公告：原“签收次日”起算条款已被修改，生效日起按“签收当日 24:",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_7days",
+        "sop_aftersales_resale"
+      ],
+      "rag_query": "买家签收后第7天申请七天无理由退货，商品完好但赠品已使用未退回，能否拒绝或扣款，申请时效是否超期",
+      "reason": "需同时对照七天无理由时效与赠品/完好判定规则，并结合具体签收第7天与赠品已使用的场景细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.99433833360672,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9624,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 761,
+        "cold": 3557,
+        "history": 4133
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59227,
+        "history": 110063
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 113903.6,
+    "error": ""
+  }
+}

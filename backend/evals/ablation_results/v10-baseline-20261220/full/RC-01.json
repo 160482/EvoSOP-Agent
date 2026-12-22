@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:14:17.646911+00:00",
+  "finished_at": "2026-12-20T07:14:35.046001+00:00",
+  "result": {
+    "qid": "RC-01",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3109,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 980,
+        "cold": 0,
+        "history": 956
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1264,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确引用现行分级赔付标准（48小时内3%、超72小时10%、单笔上限500元）并明确旧5%上不封顶已废止，且正确识别60小时落在48-72小时无条款区间、不推定比例，与实战判例处置一致，全部来源均有证据支撑。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **买家主张的“按订单金额 5% 赔付”没有依据**：原“一律按实付金额 5% 赔付、上不封顶”的标准已废止，不再适用 [Wiki:sop_logistics_delay]。\n2. **本单超时 60 小时，现行规则未覆盖该区间**：现行分级赔付只规定了“超时 48 小时以内按 3%”和“超时超过 72 小时按 10%”两档，48–72 小时区间没有条款，**不得推定适用任何比例** [Wiki:sop_logistics_delay]。\n3. 因此，目前能确定的只有：**单笔赔付金额上限为 500 元**；具体比例需等待规则补充或平台裁定，不能按 5% 或 3% 自行计算 [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n- 赔付标准（第 5 条）：旧“一律按实付金额 5% 赔付、上不封顶”的标准已废止；现行标准为超时 48 小时以内按实付金额 3%、超时超过 72 小时按实付金额 10%，单笔赔付上限 500 元 [Wiki:sop_logistics_delay]。\n- 赔付费率争议处理（第 10 条）：自调整生效日起一律按现行分级赔付标准执行，旧标准同时停止适用；对标准调整有异议的商家，可在生效日前通过商家后台提交异议工单 [Wiki:sop_logistics_delay]。\n- 实战判例 [2026-12-18]：延迟发货超时 60 小时落在 48–72 小时区间，规则仅定义 48 小时内 3%、超 72 小时 10%，该区间无条款；处置为**不推定适用比例，答复单笔上限 500 元并提示等待规则补充** [Wiki:sop_logistics_delay]。\n- 相关配套条款：赔付对象为买家，款项由平台从商家保证金中代扣（第 4 条）；买家需在订单超时后 15 日内发起赔付申请（第 6 条）；发货时限以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准（第 2 条）；有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货（第 3 条）[Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **核对事实**：确认订单详情页“承诺发货时间”与物流单号首次揽收扫描时间，确认超时时长确为 60 小时；若属于“有单号但 48 小时内无轨迹”，按虚假发货视同延迟发货处理 [Wiki:sop_logistics_delay]。\n2. **答复买家**：明确告知 5% 标准已废止，本单落在 48–72 小时无条款区间，不推定比例，单笔赔付上限 500 元，需等待规则补充后按平台裁定执行 [Wiki:sop_logistics_delay]。\n3. **核查例外情形**：确认是否属于买家收货地址填写错误导致发货失败（不纳入延迟发货判定），或是否存在不可抗力情形（商家应在事件发生后 24 小时内完成报备，参见《不可抗力报备与免责规则》）[Wiki:sop_logistics_delay]。\n4. **如对费率有异议**：通过商家后台提交异议工单；但需注意，自调整生效日起一律按现行分级标准执行，旧标准不再适用 [Wiki:sop_logistics_delay]。\n5. **如需申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n> 说明：48–72 小时区间的具体赔付比例，知识库未覆盖，缺少该区间的规则条款；建议向平台规则侧确认补充口径后再对买家作出最终赔付承诺。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "",
+      "reason": "询问延迟发货的现行赔付标准，属于规则定义类问题，直接检索延迟发货判定与赔付规则词条即可。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3109,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 980,
+        "cold": 0,
+        "history": 956
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8820,
+        "history": 16821
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 32297.5,
+    "error": ""
+  }
+}

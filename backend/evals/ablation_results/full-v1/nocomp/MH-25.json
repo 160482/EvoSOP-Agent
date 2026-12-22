@@ -1,0 +1,107 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:14:55.057630+00:00",
+  "finished_at": "2026-12-18T03:15:52.923235+00:00",
+  "result": {
+    "qid": "MH-25",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:TK-20261204-503#summary",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:sop_compliance_ads_v1#3.3",
+        "Doc:sop_compliance_deposit_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8983398675918579,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3703,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1667,
+        "history": 1665
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1257,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 2.0,
+      "fabrications": [],
+      "rationale": "回复严格依据证据、引证真实且无编造，但仅覆盖“复核期间处罚维持但暂不升级”，未覆盖15日申诉时限、5个工作日复核、原始报告及官网编号、复核通过后退款恢复等参考要点，准确率偏低。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **申诉路径**：现有知识仅能确认——平台会“受理申诉材料转合规复核”，且“复核期间处罚维持但暂不升级”[Doc:TK-20261204-503#summary]。**具体申诉入口、受理时限、材料清单、复核时限，知识库未覆盖**，需向在线客服/合规复核确认。\n2. **1000 元能否退还**：**知识库未覆盖扣罚保证金的退还条件与复核撤销后的返还规则**，因此不能给出“能退/不能退”的确定结论。旧《店铺保证金规则》第 5.1 条“统一 5000 元、退店满 30 天无息退还”已被废止[Doc:notice_20261112_deposit#body]；新规只规定按类目收取标准，未规定扣罚退还或退店退还条件。\n3. **认定与处罚依据**：伪造检测报告属于虚假宣传认定情形[Doc:sop_compliance_ads_v1#2.3]；处罚梯度中“重复违规”为商品下架 + 保证金扣罚 1000 元[Doc:sop_compliance_ads_v1#3.2]，情节严重为 5000 元起并限流[Doc:sop_compliance_ads_v1#3.3]。本案 1000 元扣罚与“重复违规”梯度金额一致，但证据未明确本案具体适用哪一梯度。\n4. **“正规机构报告”不当然排除处罚**：是否构成“伪造检测报告”需以合规复核结论为准；现有工单仅显示商家主张报告真实、等待复核结论[Doc:TK-20261204-503#summary]。\n\n## 依据条款\n\n- 虚假宣传认定标准：虚构对比数据、伪造检测报告的[Doc:sop_compliance_ads_v1#2.3]。\n- 处罚梯度：重复违规为商品下架 + 保证金扣罚 1000 元[Doc:sop_compliance_ads_v1#3.2]；情节严重为保证金扣罚 5000 元起并限流[Doc:sop_compliance_ads_v1#3.3]。\n- 保证金扣罚前系统推送站内信与短信双重通知[Doc:sop_compliance_deposit_v1#3.2]。\n- 保证金类目分级新规已废止原第 5.1 条统一 5000 元及退店退还条款[Doc:notice_20261112_deposit#body]。\n- 同类工单处置：受理申诉材料转合规复核，复核期间处罚维持但暂不升级[Doc:TK-20261204-503#summary]。\n\n## 建议操作步骤\n\n1. **提交申诉并要求转合规复核**：向在线客服提交报告真实性相关申诉材料，明确要求转合规复核，并索取受理编号/复核工单号[Doc:TK-20261204-503#summary]。\n2. **确认复核期间处罚状态**：要求书面确认“复核期间处罚维持但暂不升级”是否适用于本案[Doc:TK-20261204-503#summary]。\n3. **核对扣罚通知程序**：核查扣罚前是否收到站内信与短信双重通知[Doc:sop_compliance_deposit_v1#3.2]。\n4. **书面询问退还路径**：直接向合规复核确认——若复核撤销处罚，1000 元保证金是否返还、返还时限与路径；若维持处罚，后续是否可再申诉。该事项知识库未覆盖，不能自行推定。\n5. **不要引用已废止条款**：不要以“统一 5000 元、退店满 30 天退还”作为退还依据，该条款已被废止[Doc:notice_20261112_deposit#body]。\n\n**缺少信息**：申诉入口与时限、申诉材料清单、复核结论效力、保证金扣罚退还规则、新规下退店退还条件。以上均需平台合规复核补充确认。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "商品详情页展示检测报告被认定伪造，扣除1000元保证金，申诉流程与保证金退还条件",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:TK-20261204-503#summary",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:sop_compliance_ads_v1#3.3",
+        "Doc:sop_compliance_deposit_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8983398675918579,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3703,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1667,
+        "history": 1665
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113186
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 99103.3,
+    "error": ""
+  }
+}

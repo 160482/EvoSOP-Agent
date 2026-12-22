@@ -1,0 +1,116 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:16:41.202013+00:00",
+  "finished_at": "2026-12-20T07:17:27.726584+00:00",
+  "result": {
+    "qid": "MH-05",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_logistics_return",
+        "Doc:TK-20261125-105#summary",
+        "Wiki:sop_aftersales_freight",
+        "Doc:notice_20261218_return_pickup#body",
+        "Doc:sop_logistics_return_v1#2.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:sop_aftersales_freight_v1#2.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9746350646018982,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8480,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 786,
+        "cold": 2936,
+        "history": 3585
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1711,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖转自寄、报销上限等值、商家责任自寄全额报销、买家原因运费承担等参考要点，并正确采用24小时新时效，引用来源均可在证据中找到；仅将本案归类为「揽收超时」而非参考要点所述「揽收失败（两次无人）」，属轻微归类偏差，但不影响处置结论。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **流程上**：买家两次预约上门揽收、快递员均未上门，属于**揽收超时**情形。现行规则下，买家可在订单页**一键转为自寄，并保留原报销权益** [Wiki:sop_logistics_return]；转自寄本身是规则允许的处置路径 [Doc:TK-20261125-105#summary]。\n2. **运费由谁承担**：**不能仅凭“揽收超时”直接判定**，需先确认该订单的**退货原因（商家责任 / 买家原因）**与**是否投保运费险**，再按对应条款划分 [Wiki:sop_logistics_return][Wiki:sop_aftersales_freight]。\n3. **知识库未覆盖的部分**：①“快递员未上门”是否单独构成商家责任、从而由商家承担自寄运费，规则未明确；②买家辱骂场景下的客诉安抚/处置口径，知识库无对应词条。这两点需补充信息或转交客诉流程。\n\n---\n\n## 依据条款\n\n**（一）揽收时效与转自寄**\n\n- 现行时效：默认提供上门揽收，买家预约后快递员应在 **24 小时内**上门 [Wiki:sop_logistics_return]。旧规则中的“48 小时”条款已被 2026-12-18 生效的提速通知废止，不再适用 [Doc:notice_20261218_return_pickup#body]。\n- 揽收超时：买家可在订单页**一键转为自寄，并保留原报销权益** [Wiki:sop_logistics_return]。\n- 揽收失败（地址超区或两次上门无人）同样可转自寄 [Wiki:sop_logistics_return][Doc:sop_logistics_return_v1#2.2]。\n  - 注意区分：本案是**快递员未上门**（揽收超时），不是“两次上门无人”（买家不在），适用的是超时转自寄条款，而非揽收失败条款。\n\n**（二）自寄报销口径**\n\n- 平台补贴运费的退货：自寄报销**上限为揽收运费的等值金额** [Wiki:sop_logistics_return][Doc:sop_logistics_return_v1#3.1]。\n- 商家责任导致的退货：自寄运费**全额报销**，需提供**运单与支付凭证** [Wiki:sop_logistics_return][Doc:sop_logistics_return_v1#3.2]。\n\n**（三）运费承担与运费险**\n\n- 买家原因退货由买家承担运费；已投保运费险的，先按《运费险理赔与运费承担规则》理赔 [Wiki:sop_logistics_return][Doc:sop_logistics_return_v1#sec:3]。\n- 运费险：退货完成（商家签收）后**自动理赔**，额度以保单为准（默认首重 10 元）[Wiki:sop_aftersales_freight]。\n- 超出保额部分按责任划分：商家责任由商家承担，买家责任由买家承担 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.2]。\n- 未投保订单：商家责任（质量、错发、漏发）退货运费全额由商家承担 [Wiki:sop_aftersales_freight]；买家原因（七天无理由、拍错）由买家承担 [Wiki:sop_aftersales_freight]；质量问题退货且未投保的，商家承担全部运费，不得以“未投保”抗辩 [Wiki:sop_aftersales_freight]。\n\n---\n\n## 建议操作步骤\n\n1. **先核实揽收记录**：调取两次预约时间与快递员上门记录，确认是否超过现行 **24 小时**时效未上门 [Wiki:sop_logistics_return]。若确属超时，责任在揽收方，不应向买家主张“未按时上门”的过错。\n2. **引导买家一键转自寄**：在订单页操作转自寄，明确告知其**原报销权益保留** [Wiki:sop_logistics_return]，避免买家自行取消退货或升级投诉。\n3. **确认两个关键字段后再定运费归属**：\n   - 退货原因：属商家责任（质量/错发/漏发）还是买家原因（七天无理由/拍错）[Wiki:sop_aftersales_freight]；\n   - 是否投保运费险 [Wiki:sop_aftersales_freight]。\n4. **按结论执行报销**：\n   - 商家责任 → 自寄运费全额报销，向买家收取**运单 + 支付凭证** [Wiki:sop_logistics_return]；\n   - 平台补贴运费 → 报销上限为揽收运费等值金额 [Wiki:sop_logistics_return]；\n   - 已投保 → 商家签收后运费险自动理赔（默认首重 10 元），超保额部分再按责任划分 [Wiki:sop_aftersales_freight]。\n5. **买家情绪处置**：知识库未覆盖辱骂/客诉安抚的处置口径，建议按店铺客诉升级流程上报，并留存两次揽收失败的记录作为免责与说明依据。\n6. **需补充确认的信息**（当前缺失，无法给出确定结论）：\n   - 该订单的退货原因；\n   - 是否投保运费险、保额多少；\n   - 是否属平台补贴运费订单；\n   - 自寄实际运费金额与揽收运费等值金额；\n   - “快递员未上门”是否需按商家责任认定——规则未明确，建议向物流侧或平台规则接口确认。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_return",
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "买家退货两次预约上门揽收快递员均未上门，转自寄运费由谁承担及后续处理流程",
+      "reason": "需依据退货上门揽收时效规则与运费承担规则，并结合连续两次揽收失败的具体处置细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_return",
+        "Doc:TK-20261125-105#summary",
+        "Wiki:sop_aftersales_freight",
+        "Doc:notice_20261218_return_pickup#body",
+        "Doc:sop_logistics_return_v1#2.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:sop_aftersales_freight_v1#2.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9746350646018982,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8480,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 786,
+        "cold": 2936,
+        "history": 3585
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9030,
+        "history": 14457
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 82735.1,
+    "error": ""
+  }
+}

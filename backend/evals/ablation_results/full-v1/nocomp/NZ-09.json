@@ -1,0 +1,107 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:16:20.886915+00:00",
+  "finished_at": "2026-12-18T03:17:26.286562+00:00",
+  "result": {
+    "qid": "NZ-09",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9647281169891357,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 11826,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1427,
+        "history": 10028
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1493,
+      "history_input_tokens": 8515,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": null,
+      "accuracy": null,
+      "fabrications": [],
+      "rationale": "",
+      "judge_model": "",
+      "degraded": true,
+      "degrade_reason": "LLM-as-a-Judge 调用失败，降级为仅确定性校验：LLM 返回空 content（reasoning 模型可能被 max_tokens 截断，finish_reason=length），请增大 max_tokens"
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true
+    },
+    "answer": "## 结论\n\n您这 298 元的损失，按知识库中的同类工单处理规则，应通过**向平台提交欺诈投诉单**的路径主张，由平台核实买家滥用行为后限制其账户并评估补偿；知识库中**没有**支持您直接向买家个人追偿的条款，也没有规定平台补偿的具体金额与到账时效 [Doc:TK-20261112-202#summary]。\n\n同时需要更正上一轮的两点：其一，上一轮引用的 `sop_aftersales_refund_only_v1#sec:3`（商家申诉条款）与运费险规则均不在本次可用证据范围内，已作废；其二，上一轮提到的“该买家近 90 天 6 次仅退款被驳回记录”在知识库与检索证据中**无任何依据**，我无法核实该信息，请以平台核实结果为准。\n\n## 依据条款\n\n1. **同类案例处置口径**：平台判定仅退款后买家实际拒退货物、商家咨询追偿的情形，根因认定为“仅退款仲裁存在误判，买家滥用仅退款且拒不退货”，处置为“引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿” [Doc:TK-20261112-202#summary]。\n2. **仅退款仲裁的支持条件**（用于判断本案仲裁是否可能误判）：\n   - 商品存在质量问题、凭照片/视频凭证的，支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.1]；\n   - 商品金额 ≤ 10 元且退货成本高于商品价值的，系统可自动支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.2]；\n   - 生鲜签收后 24 小时内坏果率超 30% 的，支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.3]。\n   本案商品 298 元，不落入上述任一“支持仅退款”的量化情形（尤其不属于 ≤10 元自动支持档）[Doc:sop_aftersales_refund_only_v1#2.2]。\n3. **仅退款仲裁的不支持条件**：高价值商品（≥ 1000 元）原则上不支持仅退款，需走退货退款 [Doc:sop_aftersales_refund_only_v1#3.1]；买家历史仅退款滥用（近 90 天 ≥ 5 次被驳回）进入人工审核 [Doc:sop_aftersales_refund_only_v1#3.2]。本案 298 元未达 1000 元门槛，故第 3.1 条不能直接适用；第 3.2 条是否触发，取决于平台对买家历史记录的核实结果，我这边无法查询。\n4. **知识库未覆盖的部分**：买家声称“商品已丢弃”情形下平台补偿的比例/上限、审核时效、以及商家向买家个人追偿的规则，知识库均未覆盖，无法给出确定结论。\n\n## 建议操作步骤\n\n1. **提交欺诈投诉单**：在售后工单中按“买家滥用仅退款且拒不退货”提交欺诈投诉，附上仲裁单号、退款记录、您此前上传的挂拍图举证记录，以及买家明确表示“东西扔了不退了”的沟通截图 [Doc:TK-20261112-202#summary]。\n2. **在投诉单中写明诉求**：请求平台核实买家滥用行为、限制其账户，并评估对您的 298 元损失给予补偿 [Doc:TK-20261112-202#summary]。\n3. **同步核对仲裁依据**：对照仅退款支持条件，确认本案仲裁是否存在误判（本案 298 元不属于 ≤10 元自动支持档，亦无证据显示属生鲜坏果情形）[Doc:sop_aftersales_refund_only_v1#2.2][Doc:sop_aftersales_refund_only_v1#2.3]；如平台核实买家存在历史滥用记录，可一并提请按人工审核口径复核 [Doc:sop_aftersales_refund_only_v1#3.2]。\n4. **保留举证材料**：挂拍图、发货前质检记录、与买家的完整沟通记录一并留存，后续若需二次举证可直接调用（可参考同类争议中“通过工单上传举证材料”的做法 [Doc:TK-20261128-204#summary]）。\n5. **关于处理时效与补偿金额**：知识库未覆盖，建议在投诉单提交后通过工单进度查询，或向在线客服确认当前审核时效。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "仅退款 平台判退款后买家称商品已丢弃 卖家298元损失向谁追偿 平台赔付责任",
+      "reason": "目录中无仅退款后卖家货款追偿的直接规则，需检索具体场景处置与赔付责任。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9647281169891357,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 11826,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1427,
+        "history": 10028
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113455
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 112196.7,
+    "error": ""
+  }
+}

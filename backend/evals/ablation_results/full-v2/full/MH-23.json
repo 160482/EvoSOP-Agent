@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:52:51.807183+00:00",
+  "finished_at": "2026-12-18T03:53:23.992187+00:00",
+  "result": {
+    "qid": "MH-23",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:sop_compliance_license_v1#3.2",
+        "Doc:sop_compliance_license_v1#sec:3",
+        "Doc:TK-20261124-502#summary",
+        "Doc:sop_compliance_license_v1#sec:2",
+        "Doc:sop_marketing_priceprotect_v1#4.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9855787754058838,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8077,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 4034,
+        "history": 3672
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1051,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "所有引用均可在证据中找到且无虚构，仅末尾引用与问题无关的价保条款属冗余；覆盖 15 天缓冲期、补证自动恢复、2 个工作日审核及处理路径，但遗漏临期 30 天换证提醒和平台不承担销量损失的要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能立即恢复，但在缓冲期内补传新证并通过审核后，商品会自动恢复上架。** 食品经营许可证过期未更新会触发相关类目商品下架，平台保留 **15 天缓冲期**；缓冲期内补传新证并通过审核的，商品自动恢复上架 [Doc:sop_compliance_license_v1#3.1] [Doc:sop_compliance_license_v1#3.2]。因此，能否在“新证办下来这几天”期间恢复，取决于补证和审核能否在缓冲期内完成；审核本身约需 **2 个工作日** [Doc:sop_compliance_license_v1#sec:3]。\n\n同类工单（食品经营许可证过期 3 天、类目商品被下架）的处置口径一致：向商家说明 15 天缓冲期与自动恢复机制 [Doc:TK-20261124-502#summary]。\n\n## 依据条款\n\n1. 《资质证照核验与失效处理》第 3.1 条：证照过期未更新的，相关类目商品下架（保留 15 天缓冲期）[Doc:sop_compliance_license_v1#3.1]。\n2. 《资质证照核验与失效处理》第 3.2 条：缓冲期内补传新证并通过审核的，商品自动恢复上架 [Doc:sop_compliance_license_v1#3.2]。\n3. 《资质证照核验与失效处理》第 4 条处理流程：商家后台 → 店铺资质 → 上传新证 → 平台 2 个工作日审核 → 商品恢复 [Doc:sop_compliance_license_v1#sec:3]。\n4. 适用范围包含行业许可证（食品经营等）的核验管理 [Doc:sop_compliance_license_v1#sec:2]。\n5. 参考工单：食品经营许可证过期触发类目下架，商家误以为无缓冲期；处置为说明 15 天缓冲期与自动恢复机制 [Doc:TK-20261124-502#summary]。\n\n## 建议操作步骤\n\n1. **确认缓冲期剩余天数**：核对证照过期日期与后台提示的缓冲期截止时间，评估新证能否在缓冲期内办妥（注意预留平台审核的 2 个工作日）[Doc:sop_compliance_license_v1#3.1] [Doc:sop_compliance_license_v1#sec:3]。\n2. **新证一到手立即上传**：路径为 商家后台 → 店铺资质 → 上传新证 [Doc:sop_compliance_license_v1#sec:3]。\n3. **等待审核并确认恢复**：平台 2 个工作日审核通过后，商品自动恢复上架，无需另行申请 [Doc:sop_compliance_license_v1#3.2] [Doc:sop_compliance_license_v1#sec:3]。\n4. **若预计超出缓冲期**：知识库未覆盖“缓冲期届满后仍未补证”的处理规则（如是否可延期、是否有其他申诉通道），也未明确缓冲期的起算时点；建议提前通过商家后台提交工单或联系平台合规对接人确认，避免商品长期下架。\n\n> 补充提示：若下架商品处于大促价保期内，价保期内商品下架仍需履行价保义务 [Doc:sop_marketing_priceprotect_v1#4.2]，恢复上架后请留意相关订单的补差处理。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "食品经营许可证到期 类目商品被下架 新证办理中 期间能否恢复上架",
+      "reason": "问题属于具体资质到期导致类目下架的操作场景，Wiki 目录中仅有运费险与延迟发货两个主题，无相关规则词条，需走 RAG 检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:sop_compliance_license_v1#3.2",
+        "Doc:sop_compliance_license_v1#sec:3",
+        "Doc:TK-20261124-502#summary",
+        "Doc:sop_compliance_license_v1#sec:2",
+        "Doc:sop_marketing_priceprotect_v1#4.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9855787754058838,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8077,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 4034,
+        "history": 3672
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 14706
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 61335.1,
+    "error": ""
+  }
+}

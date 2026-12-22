@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:14:35.048815+00:00",
+  "finished_at": "2026-12-20T07:14:50.992085+00:00",
+  "result": {
+    "qid": "RC-05",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2231,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 548,
+        "cold": 0,
+        "history": 510
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1096,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖了补差改为等额平台优惠券（不可提现、90天有效）、不再现金退还以及下架/闭店仍需履行价保义务等全部参考要点，引用来源真实且无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自 2026-11-08 起，大促价保补差**不再以现金形式退还**，而是**一律以等额平台优惠券形式发放**给买家；该优惠券**不可提现，有效期为 90 天** [Wiki:sop_marketing_priceprotect]。\n\n## 依据条款\n\n1. **补差方式**：自 2026-11-08 起，大促价保补差一律以等额平台优惠券形式发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价 [Wiki:sop_marketing_priceprotect]。\n2. **差价计算基准**：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；若叠加跨店满减产生优惠，则按分摊价计算，分摊方式参见《跨店满减退款分摊规则》 [Wiki:sop_marketing_priceprotect]。\n3. **价保期**：价保期为活动结束后 15 天（商家可承诺更长价保期），自订单支付时间起算 [Wiki:sop_marketing_priceprotect]。\n4. **适用范围**：仅适用于大促（618、双11、双12）期间标有“价保”标识的商品 [Wiki:sop_marketing_priceprotect]。\n5. **发放流程**：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Wiki:sop_marketing_priceprotect]。\n6. **特殊情形**：价保期内商品下架或店铺闭店的，商家仍需履行价保义务 [Wiki:sop_marketing_priceprotect]。\n7. **异议处理**：对补差方式调整有异议的商家，可在 2026-11-08 生效日前通过商家后台提交异议工单；自生效日起按调整后的规则执行 [Wiki:sop_marketing_priceprotect]。\n\n## 建议操作步骤\n\n1. **核对订单是否在价保范围**：确认商品属于大促期间带“价保”标识的商品，且订单支付时间处于价保期内（活动结束后 15 天内，或商家承诺的更长期限内） [Wiki:sop_marketing_priceprotect]。\n2. **按公式核算差价**：取价保期内同一商品最低成交价，减去买家实付单价（不含运费）；涉及跨店满减的，按分摊价计算 [Wiki:sop_marketing_priceprotect]。\n3. **在 24 小时内完成确认**：买家一键申请后，系统会自动比价；商家需在 24 小时内确认，确认后系统按等额平台优惠券发放补差 [Wiki:sop_marketing_priceprotect]。\n4. **向买家说明补差形式**：明确告知买家补差为平台优惠券（不可提现、有效期 90 天），不再以现金退还，避免因预期不符产生争议 [Wiki:sop_marketing_priceprotect]。\n5. **商品下架或闭店情形**：即使价保期内商品下架或店铺闭店，仍需继续履行价保义务，不得以此为由拒绝补差 [Wiki:sop_marketing_priceprotect]。\n6. **如对补差方式调整有异议**：注意异议工单的提交窗口为 2026-11-08 生效日前；生效日之后按调整后规则执行 [Wiki:sop_marketing_priceprotect]。\n\n> 说明：知识库未覆盖“优惠券的具体发放账户、到账时延、券面额拆分规则”等细节；如需确认，请补充相关规则或咨询平台客服。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_marketing_priceprotect"
+      ],
+      "rag_query": "大促价保补差退还形式 现金还是优惠券 差价返还方式",
+      "reason": "该问题询问大促价保补差的退还形式与差价发放规则，属于现行规则定义，直接对应 sop_marketing_priceprotect 词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2231,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 548,
+        "cold": 0,
+        "history": 510
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9245,
+        "history": 17671
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 28468.2,
+    "error": ""
+  }
+}

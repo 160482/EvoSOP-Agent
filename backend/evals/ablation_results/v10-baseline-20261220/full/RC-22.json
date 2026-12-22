@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:15:50.157060+00:00",
+  "finished_at": "2026-12-20T07:16:14.354935+00:00",
+  "result": {
+    "qid": "RC-22",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2335,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 0,
+        "history": 565
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1101,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复完全依据 sop_compliance_deposit 作答，8000 元标准、7 日补缴逾期限制提现、30 天公示与 T+7 原路退还均准确，并正确说明旧统一 5000 元标准已停止适用；仅未提及参考要点中的限流及不影响已售订单履约（证据摘录亦未收录该内容），故准确率扣 1 分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **补缴要求**：若你的店铺属于食品/美妆类目，保证金标准为 8000 元；存量店铺在续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]。你提到的“补到 8000”符合该标准。\n2. **不补缴的后果**：知识库**仅**明确了“赔付代扣、违规罚款导致保证金余额不足”这一情形下的后果：须在 7 日内补缴，逾期限制提现 [Wiki:sop_compliance_deposit]。对于“续营差额未补齐”逾期后的具体处置（如是否限制提现、限制经营等），**知识库未覆盖**，无法给出确定结论。\n3. **退店退款**：申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还；退还路径为原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit]。\n\n## 依据条款\n\n- 缴纳标准：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元；新入驻须开店前一次性足额缴纳，存量店铺续营须按类目标准补齐差额 [Wiki:sop_compliance_deposit]。\n- 补缴与扣罚：赔付代扣、违规罚款导致余额不足的，须 7 日内补缴，逾期限制提现；扣罚前系统推送站内信与短信双重通知 [Wiki:sop_compliance_deposit]。\n- 退店退还：30 天公示期 + 处理完结全部售后与赔付 + 原支付账户退还 + T+7 到账 [Wiki:sop_compliance_deposit]。\n- 调整过渡：自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用；对类目分级调整有异议的，可在生效日前通过商家后台提交异议工单 [Wiki:sop_compliance_deposit]。\n\n## 建议操作步骤\n\n1. **确认类目与差额**：在商家后台核对店铺经营类目三级归属，确认应缴标准（食品/美妆 8000 元）与当前余额差额 [Wiki:sop_compliance_deposit]。\n2. **尽快补齐差额**：按续营补齐要求完成缴纳，避免因余额不足触发“7 日内补缴、逾期限制提现”的处置 [Wiki:sop_compliance_deposit]。\n3. **关注通知**：留意站内信与短信双重通知，扣罚前系统会推送 [Wiki:sop_compliance_deposit]。\n4. **有异议走工单**：若对类目分级调整有异议，通过商家后台提交异议工单（规则要求在生效日前提交，若已过生效日，建议先提交工单说明情况并等待人工核实）[Wiki:sop_compliance_deposit]。\n5. **退店前准备**：提前处理完结全部售后与赔付，预留 30 天公示期，退款将退回原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit]。\n\n> 提示：关于“续营差额逾期未补”的具体处置措施，以及你店铺实际所属类目与当前保证金余额，知识库未提供，需以商家后台实际展示或人工客服核实为准。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "",
+      "reason": "问题问保证金补缴后果与退店退款规则，属店铺保证金制度与流程定义，目录中 sop_compliance_deposit 直接覆盖。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2335,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 0,
+        "history": 565
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9195,
+        "history": 17571
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 42564.7,
+    "error": ""
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:03:37.728237+00:00",
+  "finished_at": "2026-12-20T07:03:57.145098+00:00",
+  "result": {
+    "qid": "RC-04",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1937,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 401,
+        "cold": 0,
+        "history": 363
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 715,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖参考要点：从签收当日24:00起算，第8日0点前（含）仍可申请；未使用已废止的“次日”旧口径，引用条款与证据摘录一致。仅“以物流签收时间戳为准”属证据外的操作性细节，忠实度小幅扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n七天无理由退货期限**从买家签收商品的“当天”起算，不是从次日开始**。具体起算点是**签收当日 24:00**，截止时点为**第 8 日 0 点前（含）**，该时点前仍可提交退货申请 [Wiki:sop_aftersales_7days]。\n\n## 依据条款\n\n- 《七天无理由退货执行规则》2.1：七天无理由退货期限自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请 [Wiki:sop_aftersales_7days]。\n- 同规则 2.2：商家承诺更长时效（如 15 天无理由）的，按商家承诺执行 [Wiki:sop_aftersales_7days]。\n- 同规则 1：特殊类目（生鲜、定制、贴身衣物等）不适用七天无理由退货 [Wiki:sop_aftersales_7days]。\n\n## 建议操作步骤\n\n1. **确认签收时间**：以物流签收时间戳为准，确定买家签收的具体日期。\n2. **按签收当日 24:00 起算**：将签收当日 24:00 作为起算点，向后推算至第 8 日 0 点，该时点前（含）提交的申请均在时效内。\n3. **核对商家承诺**：若店铺承诺更长无理由时效（如 15 天），按承诺时效判定，不按默认七天 [Wiki:sop_aftersales_7days]。\n4. **排除特殊类目**：先确认商品是否属于生鲜、定制、贴身衣物等不适用类目 [Wiki:sop_aftersales_7days]。\n5. **后续处理**：若申请在时效内且商品完好、不影响二次销售（判定参见《影响二次销售的判定标准》），赠品需一并退回；商家收到退货后 48 小时内确认退款，逾期系统自动退款 [Wiki:sop_aftersales_7days]。\n\n> 说明：知识库仅覆盖上述起算规则；若涉及签收时间争议（如代签、物流显示签收但买家未实际收到）的认定口径，知识库未覆盖，需补充相关规则或凭证信息。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_aftersales_7days"
+      ],
+      "rag_query": "",
+      "reason": "该问题询问七天无理由退货期限的起算规则，属于现行宏观规则定义，直接命中对应词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1937,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 401,
+        "cold": 0,
+        "history": 363
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59568,
+        "history": 114136
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 36261.0,
+    "error": ""
+  }
+}

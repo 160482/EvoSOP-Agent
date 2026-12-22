@@ -1,0 +1,115 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:24:40.383136+00:00",
+  "finished_at": "2026-12-18T03:25:24.867003+00:00",
+  "result": {
+    "qid": "NZ-06",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:sop_aftersales_freight_v1#sec:1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9610093235969543,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8505,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1342,
+        "history": 6362
+      },
+      "saved_by_masking": 4889,
+      "masked_tool_obs": 6,
+      "truncated_count": 0,
+      "output_tokens": 1468,
+      "history_input_tokens": 9437,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "引用来源均在证据中，无编造；超保额按责任划分、索要质量凭证均有依据，但遗漏「签收后1-3个工作日到账、三天属正常时效」这一关键数值与「无法提供凭证时协商折中」的处理路径，且未直接给出本单（质量问题）由商家承担的结论，故准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **运费险未到账**：退货完成（商家签收）后运费险会自动理赔，额度以保单为准（默认首重 10 元）[Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.1]。但**知识库未覆盖具体的到账时效天数**（如\"签收后几个工作日到账\"），无法据此判定\"三天未到账\"是否属于正常时效；同类工单中曾出现\"到账延迟处于正常时效内\"的情形，处置口径为向商家说明理赔时效 [Doc:TK-20261120-203#summary]。缺少的信息：该保单的理赔时效约定、当前理赔单状态（是否已发起、是否审核中）。\n\n2. **超出保额部分（18 元 − 10 元 = 8 元）由谁承担**：按责任划分——商家责任的由商家承担，买家责任的由买家承担 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.2]。因此需先确认本次退货原因：\n   - 属商家责任（质量、错发、漏发）→ 超出部分由商家承担 [Doc:sop_aftersales_freight_v1#3.1]；\n   - 属买家原因（七天无理由、拍错）→ 超出部分由买家承担 [Doc:sop_aftersales_freight_v1#3.2]。\n   - 补充：若该单实际**未投保**且属质量问题，则商家承担全部运费，不得以\"未投保\"抗辩 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#4.1]；本单已投保（保额 10 元），适用上述超保额责任划分条款。\n\n3. **质量问题的主张需要凭证**：知识库未覆盖\"质量问题认定所需凭证类型/标准\"的具体规则，仅同类工单处置口径为引导商家向买家索要质量凭证 [Doc:TK-20261120-203#summary]。缺少的信息：平台对质量问题的举证要求条款。\n\n## 依据条款\n\n- 适用范围：已投保运费险订单的退货理赔，以及未投保订单的运费承担划分 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#sec:1]\n- 自动理赔与额度：退货完成（商家签收）后自动理赔，额度以保单为准（默认首重 10 元）[Doc:sop_aftersales_freight_v1#2.1]\n- 超保额责任划分：商家责任商家承担，买家责任买家承担 [Doc:sop_aftersales_freight_v1#2.2]\n- 未投保·商家责任：质量、错发、漏发，退货运费全额由商家承担 [Doc:sop_aftersales_freight_v1#3.1]\n- 未投保·买家原因：七天无理由、拍错，运费由买家承担 [Doc:sop_aftersales_freight_v1#3.2]\n- 例外：质量问题退货未投保的，商家承担全部运费，不得以\"未投保\"抗辩 [Doc:sop_aftersales_freight_v1#4.1]\n- 同类工单处置口径：说明理赔时效与超保额责任划分，引导商家向买家索要质量凭证 [Doc:TK-20261120-203#summary]\n\n## 建议操作步骤\n\n1. **核查理赔单状态**：在商家后台确认该笔退货的运费险理赔是否已发起、是否处于审核中；若处于正常处理流程内，向商家说明理赔时效并请其等待 [Doc:TK-20261120-203#summary]。\n2. **确认退货原因以定责**：向商家/买家确认本次退货原因属\"质量、错发、漏发\"还是\"七天无理由、拍错\"，据此确定 8 元超保额部分的承担方 [Doc:sop_aftersales_freight_v1#2.2][Doc:sop_aftersales_freight_v1#3.1][Doc:sop_aftersales_freight_v1#3.2]。\n3. **索要质量凭证**：若买家主张质量问题，引导商家向买家索要质量凭证后再定责 [Doc:TK-20261120-203#summary]；凭证的具体类型与认定标准知识库未覆盖，建议向平台规则/仲裁侧确认。\n4. **到账时效口径**：因知识库未覆盖具体到账天数，请勿向商家承诺具体时限，仅按\"签收后自动理赔、额度以保单为准\"的口径答复 [Doc:sop_aftersales_freight_v1#2.1]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "运费险理赔到账时效 退货完成后多久到账 实际运费超出保额部分由谁承担",
+      "reason": "该问题需依据运费险理赔与运费承担规则判断，同时需要查具体到账时效及超出保额赔付的实操细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:sop_aftersales_freight_v1#sec:1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9610093235969543,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8505,
+      "budget": 16384,
+      "saved_by_masking": 4889,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1342,
+        "history": 6362
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9373,
+        "history": 16707
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 83511.7,
+    "error": ""
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:43:35.113834+00:00",
+  "finished_at": "2026-12-18T03:44:07.527084+00:00",
+  "result": {
+    "qid": "NZ-03",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:sop_logistics_address_v1#2.1",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_logistics_address_v1#3.1",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_delay_v2#4.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9858070611953735,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 22332,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2558,
+        "history": 19403
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 981,
+      "history_input_tokens": 16906,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "四项参考要点均有覆盖，引用的来源均为证据中真实存在的词条；仅把“拦截产生的费用由发起方承担”表述为“新增运费由发起方承担”，并略去了“可与买家协商”这一弹性，但整体内容没有失实，属于措辞上略有简化。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能由买家自助修改，需要走快递拦截流程。** 判定依据不是下单时长（“刚下单一小时”），而是订单是否已有揽收扫描：只要包裹已被快递揽收、进入发货流程，买家端就无法自助改址，必须由您联系快递拦截包裹退回后重新发货 [Doc:sop_logistics_address_v1#2.2]。若实际尚未产生揽收扫描，则仍属“未发货”，买家可自行修改，每日限 3 次 [Doc:sop_logistics_address_v1#2.1]。\n\n## 依据条款\n\n1. **修改条件**：订单未发货（无揽收扫描）时，买家可自行修改地址，每日限 3 次 [Doc:sop_logistics_address_v1#2.1]；订单已进入发货流程的，需联系商家拦截包裹后重新发货 [Doc:sop_logistics_address_v1#2.2]。\n2. **处理流程**：商家端收到拦截请求后 24 小时内响应，逾期视为同意拦截 [Doc:sop_logistics_address_v1#sec:3]。\n3. **时效影响**：修改地址不改变原承诺发货时限 [Doc:sop_logistics_address_v1#3.1]。\n4. **运费承担**：因修改地址产生的新增运费由发起方承担（商家原因除外）[Doc:sop_logistics_address_v1#3.2]；同类工单处置口径为：订单已揽收后买家申请改址需走快递拦截流程，买家填写错误由买家承担新增运费 [Doc:TK-20261110-103#summary]。\n5. **补充**：买家填写的收货地址错误导致发货失败的，不纳入延迟发货判定 [Doc:sop_logistics_delay_v2#4.2]。\n\n> 说明：知识库未覆盖快递公司“拦截手续费”的具体收费标准，仅规定了新增运费的责任划分，该部分需向承运快递确认。\n\n## 建议操作步骤\n\n1. **先核实物流状态**：在商家后台物流管理查询该运单是否已有揽收扫描，确认属于“已进入发货流程”还是“未发货”。\n2. **已揽收 → 发起拦截**：联系承运快递申请拦截，包裹退回后按买家提供的新地址重新发货 [Doc:sop_logistics_address_v1#2.2]。\n3. **24 小时内响应**：在商家端及时处理拦截请求，避免逾期被视为同意拦截 [Doc:sop_logistics_address_v1#sec:3]。\n4. **与买家确认运费**：向买家说明新增运费由发起方承担，本次为买家填写错误，新增运费由买家承担，并保留沟通记录 [Doc:sop_logistics_address_v1#3.2] [Doc:TK-20261110-103#summary]。\n5. **盯住原发货时限**：改址不延长原承诺发货时限，重新发货需按原时限执行，避免触发延迟发货赔付 [Doc:sop_logistics_address_v1#3.1]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "订单已交给快递后买家要求修改收货地址 能否修改 处理方式",
+      "reason": "这是已交快递后改地址的具体操作场景，现有目录无直接对应主题，需检索操作细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:sop_logistics_address_v1#2.1",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_logistics_address_v1#3.1",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_delay_v2#4.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9858070611953735,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 22332,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2558,
+        "history": 19403
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112342
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 59840.0,
+    "error": ""
+  }
+}

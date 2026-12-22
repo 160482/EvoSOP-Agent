@@ -1,0 +1,115 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:12:47.240407+00:00",
+  "finished_at": "2026-12-18T03:13:24.458879+00:00",
+  "result": {
+    "qid": "MH-04",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#sec:2",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_logistics_address_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9895527362823486,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3620,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1192,
+        "history": 1627
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1549,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "处理路径与拦截运费承担均正确且有证据支持，未编造来源；但遗漏了“买家地址错误导致发货失败不纳入延迟发货判定”及“未发货可自助修改地址每日限3次”两条参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n订单已交快递揽收，说明包裹已进入发货流程，无法再通过买家端自助修改地址；需要**联系快递做拦截，拦截成功后按新地址重新发货** [Doc:sop_logistics_address_v1#2.2][Doc:TK-20261110-103#summary]。\n\n拦截/改址产生的**新增运费由发起方承担**：本次是买家发起改址，若因买家填写地址错误导致，新增运费由**买家承担**；若属商家原因（如商家录入/发货地址有误），则由**商家承担** [Doc:sop_logistics_address_v1#3.2][Doc:TK-20261110-103#summary]。\n\n需特别说明：**运费险规则不适用于本场景**。运费险的适用范围是“已投保运费险订单的退货理赔，以及未投保订单的运费承担划分”，针对的是退货场景，不覆盖改址拦截产生的新增运费 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#sec:2]。\n\n## 依据条款\n\n1. **已进入发货流程需拦截后重发**：《发货前地址修改规则》第2.2条——订单已进入发货流程的，需联系商家拦截包裹后重新发货 [Doc:sop_logistics_address_v1#2.2]。\n2. **同类工单处置口径**：工单《已发货订单买家申请修改地址》（2026-11-10）——订单已揽收后买家申请改址，需走快递拦截流程；处置为说明拦截流程与运费承担划分，买家填写错误由买家承担新增运费 [Doc:TK-20261110-103#summary]。\n3. **新增运费责任划分**：《发货前地址修改规则》第3.2条——因修改地址产生的新增运费由发起方承担（商家原因除外）[Doc:sop_logistics_address_v1#3.2]。\n4. **商家响应时效**：《发货前地址修改规则》第4条处理流程——商家端收到拦截请求后 24 小时内响应，逾期视为同意拦截 [Doc:sop_logistics_address_v1#sec:3]。\n5. **运费险不适用**：《运费险理赔与运费承担规则》第1条适用范围仅限退货理赔与未投保订单的运费承担划分 [Wiki:sop_aftersales_freight]；其“超出保额部分按责任划分”条款同样针对退货理赔场景 [Doc:sop_aftersales_freight_v1#2.2]。\n\n## 建议操作步骤\n\n1. **核实改址原因与订单状态**：确认包裹是否确已揽收、买家原地址是否填写错误（区分买家原因 / 商家原因），这是后续运费归属的判定依据 [Doc:sop_logistics_address_v1#3.2]。\n2. **在 24 小时内响应拦截请求**：联系快递发起拦截，商家端收到拦截请求后 24 小时内响应，逾期视为同意拦截 [Doc:sop_logistics_address_v1#sec:3]。\n3. **拦截成功后重新发货**：按买家新地址重新发货 [Doc:sop_logistics_address_v1#2.2]。\n4. **明确运费承担并告知买家**：\n   - 买家填写错误 → 新增运费由买家承担 [Doc:TK-20261110-103#summary][Doc:sop_logistics_address_v1#3.2]；\n   - 商家原因（地址录入/发货错误）→ 由商家承担 [Doc:sop_logistics_address_v1#3.2]。\n   - 不要引用运费险抵扣该笔新增运费，运费险仅覆盖退货理赔 [Wiki:sop_aftersales_freight]。\n5. **留痕**：将拦截请求时间、响应时间、责任判定与运费承担结论记录在工单中。\n\n## 知识库未覆盖 / 需补充确认的信息\n\n以下情形现有知识未给出确定规则，建议向物流或上级确认后再答复买家：\n\n- **拦截失败（包裹已派送/签收）后的处理路径**（如是否转为拒收退回、退回运费如何划分）；\n- **快递拦截本身是否收取手续费及收费标准**；\n- **《发货前地址修改规则》的适用边界**：该规则标题与适用范围均表述为“订单发货前申请修改收货地址”[Doc:sop_logistics_address_v1#sec:2]，而本单已揽收，严格说已超出其适用范围；已揽收场景目前仅有工单口径 [Doc:TK-20261110-103#summary] 可参照，规则层面的正式条款缺失；\n- 订单**是否投保运费险**（虽不影响本次拦截运费归属，但若后续转为退货，将决定是否走运费险理赔 [Wiki:sop_aftersales_freight]）。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "订单已交快递揽收后买家要求改收货地址 快递拦截操作流程 拦截退回运费由谁承担",
+      "reason": "运费由谁承担属于现行规则，需查运费承担词条；揽收后改地址及拦截操作属于具体场景细节，需要检索实际操作说明。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#sec:2",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_logistics_address_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9895527362823486,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3620,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1192,
+        "history": 1627
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59543,
+        "history": 113009
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 64433.6,
+    "error": ""
+  }
+}

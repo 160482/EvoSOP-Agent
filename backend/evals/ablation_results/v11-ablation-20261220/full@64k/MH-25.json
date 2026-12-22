@@ -1,0 +1,151 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:04:38.167184+00:00",
+  "finished_at": "2026-12-20T09:05:10.462369+00:00",
+  "result": {
+    "qid": "MH-25",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Wiki:sop_compliance_ads",
+        "Doc:sop_compliance_ads_v1#sec:3",
+        "Doc:TK-20261204-503#summary",
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:sop_compliance_ads_v1#3.1",
+        "Doc:sop_compliance_ads_v1#3.3",
+        "Wiki:sop_compliance_deposit",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:notice_20261112_deposit#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9716475009918213,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9265,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 1055,
+        "cold": 3171,
+        "history": 4025
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1486,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4983,
+      "session_prefix_ratio": 0.5378305450620615,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2388.57,
+      "ttft_ms": 10863.6,
+      "prompt_tokens": 6407,
+      "completion_tokens": 1721,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5895,
+      "reasoning_tokens": 570,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "三项参考要点（15日申诉/5个工作日复核、原件与可查编号提交合规复核、复核期间处罚维持不升级）均准确覆盖且来源均可对应，未虚构退还规则、正确说明知识库未覆盖罚款退还；仅「不要重复提交或另起工单」属无依据的附加建议，属轻微推断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **申诉流程明确**：商家可在收到处罚通知后 **15 日内**提交申诉材料，平台在 **5 个工作日内**完成复核 [Wiki:sop_compliance_ads][Doc:sop_compliance_ads_v1#sec:3]。同类工单先例显示：平台受理申诉材料后转合规复核，**复核期间处罚维持但暂不升级** [Doc:TK-20261204-503#summary]。\n2. **扣罚 1000 元的依据**：伪造检测报告属于虚假宣传认定情形之一 [Wiki:sop_compliance_ads][Doc:sop_compliance_ads_v1#2.3]；「商品下架 + 保证金扣罚 1000 元」对应的是**重复违规**处罚梯度（首次轻微违规仅为下架整改 + 警告）[Wiki:sop_compliance_ads][Doc:sop_compliance_ads_v1#3.2][Doc:sop_compliance_ads_v1#3.1]。若被认定情节严重（如引发消费者群体投诉），则为保证金扣罚 5000 元起并限流 [Wiki:sop_compliance_ads][Doc:sop_compliance_ads_v1#3.3]。\n3. **扣款能否退还未被知识库覆盖**：现有规则只规定了申诉受理与复核时限，**未规定复核推翻原判后已扣保证金如何退还**；保证金退还条款仅覆盖「退店退还」场景（30 天公示期、原支付账户、T+7 到账）[Wiki:sop_compliance_deposit][Doc:sop_compliance_deposit_v1#4.2]。因此无法给出确定答复，需向合规复核结论或保证金管理方确认。\n\n## 依据条款\n\n- 虚假宣传认定（伪造检测报告）[Wiki:sop_compliance_ads] 第 4 条；[Doc:sop_compliance_ads_v1#2.3]\n- 处罚梯度：首次轻微 = 下架整改 + 警告 [Wiki:sop_compliance_ads] 第 5 条 / [Doc:sop_compliance_ads_v1#3.1]；重复违规 = 下架 + 扣罚 1000 元 [Wiki:sop_compliance_ads] 第 6 条 / [Doc:sop_compliance_ads_v1#3.2]；情节严重 = 5000 元起 + 限流 [Wiki:sop_compliance_ads] 第 7 条 / [Doc:sop_compliance_ads_v1#3.3]\n- 申诉时限与复核时效 [Wiki:sop_compliance_ads] 第 8 条；[Doc:sop_compliance_ads_v1#sec:3]\n- 扣罚前系统推送站内信与短信双重通知 [Wiki:sop_compliance_deposit] 3.2\n- 保证金余额不足须 7 日内补缴，逾期限制提现 [Wiki:sop_compliance_deposit] 3.1\n- 退店退还：30 天公示期、原支付账户、T+7 [Wiki:sop_compliance_deposit] 4.1、4.2 / [Doc:sop_compliance_deposit_v1#4.2]\n- 保证金标准按类目三级执行（普通 3000 / 食品美妆 8000 / 医疗器械大家电 20000），原统一 5000 元条款已废止 [Wiki:sop_compliance_deposit] 2、5.2 / [Doc:notice_20261112_deposit#body]\n\n## 建议操作步骤\n\n1. **核对处罚通知**：确认是否收到站内信 + 短信双重通知 [Wiki:sop_compliance_deposit] 3.2，并确认处罚梯度适用的是「重复违规（1000 元）」还是「情节严重（5000 元起）」[Wiki:sop_compliance_ads] 第 6、7 条。\n2. **在 15 日内提交申诉材料**：准备正规机构检测报告原件/编号、出具机构资质、报告与商品的对应关系等证据，通过申诉入口提交 [Wiki:sop_compliance_ads] 第 8 条。\n3. **等待 5 个工作日复核**：复核期间处罚维持、暂不升级，不要重复提交或另起工单 [Doc:TK-20261204-503#summary]。\n4. **关注保证金余额**：若扣罚后余额不足，须在 7 日内补缴，否则限制提现 [Wiki:sop_compliance_deposit] 3.1。\n5. **关于已扣 1000 元能否退回**：知识库未覆盖「申诉成功后罚款退还」的规则，建议在申诉材料中一并书面提出退还请求，并向合规复核人员确认退还路径与时效；如最终走退店流程，则按 30 天公示期、原支付账户 T+7 退还 [Wiki:sop_compliance_deposit] 4.1、4.2。\n\n> 提示：知识库中「全类目统一 5000 元保证金」为已废止旧条款，仅作留档，不得作为现行依据 [Doc:notice_20261112_deposit#body]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "compliance",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_compliance_ads",
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "商品详情页检测报告被认定伪造 虚假宣传处罚 扣除保证金1000元 申诉流程 保证金能否退还",
+      "reason": "既需现行虚假宣传认定处罚与保证金扣罚规则（含申诉与退还口径），又需针对检测报告被判定伪造的具体场景细节，故同时检索。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_ads",
+        "Doc:sop_compliance_ads_v1#sec:3",
+        "Doc:TK-20261204-503#summary",
+        "Doc:sop_compliance_ads_v1#2.3",
+        "Doc:sop_compliance_ads_v1#3.2",
+        "Doc:sop_compliance_ads_v1#3.1",
+        "Doc:sop_compliance_ads_v1#3.3",
+        "Wiki:sop_compliance_deposit",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:notice_20261112_deposit#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9716475009918213,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9265,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 1055,
+        "cold": 3171,
+        "history": 4025
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27562,
+        "history": 66373
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4983,
+      "session_prefix_ratio": 0.5378305450620615,
+      "session_prefix_sha": "b494855d0461491b",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 59639.1,
+    "error": ""
+  }
+}

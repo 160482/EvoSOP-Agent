@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:06:42.851804+00:00",
+  "finished_at": "2026-12-18T03:07:12.516712+00:00",
+  "result": {
+    "qid": "MH-25",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_ads_v1",
+        "TK-20261204-503"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9859811067581177,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 668,
+      "context_budget": 668,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 660,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复忠实于工单摘要和处罚条款，未编造规则或来源；但仅覆盖了已受理转复核、复核期间处罚维持等要点，遗漏了15日申诉时限、5个工作日复核、复核通过后退款并恢复商品等关键流程与结论。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n1. 该争议已按“虚假宣传处罚申诉（检测报告争议）”受理，申诉材料已转合规复核；复核期间处罚维持，但暂不升级。具体申诉入口、时限、补件轮次等流程细节，检索片段未载明，无法确定。\n2. 扣罚的 1000 元能否退还不能确定。片段中没有“复核通过/撤销处罚后退款”的规则，需以合规复核结论及平台工单答复为准。\n\n**依据**\n- 工单摘要：商品被认定伪造检测报告扣罚 1000 元，商家主张报告真实；已受理申诉材料转合规复核，并告知复核期间处罚维持但暂不升级。\n- 《虚假宣传认定与处罚》2.3：虚构对比数据、伪造检测报告属于认定标准。\n- 《虚假宣传认定与处罚》3.2：重复违规的处罚为商品下架 + 保证金扣罚 1000 元。但工单摘要未标明本案是否按“重复违规”条款处理，需向客服确认。\n- 《虚假宣传认定与处罚》适用范围：包括商品详情页宣传内容，因此详情页检测报告属于该规则管理范围。\n- 检索片段未提供申诉具体流程、退款条件或复核撤销后的退款规则。\n\n**建议操作**\n- 先向在线客服/合规复核确认：当前工单状态、复核结论时间、是否需要补充材料，以及 1000 元扣罚具体适用的处罚条款。\n- 围绕“报告真实”补充可核验材料，例如报告编号/原件、检测机构资质及官方核验渠道、送检样品与商品的对应关系、报告在详情页的使用位置等。\n- 待合规复核结论出来后，再按结论申请撤销处罚或退款；在片段规则不足的情况下，不要预设“一定能退”。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 668,
+      "budget": 668,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 54792.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:35:45.769859+00:00",
+  "finished_at": "2026-12-18T03:36:23.491770+00:00",
+  "result": {
+    "qid": "NZ-09",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_refund_only_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9647864699363708,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16146,
+      "context_budget": 16146,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15418
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 775,
+      "history_input_tokens": 15418,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复事实均有证据或对话记忆支持，无编造；覆盖欺诈投诉、账户限制、人工审核与6次驳回等要点，但未明确提及从平台基金补偿。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n这 298 元目前没有可直接向买家强制追偿的规则依据，需通过两条平台通道处理：**二次申诉**（若仍在时效内）和**欺诈投诉单**（由平台核实后评估补偿）。平台是否全额补偿 298 元，片段中无明确标准，**无法确定**。\n\n**依据**\n1. 《仅退款仲裁标准》第 4 条（商家申诉）：商家对仲裁结果不服的，可在结果下发后 **7 日内**提交二次申诉，平台 **3 个工作日**复核。\n2. 工单 TK-20261112-202《仅退款仲裁后买家拒不退货》：同类情形（平台判仅退款后买家拒退货物、商家损失 298 元）的处置为——引导商家提交**欺诈投诉单**，平台核实买家滥用行为后**限制其账户并评估补偿**。注意原文是“评估补偿”，未承诺全额赔付。\n3. 《仅退款仲裁标准》第 3.2 条：买家历史仅退款滥用（近 90 天 ≥ 5 次被驳回）应进入人工审核。对话中已查到该买家近 90 天有 **6 次**被驳回记录，属人工审核未拦截的风险订单。\n4. 排除项：第 2.2 条（≤10 元自动仅退款）与第 3.1 条（≥1000 元不支持仅退款）均不适用于 298 元商品，不能据此主张仲裁必然误判。\n\n**建议操作**\n1. 先确认仲裁结果的**下发日期**：若未超 7 日，立即提交二次申诉（平台 3 个工作日复核）；若已超期，则以欺诈投诉为主路径。\n2. 提交**欺诈投诉单**，附仲裁单号、买家明确表示“货物已丢弃不退回”的沟通记录、发货/签收凭证，并说明该买家近 90 天 6 次仅退款被驳回的情况。\n3. 跟进平台核实结论与补偿评估结果；补偿金额以平台核定为准，不要向商家承诺全额赔付。\n4. 关于点名投诉仲裁小二：按对话中已给出的口径，工单仅支持按单号反馈，不提供小二姓名。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 16146,
+      "budget": 16146,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15418
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 56768.0,
+    "error": ""
+  }
+}

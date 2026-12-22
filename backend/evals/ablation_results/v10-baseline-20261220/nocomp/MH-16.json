@@ -1,0 +1,101 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:08:09.339310+00:00",
+  "finished_at": "2026-12-20T07:08:32.609323+00:00",
+  "result": {
+    "qid": "MH-16",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_payment_split"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "TK-20261207-404"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1947,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 399,
+        "cold": 0,
+        "history": 375
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1115,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖四项参考要点（售后未完结自动延迟、最长30天超时按原比例执行并短信通知、确认收货T+1生成分账指令、引导加速售后完结），所有引用均出自 sop_payment_split 证据原文，未编造规则，并主动标注起算点等知识库未覆盖事项。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n联营订单因售后未完结导致分账延迟时，**最长延迟 30 天**；超过 30 天售后仍未完结的，系统会**自动按原始分账比例执行分账，并以短信通知各方**，不会无限期挂起 [Wiki:sop_payment_split]。因此，供应商催款时，可明确告知：分账最迟在延迟满 30 天时由系统自动执行，无需商家手动放行；但若想提前分账，必须先让售后完结 [Wiki:sop_payment_split]。\n\n## 依据条款\n\n1. **分账指令生成时点**：分账指令在订单确认收货后 T+1 生成 [Wiki:sop_payment_split]。\n2. **售后期间延迟分账**：订单存在未完结售后的，分账自动延迟至售后完结后再行处理 [Wiki:sop_payment_split]。\n3. **延迟分账上限**：延迟分账最长 30 天；超过 30 天仍未完结的，系统自动按原始分账比例执行，并以短信通知各方 [Wiki:sop_payment_split]。\n4. **分账比例依据**：分账比例以商家与分账方签署的协议为准，平台仅按商家指令执行，不介入比例约定 [Wiki:sop_payment_split]。\n5. **分账失败处理**：因账户异常、限额等原因导致分账失败的，相关资金挂账“待分账”科目，系统于次日凌晨自动重试 [Wiki:sop_payment_split]。\n\n## 建议操作步骤\n\n1. **核查售后单状态**：确认该联营订单的售后单是否确实处于“未完结”状态，并定位未完结原因（如等待买家退货、等待商家举证、等待平台仲裁等），这是分账延迟的唯一触发条件 [Wiki:sop_payment_split]。\n2. **推动售后尽快完结**：按售后流程尽快完成举证、协商或确认，售后完结后分账即恢复正常处理 [Wiki:sop_payment_split]。\n3. **向供应商同步规则与时间预期**：说明延迟系售后未完结自动触发，且延迟上限为 30 天，超期系统将自动按原始比例分账并短信通知各方，避免供应商误认为商家恶意拖欠 [Wiki:sop_payment_split]。\n4. **关注短信通知**：留意系统在超过 30 天时发出的自动执行通知，提前与供应商对账 [Wiki:sop_payment_split]。\n5. **如分账执行失败**：排查分账方账户是否异常或触及限额，失败资金会挂账“待分账”科目，系统次日凌晨自动重试，可据此向供应商解释到账时间 [Wiki:sop_payment_split]。\n6. **比例争议另行处理**：若供应商对分账金额有异议，属协议约定范畴，平台不介入比例约定，需商家与供应商依协议自行协商 [Wiki:sop_payment_split]。\n\n## 知识库未覆盖的说明\n\n以下信息在现有知识中未明确，如需精确答复建议补充查询：\n- **30 天延迟期的起算点**：规则仅写“延迟分账最长 30 天”，未明确自售后发起时、确认收货 T+1 时还是其他时点起算 [Wiki:sop_payment_split]；\n- **售后完结的时限要求**及超时未处理的强制完结机制；\n- **供应商催款的加急/提前分账通道**是否存在；\n- **分账明细与“待分账”挂账的查询路径**及对账入口。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_payment_split"
+      ],
+      "rag_query": "售后未完结 分账延迟 最长期限 处理后果",
+      "reason": "该问题问的是延迟分账的规则上限与逾期后果，属于宏观规则类，直接对应多方分账与延迟分账规则词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_split"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1947,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 399,
+        "cold": 0,
+        "history": 375
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59567,
+        "history": 114134
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 44150.7,
+    "error": ""
+  }
+}

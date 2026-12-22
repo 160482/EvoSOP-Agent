@@ -1,0 +1,134 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:27:33.645999+00:00",
+  "finished_at": "2026-12-20T08:27:57.182860+00:00",
+  "result": {
+    "qid": "RC-02",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2951,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 957
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1274,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6502880379532362,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2146.38,
+      "ttft_ms": 6644.18,
+      "prompt_tokens": 1921,
+      "completion_tokens": 1244,
+      "cached_tokens": 1024,
+      "cache_miss_tokens": 897,
+      "reasoning_tokens": 352,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖新分级标准、旧5%无上限废止、48–72小时规则空白及配套流程，所有事实均有证据支持且未编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**按新标准执行，老标准（一律按实付金额 5% 赔付、上不封顶）已废止，不再适用。** 11 月 1 日（规则生效日 2026-11-01）之后发生的延迟发货订单，一律按现行分级赔付标准判定，不存在“两条规则并行、择一适用”的情况 [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n1. **旧标准已废止**：《延迟发货判定与赔付规则》（更新 2026-11-01）第 5 条明确，原“一律按实付金额 5% 赔付、上不封顶”的标准**已废止，不再适用** [Wiki:sop_logistics_delay]。\n2. **现行分级标准**（同第 5 条）[Wiki:sop_logistics_delay]：\n   - 超时 48 小时以内：按该笔订单实付金额的 **3%** 赔付；\n   - 超时超过 72 小时：按该笔订单实付金额的 **10%** 赔付；\n   - 单笔赔付金额上限 **500 元**。\n3. **新旧冲突的适用规则**：第 10 条规定，自生效日起一律按现行分级赔付标准执行，旧标准同时停止适用；对赔付标准调整有异议的，只能在**调整生效日前**通过商家后台提交异议工单 [Wiki:sop_logistics_delay]。全局红线亦要求：已废止条款只作留档，不得作为现行规则依据；规则冲突时以生效日期最新者为准。\n4. **需注意的规则空白**：超时落在 **48–72 小时区间**的，规则未定义赔付比例，**不得推定适用比例**，仅可答复单笔上限 500 元并提示等待规则补充 [Wiki:sop_logistics_delay]。\n5. **配套要点**：赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]；买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]；因不可抗力导致的延迟，商家须在事件发生后 24 小时内完成报备，逾期不享受免责 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **确认订单归属时段**：核对订单的承诺发货时间与物流单号首次揽收扫描时间，确认延迟发生在 2026-11-01 及之后，即适用现行分级标准 [Wiki:sop_logistics_delay]。\n2. **计算超时时长并定档**：\n   - ≤48 小时 → 实付金额 × 3%；\n   - >72 小时 → 实付金额 × 10%；\n   - 两者均以 500 元封顶 [Wiki:sop_logistics_delay]。\n3. **若超时落在 48–72 小时区间**：不要自行套用 3% 或 10%，向商家说明该区间暂无条款、不推定比例，仅告知单笔上限 500 元，并提示等待规则补充 [Wiki:sop_logistics_delay]。\n4. **若商家主张按老标准 5%**：明确告知旧标准已废止、自生效日起停止适用；异议工单仅可在生效日前提交，现已无法通过该途径主张旧标准 [Wiki:sop_logistics_delay]。\n5. **若商家主张不可抗力免责**：先核查是否在事件发生后 24 小时内完成报备；未按时报备的，引导其在商家后台补报并上传凭证（如红色预警证明），审核通过后按流程处理 [Wiki:sop_logistics_delay]。\n6. **商家对判定有异议**：引导其走“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n7. **代扣与保证金**：赔付从商家保证金代扣，需提醒商家关注保证金余额，避免因余额不足影响后续提现等操作 [Wiki:sop_logistics_delay]。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "",
+      "reason": "用户询问的是延迟发货赔付比例的规则适用与新旧标准冲突问题，属于政策标准类，应直接查阅延迟发货判定与赔付规则词条，并按生效日期最新者为准的全局红线判断。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2951,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 957
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58990,
+        "history": 112980
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6502880379532362,
+      "session_prefix_sha": "2fcf805714fe4d53",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 42946.5,
+    "error": ""
+  }
+}

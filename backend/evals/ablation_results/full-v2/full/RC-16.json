@@ -1,0 +1,119 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:49:05.057508+00:00",
+  "finished_at": "2026-12-18T03:49:31.861296+00:00",
+  "result": {
+    "qid": "RC-16",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 12,
+      "citations": [
+        "Doc:notice_20261120_coupon#body",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_coupon_v2#4.1",
+        "Doc:sop_marketing_fullreduce_v1#sec:3",
+        "Doc:sop_marketing_fullreduce_v1#sec:2",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9943736791610718,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5645,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2610,
+        "history": 2664
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1618,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确覆盖新规（满减与店铺券互斥，2026-11-20 生效，旧第3.3条已废止）与退款口径（按实付比例退回、已核销券不返还），并如实标注知识库未覆盖的店铺券分摊口径，所有引用均见于证据摘录，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **先确认下单时间**：自 2026-11-20 起，跨店满减与店铺优惠券已改为**互斥**，买家结算须二选一，不再\"先满减后核券\" [Doc:notice_20261120_coupon#body]。因此\"同时用了跨店满减和店铺券\"的订单只可能产生于 2026-11-20 之前（旧规则允许叠加 [Doc:sop_marketing_coupon_v2#3.3]，该条已被公告废止留档）。若订单下单时间在生效日之后却仍同时出现两种优惠，属异常，需另行核查。\n2. **跨店满减部分**：按各商品实付金额占比分摊到单品 [Doc:sop_marketing_fullreduce_v1#2.1]；部分退款时仅退还该单品分摊的优惠部分 [Doc:sop_marketing_fullreduce_v1#2.2]，即**单品退款金额 = 单品实付价 − 该单品分摊的满减优惠** [Doc:sop_marketing_fullreduce_v1#3.1]。退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Doc:sop_marketing_fullreduce_v1#3.2]。\n3. **店铺券部分**：退款时按实付比例退回，**已核销的券不再返还**（过期前系统退还的除外）[Doc:sop_marketing_coupon_v2#4.1]。\n4. **知识库未覆盖的部分**：店铺券金额在单品之间如何分摊（是否与满减同口径按实付占比分摊）、以及\"单品实付价\"是否已扣除店铺券，知识库均无明确条款；同时缺少该订单的实际支付结构（各商品金额、满减档位、券面额、下单时间），因此无法给出该单的确定退款金额。\n\n## 依据条款\n\n- 满减分摊算法：按各商品实付金额占比分摊 [Doc:sop_marketing_fullreduce_v1#2.1]；部分退款仅退该单品分摊的优惠部分 [Doc:sop_marketing_fullreduce_v1#2.2]\n- 退款计算公式：单品退款金额 = 单品实付价 − 该单品分摊的满减优惠 [Doc:sop_marketing_fullreduce_v1#3.1]\n- 门槛不满足的处理：其余商品仍按原分摊执行，不追回 [Doc:sop_marketing_fullreduce_v1#3.2]\n- 例示：A 60 元、B 90 元，每满 100 减 30，A 分摊 12 元、B 分摊 18 元；仅退 A 时退款 = 60 − 12 = 48 元 [Doc:sop_marketing_fullreduce_v1#sec:3]\n- 适用范围：使用跨店满减优惠的订单发生部分/全部退款时的优惠分摊 [Doc:sop_marketing_fullreduce_v1#sec:2]\n- 券的退款处理：按实付比例退回，已核销券不再返还（过期前系统退还的除外）[Doc:sop_marketing_coupon_v2#4.1]\n- 叠加关系变更：跨店满减与店铺优惠券改为互斥，2026-11-20 生效，旧第 3.3 条停止适用 [Doc:notice_20261120_coupon#body]；同类争议工单佐证商家话术需按新规同步 [Doc:TK-20261121-302#summary]\n- 若涉及价保差价：叠加跨店满减产生的优惠按分摊价计算 [Doc:sop_marketing_priceprotect_v1#3.2]；相关工单确认买家差价算法正确 [Doc:TK-20261126-303#summary]\n\n## 建议操作步骤\n\n1. **核对订单下单时间**：确认是否早于 2026-11-20。早于该日按旧规则（先满减后核券）处理；晚于该日却同时存在两种优惠的，按异常单上报核查。\n2. **拆分订单优惠结构**：列出各商品实付金额、满减档位与总优惠额、店铺券面额。\n3. **计算满减分摊**：按各商品实付金额占比分摊满减总额 [Doc:sop_marketing_fullreduce_v1#2.1]，逐单品算出分摊额。\n4. **计算单品退款额**：单品实付价 − 该单品分摊满减 [Doc:sop_marketing_fullreduce_v1#3.1]；门槛不再满足时不追回其余商品分摊 [Doc:sop_marketing_fullreduce_v1#3.2]。\n5. **处理店铺券**：按实付比例退回，已核销券不返还（过期前系统退还的除外）[Doc:sop_marketing_coupon_v2#4.1]。\n6. **对店铺券分摊口径存疑时**：知识库无对应条款，建议向平台规则/营销活动口径确认后再向买家出账，避免自行套用满减分摊口径造成争议（可参照工单中\"同步新规口径、页面明示\"的处置方式 [Doc:TK-20261121-302#summary]）。\n7. **若买家同时主张价保差价**：补差基数按满减分摊价计算 [Doc:sop_marketing_priceprotect_v1#3.2]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "退款时跨店满减与店铺券优惠金额如何分摊计算，部分退款优惠券是否退回",
+      "reason": "Wiki 目录仅有运费险与延迟发货两个主题，没有涉及优惠券退款分摊的规则词条，因此需要改用 rag 检索具体计算规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261120_coupon#body",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_coupon_v2#4.1",
+        "Doc:sop_marketing_fullreduce_v1#sec:3",
+        "Doc:sop_marketing_fullreduce_v1#sec:2",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9943736791610718,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5645,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2610,
+        "history": 2664
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16148
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 50444.4,
+    "error": ""
+  }
+}

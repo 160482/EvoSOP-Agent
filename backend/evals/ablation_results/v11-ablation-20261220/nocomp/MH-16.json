@@ -1,0 +1,134 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:31:49.519782+00:00",
+  "finished_at": "2026-12-20T08:32:15.555192+00:00",
+  "result": {
+    "qid": "MH-16",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_payment_split"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "TK-20261207-404"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1788,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 399,
+        "cold": 0,
+        "history": 375
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1185,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1339,
+      "session_prefix_ratio": 0.7488814317673378,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2875.84,
+      "ttft_ms": 9708.52,
+      "prompt_tokens": 1226,
+      "completion_tokens": 1303,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 1226,
+      "reasoning_tokens": 505,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖了售后未完结自动延迟、最长30天、超时按原始比例执行并短信通知、T+1生成分账指令及推动售后完结等要点，所有事实均可在证据摘录中找到依据，未编造规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **最长延迟 30 天**：联营订单因售后未完结导致的分账延迟，最长 30 天；超过 30 天售后仍未完结的，系统会**自动按原始分账比例执行分账**，并短信通知各方，不会无限期拖下去 [Wiki:sop_payment_split]。\n2. **“拖着不处理”不会让分账一直停着**：延迟是系统因售后未完结自动触发的，并非商家可以手动控制；到 30 天上限后系统强制按原比例执行，商家无法通过不处理售后继续冻结供应商款项 [Wiki:sop_payment_split]。\n3. **分账比例不由平台裁定**：比例以商家与分账方签署的协议为准，平台仅按商家指令执行，不介入比例约定；因此供应商催款时，比例争议需商家自行依据协议沟通 [Wiki:sop_payment_split]。\n\n## 依据条款\n\n- **分账指令生成时点**：分账指令在订单**确认收货后 T+1** 生成 [Wiki:sop_payment_split]。\n- **售后期间延迟分账**：订单存在**未完结售后**的，分账**自动延迟至售后完结后再行处理** [Wiki:sop_payment_split]。\n- **延迟分账上限**：延迟分账**最长 30 天**；超过 30 天仍未完结的，系统**自动按原始分账比例执行**，并以**短信通知各方** [Wiki:sop_payment_split]。\n- **分账失败处理**：因账户异常、限额等原因导致分账失败的，相关资金挂账“待分账”科目，系统于**次日凌晨自动重试** [Wiki:sop_payment_split]。\n- **适用范围**：本规则适用于一件代发、联营、供应商分账等资金分账场景，本单属联营分账，适用本规则 [Wiki:sop_payment_split]。\n\n## 建议操作步骤\n\n1. **先确认延迟原因与起算时点**：核对订单是否确为“售后未完结”状态、确认收货时间（分账指令应在确认收货 T+1 生成），据此判断 30 天上限的剩余时间。\n2. **向供应商如实说明规则**：告知其分账在售后完结后恢复处理，且最长延迟 30 天，超期系统将自动按原比例执行并短信通知各方——不要承诺规则之外的到账时效。\n3. **推动售后尽快完结**：售后完结是分账恢复处理的触发条件，优先处理未完结售后单，是让供应商尽快拿到分账款的唯一合规路径。\n4. **核对分账比例依据**：如供应商对金额有异议，请其依据双方签署的分账协议核对比例；平台不介入比例约定，也不代为裁定。\n5. **关注分账失败情形**：若售后完结后仍未见分账，排查是否存在账户异常、限额等失败原因，此类资金会挂账“待分账”并于次日凌晨自动重试，可据此向供应商解释到账延迟。\n\n## 知识库未覆盖之处\n\n- 规则只写“延迟分账最长 30 天”，**未明确 30 天从哪一时点起算**（如从确认收货 T+1 分账指令生成日，还是从售后发起日），如需精确计算剩余天数，需补充该口径信息。\n- 规则**未说明商家能否手动提前执行分账**，或申请缩短延迟；如需此类操作，需另行确认系统能力。\n- 规则**未规定超期自动分账后，售后后续判定退款时已分账资金如何追回**，该情形需另行确认。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "payment",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_payment_split"
+      ],
+      "rag_query": "联营订单售后未完结 分账延迟 最长时限 超时未处理后果",
+      "reason": "用户问分账延迟的最长时限与逾期后果，属于支付结算域的分账规则定义类问题，查已加载的支付结算子索引即可。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_split"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1788,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 399,
+        "cold": 0,
+        "history": 375
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59567,
+        "history": 114134
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1339,
+      "session_prefix_ratio": 0.7488814317673378,
+      "session_prefix_sha": "baef1e5eb07e3f60",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 49565.6,
+    "error": ""
+  }
+}

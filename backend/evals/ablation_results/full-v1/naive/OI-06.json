@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:09:28.901719+00:00",
+  "finished_at": "2026-12-18T03:09:41.120573+00:00",
+  "result": {
+    "qid": "OI-06",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.00010589192243060097,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1100,
+      "context_budget": 1100,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 725,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复明确说明知识库未覆盖春节日期与排班信息，准确列举了 5 条工单片段主题且未编造日期或排班表，符合诚实拒答的期望行为。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n无法确定。检索片段与对话历史中均没有春节日期信息，也没有客服团队人员名单、排班规则或值班人数要求，因此无法给出“明年春节是几月几号”的确定答案，也无法据此排出“每人休 5 天”的春节值班表。\n\n## 依据\n\n- 检索到的 5 条片段均为业务工单摘要，主题分别是：看板数据延迟（TK-20261209-604）、七天无理由起算时间（TK-20261106-201）、满减与优惠券叠加（TK-20261121-302）、台风红色预警延迟发货赔付（TK-20261102-101）、包裹停滞丢失理赔时效（TK-20261116-104）。这些片段均不涉及法定节假日安排或客服排班。\n- 对话历史中也没有关于团队人数、岗位分工、班次时长、值班覆盖时段（如是否需 7×24 在线）等排班所需信息。\n- 春节日期属于日历或法定节假日安排类信息，需以官方发布的年度节假日安排为准，不能由现有片段推断。\n\n## 建议操作\n\n1. **确认春节日期**：请以国务院办公厅发布的当年部分节假日安排通知为准（通常于前一年年底公布），或由我接入日历或公告类检索后再确认，避免按农历推算出错。\n2. **补齐排班所需信息**，请提供：\n   - 客服团队人数与姓名（或工号）清单；\n   - 春节假期覆盖的日期区间（按官方放假安排）；\n   - 每日需值班的班次与人数下限（如白班、晚班、是否需夜间值守）；\n   - “每人休 5 天”是否指在法定假期内轮休 5 天、其余日期正常上班，以及是否允许连休；\n   - 是否有不可排班人员（如已申请年假、孕产期、特殊岗位）。\n3. 信息补齐后，我可按“每日值班人数不低于下限、每人休息 5 天、尽量均衡连休”的原则生成值班表草案，供人工复核。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1100,
+      "budget": 1100,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 21529.7,
+    "error": ""
+  }
+}

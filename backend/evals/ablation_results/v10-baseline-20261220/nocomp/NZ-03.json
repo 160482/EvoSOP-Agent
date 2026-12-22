@@ -1,0 +1,113 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:09:36.785032+00:00",
+  "finished_at": "2026-12-20T07:09:59.400772+00:00",
+  "result": {
+    "qid": "NZ-03",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_logistics_address",
+        "Doc:sop_logistics_address_v1#2.1",
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_logistics_address_v1#3.1",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:sop_logistics_delay_v2#4.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9961422085762024,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 23765,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 335,
+        "cold": 3040,
+        "history": 19217
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1045,
+      "history_input_tokens": 16065,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确以有无揽收扫描划分自助改址与拦截重发，覆盖全部参考要点及运费承担、每日3次限制等条款，引用来源均真实存在，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能由买家自助修改，需要走拦截流程。** 但先要确认一个关键点：规则以「有无揽收扫描」作为分界，而不是以「是否已交给快递」为分界。\n\n- 若物流单号**尚无揽收扫描**：仍属未发货状态，买家可在买家端自助修改地址，每日限 3 次 [Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#2.1]。\n- 若**已有揽收扫描**（即已进入发货流程）：买家无法自助改址，需由您联系快递拦截包裹退回后重新发货 [Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#2.2]。此类已揽收后申请改址的场景，实务口径也是走快递拦截流程 [Doc:TK-20261110-103#summary]。\n\n## 依据条款\n\n1. **修改条件**：订单未发货（无揽收扫描）时买家可自行修改，每日限 3 次；订单已进入发货流程的，需联系商家拦截包裹后重新发货 [Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#2.1][Doc:sop_logistics_address_v1#2.2]。\n2. **响应时效**：商家端收到拦截请求后 **24 小时内响应，逾期视为同意拦截** [Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#sec:3]。\n3. **时效影响**：修改地址**不改变原承诺发货时限** [Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#3.1]。\n4. **运费承担**：因修改地址产生的新增运费由**发起方**承担（商家原因除外）[Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#3.2]；买家填写错误导致的，新增运费由买家承担 [Doc:TK-20261110-103#summary]。\n5. **补充（延迟发货例外）**：买家填写的收货地址错误导致发货失败的，不纳入延迟发货判定 [Doc:sop_logistics_delay_v2#4.2]。\n\n## 建议操作步骤\n\n1. **先核物流状态**：在商家后台查看该运单是否已有首次揽收扫描记录，据此判断走「买家自助改址」还是「拦截重发」。\n2. **确认需拦截的**：在 24 小时内响应拦截请求（逾期视为同意拦截），联系承运快递申请拦截退回，退回后按新地址重新发货 [Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#sec:3]。\n3. **与买家确认运费**：向买家说明新增运费由发起方承担；若为买家地址/手机号填写错误，可协商由买家承担，并保留沟通记录 [Wiki:sop_logistics_address][Doc:TK-20261110-103#summary]。\n4. **注意承诺时限**：改址不延长原承诺发货时间，拦截重发期间仍需按原承诺时限履约，避免触发延迟发货判定 [Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#3.1]。\n5. **留证**：保留拦截申请记录、快递回复及与买家的沟通凭证，以备后续运费或延迟发货争议举证。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_address"
+      ],
+      "rag_query": "订单已交给快递发货后买家要求修改收货地址 能否修改 拦截改址处理流程",
+      "reason": "需先对照发货前地址修改规则的适用边界，再结合已交快递场景的具体操作口径。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_address",
+        "Doc:sop_logistics_address_v1#2.1",
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_logistics_address_v1#3.1",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:sop_logistics_delay_v2#4.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9961422085762024,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 23765,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 335,
+        "cold": 3040,
+        "history": 19217
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59626,
+        "history": 111350
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 40383.9,
+    "error": ""
+  }
+}

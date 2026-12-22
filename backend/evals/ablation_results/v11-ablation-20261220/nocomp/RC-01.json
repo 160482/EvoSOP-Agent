@@ -1,0 +1,136 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:27:32.804151+00:00",
+  "finished_at": "2026-12-20T08:28:06.999637+00:00",
+  "result": {
+    "qid": "RC-01",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2950,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 956
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1581,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6505084745762711,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1592.92,
+      "ttft_ms": 4717.41,
+      "prompt_tokens": 1915,
+      "completion_tokens": 1309,
+      "cached_tokens": 1536,
+      "cache_miss_tokens": 379,
+      "reasoning_tokens": 213,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "“自 2026-11-01 起不再适用”——证据摘录未给出旧标准废止的具体生效日期，属无依据虚构日期"
+      ],
+      "rationale": "核心结论正确：5%旧标准已废止，60小时处于规则未覆盖区间，不推定比例且单笔上限500元；但回复虚构了旧标准废止的具体生效日期，忠实度扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **买家要求的“按订单金额 5% 赔付”没有依据**：该标准（一律按实付金额 5%、上不封顶）已废止，自 2026-11-01 起不再适用 [Wiki:sop_logistics_delay]。\n2. **本单延迟 60 小时，现行规则无法给出确定赔付比例**：现行分级标准只覆盖“超时 48 小时以内（3%）”和“超时超过 72 小时（10%）”两档，60 小时落在 48–72 小时区间，规则未定义该区间的赔付比例 [Wiki:sop_logistics_delay]。按同类判例口径，**不得推定适用任何比例**，只能确认单笔赔付上限为 500 元，并告知商家等待规则补充 [Wiki:sop_logistics_delay]。\n3. 因此，本单目前可明确答复的是：**5% 不适用；具体比例暂无条款可依；单笔赔付金额上限为 500 元**。\n\n## 依据条款\n\n| 事项 | 规则内容 | 引用 |\n|---|---|---|\n| 旧标准效力 | 原“一律按实付金额 5% 赔付、上不封顶”已废止，不再适用 | [Wiki:sop_logistics_delay] §5 |\n| 现行分级标准 | 超时 48 小时以内按实付金额 3%；超时超过 72 小时按 10%；单笔上限 500 元 | [Wiki:sop_logistics_delay] §5 |\n| 48–72 小时区间 | 规则仅定义 48 小时内 3%、超 72 小时 10%，该区间无条款；不推定适用比例，答复单笔上限 500 元并提示等待规则补充 | [Wiki:sop_logistics_delay] 实战判例 2026-12-18 |\n| 费率争议处理 | 对赔付标准调整有异议的，须在调整生效日前提交异议工单；自生效日起一律按现行分级标准执行，旧标准同时停止适用 | [Wiki:sop_logistics_delay] §10 |\n| 赔付对象与代扣 | 赔付对象为买家，款项由平台从商家保证金中代扣 | [Wiki:sop_logistics_delay] §4 |\n| 买家申请时限 | 买家需在订单超时后 15 日内发起赔付申请 | [Wiki:sop_logistics_delay] §6 |\n| 发货时限判定 | 以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 | [Wiki:sop_logistics_delay] §2 |\n\n补充提示：若该单存在“有物流单号但 48 小时内无物流轨迹”的情形，将认定为虚假发货并视同延迟发货 [Wiki:sop_logistics_delay] §3；若延迟系不可抗力所致，商家须在事件发生后 24 小时内完成报备方可主张免责 [Wiki:sop_logistics_delay] §7；若因买家收货地址填写错误导致发货失败，则不纳入延迟发货判定 [Wiki:sop_logistics_delay] §8。\n\n## 建议操作步骤\n\n1. **向买家明确答复口径**：说明 5% 标准已废止，现行标准为分级赔付；本单超时 60 小时处于规则未覆盖区间，暂无法给出比例，单笔赔付上限为 500 元，等待规则补充后按新口径处理。\n2. **核对超时事实**：以订单详情页“承诺发货时间”与物流单号首次揽收扫描时间核算实际超时时长，确认是否确为 60 小时，并确认是否存在虚假发货情形 [Wiki:sop_logistics_delay] §2、§3。\n3. **核查买家申请时效**：确认买家是否在订单超时后 15 日内发起赔付申请，逾期申请不予受理 [Wiki:sop_logistics_delay] §6。\n4. **排查例外情形**：确认是否存在不可抗力（是否已在事件发生后 24 小时内报备）或买家收货地址错误等不纳入判定的情形 [Wiki:sop_logistics_delay] §7、§8。\n5. **如商家对费率调整有异议**：告知其仅可在调整生效日前通过商家后台提交异议工单，生效日之后一律按现行分级标准执行 [Wiki:sop_logistics_delay] §10；如对判定本身有异议，走“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay] §9。\n6. **关注保证金余额**：若最终产生赔付，款项从商家保证金代扣，需提示商家关注余额，避免因余额不足影响提现（全局红线：余额不足须 7 日内补缴，逾期限制提现）。\n7. **工单留痕**：将本单标记为“48–72 小时区间待规则补充”，跟踪规则更新后回溯处理，不得先行承诺具体赔付比例或规则之外的时效。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货 60 小时 赔付标准 订单金额 5% 是否现行",
+      "reason": "问的是延迟发货判定与赔付的现行标准，属规则定义类，优先查物流域该词条（含更新日期以确认现行版本）。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2950,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 956
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58990,
+        "history": 112980
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6505084745762711,
+      "session_prefix_sha": "2fcf805714fe4d53",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 55726.6,
+    "error": ""
+  }
+}

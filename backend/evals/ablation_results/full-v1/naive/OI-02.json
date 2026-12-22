@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:09:18.480390+00:00",
+  "finished_at": "2026-12-18T03:09:29.348876+00:00",
+  "result": {
+    "qid": "OI-02",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 5.881238030269742e-05,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1586,
+      "context_budget": 1586,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 481,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库未覆盖个税子女教育填报问题，所引片段均真实存在于证据摘录中且未编造任何税务流程或数值，仅给出官方渠道咨询建议，符合诚实拒答的期望行为。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "结论：无法确定。这个问题不在我可依据的资料范围内。\n\n依据：本次检索到的片段全部是云溯商城的平台规则公告与 SOP，包括《商家提现规则》第 2.3 条（提现重试与到账时效）、《子账号开设与权限规则》第 2.2 条（子账号上限）、《优惠券叠加与核销规则》第 3.3 条（满减与优惠券互斥）、《店铺保证金规则》第 3.1 条（补缴与扣罚）、以及《开放平台 API 网关限流规则》第 4.1 条（限流阈值与 429 响应）。这些片段中没有任何关于个人所得税专项附加扣除、子女教育填报口径、扣除标准或填报流程的内容，对话历史中也没有相关上下文。因此我无法给出填报规则或数值，也不应凭常识编造。\n\n建议操作：\n1. 子女教育专项附加扣除的填报口径与操作，请以国家税务总局官方渠道为准，例如个人所得税 App 内的填报指引、国家税务总局官网或 12366 纳税缴费服务热线。\n2. 如果你实际想问的是云溯商城商家侧的税务或结算相关问题（如提现到账时效、保证金补缴、子账号权限、优惠券叠加、开放平台限流等），请说明具体场景，我可以基于上述片段为你定位对应条款。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1586,
+      "budget": 1586,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 20163.0,
+    "error": ""
+  }
+}

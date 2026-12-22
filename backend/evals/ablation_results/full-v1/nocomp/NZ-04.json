@@ -1,0 +1,103 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:15:24.591124+00:00",
+  "finished_at": "2026-12-18T03:16:20.886155+00:00",
+  "result": {
+    "qid": "NZ-04",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Doc:TK-20261106-201#summary",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9965847730636597,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16044,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1818,
+        "history": 13855
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1018,
+      "history_input_tokens": 12017,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖三项参考要点（新规自签收当日24:00起算、第8日0点前仍在期限内、旧口径已废止属误判、建议主动同意避免投诉升级），引用公告原文、工单摘要与48小时退款时效均在证据中可核，并正确区分旧条款已停止适用，未有虚构；运费问题明确说明知识片段未提供现行条款，属恰当保留。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**应当同意该退货申请。** 买家在第 7 天 23:50 提交的七天无理由退货申请仍在受理期限内，您按“超时”拒绝属于沿用已废止的旧口径，投诉成立风险高，建议立即改为同意。[Doc:TK-20261106-201#summary][Doc:notice_20261105_aftersales_7days#body]\n\n## 依据条款\n\n1. **起算规则已调整**：自 2026-11-05 起，《七天无理由退货执行细则》第 2.1 条被修改，七天无理由退货期限改为**自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请**。[Doc:notice_20261105_aftersales_7days#body]\n2. **旧口径已停止适用**：原第 2.1 条“自签收商品的次日起算，第 8 日 0 点起不再受理”已被公告明确列为被修改的旧条款，公告载明“生效日起按新规则执行，旧条款同时停止适用”。[Doc:notice_20261105_aftersales_7days#body][Doc:sop_aftersales_7days_v1#2.1]\n3. **同类判例口径一致**：工单 TK-20261106-201 即为“买家在签收第 7 天深夜提交退货、商家以超过时效拒绝引发投诉”，根因认定为“起算时间规则已由‘签收次日’改为‘签收当日 24:00’，商家仍按旧口径拒绝退货”，处置为“告知商家新规生效，引导同意在期限内的退货申请”。[Doc:TK-20261106-201#summary]\n\n> 说明：本单签收日为 10 月 30 日，买家提交时间为第 7 天 23:50，落在新规“第 8 日 0 点前（含）”的受理窗口内；且提交时点已在 11-05 公告生效之后，应适用新规则。[Doc:notice_20261105_aftersales_7days#body]\n\n## 建议操作步骤\n\n1. **立即撤回拒绝、改为同意退货**：在售后工单中将该笔申请置为同意，并按判例口径向买家说明新规已生效、申请在期限内。[Doc:TK-20261106-201#summary]\n2. **同步回复投诉**：说明系商家对 11-05 公告理解滞后导致误拒，现已同意退货，争取投诉撤诉。\n3. **收到退货后按时限确认退款**：商家收到退货后 **48 小时内确认退款，逾期系统将自动退款**，请提前安排收货与验收。[Doc:sop_aftersales_7days_v1#4.1]\n4. **后续自查**：对 11-05 之后所有以“超时”为由拒绝的七天无理由申请做一次回溯排查，避免同类投诉重复发生。\n\n> 补充：本单退货运费由谁承担（运费险理赔或买家原因承担）在本次加载的知识片段中未提供可引用的现行条款，如需确认运费口径，请补充订单是否投保运费险等信息后另行核对。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "买家第7天23:50提交退货是否超过7天无理由退货期限；卖家以超时拒绝后被投诉，平台如何判定是否应同意退货",
+      "reason": "目录仅有运费险与延迟发货规则，缺少退货时限/超时拒绝判定主题，需检索具体规则与案例。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:TK-20261106-201#summary",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9965847730636597,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 16044,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1818,
+        "history": 13855
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113048
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 107594.0,
+    "error": ""
+  }
+}

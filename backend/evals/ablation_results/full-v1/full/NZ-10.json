@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:25:24.867824+00:00",
+  "finished_at": "2026-12-18T03:25:48.108441+00:00",
+  "result": {
+    "qid": "NZ-10",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261118_subaccount#body",
+        "Doc:TK-20261119-505#summary",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#2.2",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9760292172431946,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7311,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1257,
+        "history": 5683
+      },
+      "saved_by_masking": 7067,
+      "masked_tool_obs": 5,
+      "truncated_count": 0,
+      "output_tokens": 956,
+      "history_input_tokens": 11493,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "引用均有据、无编造事实，正确给出认证店铺上限50、未认证维持20及资金操作仅主账号；但遗漏企业认证免费、需营业执照与对公账户、1个工作日审核、通过后自动提升等参考要点，并误称知识库未覆盖认证细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **子账号开满 20 个的解决办法**：自 2026-11-18 起，原“每家店铺最多 20 个子账号”的旧条款已废止；**完成企业认证的店铺，子账号上限提升至 50 个**，未认证店铺仍维持 20 个 [Doc:notice_20261118_subaccount#body]。因此您需要先完成企业认证，才能突破 20 个上限 [Doc:TK-20261119-505#summary]。\n2. **财务子账号不能代为提现**：资金操作（提现、保证金）**仅主账号可用，子账号一律无权限**，这是不可突破的权限限制 [Doc:sop_account_subaccount_v1#3.2]。出差期间无法通过子账号授权财务代为提现 [Doc:TK-20261119-505#summary]。\n\n## 依据条款\n\n| 事项 | 规则内容 | 出处 |\n|---|---|---|\n| 上限扩容 | 2026-11-18 生效，废止《子账号开设与权限规则》第 2.2 条；企业认证店铺上限 50 个，未认证维持 20 个 | [Doc:notice_20261118_subaccount#body] |\n| 旧条款（已废止） | 原第 2.2 条：每家店铺最多 20 个子账号，超出需联系商务经理特批 | [Doc:sop_account_subaccount_v1#2.2] |\n| 资金权限限制 | 第 3.2 条：资金操作（提现、保证金）仅主账号可用，子账号一律无权限 | [Doc:sop_account_subaccount_v1#3.2] |\n| 子账号实名 | 第 2.1 条：子账号须实名（手机号 + 员工真实姓名） | [Doc:sop_account_subaccount_v1#2.1] |\n| 开设流程 | 主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 | [Doc:sop_account_subaccount_v1#sec:3] |\n\n## 建议操作步骤\n\n**扩容部分**\n1. 确认店铺是否已完成企业认证；未认证的，先按平台认证流程完成企业认证（扩容以企业认证为前提）[Doc:notice_20261118_subaccount#body]。\n2. 认证通过后，按流程新增子账号：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 [Doc:sop_account_subaccount_v1#sec:3]。\n3. 每个子账号须完成实名登记（手机号 + 员工真实姓名）[Doc:sop_account_subaccount_v1#2.1]。\n\n**提现部分**\n4. 提现只能由主账号本人操作，无法通过子账号或授权财务代办 [Doc:sop_account_subaccount_v1#3.2]；出差期间如需提现，请自行安排时间用主账号登录操作。\n\n**知识库未覆盖的补充说明**：关于企业认证的具体办理入口、所需材料、是否收费及审核时长，本次检索到的知识库片段中**没有相关规则**，无法给出确定答复，建议以商家后台认证页面提示或咨询平台客服为准。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "双11客服人力不足 子账号数量达到20个上限如何扩容 子账号能否代为提现 财务子账号提现权限",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261118_subaccount#body",
+        "Doc:TK-20261119-505#summary",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#2.2",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9760292172431946,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7311,
+      "budget": 16384,
+      "saved_by_masking": 7067,
+      "masked_tool_obs": 5,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1257,
+        "history": 5683
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17446
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 40654.1,
+    "error": ""
+  }
+}

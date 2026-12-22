@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:27:54.944781+00:00",
+  "finished_at": "2026-12-20T07:28:11.470026+00:00",
+  "result": {
+    "qid": "MH-19",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_it_dashboard_v1",
+        "TK-20261209-604"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9970086216926575,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 675,
+      "context_budget": 675,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 644,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "所有规则、数值与工单细节均能在证据中找到依据，未编造；仅遗漏参考要点中“大促数据链路短时积压一般自动追平并回补”的说明。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：双12预热交易看板 40 分钟未更新，若已按大促预热期放宽口径执行，则 40 分钟仍超过 ≤15 分钟标准，属于延迟超标；应先查系统公告确认是否处于大促放宽口径，再提 IT 值班加急工单。临时对账可使用订单明细 CSV，并按统一支付口径核对。\n\n**依据**：\n- SOP《数据看板延迟与口径规则》2.2：大促期间实时看板延迟标准放宽至 **≤15 分钟**，并提前公告。\n- SOP 异常处理：看板延迟超标的，**先查系统公告（是否大促放宽），再提工单，IT 值班 30 分钟内响应**。\n- 同类工单 TK-20261209-604：大促预热期实时看板延迟 40 分钟，判定为“40 分钟 > 15 分钟放宽口径”，处置为提交 IT 值班加急工单，并建议临时使用**订单明细 CSV 对账**。\n- SOP 3.1 统一口径：支付口径以**支付成功时间**为准，**不含风控拦截订单**。\n- 另：实时看板常规标准为 ≤5 分钟；离线报表 T+1 上午 10 点前产出。\n\n**建议操作**：\n1. **先查系统公告**：确认双12预热是否已发布大促放宽公告；若已放宽至 ≤15 分钟，40 分钟仍超标。\n2. **提 IT 值班加急工单**：说明“双12预热交易看板 40 分钟未更新、商家紧急对账”，按异常处理流程要求 IT 值班 30 分钟内响应。\n3. **临时对账口径**：让商家临时使用**订单明细 CSV** 对账；核对时按**支付成功时间**统计，并**剔除风控拦截订单**。\n4. **补充说明**：离线报表按规则为 T+1 上午 10 点前产出，可作为后续核对依据；当前公告状态片段不足以确认，需以系统公告为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 675,
+      "budget": 675,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 30564.8,
+    "error": ""
+  }
+}

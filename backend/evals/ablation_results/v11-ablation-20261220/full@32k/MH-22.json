@@ -1,0 +1,139 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:53:56.466221+00:00",
+  "finished_at": "2026-12-20T08:54:26.900945+00:00",
+  "result": {
+    "qid": "MH-22",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Doc:notice_20261120_coupon#body",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9928969740867615,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8323,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 2937,
+        "history": 3607
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1374,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4564,
+      "session_prefix_ratio": 0.5483599663582843,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2059.7,
+      "ttft_ms": 9823.18,
+      "prompt_tokens": 5956,
+      "completion_tokens": 1515,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5444,
+      "reasoning_tokens": 542,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖新规互斥、生效时间、话术明示义务及同单券数量限制等全部要点，并如实说明纠纷判定规则知识库未覆盖，未编造来源或规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **客服话术口径**：应明确告知买家——按现行规则，**跨店满减活动与店铺优惠券互斥，结算时须二选一，不可叠加使用**，也不再采用\"先计算满减再核销优惠券\"的方式 [Wiki:sop_marketing_coupon]。该口径自 **2026-11-20** 起生效 [Doc:notice_20261120_coupon#body]。旧版\"可叠加、先满减后核券\"的表述已随公告修改而停止适用，**不得再作为话术依据** [Doc:notice_20261120_coupon#body]。\n2. **页面未写清楚的纠纷判定**：知识库**未覆盖**具体的纠纷判定/责任划分规则。现有证据仅显示同类工单的处置口径为\"提供新规生效时间与话术口径，**提示页面明示义务**\" [Doc:TK-20261121-302#summary]，但未给出页面未明示时的判定标准、举证责任或赔付条款，无法据此给出确定结论。\n\n## 依据条款\n\n- 现行叠加规则：跨店满减活动与店铺优惠券互斥，买家结算时须二选一，不可叠加使用，不再采用先计算满减后核销优惠券的方式 [Wiki:sop_marketing_coupon]（第 3.3 条）。\n- 变更生效与旧条款废止：2026-11-20 生效的《优惠券与跨店满减叠加关系调整公告》修改第 3.3 条，变更后为互斥；原\"可同时叠加使用，结算时先计算满减再核销优惠券\"条款留档并停止适用 [Doc:notice_20261120_coupon#body]。变更原因为叠加折上折导致到手价击穿成本 [Doc:notice_20261120_coupon#body]。\n- 同类工单根因与处置：商家话术未同步更新导致买家按旧规则预期无法叠加；处置为提供新规生效时间与话术口径，并提示页面明示义务 [Doc:TK-20261121-302#summary]。\n- 其他可一并说明的叠加边界：同一订单最多使用 1 张平台券 + 1 张店铺券 [Wiki:sop_marketing_coupon]；店铺券与商品券互斥 [Wiki:sop_marketing_coupon]；券不可抵扣运费 [Wiki:sop_marketing_coupon]；店铺券、商品券由商家出资（平台补贴活动除外）[Wiki:sop_marketing_coupon]。\n- 检索到的 `sop_marketing_coupon_v2#3.3`（2026-07-15，\"可同时叠加使用\"）属被修改的旧条款留档，不得作为现行规则依据 [Doc:sop_marketing_coupon_v2#3.3][Doc:notice_20261120_coupon#body]。\n\n## 建议操作步骤\n\n1. **统一话术**：向买家说明\"跨店满减与店铺优惠券互斥，结算时二选一，不能叠加；系统也不再先满减后核券\"，并注明规则自 2026-11-20 起执行 [Wiki:sop_marketing_coupon][Doc:notice_20261120_coupon#body]。\n2. **同步清理旧口径**：核查客服快捷话术、商品详情页、活动说明页中是否仍存在\"可叠加/先满减后用券\"的旧表述，按新规更新（同类工单根因即为话术未同步）[Doc:TK-20261121-302#summary]。\n3. **履行页面明示**：在活动页/结算页显著位置明示互斥关系与\"二选一\"，避免买家按旧规则预期产生争议 [Doc:TK-20261121-302#summary]。\n4. **纠纷处理留痕**：如已发生页面未写清楚的争议，先按现行互斥规则解释并保留页面截图与话术记录；**具体判定与责任承担标准知识库未覆盖**，需向营销活动规则归口部门确认后再答复，不要自行承诺判定结果或赔付口径。\n5. **补充信息需求**：若需给出确定判定结论，还缺少——页面明示义务的具体规则条款、页面未明示情形下的纠纷举证与责任划分规则、以及对应赔付/补偿标准。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing",
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_marketing_coupon",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "跨店满减与店铺优惠券能否叠加使用 客服解释规则 页面未说明引发纠纷的判定依据",
+      "reason": "需要先用优惠券叠加与跨店满减规则词条确认现行叠加规则，再检索具体场景下纠纷判定的处理细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Doc:notice_20261120_coupon#body",
+        "Doc:TK-20261121-302#summary",
+        "Doc:sop_marketing_coupon_v2#3.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9928969740867615,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8323,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 2937,
+        "history": 3607
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16258,
+        "history": 32995
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4564,
+      "session_prefix_ratio": 0.5483599663582843,
+      "session_prefix_sha": "66beece840e2ee2f",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 56617.1,
+    "error": ""
+  }
+}

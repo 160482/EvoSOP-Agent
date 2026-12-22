@@ -1,0 +1,136 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:31:36.742013+00:00",
+  "finished_at": "2026-12-20T08:31:58.982892+00:00",
+  "result": {
+    "qid": "MH-13",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Wiki:sop_marketing_priceprotect"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2682,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 851,
+        "cold": 0,
+        "history": 817
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1589,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1789,
+      "session_prefix_ratio": 0.6670395227442207,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1574.06,
+      "ttft_ms": 6771.27,
+      "prompt_tokens": 1885,
+      "completion_tokens": 1607,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 1373,
+      "reasoning_tokens": 452,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "完整覆盖定金不退、不得追讨差价、缺货例外，以及价保补差按等额平台优惠券（不可提现、90天有效）的要点，引用来源均在证据摘录内，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **定金能否退**：买家支付定金后未按时支付尾款的，**定金不予退还**，且商家不得追讨差价；定金本身支付后即不支持退款，七天无理由退货规则也不适用于定金。[Wiki:sop_marketing_presale]\n   - 例外：若未付尾款是因**商家预售缺货**导致，则商家应向买家支付与定金等额的违约金，并全额退还定金。[Wiki:sop_marketing_presale]\n2. **尾款期内降价**：按价保规则补差。[Wiki:sop_marketing_presale] 但价保规则仅适用于**大促（618/双11/双12）期间标有\"价保\"标识的商品**，需先确认该商品是否在价保适用范围内；若不属于，知识库未覆盖非价保商品的补差处理方式。[Wiki:sop_marketing_priceprotect]\n\n## 依据条款\n\n**一、定金与尾款（《预售定金与尾款规则》，更新 2026-09-01）**\n- 2.1 定金支付后不支持退款，七天无理由退货规则不适用于定金。[Wiki:sop_marketing_presale]\n- 3.1 尾款支付期为定金支付成功后第 2 天 0 点起 72 小时。[Wiki:sop_marketing_presale]\n- 3.2 未按时支付尾款的，定金不予退还，商家不得追讨差价。[Wiki:sop_marketing_presale]\n- 3.3 尾款支付期内商品降价的，按价保规则补差。[Wiki:sop_marketing_presale]\n- 4.1 商家预售缺货的，应向买家支付与定金等额的违约金，并全额退还定金。[Wiki:sop_marketing_presale]\n\n**二、价保补差（《大促价保执行规则》，更新 2026-11-08，为现行生效版本）**\n- 适用范围：大促（618、双11、双12）期间标有\"价保\"标识的商品。[Wiki:sop_marketing_priceprotect]\n- 价保期：活动结束后 15 天（商家可承诺更长），自订单支付时间起算。[Wiki:sop_marketing_priceprotect]\n- 补差基准：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；叠加跨店满减产生的优惠按分摊价计算。[Wiki:sop_marketing_priceprotect]\n- 补差方式：自 2026-11-08 起，大促价保补差**一律以等额平台优惠券形式发放**，优惠券不可提现、有效期 90 天，不再以现金形式退还差价；价保期内商品下架或店铺闭店的，商家仍需履行价保义务。[Wiki:sop_marketing_priceprotect]\n- 处理流程：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放。[Wiki:sop_marketing_priceprotect]\n\n## 建议操作步骤\n\n**针对定金未退的咨询：**\n1. 核对订单尾款支付期（定金支付成功后第 2 天 0 点起 72 小时）是否已过，确认买家是否属逾期未付尾款。[Wiki:sop_marketing_presale]\n2. 若属逾期未付：向买家说明定金不予退还、商家亦不得追讨差价，并援引 2.1 说明定金不适用七天无理由。[Wiki:sop_marketing_presale]\n3. 若实际是商家侧缺货导致无法履约：按 4.1 向买家支付与定金等额的违约金并全额退还定金，不要按\"逾期未付尾款\"处理。[Wiki:sop_marketing_presale]\n\n**针对尾款期内降价的咨询：**\n1. 先确认商品是否为大促期间标有\"价保\"标识的商品；若不是，知识库未覆盖该情形的补差规则，需另行核实，勿自行承诺补差方式。[Wiki:sop_marketing_priceprotect]\n2. 若属于价保范围：核对订单支付时间是否在价保期（活动结束后 15 天，自订单支付时间起算）内。[Wiki:sop_marketing_priceprotect]\n3. 按\"价保期内同一商品最低成交价 − 买家实付单价（不含运费）\"计算差价；含跨店满减的按分摊价计算。[Wiki:sop_marketing_priceprotect]\n4. 引导买家在价保期内一键申请，系统自动比价后由商家在 24 小时内确认，补差以等额平台优惠券发放（不可提现、有效期 90 天），不得以现金退还。[Wiki:sop_marketing_priceprotect]\n5. 若商品在价保期内已下架或店铺闭店，仍需履行价保义务，不得以此拒补。[Wiki:sop_marketing_priceprotect]\n\n**知识库未覆盖的部分**：非大促、无\"价保\"标识商品的尾款期内降价如何处理，以及《跨店满减退款分摊规则》的具体分摊方式，本次检索片段中未包含，如需处理请补充调取相应规则。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_marketing_presale",
+        "sop_marketing_priceprotect"
+      ],
+      "rag_query": "预售定金未付尾款能否退款 尾款期商品降价处理规则",
+      "reason": "问题属于预售定金与价保的规则定义类咨询，应优先从已加载的营销活动域子索引中检索对应规则词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Wiki:sop_marketing_priceprotect"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2682,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 851,
+        "cold": 0,
+        "history": 817
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59126,
+        "history": 113252
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1789,
+      "session_prefix_ratio": 0.6670395227442207,
+      "session_prefix_sha": "b521500c0a74453b",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 43004.4,
+    "error": ""
+  }
+}

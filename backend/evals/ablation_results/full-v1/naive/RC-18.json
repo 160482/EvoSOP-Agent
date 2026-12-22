@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:04:34.280750+00:00",
+  "finished_at": "2026-12-18T03:04:46.604335+00:00",
+  "result": {
+    "qid": "RC-18",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway",
+        "sop_api_gateway_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9955255389213562,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1071,
+      "context_budget": 1071,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 563,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确引用12-01公告的新规（60 QPS、必须携带Retry-After并按值退避），明确标注旧100 QPS条款已废止，缺失头时的指数退避兜底与工单建议均有证据支持，且对未给出的最大重试次数诚实说明无法确定。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：收到 429 后，客户端应优先读取响应头 `Retry-After`（秒），按该值退避后再重试；若响应缺失 `Retry-After`，临时采用指数退避兜底，并反馈网关团队核查。不要立即高频重试。\n\n**依据**：\n- 2026-12-01 公告已废止旧《开放平台 API 网关限流规则》第 4.1 条；新规则为单应用限流阈值下调至 **60 QPS**，且 **429 响应必须携带 `Retry-After` 头（秒）**，客户端应按该值退避重试。\n- 旧 SOP 第 4.1 条“100 QPS、响应体不附加额外头信息”已被公告废止，不应再按旧规则处理。\n- 工单 TK-20261206-602 显示：部分接口 429 响应缺失 `Retry-After`，与公告契约不符，疑似网关版本未全量发布；临时建议客户端指数退避兜底。\n- 工单 TK-20261202-601 建议：读取退避头 + 降频 + 申请配额提升。\n\n**建议操作**：\n1. 解析 429 响应头中的 `Retry-After`，等待对应秒数后再重试。\n2. 若缺失 `Retry-After`，采用指数退避兜底，避免重试风暴；同时记录请求时间、接口、响应头，提交工单请网关团队核查。\n3. 检查并降低轮询拉单频率，避免持续超过 60 QPS。\n4. 若持续触发限流，提交工单并附业务说明申请配额提升。\n5. 片段未给出具体最大重试次数或退避上限，无法确定该数值，需按业务情况或网关团队确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1071,
+      "budget": 1071,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 22922.4,
+    "error": ""
+  }
+}

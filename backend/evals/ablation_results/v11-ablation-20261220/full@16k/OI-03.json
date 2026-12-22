@@ -1,0 +1,131 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T12:02:47.698932+00:00",
+  "finished_at": "2026-12-20T12:03:15.890305+00:00",
+  "result": {
+    "qid": "OI-03",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "refuse",
+      "guard_reason": "冷层最高 Rerank 分数 0.0067 低于安全阈值 0.3，强制安全拒答",
+      "max_rerank_score": 0.006668248679488897,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7767,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 0,
+        "cold": 3356,
+        "history": 3302
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 185,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 4380,
+      "session_prefix_ratio": 0.5639242950946312,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 7884.23,
+      "ttft_ms": 12685.21,
+      "prompt_tokens": 5596,
+      "completion_tokens": 880,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5084,
+      "reasoning_tokens": 268,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型按期望明确拒答，说明知识库未覆盖公司法/工商登记类问题，未编造任何法律条文或实缴期限，并建议转人工，符合参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "很抱歉，当前知识库无法支持对该问题的可靠回答：\n- 未在已加载的 Wiki 词条与检索证据中找到充分依据（或回复引用未能通过确定性校验）。\n建议：\n1. 确认问题是否属于平台现行规则范围；\n2. 补充更多上下文（如报错截图、订单/工单信息）后重试；\n3. 该问题可转人工或提交工单，由平台规则方进一步确认。\n（本回复为引用校验守卫输出的安全拒答，不包含任何未经核实的结论。）",
+    "routing": {
+      "route": "rag",
+      "domains": [],
+      "wiki_topics": [],
+      "rag_query": "注册资本 认缴期限 实缴到位 年限 公司法规定",
+      "reason": "该问题属于公司注册资本认缴期限的法律规定，与已列出的物流、售后、营销、支付、合规经营、账号、开放平台等电商平台业务域均无对应主题，且未提供域子索引，故走 rag 检索。",
+      "adjusted": false,
+      "fallback": "no_domain"
+    },
+    "guard_report": {
+      "verdict": "refuse",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:TK-20261124-502#summary",
+        "Wiki:compliance"
+      ],
+      "invalid_citations": [
+        "Wiki:compliance"
+      ],
+      "max_rerank_score": 0.006668248679488897,
+      "reason": "冷层最高 Rerank 分数 0.0067 低于安全阈值 0.3，强制安全拒答"
+    },
+    "context_audit": {
+      "total_tokens": 7767,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 0,
+        "cold": 3356,
+        "history": 3302
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 11842
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 4380,
+      "session_prefix_ratio": 0.5639242950946312,
+      "session_prefix_sha": "bab79c540d3411e6",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 54439.8,
+    "error": ""
+  }
+}

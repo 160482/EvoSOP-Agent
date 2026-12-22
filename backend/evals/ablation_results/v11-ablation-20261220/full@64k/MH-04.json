@@ -1,0 +1,148 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:01:37.897269+00:00",
+  "finished_at": "2026-12-20T09:02:06.608820+00:00",
+  "result": {
+    "qid": "MH-04",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_logistics_address",
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#3.1",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:sop_logistics_address_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9873765707015991,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7761,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 1049,
+        "cold": 2305,
+        "history": 3393
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1354,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4357,
+      "session_prefix_ratio": 0.561396727225873,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2177.56,
+      "ttft_ms": 6472.47,
+      "prompt_tokens": 5554,
+      "completion_tokens": 1232,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5042,
+      "reasoning_tokens": 352,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "四个参考要点全部覆盖且数值（24小时响应、每日3次）与条款引用均与证据一致，来源均真实存在，未覆盖部分（拦截费用标准、拦截失败后运费细则）已明确声明知识库未给出，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n订单已交快递揽收（已产生揽收扫描）后，买家不能再自助改址，需走**商家拦截包裹后重新发货**的流程；商家端收到拦截请求后须在 **24 小时内响应，逾期视为同意拦截**。拦截/改址产生的新增运费由**发起方承担**——本案买家主动申请改址，若属买家填写地址错误，新增运费由买家承担；若为商家原因（如商家填错地址）则由商家承担。修改地址**不改变原承诺发货时限**。\n\n## 依据条款\n\n1. **已进入发货流程的处理方式**：订单已进入发货流程的，需联系商家拦截包裹后重新发货。[Wiki:sop_logistics_address]（2.2）[Doc:sop_logistics_address_v1#2.2]\n2. **商家响应时效**：商家端收到拦截请求后 24 小时内响应，逾期视为同意拦截。[Wiki:sop_logistics_address]（4.2）[Doc:sop_logistics_address_v1#sec:3]\n3. **新增运费承担**：因修改地址产生的新增运费由发起方承担（商家原因除外）。[Wiki:sop_logistics_address]（3.2）[Doc:sop_logistics_address_v1#3.2]\n4. **同类工单处置口径**：已揽收后买家申请改址需走快递拦截流程，运费承担按责任划分，买家填写错误由买家承担新增运费。[Doc:TK-20261110-103#summary]\n5. **发货时限不变**：修改地址不改变原承诺发货时限。[Wiki:sop_logistics_address]（3.1）[Doc:sop_logistics_address_v1#3.1]\n6. **延迟发货判定例外**：买家填写的收货地址错误导致发货失败，不纳入延迟发货判定。[Doc:sop_logistics_delay_v2#4.2]\n\n## 建议操作步骤\n\n1. **确认订单状态**：核实该订单是否已有揽收扫描记录。若确已揽收，告知买家无法自助改址（自助改址仅适用于无揽收扫描的未发货订单，且每日限 3 次）[Doc:sop_logistics_address_v1#2.1]，需走拦截流程。\n2. **发起拦截并计时**：在商家端受理拦截请求，**24 小时内**向快递发起拦截并回复买家；注意逾期未响应将视为同意拦截 [Doc:sop_logistics_address_v1#sec:3]。\n3. **拦截结果分流**：\n   - 拦截成功 → 按新地址重新发货，向买家说明原承诺发货时限不变 [Doc:sop_logistics_address_v1#3.1]；\n   - 拦截失败（包裹已派送/签收）→ 按退货流程引导买家处理（可参照退货上门揽收与运费承担规则）。\n4. **明确运费口径**：向买家说明新增运费由发起方承担；若核实为买家填写地址错误，由买家承担新增运费 [Doc:TK-20261110-103#summary]；若为商家原因（商家录入地址错误等），由商家承担 [Doc:sop_logistics_address_v1#3.2]。\n5. **留证与备注**：保留拦截申请记录、快递拦截回执与运费凭证，在工单中备注责任归属，避免后续运费争议；若因买家地址错误导致发货失败，可在延迟发货判定中按例外情形说明 [Doc:sop_logistics_delay_v2#4.2]。\n\n## 知识库未覆盖部分\n\n- **快递拦截的具体操作路径与拦截费用标准**（如向哪家快递提交拦截工单、拦截费/退回费的具体金额、是否可拦截的判定标准）知识库未给出规则，需以快递公司实际拦截政策与商家-快递协议为准。\n- **拦截失败后的运费承担细则**（包裹已签收后转退货时，原发货运费与退回运费如何划分）知识库未明确，仅能参照退货类规则处理，建议以工单形式向平台确认。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_address",
+        "sop_logistics_return",
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "货物已交快递揽收后买家要求修改收货地址 拦截包裹操作流程 拦截运费由谁承担",
+      "reason": "既要查发货前/后地址修改与揽收时效的现行规则界定，又需检索已揽收拦截运费承担的具体场景细节",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_address",
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#3.1",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:sop_logistics_address_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9873765707015991,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7761,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 1049,
+        "cold": 2305,
+        "history": 3393
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27584,
+        "history": 67309
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4357,
+      "session_prefix_ratio": 0.561396727225873,
+      "session_prefix_sha": "18d8b8f7384a7d33",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 51938.1,
+    "error": ""
+  }
+}

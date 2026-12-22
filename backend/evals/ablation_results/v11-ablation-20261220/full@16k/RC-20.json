@@ -1,0 +1,144 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T12:01:51.207808+00:00",
+  "finished_at": "2026-12-20T12:02:28.318375+00:00",
+  "result": {
+    "qid": "RC-20",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9902237057685852,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6681,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 399,
+        "cold": 2444,
+        "history": 2729
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1332,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 3808,
+      "session_prefix_ratio": 0.5699745547073791,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 10660.64,
+      "ttft_ms": 17642.2,
+      "prompt_tokens": 5143,
+      "completion_tokens": 1667,
+      "cached_tokens": 768,
+      "cache_miss_tokens": 4375,
+      "reasoning_tokens": 634,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确覆盖指数退避1/2/4/8/16分钟共5次及每次重算签名、时间戳更新，并正确排除旧固定5分钟条款；仅“验签失败通常源于接收端用旧签名比对”属轻度无依据推断，且对未覆盖口径的说明恰当。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **重试时签名不会\"失效\"，而是每次重试都会重新计算**：规则明确\"每次重试均重新计算签名，签名时间戳同步更新\" [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。因此重试请求携带的 `X-Evosop-Signature` 与时间戳与首次推送不同，属于正常设计，不是异常。\n2. **验签失败通常源于接收端用旧签名/旧时间戳比对**：接收端应针对**每一次到达的请求**，用该请求自带的签名头与时间戳重新验签 [Doc:sop_it_webhook_v1#2.2]。\n3. **验签失败后是否算\"推送失败\"、时间戳容差窗口多大，知识库未覆盖**：规则只规定\"超时或返回非 2xx 视为推送失败\" [Doc:sop_it_webhook_v1#2.1]，未载明验签失败应返回何种状态码、时间戳允许的偏差范围。这两点缺少依据，不能给出确定口径。\n\n## 依据条款\n\n- 推送要求：接收端须在 3 秒内返回 2xx；超时或返回非 2xx 均视为推送失败 [Doc:sop_it_webhook_v1#2.1]。\n- 推送消息带签名头（`X-Evosop-Signature`），接收端应进行验签 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#2.2]。\n- 重试策略：失败消息进入重试队列，按先进先出顺序重试 [Doc:sop_it_webhook_v1#3.1]；推送失败后按指数退避重试，第 1/2/4/8/16 分钟各重试一次，共 5 次，重试耗尽后丢弃该消息 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。\n- 每次重试均重新计算签名，签名时间戳同步更新 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。\n- 兜底：重试耗尽被丢弃的消息，可通过开放平台\"消息补偿\"接口按时间窗拉取 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:3]。\n- 关于旧条款：原\"固定间隔 5 分钟重试\"条款已被 2026-12-05 生效的公告修改并停止适用，仅作留档，不得作为现行依据 [Doc:notice_20261205_webhook#body]。\n- 同类历史工单可参考：网络抖动 20 分钟导致旧固定间隔策略下消息重试耗尽被丢弃，处置为同步指数退避新策略与消息补偿接口兜底 [Doc:TK-20261207-603#summary]。\n\n## 建议操作步骤\n\n1. **改造验签逻辑**：不要缓存首次推送的签名或时间戳做比对；每次收到请求都以本次请求头中的 `X-Evosop-Signature` 与时间戳重新验签 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#2.2]。\n2. **保证 3 秒内响应**：验签与业务处理需在 3 秒内返回 2xx，否则按规则视为推送失败并触发重试 [Doc:sop_it_webhook_v1#2.1]。\n3. **确认验签失败时的返回码口径**：规则未载明验签失败应返回的状态码，建议与开放平台侧确认后再固化实现；若返回非 2xx，将按 2.1 视为推送失败进入重试队列 [Doc:sop_it_webhook_v1#2.1] [Doc:sop_it_webhook_v1#3.1]。\n4. **排查重试期间的消息丢失**：若已重试耗尽被丢弃，通过开放平台\"消息补偿\"接口按时间窗拉取补回 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:3]。\n5. **不要按旧策略做容量/时序假设**：现行重试为 1/2/4/8/16 分钟指数退避共 5 次，旧固定 5 分钟间隔条款已停止适用 [Doc:notice_20261205_webhook#body]。\n\n> 说明：时间戳允许的偏差范围（容差窗口）、验签失败的具体处置流程，知识库与检索证据均未载明，如需该口径请另行向开放平台确认。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform",
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_it_webhook"
+      ],
+      "rag_query": "Webhook 消息推送重试 签名失效 时间戳变化 验签失败 处理",
+      "reason": "需先取 Webhook 重试规则作为现行依据，同时检索重试场景下签名与时间戳验签失败的具体处理说明。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9902237057685852,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6681,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 399,
+        "cold": 2444,
+        "history": 2729
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9395,
+        "history": 12431
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 3808,
+      "session_prefix_ratio": 0.5699745547073791,
+      "session_prefix_sha": "5d87859df84d1e3a",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 70670.4,
+    "error": ""
+  }
+}

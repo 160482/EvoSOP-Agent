@@ -1,0 +1,107 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:15:11.336425+00:00",
+  "finished_at": "2026-12-18T03:16:04.151147+00:00",
+  "result": {
+    "qid": "NZ-02",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:TK-20261103-102#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9324333667755127,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 13881,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1672,
+        "history": 11083
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1731,
+      "history_input_tokens": 8718,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "正确引用现行分级赔付与500元封顶，核算594元封顶为500元并指出990元系已废止5%旧条款，明确不可私下协商及可走申诉，未出现虚构来源或无依据规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n先更正我前面给您的口径：**“5% 无上限”是已废止的旧条款，不是现行标准**，我此前引用有误，向您致歉。按现行规则，19800 元订单延迟两天（48 小时以内）应赔付 19800 × 3% = 594 元，但**单笔赔付上限 500 元**，因此**应扣 500 元**；系统扣 990 元（恰为 19800 × 5%）是按已废止条款计算的，与现行规则不符，建议走申诉。至于“与买家私下协商少赔”，**知识库未覆盖该问题**，且赔付由平台从商家保证金代扣，私下协商不改变平台代扣流程。\n\n## 依据条款\n\n**1. 现行赔付标准（分级 + 封顶）**\n- 超时 48 小时以内：按实付金额 3% 赔付；超时超过 72 小时：按 10% 赔付；**单笔赔付上限 500 元** [Wiki:sop_logistics_delay]。\n- 该分级标准自 2026-11-01 起生效，同时**废止**原《延迟发货判定与赔付规则》第 3.2 条“一律按 5% 赔付、上不封顶” [Doc:notice_20261101_logistics_delay#body]。\n- 旧条款原文（已废止留档）：延迟发货订单一律按实付金额 5% 支付违约赔付，赔付金额上不封顶 [Doc:sop_logistics_delay_v2#3.2]。\n\n**2. 超时时长判定**\n- 发货时限以订单详情页“承诺发货时间”为准，以物流单号**首次揽收扫描时间**为准 [Wiki:sop_logistics_delay]；有单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay]。\n\n**3. 赔付对象与代扣方式**\n- 赔付对象为买家，赔付款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]；同口径见 [Doc:sop_logistics_delay_v2#3.1]。\n\n**4. 申请时限与例外**\n- 买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n- 因不可抗力导致延迟的，商家应在 **24 小时内**完成报备 [Wiki:sop_logistics_delay]；买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay]。\n\n**5. 申诉通道**\n- 商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n**6. 口径冲突提示**\n- 工单 TK-20261103-102 摘要中称 5% 无上限为“生效中的旧规则” [Doc:TK-20261103-102#summary]，但该工单日期（2026-11-03）晚于公告生效日（2026-11-01），与公告“废止第 3.2 条”的表述不一致；应以公告及现行 Wiki 规则为准 [Doc:notice_20261101_logistics_delay#body] [Wiki:sop_logistics_delay]。\n\n**7. 知识库未覆盖的部分**\n- “商家与买家私下协商减免赔付”的规则，知识库未覆盖；现行条款仅规定赔付对象为买家、由平台从保证金代扣 [Wiki:sop_logistics_delay]，未设置商家与买家自行协商变更赔付金额的路径。\n- 另需说明：规则仅规定“48 小时以内 3%”与“超过 72 小时 10%”，**48–72 小时区间未作规定**；本案为延迟两天（48 小时以内），适用 3% 档，不受该空白影响 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **先核对超时事实**：调取订单详情页“承诺发货时间”截图与物流单号首次揽收扫描时间记录，确认实际超时时长 [Wiki:sop_logistics_delay]。\n2. **核算应扣金额**：若确认超时在 48 小时以内，应赔 19800 × 3% = 594 元，按上限封顶为 **500 元**；实际扣款 990 元与现行规则不符，差额 490 元可主张退回 [Wiki:sop_logistics_delay] [Doc:notice_20261101_logistics_delay#body]。\n3. **提交申诉**：商家后台 → 交易管理 → 延迟发货申诉，上传①订单详情页承诺发货时间截图、②物流首次揽收扫描记录、③保证金扣款 990 元流水，说明扣款适用了已废止的 5% 条款；平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n4. **如有不可抗力情形**：在事件发生后 24 小时内于商家后台补报不可抗力并上传凭证（如红色预警凭证），审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]。\n5. **关于私下协商**：不建议作为处理路径——赔付由平台从保证金代扣，私下协商无法改变代扣金额；如买家已发起申请，只能通过上述申诉通道处理 [Wiki:sop_logistics_delay]。\n6. **后续预防**：对高客单订单优先保障发货，避免触发赔付 [Doc:TK-20261103-102#summary]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "高客单19800元订单延迟发货两天赔付扣款标准，能否与买家私下协商少赔",
+      "reason": "需对照现行延迟发货赔付规则，并结合高客单订单具体场景与协商处理细节",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:TK-20261103-102#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9324333667755127,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 13881,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1672,
+        "history": 11083
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59215,
+        "history": 111856
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 87875.6,
+    "error": ""
+  }
+}

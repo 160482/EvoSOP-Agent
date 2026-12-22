@@ -1,0 +1,150 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:51:40.329222+00:00",
+  "finished_at": "2026-12-20T08:52:05.888115+00:00",
+  "result": {
+    "qid": "MH-06",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Wiki:sop_logistics_lost",
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9713981747627258,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7714,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 519,
+        "cold": 2819,
+        "history": 3362
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1262,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4334,
+      "session_prefix_ratio": 0.5618356235416126,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2522.18,
+      "ttft_ms": 7177.08,
+      "prompt_tokens": 5300,
+      "completion_tokens": 1305,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 4788,
+      "reasoning_tokens": 390,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖新时效（满10天可申请、满20天不受理）、旧15天条款已废止、平台先行垫付后追偿、按实付金额含运费全额赔付等全部要点，引用来源均真实存在于证据摘录中，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**可以申请理赔。** 包裹物流停滞 11 天，已满足现行申请时效（停滞满 10 天即可申请，满 20 天不再受理），且仍在受理窗口内。理赔金额按**订单实付金额全额赔付，含运费**；责任方为物流公司时，由平台先行垫付后再向物流公司追偿。\n\n## 依据条款\n\n1. **申请时效（现行）**：包裹丢失理赔申请时效为物流状态停滞满 10 天即可申请，停滞满 20 天不再受理 [Wiki:sop_logistics_lost]。该口径由 2026-11-15 生效的《包裹丢失理赔申请时效调整公告》确立，公告明确“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261115_logistics_lost#body]。原“停滞满 15 天”的旧条款已废止，仅作留档，不得作为现行依据 [Doc:sop_logistics_lost_v1#3.4]。同类工单中，停滞 12 天的商家按旧口径误判未达时效被驳回，后依据新公告按“满 10 天”口径重新受理 [Doc:TK-20261116-104#summary]。\n2. **丢失认定标准**：物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”的，认定为包裹丢失 [Doc:sop_logistics_lost_v1#2.1]；派送失败 3 次以上且无买家自提记录的，视同疑似丢失 [Doc:sop_logistics_lost_v1#2.2]。\n3. **理赔金额**：按订单实付金额全额赔付，含运费 [Wiki:sop_logistics_lost] [Doc:sop_logistics_lost_v1#3.2]。\n4. **垫付与追偿**：买家或商家均可发起理赔；责任方为物流公司时，由平台先行垫付，再向物流公司追偿 [Doc:sop_logistics_lost_v1#3.1]。\n5. **处理时效**：平台 3 个工作日核定 [Doc:sop_logistics_lost_v1#sec:3]。\n6. **风险提示**：虚报丢失（实际已签收）按平台欺诈处理，追回赔付并处罚 [Doc:sop_logistics_lost_v1#3.3]。\n\n## 建议操作步骤\n\n1. **确认认定条件**：核对物流轨迹是否确实“停滞且无任何轨迹更新”，或已取得物流公司“包裹丢失/破损无法投递”的明确答复；若为派送失败 3 次以上且无买家自提记录，可按疑似丢失提交 [Doc:sop_logistics_lost_v1#2.1] [Doc:sop_logistics_lost_v1#2.2]。\n2. **发起理赔**：商家后台 → 物流管理 → 异常包裹 → 发起理赔 [Doc:sop_logistics_lost_v1#sec:3]；买家或商家均可发起 [Doc:sop_logistics_lost_v1#3.1]。\n3. **金额填报**：按订单实付金额（含运费）全额申报，勿超额或虚报 [Doc:sop_logistics_lost_v1#3.2] [Doc:sop_logistics_lost_v1#3.3]。\n4. **等待核定**：平台 3 个工作日内完成核定；责任在物流公司的，由平台先行垫付后向物流公司追偿 [Doc:sop_logistics_lost_v1#sec:3] [Doc:sop_logistics_lost_v1#3.1]。\n5. **时效提醒**：务必在停滞满 20 天前提交，超过 20 天将不再受理 [Wiki:sop_logistics_lost]；请勿按已废止的“满 15 天”旧口径自行判断而延误 [Doc:notice_20261115_logistics_lost#body]。\n\n> 说明：以上时效与赔付口径均以规则明示内容为准；若涉及具体订单的实付金额构成或轨迹截图核验，需以商家后台该笔订单的实际数据为准。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_lost"
+      ],
+      "rag_query": "包裹物流停滞多日 丢件认定标准 理赔申请条件 理赔金额计算方式",
+      "reason": "需先依据包裹丢失认定与理赔规则判断11天停滞是否达到丢件认定门槛及赔付计算标准，同时结合具体停滞场景细节检索。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_lost",
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9713981747627258,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7714,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 519,
+        "cold": 2819,
+        "history": 3362
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16487,
+        "history": 33587
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4334,
+      "session_prefix_ratio": 0.5618356235416126,
+      "session_prefix_sha": "474e209443c7447c",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 48379.9,
+    "error": ""
+  }
+}

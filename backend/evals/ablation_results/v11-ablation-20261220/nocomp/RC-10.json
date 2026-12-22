@@ -1,0 +1,138 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:28:15.094676+00:00",
+  "finished_at": "2026-12-20T08:28:50.185403+00:00",
+  "result": {
+    "qid": "RC-10",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9831794500350952,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8230,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 3114,
+        "history": 3505
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1879,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4473,
+      "session_prefix_ratio": 0.5434993924665856,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1419.66,
+      "ttft_ms": 14084.06,
+      "prompt_tokens": 5923,
+      "completion_tokens": 2232,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 5923,
+      "reasoning_tokens": 905,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖类目三级保证金标准与存量店铺续营补差额规则，正确区分已废止的统一5000元旧条款并明确其不得作为抗辩依据，且对知识库未覆盖事项如实说明，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n按现行规则，**续营补缴本身是有依据的**，但是否\"补到 8000\"取决于店铺所属经营类目：8000 元对应的是**食品/美妆类目**标准。若你的店铺确属该三级类目，则续营时补齐差额（5000→8000，差额 3000 元）符合现行规定；若实际类目为普通类目（3000 元）或医疗器械/大家电（20000 元），则通知金额与类目不符，需先核对类目归属。原\"全类目统一 5000 元\"的旧条款已停止适用，不能作为抗辩依据 [Wiki:sop_compliance_deposit] [Doc:notice_20261112_deposit#body]。\n\n## 依据条款\n\n1. **现行缴纳标准（按类目三级）**：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元 [Wiki:sop_compliance_deposit]。\n2. **存量店铺续营须补差额**：存量店铺在续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]；实施方案同样明确\"存量店铺在续营时补齐差额\" [Doc:notice_20261112_deposit#body]。\n3. **旧统一 5000 元标准已停止适用**：自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用 [Wiki:sop_compliance_deposit]；原第 5.1 条\"全类目统一 5000 元、最后一笔订单完结满 30 天后无息退还\"仅作留档，不得作为现行规则依据 [Doc:sop_compliance_deposit_v1#5.1] [Doc:notice_20261112_deposit#body]。\n4. **同类争议的既有处置口径**：入驻合同写 5000 元、续营被通知补缴至 8000 元的工单，根因认定为\"类目分级新规与入驻时统一标准冲突\"，处置为解释分级方案与合同条款依据、告知不补缴的影响与退店退还路径，等待商家决策 [Doc:TK-20261113-501#summary]。知识库中**没有**\"合同约定 5000 元可豁免新标准\"的条款。\n5. **异议渠道及时间限制**：对类目分级调整有异议的商家，可在**生效日前**通过商家后台提交异议工单 [Wiki:sop_compliance_deposit]；实施方案亦为\"生效日前提交异议工单，生效日起按新规则执行\" [Doc:notice_20261112_deposit#body]。生效日为 2026-11-12。\n6. **退店退还路径**：申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还 [Wiki:sop_compliance_deposit]；退还路径为原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit]。\n7. **余额不足的补缴约束（扣罚场景）**：赔付代扣、违规罚款导致保证金余额不足的，须在 7 日内补缴，逾期限制提现 [Wiki:sop_compliance_deposit]；扣罚前系统推送站内信与短信双重通知 [Wiki:sop_compliance_deposit]。\n\n**知识库未覆盖的部分**（需向商家如实说明，勿自行承诺）：\n- 续营时**未补缴差额**的具体后果（是否限权、限提现、影响续营等），现行规则未明示；第 3.1 条的\"7 日内补缴、逾期限制提现\"针对的是赔付代扣/违规罚款导致余额不足的场景，不能直接等同于续营差额补缴。\n- 生效日（2026-11-12）之后是否仍可受理异议工单，规则只写了\"生效日前\"，未规定逾期受理口径。\n- 合同约定金额与新规冲突时的豁免或过渡安排，知识库无相关条款。\n\n## 建议操作步骤\n\n1. **先核对类目归属**：在商家后台确认店铺经营类目，对照三级标准判断 8000 元是否对应（食品/美妆=8000；普通=3000；医疗器械/大家电=20000）[Wiki:sop_compliance_deposit]。若类目与金额不匹配，按类目错误反馈核实。\n2. **类目匹配则按续营补差额执行**：补缴 8000−5000=3000 元差额，属现行规则要求 [Wiki:sop_compliance_deposit] [Doc:notice_20261112_deposit#body]。\n3. **异议处理**：告知商家异议工单的提交时点为生效日前（2026-11-12 前），当前已过该时点；如商家坚持异议，可记录诉求并按工单口径解释分级方案与合同条款依据 [Wiki:sop_compliance_deposit] [Doc:TK-20261113-501#summary]。是否受理逾期异议，需另行向合规条线确认（知识库未覆盖）。\n4. **说明不补缴的选项**：可告知商家退店路径——申请退店进入 30 天公示期，处理完结全部售后与赔付后退还，退还至原支付账户、到账 T+7 [Wiki:sop_compliance_deposit]；注意旧条款\"最后一笔订单完结满 30 天无息退还\"已废止，不得再据此答复 [Doc:sop_compliance_deposit_v1#5.1]。\n5. **不做规则外承诺**：不承诺豁免、不承诺规则之外的补缴期限或到账时效；如涉及扣罚代扣导致余额不足，按 7 日内补缴、逾期限制提现口径答复，并说明扣罚前有站内信+短信双重通知 [Wiki:sop_compliance_deposit]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "compliance",
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "店铺保证金标准调整 续营补缴差额 5000 补缴至 8000 处理流程",
+      "reason": "保证金规则属合规域现行条款（需查保证金标准与续营补缴规定），同时需对照具体通知场景与补缴操作细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9831794500350952,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8230,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 3114,
+        "history": 3505
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59365,
+        "history": 110751
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4473,
+      "session_prefix_ratio": 0.5434993924665856,
+      "session_prefix_sha": "af4d9db558040bc3",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 67149.0,
+    "error": ""
+  }
+}

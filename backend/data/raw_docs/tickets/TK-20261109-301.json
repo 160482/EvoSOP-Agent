@@ -1,0 +1,91 @@
+{
+  "doc_id": "TK-20261109-301",
+  "doc_type": "ticket",
+  "title": "价保补差方式争议（现金改券）",
+  "category": "营销活动",
+  "channel": "在线客服",
+  "created_at": "2026-11-09 11:15",
+  "merchant_id": "M-84126",
+  "summary": "双11价保申请通过但补差由现金改为优惠券，买家与商家均有疑问",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "11:15:08",
+      "text": "买家来问我，价保差价 86 块怎么变成优惠券了？是不是你们搞鬼？",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "11:15:21",
+      "text": "您好，11 月 8 日生效的价保调整公告：价保补差改为发放等额平台优惠券（不可提现、90 天有效），不再现金退还差价。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "11:15:29",
+      "text": "那买家不乐意啊，非要现金，怎么解释？",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "11:15:57",
+      "text": "可向买家说明：原现金通道曾被批量套利刷单，为保障真实消费者权益改为定向券；券可正常下单抵扣。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "11:16:10",
+      "text": "那我这边出资方有变化吗？以前现金补差是商家出还是平台出？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "11:17:04",
+      "text": "平台券由平台出资，商家出资部分仅限店铺自身降价场景，本次公告未改变商家侧义务。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "11:17:50",
+      "text": "行，我跟买家解释下。说起来我去年双11赔过一单现金补差，800 多呢，那时候肉疼。",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "11:18:42",
+      "text": "记录您的反馈。请问还有其他问题吗？",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "11:19:24",
+      "text": "现在买家一个个都精得很，天天盯着价保，我们商家是真难做。",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "11:20:24",
+      "text": "没了，这样吧。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "价保补差规则已由现金改为等额平台券，商家仍按旧口径向买家解释。",
+    "action": "向商家提供新规解释口径与出资说明。",
+    "related_docs": [
+      "sop_marketing_priceprotect_v1",
+      "notice_20261108_priceprotect"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:00:46.562060+00:00",
+  "finished_at": "2026-12-20T07:01:43.097853+00:00",
+  "result": {
+    "qid": "NZ-08",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_lost_v1",
+        "sop_aftersales_freight_v1",
+        "TK-20261202-205"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9440699219703674,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 19345,
+      "context_budget": 19345,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 18611
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1255,
+      "history_input_tokens": 18611,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 1.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "虚构来源 notice_20261115_logistics_lost 及所谓 2026-11-15 公告",
+        "虚构申请时效规则：停滞满 10 天可申请、满 20 天不再受理",
+        "虚构旧条款“停滞满 15 天”已被废止的说法（含 3.4 条描述）",
+        "据此给出“待满 10 天后申请、务必在满 20 天前提交”的操作建议"
+      ],
+      "rationale": "退款垫付、货损理赔、材料清单、责任外退货标记四个参考要点均正确覆盖，但编造了 10 天/20 天申请时效及一份不存在的公告来源，属无依据虚构规则与来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **买家退款**：责任方为物流公司，由**平台先行垫付买家退款**，再向物流公司追偿；商家不承担这笔退款。\n2. **商家货损（衣服）**：由商家就**退货运单**向物流公司发起物流理赔，平台核定后赔付；规则明确的赔付口径是**按订单实付金额全额赔付（含运费）**。\n3. **无法确定的部分**：规则未单独规定“商家货损按进货成本另行赔付”的口径，也未明确“物流公司已明确答复丢失”时是否仍受停滞天数限制——这两点需以平台核定为准，我不能替规则补数值。\n4. **时效提醒**：按现行口径，停滞满 **10 天**即可申请，满 **20 天**不再受理。本案最后轨迹为 11 月 30 日，若按停滞天数计算，需留意是否已满 10 天。\n\n## 依据\n\n- **责任归属**：退货包裹在运输环节丢失，责任归属物流公司（TK-20261202-205#summary）。\n- **垫付与追偿**：买家或商家均可发起理赔；责任方为物流公司时，由平台先行垫付，再向物流公司追偿（《包裹丢失认定与理赔规则》3.1）。\n- **赔付口径**：理赔金额按订单实付金额全额赔付，含运费（同规则 3.2）。\n- **丢失认定**：物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”，认定为丢失（2.1）；派送失败 3 次以上且无买家自提记录视同疑似丢失（2.2）。\n- **申请时效**：2026-11-15 公告已将原“停滞满 15 天”修改为**满 10 天可申请、满 20 天不再受理**（notice_20261115_logistics_lost；检索片段中仍留档的 3.4 条“15 天”为被废止旧条款，勿按旧口径判断）。\n- **处理流程**：商家后台 → 物流管理 → 异常包裹 → 发起理赔 → 平台 3 个工作日核定（同规则第 4 节）。\n- **退货率**：物流异常类退货可在后台申请“责任外退货”标记，标记成功后不计入退货率考核（对话历史中已确认，入口在售后管理-退货详情页）。\n- **理赔材料**：对话历史中已告知需退货运单号、物流轨迹截图、商品价值凭证（进价单或销售记录）；该清单来自对话历史，检索片段未列明材料清单。\n\n## 建议操作\n\n1. **退款侧**：向买家说明由平台先行垫付退款，商家无需重复退款；同步在工单中确认垫付进度。\n2. **货损侧**：在商家后台就**退货运单**发起物流理赔，按流程提交；材料按对话历史口径准备（运单号、轨迹截图、进价单/销售记录）。\n3. **时效核对**：以 11 月 30 日最后轨迹起算停滞天数，确认是否已满 10 天；若尚未满 10 天，先提交/留存材料，待满 10 天后申请，务必在满 20 天前完成提交，避免逾期不受理。\n4. **退货率**：在售后管理-退货详情页申请“责任外退货”标记，避免计入店铺退货率。\n5. **口径确认**：就“商家货损是否可按进货成本赔付”以及“物流已明确答复丢失时是否仍需满 10 天”两点，向平台核定环节确认，不要自行按旧条款或推测口径答复商家。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 19345,
+      "budget": 19345,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 18611
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 87334.7,
+    "error": ""
+  }
+}

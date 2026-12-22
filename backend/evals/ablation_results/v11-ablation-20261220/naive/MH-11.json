@@ -1,0 +1,107 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:27:25.507988+00:00",
+  "finished_at": "2026-12-20T07:27:54.501038+00:00",
+  "result": {
+    "qid": "MH-11",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_priceprotect_v1",
+        "sop_marketing_fullreduce_v1",
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9123616814613342,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 789,
+      "context_budget": 789,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 463,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "模型依据证据正确给出37元差价、213元新低价与平台券补差口径，并指出SOP 4.1现金条款与新规冲突，所有引用来源均真实存在无编造；但未说明跨店满减按实付占比分摊的具体规则，以及新规生效日期（2026-11-08）与券不可提现、90天有效期等细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论：** 按跨店满减分摊后的到手价 **213 元**作为新低价，补差金额为 **37 元**（250－213）；补差方式按最新工单口径应为 **等额平台券**，不是现金。\n\n**依据：**\n- 《大促价保执行规则》3.1：差价 = 价保期内同一商品最低成交价 - 买家实付单价（不含运费）。\n- 3.2：叠加跨店满减产生的优惠按分摊价计算，因此不能只按 228 元算，应计入分摊 15 元，新低价为 213 元。\n- 工单 TK-20261126-303：确认买家差价算法正确，并同步补差方式为新规口径（平台券）。\n- 工单 TK-20261109-301：价保补差规则已由现金改为等额平台券，商家仍按旧口径解释。\n- 注意：SOP 4.1 仍写“现金退还”，与 11 月工单的新规口径冲突；应以最新工单/系统配置为准。\n\n**建议操作：**\n1. 核对买家 10 月实付 250 元是否不含运费。\n2. 确认当前新低价按 228－15＝213 元计。\n3. 按 250－213＝37 元生成补差，方式为等额平台券。\n4. 对外解释使用“平台券补差”新规口径；若系统仍按现金执行，先提报规则版本/配置冲突核查。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 789,
+      "budget": 789,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 54163.6,
+    "error": ""
+  }
+}

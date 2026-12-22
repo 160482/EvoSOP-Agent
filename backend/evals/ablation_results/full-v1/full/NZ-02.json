@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:24:19.464142+00:00",
+  "finished_at": "2026-12-18T03:25:01.688177+00:00",
+  "result": {
+    "qid": "NZ-02",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_force_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9779667854309082,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8446,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1647,
+        "history": 5673
+      },
+      "saved_by_masking": 5394,
+      "masked_tool_obs": 6,
+      "truncated_count": 0,
+      "output_tokens": 1467,
+      "history_input_tokens": 8718,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "数值与分级、封顶、申诉、不可抗力路径全部正确且有据，但把“能否私下协商”笼统说成知识库未覆盖，漏答记忆层已明确的“买家申请已在流程中不可撤回、不可私下协商”，属轻微要点缺失。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n先向您致歉：我前面说“按 5% 无上限赔付”引用了**已废止的旧条款**，这个说法有误，现予更正。\n\n按**现行**《延迟发货判定与赔付规则》，您这单 19800 元、超时两天（48 小时以内）的订单：\n\n- 计算：19800 × 3% = 594 元\n- 但受单笔上限约束：**单笔赔付上限 500 元**\n- 因此**应扣 500 元**，而不是 990 元\n\n您被扣的 990 元恰好等于 19800 × 5%，正是 2026-11-01 起已废止的旧标准算法，属于**适用条款错误**，建议走申诉。\n\n至于“能否跟买家私下协商少赔”：**知识库未覆盖该问题**，没有关于商家与买家私下协商降低赔付的规则条款，我无法给出确定答复。可以确定的是：赔付款项由平台从商家保证金中代扣，赔付对象为买家，商家无法单方决定减免。\n\n## 依据条款\n\n1. **现行赔付标准（分级 + 封顶）**：超时 48 小时以内按实付金额 3% 赔付；超时超过 72 小时按 10% 赔付；单笔赔付上限 500 元 [Wiki:sop_logistics_delay]。\n2. **旧条款已废止**：2026-11-01 生效的《关于调整延迟发货赔付标准的通知》明确**废止**原第 3.2 条“一律按 5% 赔付、上不封顶”，并规定“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261101_logistics_delay#body]。旧条款原文见 [Doc:sop_logistics_delay_v2#3.2]。\n3. **旧标准工单仅作历史参考**：TK-20261103-102 标题即标注“旧标准 5%”，其处置口径为“解释现行赔付标准与申诉通道”，已被新规取代 [Doc:TK-20261103-102#summary]。\n4. **代扣方式**：赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]。\n5. **申诉通道**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n6. **不可抗力例外**：因不可抗力导致延迟，商家应在 24 小时内完成报备；报备成功后，报备起止时间内的发货延迟不纳入赔付 [Wiki:sop_logistics_delay] [Doc:sop_logistics_force_v1#3.1]。未在 24 小时内报备的，申诉会被驳回，需补报并上传凭证（如红色预警凭证）后原路退回 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **核对超时时长**：以订单详情页“承诺发货时间”为准，以物流单号**首次揽收扫描时间**为实际发货时间，确认超时是否确在 48 小时以内 [Wiki:sop_logistics_delay]。\n2. **提交申诉**：商家后台 → 交易管理 → 延迟发货申诉，上传订单详情页截图、物流首次揽收扫描记录，说明本单应适用现行分级标准（3%、封顶 500 元），请求按 500 元重新核算并退回差额 490 元 [Wiki:sop_logistics_delay]。\n3. **如涉及不可抗力**：若延迟由台风等不可抗力造成，立即在商家后台补报不可抗力并上传凭证（如红色预警证明），审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]。\n4. **等待反馈**：平台在 3 个工作日内反馈申诉结果 [Wiki:sop_logistics_delay]。\n5. **后续预防**：高客单订单优先保障发货；有物流单号后 48 小时内必须有物流轨迹，否则认定为虚假发货、视同延迟发货 [Wiki:sop_logistics_delay]。\n\n**需补充说明的知识缺口**：\n- 现行规则只规定了“超时 48 小时以内”和“超过 72 小时”两档，**48～72 小时区间无明确档位**；若您这单实际超时略超 48 小时，需以平台核算口径为准，知识库未覆盖该区间。\n- 商家与买家私下协商降低赔付是否被允许，知识库未覆盖。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货赔付标准 高客单价订单 赔付金额计算 与买家协商降低赔付 是否允许私下协商",
+      "reason": "需按现行延迟发货赔付规则计算 19800 元订单延迟两天的赔付额，同时检索高客单场景及能否与买家私下协商少赔的具体口径",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_force_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9779667854309082,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8446,
+      "budget": 16384,
+      "saved_by_masking": 5394,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1647,
+        "history": 5673
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9045,
+        "history": 15722
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 79028.4,
+    "error": ""
+  }
+}

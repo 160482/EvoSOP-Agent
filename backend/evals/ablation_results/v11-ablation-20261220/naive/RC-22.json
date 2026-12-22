@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:25:59.570861+00:00",
+  "finished_at": "2026-12-20T07:26:26.064254+00:00",
+  "result": {
+    "qid": "RC-22",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_deposit_v1",
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9948434829711914,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 958,
+      "context_budget": 958,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 834,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回答严格依据证据，正确识别旧第5.1条已废止，且没有编造续营不补缴的处置或退店退还流程；但它遗漏了参考要点中的限流、限制提现后果以及退店公示期30天、原路退回、T+7到账等关键处理路径，或将这些内容标注为无法确定，因此覆盖率不足。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n1. **不补缴的具体后果：无法确定。** 检索片段只能确认：新方案要求存量店铺在**续营时补齐差额**，8000 元对应食品/美妆类目；但片段没有写明“续营不补缴”会导致什么处置（如不能续营、限制功能等）。工单摘要只提到已“告知不补缴的影响与退店退还路径”，未记录具体内容。\n2. **退店退款路径：无法确定。** 旧《店铺保证金规则》第5.1条曾规定“最后一笔订单完结满30天后无息退还”，但该条已被2026-11-12生效的新方案废止；新通知未给出退店退还条件或时限，因此不能把旧规则当作现行依据。\n3. **注意区分场景：** 第3.1条的“7日内补缴、逾期限制提现”针对的是**赔付代扣、违规罚款导致余额不足**，不能直接套用到本次“续营补缴差额”场景。\n\n## 依据\n- `notice_20261112_deposit#body`：2026-11-12生效，废止《店铺保证金规则》第5.1条；保证金按类目三级收取：普通3000元、食品/美妆8000元、医疗器械/大家电20000元；存量店铺续营时补齐差额；异议须在生效日前提交，生效日起按新规则执行。\n- `sop_compliance_deposit_v1#5.1`：原第5.1条为全类目统一5000元、退店时最后一笔订单完结满30天后无息退还——但已被上述通知废止。\n- `sop_compliance_deposit_v1#3.1`：赔付代扣、违规罚款导致余额不足的，需7日内补缴，逾期限制提现。\n- `TK-20261113-501#summary`：商家合同写5000元、续营被通知补至8000元；处置中提到“告知不补缴的影响与退店退还路径”，但未载明具体规则。\n\n## 建议操作\n- 查看商家后台的**续营通知/合同条款**，确认本次补缴是否被列为续营前置条件及逾期处置。\n- 就“续营不补缴的具体后果”和“新方案下退店保证金退还条件/时限”向平台合规或商家后台提交工单确认，要求给出当前有效条款依据。\n- 若对调整有异议，注意通知载明须在**生效日前**提交异议工单；生效日（2026-11-12）起按新规则执行。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 958,
+      "budget": 958,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 48826.3,
+    "error": ""
+  }
+}

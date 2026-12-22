@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:31:05.513842+00:00",
+  "finished_at": "2026-12-18T03:31:30.204960+00:00",
+  "result": {
+    "qid": "RC-01",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.995310366153717,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1005,
+      "context_budget": 1005,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 645,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确指出5%无上限为已废止旧条款，完整覆盖3%/10%/500元上限的新标准，并如实说明60小时处于48—72小时未明确区间，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：买家要求的“按订单金额 5% 赔付”依据的是已被废止的旧条款，不能直接作为现行标准。现行规则自 **2026-11-01** 起改为分级赔付并设单笔上限 **500 元**；但“延迟 60 小时”落在通知未明确写出的 48—72 小时区间，**仅凭现有片段无法确定该单具体适用 3% 还是 10%**，因此不能给出确定赔付比例。\n\n**依据**：\n- `notice_20261101_logistics_delay#body`：2026-11-01 生效，废止《延迟发货判定与赔付规则》第 3.2 条；变更后为“超时 48 小时以内按实付金额 3%；超过 72 小时按 10%；单笔赔付上限 500 元”。\n- `sop_logistics_delay_v2#3.2`：旧条款为“一律按实付金额 5% 赔付，上不封顶”，但已被上述通知废止。\n- `TK-20261103-102#summary`：该工单摘要提到“5% 无上限赔付（生效中的旧规则）”，与 2026-11-01 通知的废止表述存在冲突，不能单独作为现行标准依据。\n- 通知未明确“超过 48 小时但未超过 72 小时”的赔付比例，60 小时正处该区间，片段不足以确定。\n\n**建议操作**：\n1. 不要按买家主张的 5% 直接承诺赔付；向买家说明旧 5% 无上限标准已于 2026-11-01 废止。\n2. 先核对订单实际超时起算与 60 小时是否准确。\n3. 就“60 小时属于哪一档、适用比例”向规则归口或通过规则咨询工单确认；确认前仅可明确“单笔赔付上限 500 元”。\n4. 若系统仍按 5% 无上限计算，建议提交工单修正，并附 2026-11-01 通知作为依据。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1005,
+      "budget": 1005,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 41389.2,
+    "error": ""
+  }
+}

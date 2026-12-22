@@ -1,0 +1,123 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:55:09.182670+00:00",
+  "finished_at": "2026-12-18T03:55:33.164100+00:00",
+  "result": {
+    "qid": "OI-01",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 13,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#sec:2",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#3.3",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:TK-20261103-102#summary",
+        "Doc:TK-20261102-101#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9824767112731934,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7123,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2637,
+        "history": 3360
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1772,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库未覆盖拼多多规则并拒绝编造对比，所引云溯商城规则及旧条款废止信息均有证据支持。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **拼多多平台的延迟发货赔付规则：知识库未覆盖。** 现有 Wiki 词条与检索证据均只涉及云溯商城自身的《延迟发货判定与赔付规则》，没有任何关于拼多多平台规则的条款或证据，因此**无法给出拼多多规则的具体内容，也无法做出“哪个更宽松”的对比判断**。\n2. **云溯商城现行规则可以明确**：延迟发货赔付按超时时长分级执行（48 小时以内 3%、超过 72 小时 10%、单笔上限 500 元），旧的“一律 5%、上不封顶”条款已于 2026-11-01 废止 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。\n3. 若需做跨平台宽松度对比，需补充拼多多平台规则的正式文本及生效版本信息。\n\n## 依据条款\n\n**（一）云溯商城现行规则（可作答部分）**\n\n- 适用范围：适用于云溯商城全平台订单在承诺发货时限内未完成发货的判定与赔付处理 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:2]。\n- 发货时限判定：以订单详情页展示的“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.1]。\n- 虚假发货认定：有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.2]。\n- 赔付对象与代扣：赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]。\n- 赔付标准（现行）：超时 48 小时以内按实付金额 3%；超时超过 72 小时按 10%；单笔赔付上限 500 元 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。\n- 申请时限：买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.3]。\n- 例外情形：不可抗力导致的延迟，商家应在 24 小时内完成报备，报备成功后报备起止时间内的发货延迟不纳入赔付 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.1][Doc:sop_logistics_force_v1#3.1]；买家收货地址填写错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.2]。\n- 申诉流程：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:3]。\n\n**（二）条款冲突提示（重要）**\n\n检索证据 `sop_logistics_delay_v2#3.2` 载明的“一律按实付金额 5% 赔付、上不封顶”属**已废止的旧条款**，2026-11-01 起停止适用，不得作为现行赔付依据 [Doc:notice_20261101_logistics_delay#body]。工单 `TK-20261103-102#summary` 中“按 5% 无上限赔付”的描述系旧规则时期的记录，仅作历史留档参考，不代表现行标准 [Doc:TK-20261103-102#summary]。\n\n**（三）知识缺口**\n\n- 缺少拼多多平台延迟发货规则的正式条款文本、版本号与生效日期；\n- 缺少拼多多平台在赔付比例、上限、判定口径（承诺发货时间/揽收口径）、免责与申诉机制等方面的对应条款；\n- 缺少两平台规则的时间对齐信息（规则均可能调整，需同版本时点比较）。\n\n在上述信息补齐前，任何“哪个更宽松”的结论都属于无依据推断，本系统不予给出。\n\n## 建议操作步骤\n\n1. **向提问方澄清范围**：说明本工作台知识库仅收录云溯商城规则，不含第三方平台规则，无法直接对比。\n2. **如需对比，先补齐证据**：请对方提供拼多多平台规则的官方文本（含生效日期与版本），或由知识库维护方补充对应词条后再行评估。\n3. **本平台侧可先行答复**：按现行分级标准（3%/10%、上限 500 元）向商家解释，并提示旧“5% 无上限”条款已废止 [Doc:notice_20261101_logistics_delay#body]。\n4. **涉及具体订单争议**：核对订单详情页“承诺发货时间”与物流首次揽收扫描时间，判断是否超时及超时时长档位 [Wiki:sop_logistics_delay]。\n5. **商家主张免责**：核查是否在事件发生后 24 小时内完成不可抗力报备；未报备的，引导其在商家后台补报并上传凭证（如红色预警凭证），审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n6. **商家对赔付有异议**：引导走商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "拼多多 延迟发货 赔付规则 判定标准 违约金 与本品台延迟发货赔付对比",
+      "reason": "需要先取本平台延迟发货判定与赔付现行规则（wiki），再检索拼多多平台具体赔付标准做宽松度对比（rag）。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#sec:2",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#3.3",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:TK-20261103-102#summary",
+        "Doc:TK-20261102-101#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9824767112731934,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7123,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2637,
+        "history": 3360
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9045,
+        "history": 14776
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 44435.5,
+    "error": ""
+  }
+}

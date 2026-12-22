@@ -1,0 +1,136 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:28:28.743828+00:00",
+  "finished_at": "2026-12-20T08:28:42.882246+00:00",
+  "result": {
+    "qid": "RC-12",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_lost"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261115_logistics_lost"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2014,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 519,
+        "cold": 0,
+        "history": 481
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 756,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1459,
+      "session_prefix_ratio": 0.7244289970208541,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1949.55,
+      "ttft_ms": 3383.02,
+      "prompt_tokens": 1320,
+      "completion_tokens": 561,
+      "cached_tokens": 1024,
+      "cache_miss_tokens": 296,
+      "reasoning_tokens": 88,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "《包裹丢失认定与理赔规则》的更新日期“2026-11-15”在证据摘录中无依据"
+      ],
+      "rationale": "核心时效结论与参考要点完全一致且无旧条款混入，仅末尾附加了证据中不存在的规则更新日期，属个别无依据细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n包裹丢失理赔的申请时效为：**物流状态停滞满 10 天即可申请，停滞满 20 天不再受理**。也就是说，超过 20 天后平台将不再受理该理赔申请 [Wiki:sop_logistics_lost]。\n\n## 依据条款\n\n- **申请时效**：包裹丢失理赔申请时效为物流状态停滞满 10 天即可申请，停滞满 20 天不再受理 [Wiki:sop_logistics_lost]。\n- **丢失认定前提**：物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”的，认定为包裹丢失；派送失败 3 次以上且无买家自提记录的，视同疑似丢失 [Wiki:sop_logistics_lost]。\n- **申请主体与赔付**：买家或商家均可发起理赔；责任方为物流公司时由平台先行垫付再追偿；理赔金额按订单实付金额全额赔付（含运费）[Wiki:sop_logistics_lost]。\n- **处理时效**：平台 3 个工作日核定 [Wiki:sop_logistics_lost]。\n\n## 建议操作步骤\n\n1. **先核对停滞天数**：确认物流轨迹最后更新日期，判断是否已满 10 天（可申请）且未满 20 天（仍在受理窗口内）。\n2. **在窗口期内尽快发起**：商家后台 → 物流管理 → 异常包裹 → 发起理赔 [Wiki:sop_logistics_lost]。\n3. **若已停滞满 20 天**：按现行规则平台不再受理，建议向买家说明规则并引导其与物流公司协商，避免作出规则之外的时效承诺。\n4. **留存证据**：保留物流轨迹截图、物流公司“包裹丢失/破损无法投递”的书面答复等，便于平台核定；注意虚报丢失（实际已签收）按平台欺诈处理，会被追回赔付并处罚 [Wiki:sop_logistics_lost]。\n\n> 说明：以上仅依据知识库《包裹丢失认定与理赔规则》（更新 2026-11-15）；如涉及不可抗力等其他免责情形，需另行核对对应规则，本知识片段未覆盖。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_lost"
+      ],
+      "rag_query": "包裹丢失理赔申请时效 超过时效是否受理",
+      "reason": "问题问的是包裹丢失理赔的申请时效与超期处理，属于物流履约域内现行规则的定义类问题，由《包裹丢失认定与理赔规则》词条直接覆盖。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_lost"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2014,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 519,
+        "cold": 0,
+        "history": 481
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59449,
+        "history": 113898
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1459,
+      "session_prefix_ratio": 0.7244289970208541,
+      "session_prefix_sha": "3145d4dcce4e8115",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 24498.6,
+    "error": ""
+  }
+}

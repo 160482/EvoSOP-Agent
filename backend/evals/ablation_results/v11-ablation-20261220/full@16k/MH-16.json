@@ -1,0 +1,135 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:26:34.544853+00:00",
+  "finished_at": "2026-12-20T09:26:53.040963+00:00",
+  "result": {
+    "qid": "MH-16",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_payment_split"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "TK-20261207-404"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2626,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 819,
+        "cold": 0,
+        "history": 793
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 870,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1757,
+      "session_prefix_ratio": 0.6690784463061691,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3091.24,
+      "ttft_ms": 6850.72,
+      "prompt_tokens": 1858,
+      "completion_tokens": 897,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 1346,
+      "reasoning_tokens": 299,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心结论与参考要点完全一致（30天上限、超期按原比例自动执行并短信通知、T+1生成、引导加速售后完结），全部引用均可对应证据摘录；仅个别推断（将30天起算与T+1节奏挂钩）证据未明示，属轻微不精确，无虚构来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n联营订单因售后未完结导致的分账延迟**最长 30 天**。超过 30 天售后仍未完结的，系统会**自动按原始分账比例执行分账**，并以短信通知各方。因此，不能靠“拖着不处理”无限期推迟分账；到期后系统会强制按原比例分账，商家和供应商都会收到通知 [Wiki:sop_payment_split]。\n\n## 依据条款\n\n- **售后期间延迟分账**：订单存在未完结售后的，分账自动延迟至售后完结后再行处理 [Wiki:sop_payment_split]。\n- **延迟分账上限**：延迟分账最长 30 天；超过 30 天仍未完结的，系统自动按原始分账比例执行，并以短信通知各方 [Wiki:sop_payment_split]。\n- **分账指令生成时点**：分账指令在订单确认收货后 T+1 生成，因此 30 天延迟上限的起算与订单确认收货后的分账指令生成节奏相关 [Wiki:sop_payment_split]。\n- **分账比例依据**：分账比例以商家与分账方签署的协议为准，平台仅按商家指令执行，不介入比例约定 [Wiki:sop_payment_split]。\n- **分账失败处理**：因账户异常、限额等原因导致分账失败的，相关资金挂账“待分账”科目，系统于次日凌晨自动重试 [Wiki:sop_payment_split]。\n\n## 建议操作步骤\n\n1. **向供应商说明规则**：明确告知延迟分账最长 30 天，超期后系统将按原始分账比例自动执行并短信通知各方，避免供应商误以为可以无限期挂起 [Wiki:sop_payment_split]。\n2. **优先推进售后完结**：售后一旦完结，分账即可恢复处理，这是让供应商尽快拿到分账款的最直接路径 [Wiki:sop_payment_split]。\n3. **核对分账协议比例**：由于超期后系统按“原始分账比例”自动执行，建议提前确认协议中的比例与各方账户信息无误，避免自动执行结果与预期不符 [Wiki:sop_payment_split]。\n4. **排查分账失败风险**：若涉及账户异常、限额等问题，分账会挂账“待分账”并于次日凌晨自动重试，建议提前处理账户与限额问题 [Wiki:sop_payment_split]。\n5. **留存沟通记录**：将规则条款与处理进度同步给供应商，减少催款纠纷。\n\n> 说明：知识库未覆盖“售后完结后分账具体到账时效”以及“超 30 天自动分账后能否申诉或撤回”的问题，如需确认，请补充相关规则或咨询平台资金侧。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "payment",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_payment_split",
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "",
+      "reason": "用户问的是分账延迟最长时限及逾期后果，属于支付结算域的规则定义类问题，可由分账与延迟分账规则、提现规则两个词条直接回答。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_split"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2626,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 819,
+        "cold": 0,
+        "history": 793
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8985,
+        "history": 14395
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1757,
+      "session_prefix_ratio": 0.6690784463061691,
+      "session_prefix_sha": "de5c3fae1a26d4cd",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 34521.7,
+    "error": ""
+  }
+}

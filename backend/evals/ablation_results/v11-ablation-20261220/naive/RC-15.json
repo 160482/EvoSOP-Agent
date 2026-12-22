@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:25:35.545386+00:00",
+  "finished_at": "2026-12-20T07:25:49.255617+00:00",
+  "result": {
+    "qid": "RC-15",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon",
+        "sop_marketing_coupon_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9991422891616821,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 935,
+      "context_budget": 935,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 424,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、生效日期与二选一口径均与公告一致，正确区分已废止旧条款，引用来源真实且建议基于工单与公告内容，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：不能同时叠加。自 2026-11-20 起，跨店满减与店铺优惠券改为互斥，买家结算时须二选一，不再按“先计算满减再核销优惠券”处理。\n\n**依据**：\n- 《优惠券与跨店满减叠加关系调整公告》（2026-11-20）修改了《优惠券叠加与核销规则》第 3.3 条：跨店满减与店铺优惠券改为互斥，结算时二选一；原“可同时叠加、先满减后核券”的旧条款已留档并停止适用。\n- 工单 TK-20261121-302 摘要也确认：叠加关系已改为互斥，商家话术未同步更新是争议根因之一。\n\n**建议操作**：\n- 对买家/商家统一话术：2026-11-20 起跨店满减与店铺优惠券不可叠加，结算时只能选择其中一种优惠。\n- 检查商品/活动页面是否已明示该互斥规则，避免买家按旧规则预期产生争议。\n- 若商家对调整有异议，公告载明可在生效日前通过商家后台提交异议工单；生效日起按新规则执行。当前已过生效日，应按互斥规则处理。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 935,
+      "budget": 935,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 25137.2,
+    "error": ""
+  }
+}

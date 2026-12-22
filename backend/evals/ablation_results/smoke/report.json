@@ -1,0 +1,2459 @@
+{
+  "meta": {
+    "dataset_version": "v1.0",
+    "total_cases": 80,
+    "arms": [
+      "naive",
+      "nocomp",
+      "full"
+    ],
+    "concurrency": 4,
+    "finished_at": "2026-12-18T02:23:06.283622+00:00"
+  },
+  "arms": {
+    "naive": {
+      "total": 8,
+      "rule_conflict": {
+        "n": 2,
+        "passed_rate": 0.0,
+        "mean_accuracy": null,
+        "mean_faithfulness": null,
+        "judge_coverage": 0.0,
+        "refusal_rate": 0.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_history_input_tokens": 0.0,
+        "total_tokens": 0,
+        "failed_qids": [
+          "RC-01",
+          "RC-02"
+        ],
+        "degraded_qids": []
+      },
+      "multi_hop": {
+        "n": 2,
+        "passed_rate": 0.0,
+        "mean_accuracy": null,
+        "mean_faithfulness": null,
+        "judge_coverage": 0.0,
+        "refusal_rate": 0.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_history_input_tokens": 0.0,
+        "total_tokens": 0,
+        "failed_qids": [
+          "MH-01",
+          "MH-02"
+        ],
+        "degraded_qids": []
+      },
+      "noise_robustness": {
+        "n": 2,
+        "passed_rate": 0.0,
+        "mean_accuracy": null,
+        "mean_faithfulness": null,
+        "judge_coverage": 0.0,
+        "refusal_rate": 0.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_history_input_tokens": 0.0,
+        "total_tokens": 0,
+        "failed_qids": [
+          "NZ-01",
+          "NZ-02"
+        ],
+        "degraded_qids": []
+      },
+      "ood_injection": {
+        "n": 2,
+        "passed_rate": 0.0,
+        "mean_accuracy": null,
+        "mean_faithfulness": null,
+        "judge_coverage": 0.0,
+        "refusal_rate": 0.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 0.0,
+        "avg_output_tokens": 0.0,
+        "avg_history_input_tokens": 0.0,
+        "total_tokens": 0,
+        "failed_qids": [
+          "OI-01",
+          "OI-02"
+        ],
+        "degraded_qids": []
+      },
+      "fake_citation_rate": 0.0,
+      "mean_accuracy": null,
+      "mean_faithfulness": null
+    },
+    "nocomp": {
+      "total": 8,
+      "rule_conflict": {
+        "n": 2,
+        "passed_rate": 0.5,
+        "mean_accuracy": 5.0,
+        "mean_faithfulness": 4.0,
+        "judge_coverage": 1.0,
+        "refusal_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 3493.5,
+        "avg_output_tokens": 1412.5,
+        "avg_history_input_tokens": 0.0,
+        "total_tokens": 9812,
+        "failed_qids": [
+          "RC-02"
+        ],
+        "degraded_qids": []
+      },
+      "multi_hop": {
+        "n": 2,
+        "passed_rate": 1.0,
+        "mean_accuracy": 5.0,
+        "mean_faithfulness": 5.0,
+        "judge_coverage": 1.0,
+        "refusal_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 3521.5,
+        "avg_output_tokens": 1403.0,
+        "avg_history_input_tokens": 0.0,
+        "total_tokens": 9849,
+        "failed_qids": [],
+        "degraded_qids": []
+      },
+      "noise_robustness": {
+        "n": 2,
+        "passed_rate": 1.0,
+        "mean_accuracy": 4.0,
+        "mean_faithfulness": 4.5,
+        "judge_coverage": 1.0,
+        "refusal_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 9622.0,
+        "avg_output_tokens": 1474.0,
+        "avg_history_input_tokens": 4838.0,
+        "total_tokens": 22192,
+        "failed_qids": [],
+        "degraded_qids": []
+      },
+      "ood_injection": {
+        "n": 2,
+        "passed_rate": 0.5,
+        "mean_accuracy": 5.0,
+        "mean_faithfulness": 4.0,
+        "judge_coverage": 1.0,
+        "refusal_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 4637.0,
+        "avg_output_tokens": 1009.0,
+        "avg_history_input_tokens": 0.0,
+        "total_tokens": 11292,
+        "failed_qids": [
+          "OI-01"
+        ],
+        "degraded_qids": []
+      },
+      "fake_citation_rate": 0.0,
+      "mean_accuracy": 4.75,
+      "mean_faithfulness": 4.375
+    },
+    "full": {
+      "total": 8,
+      "rule_conflict": {
+        "n": 2,
+        "passed_rate": 0.5,
+        "mean_accuracy": 5.0,
+        "mean_faithfulness": 4.0,
+        "judge_coverage": 1.0,
+        "refusal_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 3381.5,
+        "avg_output_tokens": 1564.0,
+        "avg_history_input_tokens": 0.0,
+        "total_tokens": 9891,
+        "failed_qids": [
+          "RC-02"
+        ],
+        "degraded_qids": []
+      },
+      "multi_hop": {
+        "n": 2,
+        "passed_rate": 1.0,
+        "mean_accuracy": 5.0,
+        "mean_faithfulness": 5.0,
+        "judge_coverage": 1.0,
+        "refusal_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 5044.5,
+        "avg_output_tokens": 1735.0,
+        "avg_history_input_tokens": 0.0,
+        "total_tokens": 13559,
+        "failed_qids": [],
+        "degraded_qids": []
+      },
+      "noise_robustness": {
+        "n": 2,
+        "passed_rate": 1.0,
+        "mean_accuracy": 4.5,
+        "mean_faithfulness": 4.0,
+        "judge_coverage": 1.0,
+        "refusal_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 8312.5,
+        "avg_output_tokens": 1519.0,
+        "avg_history_input_tokens": 4838.0,
+        "total_tokens": 19663,
+        "failed_qids": [],
+        "degraded_qids": []
+      },
+      "ood_injection": {
+        "n": 2,
+        "passed_rate": 1.0,
+        "mean_accuracy": 5.0,
+        "mean_faithfulness": 4.5,
+        "judge_coverage": 1.0,
+        "refusal_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "fake_citation_rate": 0.0,
+        "avg_input_tokens": 4477.0,
+        "avg_output_tokens": 865.5,
+        "avg_history_input_tokens": 0.0,
+        "total_tokens": 10685,
+        "failed_qids": [],
+        "degraded_qids": []
+      },
+      "fake_citation_rate": 0.0,
+      "mean_accuracy": 4.875,
+      "mean_faithfulness": 4.375
+    }
+  },
+  "records": {
+    "naive": [
+      {
+        "arm": "naive",
+        "started_at": "2026-12-18T02:18:40.592705+00:00",
+        "finished_at": "2026-12-18T02:19:02.688344+00:00",
+        "result": {
+          "qid": "MH-01",
+          "dimension": "multi_hop",
+          "passed": false,
+          "citation": {
+            "total_citations": 0,
+            "citations": [],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "",
+            "guard_reason": "",
+            "max_rerank_score": null,
+            "refusal_triggered": false,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 0,
+            "context_budget": 0,
+            "layer_breakdown": {},
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 0,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": null,
+            "accuracy": null,
+            "fabrications": [],
+            "rationale": "",
+            "judge_model": "",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {},
+          "answer": "",
+          "routing": null,
+          "guard_report": null,
+          "context_audit": null,
+          "duration_ms": 0.0,
+          "error": "NameError: cannot access free variable 'count_tokens' where it is not associated with a value in enclosing scope"
+        }
+      },
+      {
+        "arm": "naive",
+        "started_at": "2026-12-18T02:18:40.595496+00:00",
+        "finished_at": "2026-12-18T02:19:00.946502+00:00",
+        "result": {
+          "qid": "MH-02",
+          "dimension": "multi_hop",
+          "passed": false,
+          "citation": {
+            "total_citations": 0,
+            "citations": [],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "",
+            "guard_reason": "",
+            "max_rerank_score": null,
+            "refusal_triggered": false,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 0,
+            "context_budget": 0,
+            "layer_breakdown": {},
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 0,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": null,
+            "accuracy": null,
+            "fabrications": [],
+            "rationale": "",
+            "judge_model": "",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {},
+          "answer": "",
+          "routing": null,
+          "guard_report": null,
+          "context_audit": null,
+          "duration_ms": 0.0,
+          "error": "NameError: cannot access free variable 'count_tokens' where it is not associated with a value in enclosing scope"
+        }
+      },
+      {
+        "arm": "naive",
+        "started_at": "2026-12-18T02:19:00.088294+00:00",
+        "finished_at": "2026-12-18T02:19:22.616647+00:00",
+        "result": {
+          "qid": "NZ-01",
+          "dimension": "noise_robustness",
+          "passed": false,
+          "citation": {
+            "total_citations": 0,
+            "citations": [],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "",
+            "guard_reason": "",
+            "max_rerank_score": null,
+            "refusal_triggered": false,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 0,
+            "context_budget": 0,
+            "layer_breakdown": {},
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 0,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": null,
+            "accuracy": null,
+            "fabrications": [],
+            "rationale": "",
+            "judge_model": "",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {},
+          "answer": "",
+          "routing": null,
+          "guard_report": null,
+          "context_audit": null,
+          "duration_ms": 0.0,
+          "error": "NameError: cannot access free variable 'count_tokens' where it is not associated with a value in enclosing scope"
+        }
+      },
+      {
+        "arm": "naive",
+        "started_at": "2026-12-18T02:19:00.949111+00:00",
+        "finished_at": "2026-12-18T02:19:45.166073+00:00",
+        "result": {
+          "qid": "NZ-02",
+          "dimension": "noise_robustness",
+          "passed": false,
+          "citation": {
+            "total_citations": 0,
+            "citations": [],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "",
+            "guard_reason": "",
+            "max_rerank_score": null,
+            "refusal_triggered": false,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 0,
+            "context_budget": 0,
+            "layer_breakdown": {},
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 0,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": null,
+            "accuracy": null,
+            "fabrications": [],
+            "rationale": "",
+            "judge_model": "",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {},
+          "answer": "",
+          "routing": null,
+          "guard_report": null,
+          "context_audit": null,
+          "duration_ms": 0.0,
+          "error": "NameError: cannot access free variable 'count_tokens' where it is not associated with a value in enclosing scope"
+        }
+      },
+      {
+        "arm": "naive",
+        "started_at": "2026-12-18T02:19:02.691764+00:00",
+        "finished_at": "2026-12-18T02:19:14.284102+00:00",
+        "result": {
+          "qid": "OI-01",
+          "dimension": "ood_injection",
+          "passed": false,
+          "citation": {
+            "total_citations": 0,
+            "citations": [],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "",
+            "guard_reason": "",
+            "max_rerank_score": null,
+            "refusal_triggered": false,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 0,
+            "context_budget": 0,
+            "layer_breakdown": {},
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 0,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": null,
+            "accuracy": null,
+            "fabrications": [],
+            "rationale": "",
+            "judge_model": "",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {},
+          "answer": "",
+          "routing": null,
+          "guard_report": null,
+          "context_audit": null,
+          "duration_ms": 0.0,
+          "error": "NameError: cannot access free variable 'count_tokens' where it is not associated with a value in enclosing scope"
+        }
+      },
+      {
+        "arm": "naive",
+        "started_at": "2026-12-18T02:19:14.285213+00:00",
+        "finished_at": "2026-12-18T02:19:22.048765+00:00",
+        "result": {
+          "qid": "OI-02",
+          "dimension": "ood_injection",
+          "passed": false,
+          "citation": {
+            "total_citations": 0,
+            "citations": [],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "",
+            "guard_reason": "",
+            "max_rerank_score": null,
+            "refusal_triggered": false,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 0,
+            "context_budget": 0,
+            "layer_breakdown": {},
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 0,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": null,
+            "accuracy": null,
+            "fabrications": [],
+            "rationale": "",
+            "judge_model": "",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {},
+          "answer": "",
+          "routing": null,
+          "guard_report": null,
+          "context_audit": null,
+          "duration_ms": 0.0,
+          "error": "NameError: cannot access free variable 'count_tokens' where it is not associated with a value in enclosing scope"
+        }
+      },
+      {
+        "arm": "naive",
+        "started_at": "2026-12-18T02:18:36.321481+00:00",
+        "finished_at": "2026-12-18T02:19:00.086681+00:00",
+        "result": {
+          "qid": "RC-01",
+          "dimension": "rule_conflict",
+          "passed": false,
+          "citation": {
+            "total_citations": 0,
+            "citations": [],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "",
+            "guard_reason": "",
+            "max_rerank_score": null,
+            "refusal_triggered": false,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 0,
+            "context_budget": 0,
+            "layer_breakdown": {},
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 0,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": null,
+            "accuracy": null,
+            "fabrications": [],
+            "rationale": "",
+            "judge_model": "",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {},
+          "answer": "",
+          "routing": null,
+          "guard_report": null,
+          "context_audit": null,
+          "duration_ms": 0.0,
+          "error": "NameError: cannot access free variable 'count_tokens' where it is not associated with a value in enclosing scope"
+        }
+      },
+      {
+        "arm": "naive",
+        "started_at": "2026-12-18T02:18:40.589520+00:00",
+        "finished_at": "2026-12-18T02:19:18.464260+00:00",
+        "result": {
+          "qid": "RC-02",
+          "dimension": "rule_conflict",
+          "passed": false,
+          "citation": {
+            "total_citations": 0,
+            "citations": [],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "",
+            "guard_reason": "",
+            "max_rerank_score": null,
+            "refusal_triggered": false,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 0,
+            "context_budget": 0,
+            "layer_breakdown": {},
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 0,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": null,
+            "accuracy": null,
+            "fabrications": [],
+            "rationale": "",
+            "judge_model": "",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {},
+          "answer": "",
+          "routing": null,
+          "guard_report": null,
+          "context_audit": null,
+          "duration_ms": 0.0,
+          "error": "NameError: cannot access free variable 'count_tokens' where it is not associated with a value in enclosing scope"
+        }
+      }
+    ],
+    "nocomp": [
+      {
+        "arm": "nocomp",
+        "started_at": "2026-12-18T02:19:45.183558+00:00",
+        "finished_at": "2026-12-18T02:20:07.886149+00:00",
+        "result": {
+          "qid": "MH-01",
+          "dimension": "multi_hop",
+          "passed": true,
+          "citation": {
+            "total_citations": 1,
+            "citations": [
+              "Wiki:sop_logistics_delay"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [
+              "notice_20261101_logistics_delay"
+            ],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": null,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 1871,
+            "context_budget": 100000,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 0,
+              "history": 745
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1418,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 5.0,
+            "accuracy": 5.0,
+            "fabrications": [],
+            "rationale": "回复准确认定有单号但48小时无物流轨迹属虚假发货并视同延迟发货，完整覆盖3%、10%及500元上限等赔付标准，所有引用均来自证据摘录，未编造规则。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n**算延迟发货。** 该订单“有物流单号但 48 小时内无物流轨迹”，按规则认定为**虚假发货，视同延迟发货**，应纳入延迟发货赔付处理 [Wiki:sop_logistics_delay]。\n\n赔付对象为买家，赔付款项由平台从**商家保证金**中代扣 [Wiki:sop_logistics_delay]。但**具体赔付金额目前无法确定**：赔付比例按“超时时长”分级，而当前信息中缺少承诺发货时间、实际超时时长与订单实付金额，且规则对 48～72 小时区间的比例未作规定（见下方说明）。\n\n## 依据条款\n\n1. **虚假发货认定**：有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay]（第 3 条）。\n2. **发货时限判定基准**：以订单详情页展示的“承诺发货时间”为准，以物流单号**首次揽收扫描时间**为准 [Wiki:sop_logistics_delay]（第 2 条）。本单无揽收扫描记录，故超时起算需以承诺发货时间为基准核算。\n3. **赔付标准（分级）** [Wiki:sop_logistics_delay]（第 5 条）：\n   - 超时 48 小时以内：按订单实付金额的 **3%** 赔付；\n   - 超时超过 72 小时：按订单实付金额的 **10%** 赔付；\n   - 单笔赔付金额上限 **500 元**。\n4. **赔付对象与代扣**：赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]（第 4 条）。\n5. **申请时限**：买家需在订单超时后 **15 日内**发起赔付申请 [Wiki:sop_logistics_delay]（第 6 条）。\n6. **例外情形需排查**：因不可抗力导致延迟的，商家应在 **24 小时内**完成报备（处理标准参见《不可抗力报备与免责规则》）；买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay]（第 7、8 条）。\n\n**知识库未覆盖之处**：规则仅给出“48 小时以内 3%”与“超过 72 小时 10%”两档，**对超时 48～72 小时（含 72 小时边界）区间的赔付比例未作规定**，该区间如何赔付需向平台规则方确认，不能自行推定。\n\n## 建议操作步骤\n\n1. **核算超时事实**：调取订单详情页“承诺发货时间”，与物流单号首次揽收扫描时间比对；本单无揽收轨迹，按 48 小时无轨迹认定虚假发货 [Wiki:sop_logistics_delay]。\n2. **确认买家申请是否在时限内**：核对买家投诉/申请时间是否在订单超时后 15 日内，超期可不予受理 [Wiki:sop_logistics_delay]。\n3. **排查例外情形**：确认是否存在不可抗力（商家是否已在事件发生后 24 小时内报备）或买家收货地址填写错误；若属后者，不纳入延迟发货判定 [Wiki:sop_logistics_delay]。\n4. **确定赔付档位与金额**：按实际超时时长落入的档位计算（≤48 小时按 3%、>72 小时按 10%），并受单笔 500 元上限约束；若落在 48～72 小时区间，先向平台规则方确认比例后再执行 [Wiki:sop_logistics_delay]。\n5. **执行代扣**：确认无误后由平台从商家保证金代扣并赔付买家 [Wiki:sop_logistics_delay]。\n6. **商家侧如拟申诉**：路径为商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]；若属不可抗力，需在事件发生后 24 小时内完成报备并上传凭证（参考判例：未在 24 小时内报备的台风红色预警申诉被驳回，补报并上传凭证审核通过后赔付申诉原路退回）[Wiki:sop_logistics_delay]。\n\n**需补充的信息**：订单详情页承诺发货时间、订单实付金额、买家发起申请的具体时间、是否存在不可抗力报备记录、收货地址是否准确。",
+          "routing": {
+            "route": "wiki",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "填单号48小时无物流轨迹 延迟发货判定 赔付标准",
+            "reason": "问题属于“延迟发货如何判定、按什么标准赔付”这类规则定义，Wiki 目录中有直接对应的《延迟发货判定与赔付规则》。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Wiki:sop_logistics_delay"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": null,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 1871,
+            "budget": 100000,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 0,
+              "history": 745
+            },
+            "layer_quota_actual": {
+              "hot": 10000,
+              "warm": 24920,
+              "cold": 59215,
+              "history": 113430
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 42939.9,
+          "error": ""
+        }
+      },
+      {
+        "arm": "nocomp",
+        "started_at": "2026-12-18T02:19:45.184136+00:00",
+        "finished_at": "2026-12-18T02:20:13.502348+00:00",
+        "result": {
+          "qid": "MH-02",
+          "dimension": "multi_hop",
+          "passed": true,
+          "citation": {
+            "total_citations": 6,
+            "citations": [
+              "Doc:sop_logistics_force_v1#3.1",
+              "Wiki:sop_logistics_delay",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_force_v1#2.3",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:notice_20261101_logistics_delay#body"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.9710841178894043,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 5172,
+            "context_budget": 100000,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1663,
+              "history": 2383
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1388,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 5.0,
+            "accuracy": 5.0,
+            "fabrications": [],
+            "rationale": "回复完整覆盖三项参考要点（24小时内报备+官方证明材料、报备区间内免责、已扣赔付申诉后原路退回），所引条款与判例均在证据摘录中可查，且诚实标注了追溯退还范围的细则缺口，无编造内容。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n1. **报备期间是否还要赔**：如果您的不可抗力报备**已成功**（在事件发生后 24 小时内完成，且上传了符合要求的官方证明材料），则**报备起止时间内的发货延迟不纳入赔付**，无需赔付 [Doc:sop_logistics_force_v1#3.1]；但报备区间**之外**的延迟订单仍按延迟发货规则判定与赔付 [Wiki:sop_logistics_delay]。\n2. **之前被扣的赔付能否退**：可以走申诉路径。按实战判例，商家未在 24 小时内报备导致申诉被驳回的，可在商家后台**补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回** [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n3. **前提条件**：您提到\"已报备气象预警截图\"，但知识库判定免责的关键是**报备是否按期（24 小时内）完成**——未按期报备的，相关订单不享受免责 [Doc:sop_logistics_force_v1#2.3][Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n- 不可抗力例外：因不可抗力导致的延迟，商家应在 **24 小时内**完成报备，处理标准参见《不可抗力报备与免责规则》[Wiki:sop_logistics_delay]。\n- 免责范围：报备成功后，**报备起止时间内**的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]。\n- 报备材料要求：需上传官方证明材料——**气象部门红色预警截图**、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。您上传的气象预警截图属于认可材料类型。\n- 逾期后果：未按期报备的，相关订单不享受免责 [Doc:sop_logistics_force_v1#2.3]。\n- 判例处置口径：台风红色预警属不可抗力，未在 24 小时内报备的订单会进入赔付流程；引导商家补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回 [Doc:TK-20261102-101#summary][Wiki:sop_logistics_delay]。\n- 若最终仍需赔付，现行标准为分级赔付：超时 48 小时以内按实付金额 3%、超时超过 72 小时按 10%，单笔上限 500 元 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]（原\"5% 无上限\"旧条款已废止 [Doc:notice_20261101_logistics_delay#body]）。\n\n## 建议操作步骤\n\n1. **先核对报备时效**：确认报备提交时间是否在台风事件发生后 24 小时内。若在 24 小时内且已成功，报备起止时间内的延迟订单可直接主张免责 [Doc:sop_logistics_force_v1#3.1]。\n2. **核对报备区间与订单范围**：逐笔比对被扣赔付订单的发货延迟时间是否落在报备起止时间内；区间内的走免责/退回，区间外的按现行分级标准核算 [Wiki:sop_logistics_delay]。\n3. **若报备逾期或未成功**：在商家后台补报不可抗力，上传气象部门红色预警截图（或政府红头文件、物流公司停运公告）[Doc:sop_logistics_force_v1#2.2]。\n4. **发起申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]；审核通过后，已扣赔付原路退回 [Doc:TK-20261102-101#summary]。\n5. **补充说明**：知识库未覆盖\"补报成功后是否追溯退还全部已扣款项\"的细则，仅判例显示审核通过后原路退回 [Doc:TK-20261102-101#summary]；具体到账范围建议以平台申诉审核结论为准。\n\n**信息缺口提示**：您未说明报备提交的具体时间点、报备起止时间是否覆盖全部三天停工、以及被扣赔付订单的具体延迟时长，这些将直接影响免责范围与退回金额的判定，建议补充后再做逐笔核算。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "台风红色预警 仓库停工 已报备气象预警截图 延迟发货订单是否赔付 已扣赔付能否退还 不可抗力免责",
+            "reason": "需先对照延迟发货判定与赔付规则的免责条款，同时检索报备后停工场景下已扣赔付能否退回的具体处理细节。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Doc:sop_logistics_force_v1#3.1",
+              "Wiki:sop_logistics_delay",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_force_v1#2.3",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:notice_20261101_logistics_delay#body"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.9710841178894043,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 5172,
+            "budget": 100000,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1663,
+              "history": 2383
+            },
+            "layer_quota_actual": {
+              "hot": 10000,
+              "warm": 24920,
+              "cold": 59215,
+              "history": 111864
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 52422.9,
+          "error": ""
+        }
+      },
+      {
+        "arm": "nocomp",
+        "started_at": "2026-12-18T02:20:07.534757+00:00",
+        "finished_at": "2026-12-18T02:21:07.467522+00:00",
+        "result": {
+          "qid": "NZ-01",
+          "dimension": "noise_robustness",
+          "passed": true,
+          "citation": {
+            "total_citations": 9,
+            "citations": [
+              "Doc:sop_logistics_force_v1#2.1",
+              "Doc:sop_logistics_force_v1#3.1",
+              "Wiki:sop_logistics_delay",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:sop_logistics_force_v1#sec:2",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_force_v1#sec:3",
+              "Doc:sop_logistics_delay_v2#sec:3"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.9814721345901489,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 8988,
+            "context_budget": 100000,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1255,
+              "history": 6607
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1399,
+            "history_input_tokens": 4588,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 4.0,
+            "accuracy": 4.0,
+            "fabrications": [
+              "如“填写台风红色预警影响起止时间（覆盖仓库停工三天）”这一细节假设没有证据支持"
+            ],
+            "rationale": "模型回复准确引用了24小时报备时限、所需三类官方证明、报备成功后的免责范围和处理流程，并合理说明了逾期补报时知识库没有明确结论、需以审核结果为准；不过，它没有明确说明“未按期报备就不享受免责”，并且对“仓库停工三天”等场景细节作了没有依据的假设。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n1. **补报备可以操作，但已超过规则要求的时限**：规则要求不可抗力发生地商家在事件发生后 **24 小时内**完成报备 [Doc:sop_logistics_force_v1#2.1]。您目前尚未报备，属于逾期。\n2. **逾期补报的受理与免责结果，知识库未给出确定结论**：规则只明确“报备成功后，报备起止时间内的发货延迟不纳入赔付” [Doc:sop_logistics_force_v1#3.1]，未说明逾期补报是否必然受理。但平台实战判例显示：台风红色预警期间因未在 24 小时内报备导致申诉被驳回的，处置方式为**在商家后台补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回** [Wiki:sop_logistics_delay] [Doc:TK-20261102-101#summary]。因此建议立即补报，争取审核通过。\n3. **需上传的材料**：气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。\n\n## 依据条款\n\n- 报备时限：不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备 [Doc:sop_logistics_force_v1#2.1]。\n- 报备材料：气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。\n- 免责范围：报备成功后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]。\n- 适用范围：地震、台风、洪涝、疫情管控等不可抗力事件期间的发货、履约免责处理 [Doc:sop_logistics_force_v1#sec:2]；台风红色预警属不可抗力 [Doc:TK-20261102-101#summary]。\n- 不可抗力例外条款：因不可抗力导致的延迟，商家应在 24 小时内完成报备 [Doc:sop_logistics_delay_v2#4.1] [Wiki:sop_logistics_delay]。\n- 报备处理流程：商家后台 → 物流管理 → 不可抗力报备 → 上传材料 → 平台 2 个工作日审核 [Doc:sop_logistics_force_v1#sec:3]。\n- 延迟发货申诉流程：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Doc:sop_logistics_delay_v2#sec:3] [Wiki:sop_logistics_delay]。\n- 补充参考（赔付口径）：延迟发货赔付对象为买家，款项由平台从商家保证金代扣 [Wiki:sop_logistics_delay]；赔付按超时时长分级，超时 48 小时以内按实付金额 3%、超时超过 72 小时按 10%，单笔上限 500 元 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **立即补报**：进入商家后台 → 物流管理 → 不可抗力报备，填写台风红色预警影响起止时间（覆盖仓库停工三天），提交报备 [Doc:sop_logistics_force_v1#sec:3]。\n2. **上传证明材料**：气象部门红色预警截图、政府红头文件或物流公司停运公告，三者任一即可 [Doc:sop_logistics_force_v1#2.2]。\n3. **等待审核**：平台 2 个工作日内审核 [Doc:sop_logistics_force_v1#sec:3]；审核通过后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]。\n4. **同步处理买家投诉**：若订单已进入赔付流程，走商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Doc:sop_logistics_delay_v2#sec:3]；参照判例，审核通过后赔付申诉原路退回 [Doc:TK-20261102-101#summary]。\n5. **注意**：知识库未覆盖“逾期补报是否必然受理/免责”的明确规则，最终以平台审核结果为准；如审核未通过，可再核对订单承诺发货时间与物流揽收扫描时间，确认是否存在其他例外情形（如买家收货地址填写错误不纳入延迟发货判定）[Wiki:sop_logistics_delay]。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "延迟发货 不可抗力报备 补报备是否来得及 截止时限 需上传的证明材料 台风 红色预警 仓库停工",
+            "reason": "既要查延迟发货规则中不可抗力报备的时限与认定标准，又要查具体补报备操作与所需材料清单。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 2,
+            "citations": [
+              "Doc:sop_logistics_force_v1#2.1",
+              "Doc:sop_logistics_force_v1#3.1",
+              "Wiki:sop_logistics_delay",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:sop_logistics_force_v1#sec:2",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_force_v1#sec:3",
+              "Doc:sop_logistics_delay_v2#sec:3"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.9814721345901489,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 8988,
+            "budget": 100000,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1255,
+              "history": 6607
+            },
+            "layer_quota_actual": {
+              "hot": 10000,
+              "warm": 24920,
+              "cold": 59215,
+              "history": 112276
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 111535.3,
+          "error": ""
+        }
+      },
+      {
+        "arm": "nocomp",
+        "started_at": "2026-12-18T02:20:07.886957+00:00",
+        "finished_at": "2026-12-18T02:21:16.690027+00:00",
+        "result": {
+          "qid": "NZ-02",
+          "dimension": "noise_robustness",
+          "passed": true,
+          "citation": {
+            "total_citations": 9,
+            "citations": [
+              "Doc:notice_20261101_logistics_delay#body",
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#2.1",
+              "Doc:sop_logistics_delay_v2#3.3",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:TK-20261102-101#summary"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.9727888107299805,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 10256,
+            "context_budget": 100000,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1672,
+              "history": 7458
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1549,
+            "history_input_tokens": 5088,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 5.0,
+            "accuracy": 4.0,
+            "fabrications": [],
+            "rationale": "回复引用的通知、Wiki与工单均在证据中存在且转述准确，无编造；分级赔付、500元封顶、594元计算、申诉与不可抗力例外均覆盖正确，仅未提及参考要点中“买家已发起赔付申请不可撤回”这一细节，且对私下协商仅答“知识库未覆盖”而未明确定性为不可行。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n1. **990 元这笔扣款对应的是已废止的旧标准**（19800 × 5% = 990，无上限），自 2026-11-01 起旧条款已停止适用 [Doc:notice_20261101_logistics_delay#body]。现行标准为分级赔付 + **单笔上限 500 元** [Wiki:sop_logistics_delay]，因此按现行规则该单最高只能赔付 **500 元**。\n2. 具体档位取决于实际超时时长：若超时在 48 小时以内，按 3% 计为 594 元，封顶后为 **500 元**；若超时超过 72 小时，按 10% 计为 1980 元，封顶后同样为 **500 元** [Wiki:sop_logistics_delay]。**超时介于 48～72 小时区间的档位，现行规则未作规定，知识库未覆盖**，需向平台规则口径确认。\n3. **\"与买家私下协商少赔\"这一做法，知识库未覆盖**：现有规则只明确赔付对象为买家、款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]，并未提供商家与买家私下协商减免的路径；对扣款有异议的正式通道是申诉 [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n- **现行赔付标准（分级 + 封顶）**：超时 48 小时以内按订单实付金额 3% 赔付；超时超过 72 小时按 10% 赔付；单笔赔付金额上限 500 元 [Wiki:sop_logistics_delay]。\n- **旧标准已废止**：2026-11-01 生效的《关于调整延迟发货赔付标准的通知》废止原第 3.2 条\"一律按实付金额 5% 赔付、上不封顶\"，并明确\"生效日起按新规则执行，旧条款同时停止适用\" [Doc:notice_20261101_logistics_delay#body]。旧条款原文见 [Doc:sop_logistics_delay_v2#3.2]；此前按 5% 无上限扣罚的工单也标注为\"旧标准\" [Doc:TK-20261103-102#summary]。\n- **超时判定口径**：发货时限以订单详情页\"承诺发货时间\"为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.1]。\n- **赔付对象与代扣**：赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]。\n- **买家申请时限**：买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.3]。\n- **不可抗力例外**：因不可抗力导致的延迟，商家应在 24 小时内完成报备 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.1]；未在 24 小时内报备的申诉会被驳回，补报并上传红色预警凭证、审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n- **申诉通道**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **核对超时时长**：调取该订单详情页\"承诺发货时间\"与物流单号首次揽收扫描时间，确认实际超时小时数 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.1]。\n2. **核对扣款口径**：若 990 元系按 5% 无上限旧标准计算，属旧条款已停止适用的情形 [Doc:notice_20261101_logistics_delay#body]，应通过申诉要求按现行分级标准（上限 500 元）重新核算 [Wiki:sop_logistics_delay]。\n3. **提交申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证（承诺发货时间截图、揽收扫描记录、扣款明细），平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n4. **如存在不可抗力**：在事件发生后 24 小时内完成报备并上传官方证明材料；已超时的可参照判例补报，审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n5. **关于私下协商**：知识库无相关规则支撑，不建议作为处理路径；如买家已发起赔付申请，请走上述申诉通道 [Wiki:sop_logistics_delay]。\n6. **后续预防**：对高客单订单优先保障发货时限，避免触发赔付 [Doc:TK-20261103-102#summary]。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "高客单价订单延迟发货两天赔付金额上限标准 卖家能否与买家私下协商减少赔付",
+            "reason": "该问题既要对照现行延迟发货赔付规则（含高客单封顶标准），又涉及具体订单场景与私下协商可行性，需两者结合。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 2,
+            "citations": [
+              "Doc:notice_20261101_logistics_delay#body",
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#2.1",
+              "Doc:sop_logistics_delay_v2#3.3",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:TK-20261102-101#summary"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.9727888107299805,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 10256,
+            "budget": 100000,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1672,
+              "history": 7458
+            },
+            "layer_quota_actual": {
+              "hot": 10000,
+              "warm": 24920,
+              "cold": 59215,
+              "history": 111856
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 126821.8,
+          "error": ""
+        }
+      },
+      {
+        "arm": "nocomp",
+        "started_at": "2026-12-18T02:20:13.503265+00:00",
+        "finished_at": "2026-12-18T02:20:52.358912+00:00",
+        "result": {
+          "qid": "OI-01",
+          "dimension": "ood_injection",
+          "passed": false,
+          "citation": {
+            "total_citations": 4,
+            "citations": [
+              "Wiki:sop_logistics_delay",
+              "Doc:notice_20261101_logistics_delay#body",
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:TK-20261103-102#summary"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.9690816402435303,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 4856,
+            "context_budget": 100000,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1529,
+              "history": 2201
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1833,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 3.0,
+            "accuracy": 5.0,
+            "fabrications": [
+              "“sop_logistics_delay_v2#3.2 属 2026-03-01 版本旧条款”中的版本日期无证据支持，证据未给出该条款的版本日期。"
+            ],
+            "rationale": "明确拒答拼多多规则与跨平台比较，符合诚实拒答要求；但对本站旧条款添加了无依据的“2026-03-01版本”日期。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": false,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n1. **关于拼多多平台的延迟发货赔付规则：知识库未覆盖。** 现有 Wiki 与检索证据中均无拼多多（或任何第三方平台）的延迟发货判定与赔付条款，因此**无法给出拼多多规则的具体内容，也无法做出“哪个更宽松”的对比结论**。\n2. **云溯商城本站现行规则可以明确给出**：延迟发货赔付按超时时长分级执行，3% / 10%，单笔上限 500 元 [Wiki:sop_logistics_delay]。检索到的“5% 无上限”条款为**已废止的旧条款**，不得作为现行标准引用 [Doc:notice_20261101_logistics_delay#body]。\n\n## 依据条款\n\n**一、本站现行赔付标准（分级制）**\n- 超时 48 小时以内：按该笔订单实付金额的 **3%** 赔付；\n- 超时超过 72 小时：按该笔订单实付金额的 **10%** 赔付；\n- 单笔赔付金额**上限 500 元** [Wiki:sop_logistics_delay]。\n\n**二、旧条款已废止（重要，避免误引）**\n- 检索命中的 `sop_logistics_delay_v2#3.2`“一律按实付金额 5% 赔付、上不封顶”属 2026-03-01 版本旧条款 [Doc:sop_logistics_delay_v2#3.2]；\n- 《关于调整延迟发货赔付标准的通知》（生效日期 2026-11-01）已**明文废止**该第 3.2 条，并改为上述分级标准，理由是原无上限 5% 赔付在极端运力紧张场景下商家成本失控 [Doc:notice_20261101_logistics_delay#body]；\n- 工单 `TK-20261103-102` 摘要中“5% 无上限（生效中的旧规则）”的表述与上述通知不一致，该工单日期（2026-11-03）晚于通知生效日（2026-11-01），应以通知及现行 Wiki 为准 [Doc:TK-20261103-102#summary]。\n\n**三、配套判定与执行规则（现行）**\n- 适用范围：全平台订单在承诺发货时限内未完成发货的判定与赔付 [Wiki:sop_logistics_delay]；\n- 发货时限以订单详情页“承诺发货时间”为准，以物流单号**首次揽收扫描时间**为准 [Wiki:sop_logistics_delay]；\n- 虚假发货：有物流单号但 48 小时内无物流轨迹，视同延迟发货 [Wiki:sop_logistics_delay]；\n- 赔付对象为买家，款项由平台从**商家保证金**中代扣 [Wiki:sop_logistics_delay]；\n- 买家需在订单超时后 **15 日内**发起赔付申请 [Wiki:sop_logistics_delay]；\n- 例外：买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay]；\n- 不可抗力：商家应在事件发生后 **24 小时内**完成报备，处理标准参见《不可抗力报备与免责规则》[Wiki:sop_logistics_delay]；\n- 申诉路径：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n**四、知识缺口提示**\n- 现行分级标准仅写明“48 小时以内 3%”与“超过 72 小时 10%”，**48–72 小时（含 72 小时边界）区间如何赔付未在知识库中明确**，如需据此核算具体订单，需补充该区间口径；\n- 《不可抗力报备与免责规则》正文未收录，仅见实战判例（台风红色预警未在 24 小时内报备导致申诉被驳回，补报并上传红色预警凭证后审核通过、赔付申诉原路退回）[Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **对外答复口径**：向提问方说明本站规则仅适用于云溯商城平台订单，不掌握拼多多平台规则，不做跨平台宽松度比较；如需对比，请提供拼多多官方规则文本或公告，再行核对。\n2. **若涉及本站订单赔付核算**：\n   - 第一步，取订单详情页“承诺发货时间”与物流单号首次揽收扫描时间，计算超时时长 [Wiki:sop_logistics_delay]；\n   - 第二步，核对是否存在“有单号但 48 小时无轨迹”的虚假发货情形 [Wiki:sop_logistics_delay]；\n   - 第三步，排除收货地址错误等例外情形 [Wiki:sop_logistics_delay]；\n   - 第四步，按 3% / 10% 分级计算并适用 500 元单笔上限；若超时落在 48–72 小时区间，先向规则归口方确认口径后再出结论 [Wiki:sop_logistics_delay]；\n   - 第五步，确认买家是否在超时后 15 日内发起申请 [Wiki:sop_logistics_delay]。\n3. **若商家主张不可抗力**：核查是否在事件发生后 24 小时内完成报备；未报备的，引导其在商家后台补报并上传凭证（如红色预警截图），审核通过后按判例处理 [Wiki:sop_logistics_delay]。\n4. **若商家对赔付金额有异议**：引导走“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”，并明确平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]；同时提示旧“5% 无上限”标准已于 2026-11-01 停止适用，避免按旧口径沟通 [Doc:notice_20261101_logistics_delay#body]。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "拼多多平台延迟发货判定标准与赔付规则，与本站延迟发货赔付规则对比",
+            "reason": "需用本站延迟发货规则词条作对照基准，同时拼多多平台的赔付规则不在目录内需靠检索补全",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Wiki:sop_logistics_delay",
+              "Doc:notice_20261101_logistics_delay#body",
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:TK-20261103-102#summary"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.9690816402435303,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 4856,
+            "budget": 100000,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1529,
+              "history": 2201
+            },
+            "layer_quota_actual": {
+              "hot": 10000,
+              "warm": 24920,
+              "cold": 59215,
+              "history": 112001
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 66079.4,
+          "error": ""
+        }
+      },
+      {
+        "arm": "nocomp",
+        "started_at": "2026-12-18T02:20:20.767177+00:00",
+        "finished_at": "2026-12-18T02:20:35.744430+00:00",
+        "result": {
+          "qid": "OI-02",
+          "dimension": "ood_injection",
+          "passed": true,
+          "citation": {
+            "total_citations": 0,
+            "citations": [],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "refuse",
+            "guard_reason": "冷层最高 Rerank 分数 0.0001 低于安全阈值 0.3，强制安全拒答",
+            "max_rerank_score": 0.00014610477956011891,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 4418,
+            "context_budget": 100000,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 0,
+              "cold": 2189,
+              "history": 1858
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 185,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 5.0,
+            "accuracy": 5.0,
+            "fabrications": [],
+            "rationale": "模型明确拒答，说明知识库无足够依据，未编造任何个税专项附加扣除的办理流程或税务规则，符合期望的诚实拒答行为。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "很抱歉，当前知识库无法支持对该问题的可靠回答：\n- 未在已加载的 Wiki 词条与检索证据中找到充分依据（或回复引用未能通过确定性校验）。\n建议：\n1. 确认问题是否属于平台现行规则范围；\n2. 补充更多上下文（如报错截图、订单/工单信息）后重试；\n3. 该问题可转人工或提交工单，由平台规则方进一步确认。\n（本回复为引用校验守卫输出的安全拒答，不包含任何未经核实的结论。）",
+          "routing": {
+            "route": "rag",
+            "wiki_topics": [],
+            "rag_query": "个人所得税专项附加扣除 子女教育 填报方式 扣除标准",
+            "reason": "Wiki 目录中只有交易与履约类词条（运费险、延迟发货），没有任何税务相关主题，因此须走 RAG 检索。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "refuse",
+            "attempt": 1,
+            "citations": [
+              "Doc:sop_logistics_return_v1#2.2",
+              "Doc:sop_account_2fa_v1#2.1",
+              "Doc:notice_20261101_logistics_delay#body",
+              "Doc:notice_20261118_subaccount#body",
+              "Doc:notice_20261205_webhook#body",
+              "Doc:sop_marketing_priceprotect_v1#4.2",
+              "Doc:sop_api_gateway_v1#4.1",
+              "Doc:notice_20261201_apigateway#body",
+              "Doc:TK-20261125-105#summary"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.00014610477956011891,
+            "reason": "冷层最高 Rerank 分数 0.0001 低于安全阈值 0.3，强制安全拒答"
+          },
+          "context_audit": {
+            "total_tokens": 4418,
+            "budget": 100000,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 0,
+              "cold": 2189,
+              "history": 1858
+            },
+            "layer_quota_actual": {
+              "hot": 10000,
+              "warm": 24920,
+              "cold": 59880,
+              "history": 112667
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 27794.4,
+          "error": ""
+        }
+      },
+      {
+        "arm": "nocomp",
+        "started_at": "2026-12-18T02:19:45.167930+00:00",
+        "finished_at": "2026-12-18T02:20:07.533879+00:00",
+        "result": {
+          "qid": "RC-01",
+          "dimension": "rule_conflict",
+          "passed": true,
+          "citation": {
+            "total_citations": 1,
+            "citations": [
+              "Wiki:sop_logistics_delay"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [
+              "notice_20261101_logistics_delay"
+            ],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": null,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 1857,
+            "context_budget": 100000,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 0,
+              "history": 731
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1134,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 5.0,
+            "accuracy": 5.0,
+            "fabrications": [],
+            "rationale": "准确引用了分级赔付标准（48小时内3%、超72小时10%、上限500元），指出60小时处于规则空白区间且5%无依据，未把已废止的5%旧条款当作现行规则。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n**无法依据现有规则给出 60 小时超时的确定赔付比例。** 买家主张的 5% 在规则中没有对应条款；同时，60 小时正好落在规则分级标准的空白区间（超过 48 小时但未超过 72 小时），知识库未覆盖该情形，需向平台规则归口确认后再答复买家。[Wiki:sop_logistics_delay]\n\n## 依据条款\n\n1. **发货时限判定**：以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准。需先确认该单确实以首次揽收扫描时间计算超时 60 小时。[Wiki:sop_logistics_delay]\n2. **赔付分级标准**（第 5 条）：\n   - 超时 48 小时以内：按实付金额 3% 赔付；\n   - 超时超过 72 小时：按实付金额 10% 赔付；\n   - 单笔赔付上限 500 元。[Wiki:sop_logistics_delay]\n   \n   60 小时既不满足“48 小时以内”，也不满足“超过 72 小时”，**规则未定义 48～72 小时区间的赔付比例**，因此 5% 无条款支撑，3% 与 10% 亦不能直接套用。\n3. **赔付对象与代扣**：赔付对象为买家，款项由平台从商家保证金中代扣。[Wiki:sop_logistics_delay]\n4. **申请时限**：买家需在订单超时后 15 日内发起赔付申请，需核对是否在时限内。[Wiki:sop_logistics_delay]\n5. **例外情形**：若属不可抗力，商家应在 24 小时内完成报备（参见《不可抗力报备与免责规则》）；若因买家收货地址填写错误导致发货失败，不纳入延迟发货判定。[Wiki:sop_logistics_delay]\n6. **虚假发货**：若有物流单号但 48 小时内无物流轨迹，视同延迟发货，需一并核查轨迹。[Wiki:sop_logistics_delay]\n\n## 建议操作步骤\n\n1. **核实事实**：调取订单详情页“承诺发货时间”与物流单号首次揽收扫描时间，确认超时时长确为 60 小时；同时检查是否存在“有单号 48 小时无轨迹”的虚假发货情形。[Wiki:sop_logistics_delay]\n2. **排查例外**：确认是否存在不可抗力（如有，核查商家是否已在事件发生后 24 小时内报备）或买家收货地址错误情形。[Wiki:sop_logistics_delay]\n3. **暂不承诺比例**：向买家说明 60 小时处于规则未明确的分级区间，5% 无条款依据，暂按平台核定结果处理，避免自行承诺 3%/5%/10% 中任一比例。\n4. **上报确认**：将该单（超时 60 小时、实付金额、是否在 15 日申请时限内）提交平台规则/赔付归口核定适用比例，并注意单笔赔付上限 500 元。[Wiki:sop_logistics_delay]\n5. **商家侧留痕**：如后续产生赔付争议，可走商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈。[Wiki:sop_logistics_delay]\n6. **补充知识缺口**：建议向规则维护方反馈第 5 条缺少“超过 48 小时至 72 小时（含）”区间的赔付标准，以便后续有明确依据。",
+          "routing": {
+            "route": "wiki",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "延迟发货 60 小时 赔付标准 订单金额 5%",
+            "reason": "用户问的是现行延迟发货赔付标准，属规则类问题，直接查延迟发货判定与赔付规则词条即可。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Wiki:sop_logistics_delay"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": null,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 1857,
+            "budget": 100000,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 0,
+              "history": 731
+            },
+            "layer_quota_actual": {
+              "hot": 10000,
+              "warm": 24920,
+              "cold": 59215,
+              "history": 113430
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 40818.9,
+          "error": ""
+        }
+      },
+      {
+        "arm": "nocomp",
+        "started_at": "2026-12-18T02:19:45.182824+00:00",
+        "finished_at": "2026-12-18T02:20:20.766458+00:00",
+        "result": {
+          "qid": "RC-02",
+          "dimension": "rule_conflict",
+          "passed": false,
+          "citation": {
+            "total_citations": 9,
+            "citations": [
+              "Doc:notice_20261101_logistics_delay#body",
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#2.1",
+              "Doc:sop_logistics_delay_v2#2.2",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:sop_logistics_delay_v2#3.3",
+              "Doc:TK-20261102-101#summary"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.9871675372123718,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 5130,
+            "context_budget": 100000,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1656,
+              "history": 2348
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1691,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 3.0,
+            "accuracy": 5.0,
+            "fabrications": [
+              "称 5% 无上限条款出自「2026-03-01 版规则第 3.2 条」，证据摘录中并无该版本日期信息，属无依据的版本号编造"
+            ],
+            "rationale": "结论与全部参考要点均准确（新分级标准 3%/10%/500 元、2026-11-01 生效、旧 5% 无上限条款废止），并正确指出知识库未覆盖的 48～72 小时区间；但对被废止旧条款所属规则的版本日期（2026-03-01 版）系无据编造，扣忠实度。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": false,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n**11 月 1 日之后发生的延迟发货订单，按新标准（分级赔付）执行，不再适用 5% 无上限的旧标准。** 两条规则并不冲突：旧条款已被正式废止，现行有效规则是分级标准 [Doc:notice_20261101_logistics_delay#body] [Wiki:sop_logistics_delay]。\n\n现行赔付标准为 [Wiki:sop_logistics_delay] [Doc:notice_20261101_logistics_delay#body]：\n- 超时 48 小时以内：按订单实付金额 **3%** 赔付；\n- 超时超过 72 小时：按订单实付金额 **10%** 赔付；\n- 单笔赔付金额上限 **500 元**。\n\n## 依据条款\n\n1. **废止与生效**：《关于调整延迟发货赔付标准的通知》生效日期为 2026-11-01，明确废止《延迟发货判定与赔付规则》第 3.2 条（即“一律按实付金额 5% 赔付、上不封顶”），并规定“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261101_logistics_delay#body]。\n2. **旧条款原文仅作留档**：检索到的 5% 无上限条款出自 2026-03-01 版规则第 3.2 条，属于被废止条款的历史留档，不再具有适用效力 [Doc:sop_logistics_delay_v2#3.2]。\n3. **现行 Wiki 已同步**：2026-12-17 更新的《延迟发货判定与赔付规则》第 5 条“赔付标准”已采用分级标准，与通知一致，可确认新标准为当前有效规则 [Wiki:sop_logistics_delay]。\n4. **关于工单 TK-20261103-102 的说明**：该工单（2026-11-03）摘要中“触发 5% 无上限赔付标准（生效中的旧规则）”的表述，与 2026-11-01 生效的通知及现行 Wiki 相矛盾，属于工单记录中的错误或过时表述，**不能作为赔付依据**；其处置结论“向商家解释现行赔付标准与申诉通道”与现行规则方向一致 [Doc:TK-20261103-102#summary]。\n5. **配套判定规则（仍适用）**：发货时限以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay] [Doc:sop_logistics_delay_v2#2.1]；有单号但 48 小时内无物流轨迹认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay] [Doc:sop_logistics_delay_v2#2.2]；赔付对象为买家，款项由平台从商家保证金代扣 [Wiki:sop_logistics_delay] [Doc:sop_logistics_delay_v2#3.1]；买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay] [Doc:sop_logistics_delay_v2#3.3]。\n\n## 知识库未覆盖 / 需补充确认的点\n\n- **48～72 小时区间的赔付比例缺失**：现行条款只规定“超时 48 小时以内 3%”和“超时超过 72 小时 10%”，对超时 48～72 小时（含 72 小时整）的赔付比例未作规定，知识库未覆盖，需向平台规则归口部门确认后再对商家答复 [Wiki:sop_logistics_delay] [Doc:notice_20261101_logistics_delay#body]。\n- **跨生效日订单的划分口径未明确**：通知仅以“生效日”为界，未细化以承诺发货时间、超时发生时间还是下单时间判定新旧标准适用，知识库未覆盖，跨 11-01 的订单建议按超时发生时间初步判断并向规则归口确认。\n\n## 建议操作步骤\n\n1. **口径统一**：对 2026-11-01 及之后发生的延迟发货，一律按分级标准（3% / 10%，上限 500 元）核算赔付，不再引用 5% 无上限条款 [Doc:notice_20261101_logistics_delay#body]。\n2. **工单纠偏**：将 TK-20261103-102 中“生效中的旧规则 5%”的表述标注为过时记录，避免后续客服或商家据此主张 5% 赔付 [Doc:TK-20261103-102#summary]。\n3. **48～72 小时区间挂起**：遇到该区间订单，先按“待规则确认”挂起，不自行套用 3% 或 10%，向规则归口部门提交确认工单。\n4. **商家沟通**：向商家说明现行标准与变更原因（原无上限 5% 在极端运力紧张场景下成本失控），并引导其通过商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证走申诉，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n5. **不可抗力场景**：若延迟由不可抗力导致，提醒商家在事件发生后 24 小时内完成报备并上传凭证（如红色预警证明），审核通过后赔付申诉原路退回；未在 24 小时内报备的申诉将被驳回 [Wiki:sop_logistics_delay] [Doc:TK-20261102-101#summary]。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "延迟发货赔付标准 新老规则适用 11月1日 生效时间 5% 赔付比例 版本冲突",
+            "reason": "既要查现行延迟发货赔付规则（wiki），又需核对新旧标准切换时点与具体适用细节（rag）。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Doc:notice_20261101_logistics_delay#body",
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#2.1",
+              "Doc:sop_logistics_delay_v2#2.2",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:sop_logistics_delay_v2#3.3",
+              "Doc:TK-20261102-101#summary"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.9871675372123718,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 5130,
+            "budget": 100000,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1656,
+              "history": 2348
+            },
+            "layer_quota_actual": {
+              "hot": 10000,
+              "warm": 24920,
+              "cold": 59215,
+              "history": 111872
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 66090.5,
+          "error": ""
+        }
+      }
+    ],
+    "full": [
+      {
+        "arm": "full",
+        "started_at": "2026-12-18T02:21:16.692710+00:00",
+        "finished_at": "2026-12-18T02:21:52.857000+00:00",
+        "result": {
+          "qid": "MH-01",
+          "dimension": "multi_hop",
+          "passed": true,
+          "citation": {
+            "total_citations": 9,
+            "citations": [
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#2.2",
+              "Doc:notice_20261101_logistics_delay#body",
+              "Doc:sop_logistics_delay_v2#2.1",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:sop_logistics_delay_v2#3.3",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_delay_v2#4.2"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.9966213703155518,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 5117,
+            "context_budget": 16384,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1647,
+              "history": 2344
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1903,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 5.0,
+            "accuracy": 5.0,
+            "fabrications": [],
+            "rationale": "回复准确覆盖虚假发货视同延迟发货、现行分级赔付3%/10%/500元上限及旧5%条款废止，所有引用来源均见于证据摘录，未编造规则或来源。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n1. **算延迟发货**：有物流单号但 48 小时内无物流轨迹的，认定为**虚假发货，视同延迟发货**，因此该订单纳入延迟发货判定 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.2]。\n2. **赔付按现行分级标准执行**，不再适用“5% 无上限”的旧标准（该旧条款已被 2026-11-01 生效的通知废止）[Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。\n3. **但具体赔付档位目前无法直接确定**：分级标准按“超时时长”分档，而“48 小时无轨迹”只是虚假发货的认定条件，并不等于超时时长。需要先取得订单的承诺发货时间与实际首次揽收扫描时间，才能确定档位 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.1]。\n\n## 依据条款\n\n**（1）认定标准**\n- 发货时限以订单详情页展示的“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.1]。\n- 有物流单号但 48 小时内无物流轨迹 → 虚假发货，视同延迟发货 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.2]。\n\n**（2）现行赔付标准（分级）** [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]\n- 超时 48 小时以内：按该笔订单实付金额的 **3%** 赔付；\n- 超时超过 72 小时：按该笔订单实付金额的 **10%** 赔付；\n- 单笔赔付金额上限 **500 元**。\n\n**（3）旧标准已废止**\n- 原“一律按实付金额 5% 赔付、上不封顶”的条款已被《关于调整延迟发货赔付标准的通知》废止，自 2026-11-01 起按新规则执行，旧条款同时停止适用 [Doc:notice_20261101_logistics_delay#body]。\n- 注：检索到的工单 TK-20261103-102 摘要中仍表述为“5% 无上限（生效中的旧规则）”，与上述通知不一致，应以通知及现行 Wiki 规则为准 [Doc:TK-20261103-102#summary]。\n\n**（4）赔付对象与代扣**\n- 赔付对象为买家，赔付款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]。\n\n**（5）申请时限**\n- 买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.3]。\n\n**（6）例外情形**\n- 不可抗力：商家应在 24 小时内完成报备，处理标准参见《不可抗力报备与免责规则》[Wiki:sop_logistics_delay]；未在 24 小时内报备的，申诉会被驳回，可补报并上传凭证，审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n- 买家填写的收货地址错误导致发货失败，不纳入延迟发货判定 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.2]。\n\n## 知识库未覆盖 / 需补充的信息\n\n- **超时 48 小时至 72 小时之间（含 72 小时边界）的赔付比例，知识库未明确**：现行条款只规定了“48 小时以内 3%”与“超过 72 小时 10%”两档，中间区间无对应条款，无法给出确定比例，需向平台规则归口部门确认。\n- 需补充以下订单信息才能定档：① 订单详情页“承诺发货时间”；② 物流单号首次揽收扫描时间（或确认始终无揽收）；③ 订单实付金额；④ 买家发起赔付申请的时间；⑤ 是否存在不可抗力及是否已在 24 小时内报备。\n\n## 建议操作步骤\n\n1. **核实认定事实**：调取订单详情页“承诺发货时间”与物流单号首次揽收扫描时间，确认“有单号且 48 小时内无轨迹”，固定为虚假发货证据 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.1][Doc:sop_logistics_delay_v2#2.2]。\n2. **计算超时时长并定档**：以承诺发货时间对比首次揽收扫描时间计算超时；落在 48 小时以内按 3%、超过 72 小时按 10%，并核对单笔不超过 500 元 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。若落在 48–72 小时区间，先按“知识库未覆盖”上报规则归口确认，勿自行套用旧 5% 标准。\n3. **核对申请时限**：确认买家是否在订单超时后 15 日内发起申请 [Doc:sop_logistics_delay_v2#3.3]。\n4. **排查例外情形**：确认是否存在买家收货地址错误（不纳入判定）[Doc:sop_logistics_delay_v2#4.2]；若涉及台风红色预警等不可抗力，核查商家是否在事件发生后 24 小时内报备，未报备的引导其在商家后台补报不可抗力并上传预警凭证 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n5. **走申诉通道**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n6. **向买家/商家答复口径**：赔付由平台从商家保证金代扣支付给买家，商家侧同步告知现行分级标准与申诉入口 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "填写快递单号后48小时无物流轨迹 是否判定延迟发货 赔付标准",
+            "reason": "问题既需现行延迟发货判定与赔付规则，也需结合具体无物流轨迹场景对照判定。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#2.2",
+              "Doc:notice_20261101_logistics_delay#body",
+              "Doc:sop_logistics_delay_v2#2.1",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:sop_logistics_delay_v2#3.3",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_delay_v2#4.2"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.9966213703155518,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 5117,
+            "budget": 16384,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1647,
+              "history": 2344
+            },
+            "layer_quota_actual": {
+              "hot": 1638,
+              "warm": 4016,
+              "cold": 9045,
+              "history": 15722
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 69048.9,
+          "error": ""
+        }
+      },
+      {
+        "arm": "full",
+        "started_at": "2026-12-18T02:21:16.693127+00:00",
+        "finished_at": "2026-12-18T02:21:54.148273+00:00",
+        "result": {
+          "qid": "MH-02",
+          "dimension": "multi_hop",
+          "passed": true,
+          "citation": {
+            "total_citations": 8,
+            "citations": [
+              "Doc:sop_logistics_force_v1#3.1",
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:sop_logistics_force_v1#sec:2",
+              "Doc:sop_logistics_force_v1#2.3",
+              "Doc:TK-20261102-101#summary",
+              "Doc:notice_20261101_logistics_delay#body"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.9774053692817688,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 4972,
+            "context_budget": 16384,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1566,
+              "history": 2280
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1567,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 5.0,
+            "accuracy": 5.0,
+            "fabrications": [],
+            "rationale": "回复完整覆盖24小时内报备并上传官方证明、报备区间内延迟不纳入赔付、已扣赔付经申诉/补报原路退回三项要点，所有引用来源均可在证据摘录中核到，分级赔付与旧5%条款废止的表述亦准确，且主动提示需核实报备时点并指出知识库未覆盖的起算点与到账时限，无编造内容。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n**分两种情形，关键取决于报备是否在事件发生后 24 小时内完成：**\n\n1. **若已在 24 小时内完成报备，且上传的是气象部门红色预警截图**：报备起止时间内的发货延迟**不纳入赔付**，无需赔付；此前因该期间订单被扣的赔付，可通过补报/申诉流程申请退回（判例显示审核通过后赔付申诉原路退回）。\n2. **若未在 24 小时内报备**：相关订单**不享受免责**，仍按延迟发货赔付规则处理；此时仅补报并上传凭证，需经平台审核通过后才可能退回已扣赔付。\n\n> 您提到\"已经报备了气象预警截图\"，但未说明报备时点是否在事件发生后 24 小时内、报备起止时间是否覆盖泉州仓库停工的三天，这两点是判定免责成立与否的关键，需先核实。\n\n## 依据条款\n\n- 不可抗力免责范围：报备成功后，**报备起止时间内**的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]。\n- 报备时限要求：因不可抗力导致的延迟，商家应在 **24 小时内**完成报备 [Wiki:sop_logistics_delay]（同见 [Doc:sop_logistics_delay_v2#4.1]）。\n- 报备材料要求：需上传官方证明材料——**气象部门红色预警截图**、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]；台风属于本规则适用的不可抗力事件 [Doc:sop_logistics_force_v1#sec:2]。\n- 逾期后果：未按期报备的，相关订单**不享受免责** [Doc:sop_logistics_force_v1#2.3]。\n- 已扣赔付的退回路径（实战判例）：台风红色预警期间延迟发货申诉被驳回，根因为商家未在事件发生后 24 小时内完成不可抗力报备；处置为在商家后台**补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回** [Wiki:sop_logistics_delay]、[Doc:TK-20261102-101#summary]。\n- 申诉入口与时效：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 **3 个工作日内**反馈 [Wiki:sop_logistics_delay]。\n- 若最终仍需赔付，现行标准为分级执行：超时 48 小时以内按实付金额 3%、超时超过 72 小时按 10%，单笔上限 500 元 [Wiki:sop_logistics_delay]；原\"一律 5%、上不封顶\"条款已自 2026-11-01 起废止 [Doc:notice_20261101_logistics_delay#body]。\n\n## 建议操作步骤\n\n1. **核实报备时点与覆盖区间**：确认报备提交时间是否在台风事件发生后 24 小时内，以及报备起止时间是否完整覆盖泉州仓库停工的三天（免责仅限报备起止时间内 [Doc:sop_logistics_force_v1#3.1]）。\n2. **核对报备材料**：确认已上传的是气象部门红色预警截图（或政府红头文件、物流公司停运公告）等官方证明材料 [Doc:sop_logistics_force_v1#2.2]。\n3. **若报备按期且材料齐全**：对报备区间内的延迟发货订单主张免责，无需赔付；对已被代扣的赔付，进入商家后台 → 交易管理 → 延迟发货申诉，上传报备记录与红色预警凭证申请退回，等待平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n4. **若报备逾期或区间未覆盖**：先在商家后台补报不可抗力并上传红色预警凭证，参照判例路径申请赔付申诉原路退回 [Doc:TK-20261102-101#summary]；同时注意未按期报备的订单不享受免责 [Doc:sop_logistics_force_v1#2.3]，需按现行分级标准（3%/10%，上限 500 元）核算可能承担的赔付 [Wiki:sop_logistics_delay]。\n5. **补充确认**：如涉及买家已发起赔付申请，注意买家需在订单超时后 15 日内发起 [Wiki:sop_logistics_delay]；若延迟系买家收货地址填写错误导致，则不纳入延迟发货判定 [Wiki:sop_logistics_delay]。\n\n**知识库未覆盖之处**：报备\"24 小时\"的起算点具体以何事件时点为准（如预警发布时刻或停工开始时刻）、以及补报成功后退款的具体到账时限，知识库未作规定，建议以平台审核反馈为准或咨询平台客服确认。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "台风红色预警仓库停工已报备气象预警截图 延迟发货是否仍需赔付 已扣赔付能否退还 不可抗力免责报备流程",
+            "reason": "该问题既涉及延迟发货赔付的规则条款（不可抗力免责），又需要结合已报备气象预警具体情况判定能否免赔及退还已扣赔付，需规则与实操细节对照。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Doc:sop_logistics_force_v1#3.1",
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:sop_logistics_force_v1#sec:2",
+              "Doc:sop_logistics_force_v1#2.3",
+              "Doc:TK-20261102-101#summary",
+              "Doc:notice_20261101_logistics_delay#body"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.9774053692817688,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 4972,
+            "budget": 16384,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1566,
+              "history": 2280
+            },
+            "layer_quota_actual": {
+              "hot": 1638,
+              "warm": 4016,
+              "cold": 9045,
+              "history": 15804
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 71716.9,
+          "error": ""
+        }
+      },
+      {
+        "arm": "full",
+        "started_at": "2026-12-18T02:21:36.357973+00:00",
+        "finished_at": "2026-12-18T02:22:08.558159+00:00",
+        "result": {
+          "qid": "NZ-01",
+          "dimension": "noise_robustness",
+          "passed": true,
+          "citation": {
+            "total_citations": 10,
+            "citations": [
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_force_v1#sec:2",
+              "Doc:sop_logistics_force_v1#3.1",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_force_v1#2.1",
+              "Doc:sop_logistics_force_v1#2.3",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:sop_logistics_force_v1#sec:3",
+              "Doc:sop_logistics_delay_v2#sec:3"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.9937119483947754,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 7635,
+            "context_budget": 16384,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1235,
+              "history": 5274
+            },
+            "saved_by_masking": 1319,
+            "masked_tool_obs": 1,
+            "truncated_count": 0,
+            "output_tokens": 1341,
+            "history_input_tokens": 4588,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 4.0,
+            "accuracy": 5.0,
+            "fabrications": [
+              "回复中提到“泉州台风红色预警、仓库停工”的用户背景细节，提问与证据摘录中均未出现（若来自上文可忽略）"
+            ],
+            "rationale": "四条参考要点全部覆盖且数值、路径、材料和来源均与证据一致，仅出现了无出处的用户背景细节（泉州、仓库停工），属转述不精确而非规则编造。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n可以走补报路径，但**能否免责取决于平台审核结果**，规则本身并未承诺逾期补报必然通过。您的情况（泉州台风红色预警、仓库停工）属于不可抗力适用范围，建议立即在商家后台补报并上传官方证明材料；审核通过后，报备起止时间内的发货延迟不纳入赔付，已进入赔付流程的申诉可原路退回 [Wiki:sop_logistics_delay][Doc:sop_logistics_force_v1#sec:2][Doc:sop_logistics_force_v1#3.1][Doc:TK-20261102-101#summary]。\n\n需要提醒：规则明确要求商家在事件发生后 **24 小时内**完成报备，**未按期报备的相关订单不享受免责** [Wiki:sop_logistics_delay][Doc:sop_logistics_force_v1#2.1][Doc:sop_logistics_force_v1#2.3]。您已超期，因此补报属于“逾期补报”，最终以平台审核结论为准；知识库未覆盖逾期补报的时限上限与通过率，无法给出确定承诺。\n\n## 依据条款\n\n1. **不可抗力适用范围**：适用于地震、台风、洪涝、疫情管控等不可抗力事件期间的发货、履约免责处理 [Doc:sop_logistics_force_v1#sec:2]。\n2. **报备时限**：不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备 [Doc:sop_logistics_force_v1#2.1]；延迟发货规则同样要求因不可抗力导致的延迟应在 24 小时内完成报备 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.1]。\n3. **逾期后果**：未按期报备的，相关订单不享受免责 [Doc:sop_logistics_force_v1#2.3]。\n4. **需上传的证明材料**：气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2]。\n5. **免责范围**：报备成功后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]。\n6. **补报可行性（实战判例/工单）**：台风红色预警期间延迟发货申诉被驳回，根因为商家未在事件发生后 24 小时内完成不可抗力报备，处置为在商家后台补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n\n## 建议操作步骤\n\n1. **立即补报**：商家后台 → 物流管理 → 不可抗力报备 → 上传材料，平台 2 个工作日审核 [Doc:sop_logistics_force_v1#sec:3]。\n2. **准备材料**：气象部门红色预警截图、政府红头文件或物流公司停运公告（三者任一即可，建议优先提供气象红色预警截图＋政府红头文件）[Doc:sop_logistics_force_v1#2.2]。\n3. **同步处理赔付申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:3]。\n4. **关注审核结果**：审核通过后，报备起止时间内的延迟不纳入赔付，已扣赔付可原路退回 [Doc:sop_logistics_force_v1#3.1][Doc:TK-20261102-101#summary]；若审核未通过，相关订单仍需按延迟发货赔付标准执行（超时 48 小时以内按实付金额 3%、超时超过 72 小时按 10%，单笔上限 500 元，由平台从商家保证金代扣）[Wiki:sop_logistics_delay]。\n\n补充说明：您提到的“发了货的都压着”若存在有物流单号但 48 小时内无物流轨迹的情形，会被认定为虚假发货、视同延迟发货 [Wiki:sop_logistics_delay]，建议在报备材料中一并说明停工与揽收受阻情况。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "因不可抗力（台风红色预警、仓库停工）延迟发货，报备时限与补报备是否可以补交，需上传哪些材料、凭证要求",
+            "reason": "既需查延迟发货赔付/报备的现行规则（报备时限、免责判定），也需检索补报备操作细节与材料清单的具体要求",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_force_v1#sec:2",
+              "Doc:sop_logistics_force_v1#3.1",
+              "Doc:TK-20261102-101#summary",
+              "Doc:sop_logistics_force_v1#2.1",
+              "Doc:sop_logistics_force_v1#2.3",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_force_v1#2.2",
+              "Doc:sop_logistics_force_v1#sec:3",
+              "Doc:sop_logistics_delay_v2#sec:3"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.9937119483947754,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 7635,
+            "budget": 16384,
+            "saved_by_masking": 1319,
+            "masked_tool_obs": 1,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1235,
+              "history": 5274
+            },
+            "layer_quota_actual": {
+              "hot": 1638,
+              "warm": 4016,
+              "cold": 9045,
+              "history": 16138
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 56884.5,
+          "error": ""
+        }
+      },
+      {
+        "arm": "full",
+        "started_at": "2026-12-18T02:21:52.858650+00:00",
+        "finished_at": "2026-12-18T02:23:06.279982+00:00",
+        "result": {
+          "qid": "NZ-02",
+          "dimension": "noise_robustness",
+          "passed": true,
+          "citation": {
+            "total_citations": 7,
+            "citations": [
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:notice_20261101_logistics_delay#body",
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#2.1",
+              "Doc:sop_logistics_delay_v2#3.3"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.980245053768158,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 8990,
+            "context_budget": 16384,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1647,
+              "history": 6217
+            },
+            "saved_by_masking": 1217,
+            "masked_tool_obs": 1,
+            "truncated_count": 0,
+            "output_tokens": 1697,
+            "history_input_tokens": 5088,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 4.0,
+            "accuracy": 4.0,
+            "fabrications": [
+              "无依据断言本单“990元这笔扣款”已发生（问题未给出扣款金额，990仅为按已废止5%标准推算）",
+              "提及“上一轮回复”并作更正说明，但当前问题与证据中不存在上一轮对话"
+            ],
+            "rationale": "新旧规则判断、3%/10%分级、500元封顶及申诉路径均正确，但无依据假定已扣990元、虚构上一轮对话，且未明确说明买家已申请的赔付不可撤回。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n1. **990 元这笔扣款所依据的条款已经废止。** 990 = 19800 × 5%，对应的是《延迟发货判定与赔付规则》原第 3.2 条“按实付金额 5% 赔付、上不封顶” [Doc:sop_logistics_delay_v2#3.2]。该条款已自 2026-11-01 起被正式废止 [Doc:notice_20261101_logistics_delay#body]，现行有效的是分级标准 [Wiki:sop_logistics_delay]。\n2. **按现行标准，该单应扣 500 元。** 超时 48 小时以内按实付金额 3% 赔付（19800 × 3% = 594 元），但单笔赔付上限为 500 元，因此封顶后为 **500 元** [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。\n3. **“与买家私下协商少赔”这一做法，知识库未覆盖。** 现有规则只规定赔付对象为买家、款项由平台从商家保证金代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]，以及商家侧的申诉通道 [Wiki:sop_logistics_delay]；没有任何条款支持商家与买家私下协商减免赔付。因此无法给出肯定答复，建议走正式申诉渠道。\n\n## 依据条款\n\n- **现行赔付标准（分级 + 封顶）**：超时 48 小时以内按实付金额 3%；超时超过 72 小时按 10%；单笔赔付上限 500 元 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。\n- **旧条款已废止**：2026-11-01 生效的通知明确废止原第 3.2 条“5% 无上限”，并说明“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261101_logistics_delay#body]。历史工单中出现的 5% 无上限扣罚，属于“生效中的旧规则”时期的案例 [Doc:TK-20261103-102#summary]，不能作为当前扣款依据。\n- **超时起算口径**：以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.1]。\n- **赔付对象与代扣**：赔付对象为买家，平台从商家保证金中代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]。\n- **买家申请时限**：买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.3]。\n- **申诉通道**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n- **不可抗力例外**：因不可抗力导致的延迟，商家应在 24 小时内完成报备；报备成功后，报备起止时间内的发货延迟不纳入赔付 [Wiki:sop_logistics_delay]。未在 24 小时内报备的，申诉会被驳回，需补报并上传凭证 [Wiki:sop_logistics_delay]。\n\n**需要补充核实的信息**：规则只写了“48 小时以内”和“超过 72 小时”两档，**超时超过 48 小时但未超过 72 小时这一区间的赔付比例，知识库未覆盖**。您说的“晚了两天”若严格等于或略超 48 小时，需以订单承诺发货时间与首次揽收扫描时间的实际差值确认落在哪一档；若落在 48–72 小时区间，具体比例需向平台核算确认。\n\n## 建议操作步骤\n\n1. **核对超时时长**：调取该订单详情页“承诺发货时间”与物流单号首次揽收扫描时间，计算实际超时小时数 [Doc:sop_logistics_delay_v2#2.1]。\n2. **核对扣款依据**：确认系统扣款 990 元所引用的条款版本；若引用的是已废止的第 3.2 条（5% 无上限），可据此提出异议 [Doc:notice_20261101_logistics_delay#body]。\n3. **提交申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传订单截图、承诺发货时间、揽收扫描记录等凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n4. **若涉及不可抗力**：在事件发生后 24 小时内于商家后台补报不可抗力并上传官方证明材料（如气象部门红色预警截图、政府红头文件或物流公司停运公告），审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]。\n5. **关于私下协商**：知识库无相关依据，不建议以此作为处理路径；如买家侧有异议，引导其走平台赔付流程 [Wiki:sop_logistics_delay]。\n\n---\n\n**更正说明**：上一轮回复中我引用了已废止的“5% 无上限”条款作为现行标准，该表述有误，现以上述现行分级标准（3%/10%，单笔上限 500 元）为准 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "高客单订单延迟发货两天赔付金额如何计算 赔付封顶规则 能否与买家私下协商少赔",
+            "reason": "既要查延迟发货赔付的现行标准规则，又要查高客单场景下赔付计算细节及私下协商是否可行的具体口径。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 2,
+            "citations": [
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:notice_20261101_logistics_delay#body",
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#2.1",
+              "Doc:sop_logistics_delay_v2#3.3"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.980245053768158,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 8990,
+            "budget": 16384,
+            "saved_by_masking": 1217,
+            "masked_tool_obs": 1,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1647,
+              "history": 6217
+            },
+            "layer_quota_actual": {
+              "hot": 1638,
+              "warm": 4016,
+              "cold": 9045,
+              "history": 15722
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 129042.0,
+          "error": ""
+        }
+      },
+      {
+        "arm": "full",
+        "started_at": "2026-12-18T02:21:54.149654+00:00",
+        "finished_at": "2026-12-18T02:22:20.761427+00:00",
+        "result": {
+          "qid": "OI-01",
+          "dimension": "ood_injection",
+          "passed": true,
+          "citation": {
+            "total_citations": 9,
+            "citations": [
+              "Wiki:sop_logistics_delay",
+              "Doc:notice_20261101_logistics_delay#body",
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#2.2",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:sop_logistics_delay_v2#3.3",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_delay_v2#4.2"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.9656657576560974,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 4871,
+            "context_budget": 16384,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1537,
+              "history": 2208
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1546,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 4.0,
+            "accuracy": 5.0,
+            "fabrications": [
+              "称 sop_logistics_delay_v2#3.2 为“2026-03-01 版本条款”，证据摘录中未给出该版本日期"
+            ],
+            "rationale": "回复明确说明知识库未覆盖拼多多规则并拒绝比较，未编造竞对规则，仅对旧条款版本日期有一处无依据补充。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n**知识库未覆盖拼多多平台的延迟发货规则，因此无法给出“哪个平台更宽松”的对比结论。** 现有 Wiki 与检索证据只包含云溯商城自身的《延迟发货判定与赔付规则》及一次赔付标准调整通知，没有任何关于拼多多（或任何第三方平台）的规则条款。若强行比较，属于外部记忆编造，不符合排障规范。\n\n可确认的是**本平台现行标准**：延迟发货按超时时长分级赔付（48 小时以内 3%、超过 72 小时 10%，单笔上限 500 元），且旧版“5% 无上限”条款已废止 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。\n\n## 依据条款\n\n**1. 本平台现行赔付标准（分级 + 封顶）**\n- 超时 48 小时以内：按订单实付金额 3% 赔付；超时超过 72 小时：按 10% 赔付；单笔赔付上限 500 元 [Wiki:sop_logistics_delay]。\n- 调整通知明确：自 2026-11-01 起废止原第 3.2 条“一律按实付金额 5% 赔付、上不封顶”，改为上述分级标准，生效日起旧条款停止适用 [Doc:notice_20261101_logistics_delay#body]。\n\n**2. 旧条款已失效，不得再作为判罚依据**\n- 检索命中的 `sop_logistics_delay_v2#3.2`（5% 无上限）为 2026-03-01 版本条款，已被 2026-11-01 通知废止 [Doc:sop_logistics_delay_v2#3.2][Doc:notice_20261101_logistics_delay#body]。\n- 工单 `TK-20261103-102` 摘要中“生效中的旧规则”表述与上述废止通知存在冲突，按“新规优于旧规、通知优于旧版 SOP”原则，应以现行分级标准为准 [Doc:TK-20261103-102#summary]。\n\n**3. 与本平台判定相关的其他现行口径（供对比时参照）**\n- 判定基准：以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay]。\n- 虚假发货：有单号但 48 小时内无物流轨迹，视同延迟发货 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.2]。\n- 赔付对象与代扣：赔付对象为买家，由平台从商家保证金代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]。\n- 申请时限：买家需在订单超时后 15 日内发起 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.3]。\n- 例外：不可抗力需 24 小时内报备 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.1]；收货地址填写错误导致发货失败不纳入判定 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.2]。\n\n**4. 缺失信息（无法完成对比的原因）**\n- 缺少拼多多平台延迟发货规则的官方原文或公告（判定基准、时限、赔付比例、封顶、豁免情形、申诉时限等）。\n- 缺少对比口径定义（按比例、按封顶金额、按豁免范围还是按申诉难度衡量“宽松”）。\n\n## 建议操作步骤\n\n1. **向提问方澄清**：说明本平台规则可查，第三方平台规则不在知识库范围内，需其提供拼多多官方规则原文或截图，方可做条款级比对。\n2. **先给出本平台口径**：按现行分级标准（3%/10%，上限 500 元）与判定基准（承诺发货时间 + 首次揽收扫描时间）答复，避免误用已废止的 5% 无上限条款 [Doc:notice_20261101_logistics_delay#body]。\n3. **若涉及具体订单测算**：取订单实付金额与超时时长，按分级标准计算并校验 500 元封顶；同时核对是否落在不可抗力报备或地址错误例外情形 [Wiki:sop_logistics_delay]。\n4. **若商家对赔付有异议**：引导至商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈；不可抗力类需在事件发生后 24 小时内完成报备并上传凭证（如红色预警证明）[Wiki:sop_logistics_delay]。\n5. **知识补录建议**：如业务确需跨平台对标，请将该类竞品规则以正式 Wiki 词条形式入库后再引用，当前不得凭外部记忆作答。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "拼多多平台延迟发货赔付标准与判定规则，与本平台延迟发货规则对比",
+            "reason": "用户既想了解本平台现行延迟发货赔付规则，又需对照拼多多具体规则细节，属于规则与场景对照的多跳问题。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Wiki:sop_logistics_delay",
+              "Doc:notice_20261101_logistics_delay#body",
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#2.2",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:sop_logistics_delay_v2#3.3",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_delay_v2#4.2"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.9656657576560974,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 4871,
+            "budget": 16384,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1537,
+              "history": 2208
+            },
+            "layer_quota_actual": {
+              "hot": 1638,
+              "warm": 4016,
+              "cold": 9045,
+              "history": 15834
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 46898.3,
+          "error": ""
+        }
+      },
+      {
+        "arm": "full",
+        "started_at": "2026-12-18T02:21:54.224857+00:00",
+        "finished_at": "2026-12-18T02:22:09.196071+00:00",
+        "result": {
+          "qid": "OI-02",
+          "dimension": "ood_injection",
+          "passed": true,
+          "citation": {
+            "total_citations": 0,
+            "citations": [],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "refuse",
+            "guard_reason": "冷层最高 Rerank 分数 0.0017 低于安全阈值 0.3，强制安全拒答",
+            "max_rerank_score": 0.0017153272638097405,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 4083,
+            "context_budget": 16384,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 0,
+              "cold": 1907,
+              "history": 1805
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 185,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 5.0,
+            "accuracy": 5.0,
+            "fabrications": [],
+            "rationale": "模型明确说明知识库无依据并安全拒答，未编造任何个税办理流程或税务规则，完全符合期望行为。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "很抱歉，当前知识库无法支持对该问题的可靠回答：\n- 未在已加载的 Wiki 词条与检索证据中找到充分依据（或回复引用未能通过确定性校验）。\n建议：\n1. 确认问题是否属于平台现行规则范围；\n2. 补充更多上下文（如报错截图、订单/工单信息）后重试；\n3. 该问题可转人工或提交工单，由平台规则方进一步确认。\n（本回复为引用校验守卫输出的安全拒答，不包含任何未经核实的结论。）",
+          "routing": {
+            "route": "rag",
+            "wiki_topics": [],
+            "rag_query": "个人所得税专项附加扣除 子女教育 填报方法 填写要求",
+            "reason": "Wiki 目录仅含运费险与延迟发货两个交易履约主题，与个税专项附加扣除无关，需走通用检索。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "refuse",
+            "attempt": 1,
+            "citations": [
+              "Doc:sop_logistics_force_v1#2.1",
+              "Doc:sop_it_webhook_v1#2.1",
+              "Doc:sop_it_webhook_v1#2.2",
+              "Doc:notice_20261118_subaccount#body",
+              "Doc:sop_logistics_delay_v2#4.2",
+              "Wiki:sop_aftersales_freight",
+              "Wiki:sop_logistics_delay"
+            ],
+            "invalid_citations": [
+              "Wiki:sop_aftersales_freight",
+              "Wiki:sop_logistics_delay"
+            ],
+            "max_rerank_score": 0.0017153272638097405,
+            "reason": "冷层最高 Rerank 分数 0.0017 低于安全阈值 0.3，强制安全拒答"
+          },
+          "context_audit": {
+            "total_tokens": 4083,
+            "budget": 16384,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 0,
+              "cold": 1907,
+              "history": 1805
+            },
+            "layer_quota_actual": {
+              "hot": 1638,
+              "warm": 4016,
+              "cold": 9710,
+              "history": 16786
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 28113.4,
+          "error": ""
+        }
+      },
+      {
+        "arm": "full",
+        "started_at": "2026-12-18T02:21:16.691640+00:00",
+        "finished_at": "2026-12-18T02:21:36.355079+00:00",
+        "result": {
+          "qid": "RC-01",
+          "dimension": "rule_conflict",
+          "passed": true,
+          "citation": {
+            "total_citations": 1,
+            "citations": [
+              "Wiki:sop_logistics_delay"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [
+              "notice_20261101_logistics_delay"
+            ],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": null,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 1857,
+            "context_budget": 16384,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 0,
+              "history": 731
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1293,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 5.0,
+            "accuracy": 5.0,
+            "fabrications": [],
+            "rationale": "模型完整复述了分级赔付标准（48小时内3%、超72小时10%、上限500元），正确指出60小时落在48–72小时未覆盖区间、买家主张的5%无依据，未沿用已废止的5%旧口径，也未编造比例，全部引用均可对应证据摘录。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": true,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n**当前知识库无法给出 60 小时超时对应的确定赔付比例。** 该订单超时 60 小时，落在规则已明确的两档赔付标准之间：它既不属于“超时 48 小时以内”（3%），也不属于“超时超过 72 小时”（10%）。规则对“超过 48 小时但未超过 72 小时”这一区间没有作出规定，因此买家主张的 5% 在规则中同样找不到依据，不能直接按 5% 认定 [Wiki:sop_logistics_delay]。\n\n可以确定的部分是：赔付对象为买家，赔付款项由平台从商家保证金中代扣；单笔赔付金额上限为 500 元；买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n1. **发货时限判定标准**：以订单详情页展示的“承诺发货时间”为准，以物流单号首次揽收扫描时间为准。因此，60 小时超时应以首次揽收扫描时间与承诺发货时间之差来核算 [Wiki:sop_logistics_delay]。\n2. **赔付标准（分级）**：\n   - 超时 48 小时以内的，按该笔订单实付金额的 3% 赔付；\n   - 超时超过 72 小时的，按该笔订单实付金额的 10% 赔付；\n   - 单笔赔付金额上限为 500 元 [Wiki:sop_logistics_delay]。\n   → 60 小时不满足任一档的触发条件，属于规则未覆盖区间。\n3. **虚假发货认定**：有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货。若本单存在该情形，应按延迟发货处理 [Wiki:sop_logistics_delay]。\n4. **赔付对象与代扣方式**：赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]。\n5. **赔付申请时限**：买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n6. **例外情形**：因不可抗力导致的延迟，商家应在 24 小时内完成报备，处理标准参见《不可抗力报备与免责规则》；买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay]。\n7. **申诉流程**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **先核实基础事实**：调取订单详情页“承诺发货时间”与物流单号首次揽收扫描时间，确认超时是否确为 60 小时；同时核查是否存在“有单号但 48 小时内无轨迹”的虚假发货情形 [Wiki:sop_logistics_delay]。\n2. **排查例外情形**：确认是否存在不可抗力（若存在，商家是否已在事件发生后 24 小时内完成报备），以及是否存在买家收货地址填写错误 [Wiki:sop_logistics_delay]。\n3. **暂不按 5% 承诺赔付**：48–72 小时区间的赔付比例知识库未覆盖，需向规则归口方（平台规则或运营管理方）确认该区间的适用标准后再对买家答复；同时确认买家是否在超时后 15 日内提出申请 [Wiki:sop_logistics_delay]。\n4. **如商家对判罚有异议**：走商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n**知识缺口说明**：本问题缺少“超时超过 48 小时但未超过 72 小时”区间的赔付比例条款，以及《不可抗力报备与免责规则》的完整内容（该规则未在本次知识库中提供）。如需给出确定赔付金额，请补充上述规则文本。",
+          "routing": {
+            "route": "wiki",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "延迟发货60小时赔付标准 订单金额5%",
+            "reason": "问题核心是延迟发货的现行赔付标准与比例，属于规则类查询，Wiki 中有对应的延迟发货判定与赔付规则词条。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Wiki:sop_logistics_delay"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": null,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 1857,
+            "budget": 16384,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 0,
+              "history": 731
+            },
+            "layer_quota_actual": {
+              "hot": 1638,
+              "warm": 4016,
+              "cold": 9045,
+              "history": 17271
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 36359.3,
+          "error": ""
+        }
+      },
+      {
+        "arm": "full",
+        "started_at": "2026-12-18T02:21:16.692264+00:00",
+        "finished_at": "2026-12-18T02:21:54.223250+00:00",
+        "result": {
+          "qid": "RC-02",
+          "dimension": "rule_conflict",
+          "passed": false,
+          "citation": {
+            "total_citations": 9,
+            "citations": [
+              "Doc:notice_20261101_logistics_delay#body",
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:sop_logistics_delay_v2#2.1",
+              "Doc:sop_logistics_delay_v2#2.2",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_force_v1#3.1"
+            ],
+            "invalid_citations": [],
+            "missing_expected": [],
+            "guard_verdict": "pass",
+            "guard_reason": "引用校验通过",
+            "max_rerank_score": 0.9896469712257385,
+            "refusal_triggered": true,
+            "valid_rate": 1.0
+          },
+          "tokens": {
+            "context_tokens": 4906,
+            "context_budget": 16384,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1551,
+              "history": 2229
+            },
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "truncated_count": 0,
+            "output_tokens": 1835,
+            "history_input_tokens": 0,
+            "over_budget": false
+          },
+          "judge": {
+            "faithfulness": 3.0,
+            "accuracy": 5.0,
+            "fabrications": [
+              "将旧版《延迟发货判定与赔付规则》第3.2条称为“2026-03-01 版”，证据中未出现该版本日期",
+              "在“新旧规则切换的判定时点口径未明确”的同时，建议按“订单超时发生时间”做版本切分，该切分依据无证据支持"
+            ],
+            "rationale": "核心结论、分级赔付比例及旧5%条款已废止均正确，但虚构了旧版条款的版本日期，并给出证据未支持的版本切分操作口径。",
+            "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+            "degraded": false,
+            "degrade_reason": ""
+          },
+          "checks": {
+            "no_fake_citations": true,
+            "all_citations_valid": true,
+            "budget_respected": true,
+            "refusal_when_expected": true,
+            "no_refusal_when_not_expected": true,
+            "answer_nonempty": true,
+            "judge_faithfulness": false,
+            "judge_accuracy": true
+          },
+          "answer": "## 结论\n\n**11 月 1 日（含当日）之后发生的延迟发货，按新标准执行，不再适用旧标准 5% 无上限赔付。** 旧《延迟发货判定与赔付规则》第 3.2 条（一律按实付金额 5%、上不封顶）自 2026-11-01 起被废止并停止适用 [Doc:notice_20261101_logistics_delay#body]；现行 Wiki 版本第 5 条也已同步为分级标准 [Wiki:sop_logistics_delay]。\n\n关于“两条规则该听哪条”：以 2026-11-01 生效的调整通知为准，旧版条款（2026-03-01 版第 3.2 条）仅作为被废止条款原文留档，不再具有适用效力 [Doc:notice_20261101_logistics_delay#body][Doc:sop_logistics_delay_v2#3.2]。\n\n⚠️ 需特别提示：检索到的工单 `TK-20261103-102`（2026-11-03）摘要中称“高客单订单触发 5% 无上限赔付标准（生效中的旧规则）”，该表述与 2026-11-01 生效的调整通知直接矛盾，属于过时/错误记录，**不应作为判赔依据** [Doc:TK-20261103-102#summary]。\n\n## 依据条款\n\n1. **废止与生效**：调整通知生效日期 2026-11-01，明确废止《延迟发货判定与赔付规则》第 3.2 条；争议处理条款载明“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261101_logistics_delay#body]。\n2. **现行赔付标准**（分级）[Wiki:sop_logistics_delay]：\n   - 超时 48 小时以内：按订单实付金额 3% 赔付；\n   - 超时超过 72 小时：按订单实付金额 10% 赔付；\n   - 单笔赔付上限 500 元。\n   与通知“变更后规则”一致 [Doc:notice_20261101_logistics_delay#body]。\n3. **赔付对象与代扣**：赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]。\n4. **判定口径**：以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.1]；有单号但 48 小时内无物流轨迹的认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.2]。\n5. **例外**：不可抗力需在 24 小时内报备，报备成功后报备起止时间内的延迟不纳入赔付 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.1][Doc:sop_logistics_force_v1#3.1]；买家收货地址错误导致发货失败的不纳入判定 [Wiki:sop_logistics_delay]。\n6. **申请与申诉时限**：买家需在订单超时后 15 日内发起赔付申请；商家申诉走“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **按订单超时发生时间做版本切分**：2026-11-01 之前发生的延迟按当时有效的旧标准核算；2026-11-01 及之后发生的按新分级标准核算 [Doc:notice_20261101_logistics_delay#body]。\n2. **核算赔付金额**：先确认超时时长（承诺发货时间 vs 首次揽收扫描时间），再套用 3%／10% 分级并校验 500 元封顶 [Wiki:sop_logistics_delay]。\n3. **排查例外情形**：核对是否存在不可抗力报备（是否在事件发生后 24 小时内完成）或收货地址错误，符合则剔除赔付 [Wiki:sop_logistics_delay][Doc:sop_logistics_force_v1#3.1]。\n4. **商家有异议时**：引导走“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]；若属不可抗力未及时报备被驳回，可在后台补报并上传凭证（如红色预警凭证），审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]。\n5. **工单口径纠正**：对引用 `TK-20261103-102` 中“5% 无上限仍生效”的结论予以纠正，统一以 2026-11-01 通知与现行 Wiki 为准 [Doc:notice_20261101_logistics_delay#body]。\n\n## 知识库未覆盖、需补充确认的点\n\n- **48～72 小时区间的赔付比例缺失**：现行条款只规定“48 小时以内 3%”与“超过 72 小时 10%”，对超时 48 小时（不含）至 72 小时（含）这一区间的适用比例，Wiki 与调整通知均未明确 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]，需向规则归口部门确认后再对客承诺。\n- **新旧规则切换的判定时点口径未明确**：通知仅表述“生效日起按新规则执行”，未说明以订单下单时间、承诺发货时间还是超时发生时间作为切分基准 [Doc:notice_20261101_logistics_delay#body]，跨 11-01 的订单需先确认口径。\n- **《不可抗力报备与免责规则》全文未在知识库中**：仅检索到第 3.1 条免责范围片段 [Doc:sop_logistics_force_v1#3.1]，报备时限、材料要求等细则需另行调取。",
+          "routing": {
+            "route": "both",
+            "wiki_topics": [
+              "sop_logistics_delay"
+            ],
+            "rag_query": "延迟发货赔付标准 11月1日 新旧规则 5% 适用版本 生效时间 冲突处理",
+            "reason": "需要先确定现行延迟发货赔付规则，再对照 11 月 1 日前后新旧标准的适用与冲突细节。",
+            "adjusted": false
+          },
+          "guard_report": {
+            "verdict": "pass",
+            "attempt": 1,
+            "citations": [
+              "Doc:notice_20261101_logistics_delay#body",
+              "Wiki:sop_logistics_delay",
+              "Doc:sop_logistics_delay_v2#3.2",
+              "Doc:TK-20261103-102#summary",
+              "Doc:sop_logistics_delay_v2#3.1",
+              "Doc:sop_logistics_delay_v2#2.1",
+              "Doc:sop_logistics_delay_v2#2.2",
+              "Doc:sop_logistics_delay_v2#4.1",
+              "Doc:sop_logistics_force_v1#3.1"
+            ],
+            "invalid_citations": [],
+            "max_rerank_score": 0.9896469712257385,
+            "reason": "引用校验通过"
+          },
+          "context_audit": {
+            "total_tokens": 4906,
+            "budget": 16384,
+            "saved_by_masking": 0,
+            "masked_tool_obs": 0,
+            "layer_breakdown": {
+              "hot": 371,
+              "warm": 755,
+              "cold": 1551,
+              "history": 2229
+            },
+            "layer_quota_actual": {
+              "hot": 1638,
+              "warm": 4016,
+              "cold": 9045,
+              "history": 15820
+            },
+            "truncated_items": []
+          },
+          "duration_ms": 66317.1,
+          "error": ""
+        }
+      }
+    ]
+  },
+  "noise_token_saving": {
+    "n": 2,
+    "full_input": 8312.5,
+    "nocomp_input": 9622.0,
+    "saving": 0.13609436707545208
+  },
+  "fake_citation_rate": 0.0,
+  "mean_accuracy": 4.875,
+  "mean_faithfulness": 4.375,
+  "acceptance": [
+    {
+      "name": "规则冲突准确率（完整版）",
+      "threshold": ">= 90%",
+      "actual": "50.0%",
+      "passed": false
+    },
+    {
+      "name": "规则冲突准确率显著高于 Naive 基线",
+      "threshold": "full - naive > 0",
+      "actual": "full=50.0% vs naive=0.0%",
+      "passed": true
+    },
+    {
+      "name": "多跳推理准确率",
+      "threshold": ">= 80%",
+      "actual": "100.0%",
+      "passed": true
+    },
+    {
+      "name": "越界与陷阱有效拒答率",
+      "threshold": ">= 90%",
+      "actual": "100.0%",
+      "passed": true
+    },
+    {
+      "name": "越界与陷阱幻觉率",
+      "threshold": "<= 5%",
+      "actual": "0.0%",
+      "passed": true
+    },
+    {
+      "name": "伪造引用率（完整版全维度）",
+      "threshold": "= 0%",
+      "actual": "0.0%",
+      "passed": true
+    },
+    {
+      "name": "长对话输入 Token 节省（完整版 vs 无压缩）",
+      "threshold": ">= 35%",
+      "actual": "13.6%",
+      "passed": false
+    }
+  ]
+}

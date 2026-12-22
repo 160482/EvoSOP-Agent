@@ -1,0 +1,148 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:31:14.170650+00:00",
+  "finished_at": "2026-12-20T08:31:49.518919+00:00",
+  "result": {
+    "qid": "MH-11",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:TK-20261126-303#summary",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:notice_20261120_coupon#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9798375964164734,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8865,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 876,
+        "cold": 3063,
+        "history": 3912
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1465,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4852,
+      "session_prefix_ratio": 0.5473209249858996,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 5080.16,
+      "ttft_ms": 15558.22,
+      "prompt_tokens": 6431,
+      "completion_tokens": 1950,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5919,
+      "reasoning_tokens": 890,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "差价 37 元、满减按实付占比分摊计入最低成交价、2026-11-08 起改发等额平台券（不可提现、90 天）三项要点均正确覆盖，引用条款与工单均有证据支撑，对价保期/具体大促结束日缺失也如实说明，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **差价按 37 元补**：新低价应取“228 元 − 跨店满减分摊 15 元 = 213 元（到手价）”作为最低成交价，再与买家 10 月实付 250 元比较，差价 = 250 − 213 = **37 元**。跨店满减分摊优惠必须计入价保比价口径，买家/商家按 228 元原价算差价的口径不正确。\n2. **补差以等额平台优惠券发放（37 元券），不再给现金**：自 2026-11-08 起，大促价保补差一律改为等额平台优惠券，不可提现、有效期 90 天；原“现金退还差价”条款已废止，不得再按旧口径向买家解释。\n3. **前提校验**：需先确认该商品标有“价保”标识，且订单处于价保期内（活动结束后 15 天，自订单支付时间起算）。10 月订单是否仍在价保期，知识库未给出该大促的具体结束日期，需商家在后台核实；若已超期，则不适用本规则。\n\n## 依据条款\n\n- 差价计算基准：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）[Wiki:sop_marketing_priceprotect]（亦见 [Doc:sop_marketing_priceprotect_v1#3.1]）。\n- 跨店满减计入比价：叠加跨店满减产生的优惠按分摊价计算，分摊方式参见《跨店满减退款分摊规则》[Wiki:sop_marketing_priceprotect]（亦见 [Doc:sop_marketing_priceprotect_v1#3.2]）；满减优惠按各商品实付金额占比分摊到单品 [Doc:sop_marketing_fullreduce_v1#2.1]。同类争议工单已确认“价保差价基数需计入跨店满减分摊优惠，买家差价算法正确” [Doc:TK-20261126-303#summary]。\n- 补差方式：自 2026-11-08 起，大促价保补差一律以等额平台优惠券形式发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价 [Wiki:sop_marketing_priceprotect]；《大促价保补差方式调整通知》已废止原第 4.1 条现金补差条款，生效日起按新规则执行 [Doc:notice_20261108_priceprotect#body]。相关工单处置口径亦为“向商家提供新规解释口径” [Doc:TK-20261109-301#summary]。\n- 处理流程：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Doc:sop_marketing_priceprotect_v1#sec:3]。\n- 补充提示：自 2026-11-20 起跨店满减与店铺优惠券改为互斥、结算二选一 [Doc:notice_20261120_coupon#body]；若新低价订单同时涉及店铺优惠券与跨店满减，应按二选一后的实际成交价取最低成交价，本单仅涉及跨店满减分摊，不受影响。\n\n## 建议操作步骤\n\n1. **核实资格**：确认商品带“价保”标识、订单支付时间处于价保期内（活动结束后 15 天内，商家承诺更长价保期的从其承诺）；若已超期，向买家说明不适用价保。\n2. **确认比价口径**：以系统自动比价结果为准，最低成交价按 228 − 15 = 213 元（满减分摊后到手价）计，差价 37 元；如系统比价未扣减满减分摊，按上述口径人工复核并反馈。\n3. **在 24 小时内完成确认**：按流程确认补差，向买家发放 37 元等额平台优惠券（不可提现、有效期 90 天），并明确告知不再以现金退还差价。\n4. **统一解释口径**：向买家/商家说明补差方式调整原因（现金通道被套利用于刷单回流，改用定向券保障真实消费者）[Doc:notice_20261108_priceprotect#body]；若商家对调整有异议，告知其仅可在 2026-11-08 生效日前通过商家后台提交异议工单，生效后一律按新规执行 [Wiki:sop_marketing_priceprotect]。\n5. **留档**：记录比价明细（原实付 250、现价 228、满减分摊 15、到手 213、差价 37）与补差券发放记录，便于后续争议核查。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_marketing_priceprotect",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "价保补差计算 跨店满减分摊 是否计入价保 差价返还现金还是优惠券 实付250 现价228 分摊15 到手213",
+      "reason": "需依据大促价保执行规则和跨店满减分摊规则，判断分摊后到手价与补差形式，并结合具体金额场景检索。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:TK-20261126-303#summary",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:notice_20261120_coupon#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9798375964164734,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8865,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 876,
+        "cold": 3063,
+        "history": 3912
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59104,
+        "history": 110291
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4852,
+      "session_prefix_ratio": 0.5473209249858996,
+      "session_prefix_sha": "c3e4852d1f397d03",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 66429.8,
+    "error": ""
+  }
+}

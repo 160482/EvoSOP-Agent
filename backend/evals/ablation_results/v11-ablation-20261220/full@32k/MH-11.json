@@ -1,0 +1,136 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:52:27.260651+00:00",
+  "finished_at": "2026-12-20T08:53:09.456052+00:00",
+  "result": {
+    "qid": "MH-11",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2764,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 876,
+        "cold": 0,
+        "history": 874
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 959,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1814,
+      "session_prefix_ratio": 0.6562952243125905,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2096.83,
+      "ttft_ms": 28601.88,
+      "prompt_tokens": 1953,
+      "completion_tokens": 2725,
+      "cached_tokens": 1792,
+      "cache_miss_tokens": 161,
+      "reasoning_tokens": 1998,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确给出跨店满减分摊后最低成交价 213 元、补差 37 元，并正确说明自 2026-11-08 起以不可提现、90 天有效的等额平台优惠券补差，全部依据均来自证据摘录且无虚构来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n- 若该商品属于大促期间标有“价保”标识、且本次申请仍在价保期内，则当前最低成交价应按跨店满减分摊后计算：**228 − 15 = 213 元**；买家实付 250 元，**补差金额为 37 元**。[Wiki:sop_marketing_priceprotect][Wiki:sop_marketing_fullreduce]\n- 补差方式：**自 2026-11-08 起，大促价保补差一律以等额平台优惠券发放，不再以现金退还差价**；优惠券不可提现，有效期 90 天。[Wiki:sop_marketing_priceprotect]\n- 若本次申请在 2026-11-08 前已按旧规则处理，知识库未提供历史版本，无法判定当时应发现金还是券；需以处理时点适用的规则为准。\n\n## 依据条款\n\n1. 价保适用范围为大促（618、双11、双12）期间标有“价保”标识的商品；价保期为活动结束后 15 天，自订单支付时间起算。[Wiki:sop_marketing_priceprotect]\n2. 差价按“价保期内同一商品最低成交价”与“买家实付单价（不含运费）”比较；因叠加跨店满减产生的优惠，按分摊价计算。[Wiki:sop_marketing_priceprotect]\n3. 跨店满减优惠按各商品实付金额占比分摊到单品；部分退款时仅退还该单品分摊的优惠部分。[Wiki:sop_marketing_fullreduce]\n4. 自 2026-11-08 起，大促价保补差一律以等额平台优惠券形式发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价；价保期内商品下架或店铺闭店的，商家仍需履行价保义务。[Wiki:sop_marketing_priceprotect]\n5. 处理流程为：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放。[Wiki:sop_marketing_priceprotect]\n\n## 建议操作步骤\n\n1. 先核验该订单商品是否带“价保”标识、是否属于对应大促活动，并确认订单支付时间是否仍在价保期内。[Wiki:sop_marketing_priceprotect]\n2. 按分摊价计算当前最低成交价：**228 − 15 = 213 元**；再与买家实付 250 元比较，确认补差金额 **37 元**。[Wiki:sop_marketing_priceprotect][Wiki:sop_marketing_fullreduce]\n3. 在系统自动比价后，商家应在 **24 小时内确认**。[Wiki:sop_marketing_priceprotect]\n4. 若本次处理发生在 2026-11-08（含）之后，按现行规则发放 **37 元等额平台优惠券**，并告知买家该券不可提现、有效期 90 天。[Wiki:sop_marketing_priceprotect]\n5. 若商家对补差方式调整有异议，只能在 2026-11-08 生效日前通过商家后台提交异议工单；自生效日起按调整后的规则执行。[Wiki:sop_marketing_priceprotect]",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_marketing_priceprotect",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "价保差价计算 跨店满减分摊 补差形式 现金还是券",
+      "reason": "问的是价保补差的计算基准与补差形式，属于营销域的规则定义，且需参照跨店满减分摊规则，因此同时取价保执行与满减分摊两个词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2764,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 876,
+        "cold": 0,
+        "history": 874
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16142,
+        "history": 35561
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1814,
+      "session_prefix_ratio": 0.6562952243125905,
+      "session_prefix_sha": "66304f090fd81df3",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 81650.8,
+    "error": ""
+  }
+}

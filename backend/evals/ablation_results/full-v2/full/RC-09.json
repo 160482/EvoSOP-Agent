@@ -1,0 +1,113 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:48:14.385352+00:00",
+  "finished_at": "2026-12-18T03:48:39.152693+00:00",
+  "result": {
+    "qid": "RC-09",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9609102606773376,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5327,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2510,
+        "history": 2446
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1220,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确给出食品类目现行保证金8000元及三级分级标准，明确说明5000元旧条款已废止并正确区分其非现行依据，引用来源均存在于证据摘录且无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n按现行规则，**食品类目店铺入驻开店需缴纳保证金 8000 元**，并须在**开店前一次性足额缴纳**。原“全类目统一 5000 元”的标准已被废止，不再适用。\n\n## 依据条款\n\n1. **现行类目分级标准**：自 2026-11-12 起，保证金按经营类目三级收取——普通类目 3000 元、**食品/美妆类目 8000 元**、医疗器械/大家电类目 20000 元；存量店铺在续营时补齐差额 [Doc:notice_20261112_deposit#body]。\n2. **旧标准已废止**：该实施方案明确废止《店铺保证金规则》第 5.1 条（原“全类目店铺保证金统一为 5000 元”），旧条款仅作原文留档，生效日起停止适用 [Doc:notice_20261112_deposit#body]。因此，检索中仍可见的 5000 元条款 [Doc:sop_compliance_deposit_v1#5.1] 不能作为现行缴纳依据。\n3. **缴纳时点**：新入驻店铺须在开店前一次性足额缴纳保证金 [Doc:sop_compliance_deposit_v1#2.1]。\n4. **同类争议已有先例**：商家入驻合同写 5000 元、续营被通知补缴至 8000 元的工单，根因即“保证金类目分级新规与入驻时统一标准冲突”，处置口径为解释分级方案与合同条款依据、告知不补缴的影响与退店退还路径 [Doc:TK-20261113-501#summary]。\n\n## 建议操作步骤\n\n1. **确认类目归属**：核对店铺主营类目是否为“食品/美妆”档（对应 8000 元）；若同时经营医疗器械/大家电，需另行确认是否按更高档位执行（知识库未覆盖多类目叠加取档规则，建议向合规或招商对接人确认）。\n2. **按 8000 元备款并在开店前一次性足额缴纳** [Doc:sop_compliance_deposit_v1#2.1][Doc:notice_20261112_deposit#body]。\n3. **由主账号操作资金**：保证金属于资金操作，仅主账号可用，子账号一律无权限 [Doc:sop_account_subaccount_v1#3.2]。\n4. **如为存量店铺续营**：按新档位补齐差额（5000 → 8000，补 3000 元）[Doc:notice_20261112_deposit#body]；若对调整有异议，异议工单通道为“生效日前通过商家后台提交”，现已过 2026-11-12 生效日，按新规执行 [Doc:notice_20261112_deposit#body]。\n5. **提前告知退还路径以降低商家抵触**：退店需经 30 天公示期并处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]，退还至原支付账户、到账时效 T+7 [Doc:sop_compliance_deposit_v1#4.2]。\n6. **后续余额不足情形**：因赔付代扣、违规罚款导致保证金余额不足的，需在 7 日内补缴，逾期限制提现 [Doc:sop_compliance_deposit_v1#3.1]；扣罚前系统会推送站内信与短信双重通知 [Doc:sop_compliance_deposit_v1#3.2]。\n\n> 说明：本次结论未引用 Wiki 词条（现有 Wiki 仅覆盖运费险与延迟发货，未覆盖保证金类目分级），全部依据来自检索证据。知识库未覆盖“多类目经营如何取档”“新入驻是否可分期缴纳”等问题，如需确认请补充对应规则文档。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "入驻开店保证金缴纳金额 食品类目店铺 保证金标准",
+      "reason": "Wiki 目录仅有运费险与延迟发货两条规则，没有与入驻开店保证金相关的主题，因此需要改用检索来查找保证金标准。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9609102606773376,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5327,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2510,
+        "history": 2446
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16229
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 46705.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:49:19.754388+00:00",
+  "finished_at": "2026-12-20T08:49:39.533313+00:00",
+  "result": {
+    "qid": "RC-11",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_logistics_lost",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9876033663749695,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7643,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 519,
+        "cold": 2790,
+        "history": 3320
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1092,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4297,
+      "session_prefix_ratio": 0.5622137903964411,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2321.41,
+      "ttft_ms": 5233.55,
+      "prompt_tokens": 5262,
+      "completion_tokens": 981,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 4750,
+      "reasoning_tokens": 188,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论正确引用现行10天时效与20天不受理上限，明确指出旧15天口径已废止，条款与来源均有据，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**可以申请。** 包裹物流轨迹停滞 12 天且无任何更新，已满足现行丢失理赔申请时效（停滞满 10 天即可申请，满 20 天不再受理），同时符合丢失认定标准，建议立即发起理赔申请。\n\n## 依据条款\n\n1. **丢失认定标准**：物流状态停滞且无任何轨迹更新，或物流公司明确答复\"包裹丢失/破损无法投递\"的，认定为包裹丢失 [Wiki:sop_logistics_lost]（第 2.1 条）[Doc:sop_logistics_lost_v1#2.1]。\n2. **现行申请时效**：包裹丢失理赔申请时效为物流状态停滞满 10 天即可申请，停滞满 20 天不再受理 [Wiki:sop_logistics_lost]（第 4 条）[Doc:notice_20261115_logistics_lost#body]。本案停滞 12 天，处于可受理区间内。\n3. **旧时效口径已废止**：原第 3.4 条\"停滞满 15 天\"的旧口径已于 2026-11-15 公告生效日起停止适用，仅作留档，不得作为现行依据 [Doc:notice_20261115_logistics_lost#body][Doc:sop_logistics_lost_v1#3.4]。同类工单中商家因沿用旧口径误判未达时效而被驳回，后按新公告 10 天口径重新受理 [Doc:TK-20261116-104#summary]。\n4. **理赔主体与金额**：买家或商家均可发起理赔；责任方为物流公司时由平台先行垫付，再向物流公司追偿 [Wiki:sop_logistics_lost]（第 3.1 条）[Doc:sop_logistics_lost_v1#3.1]；理赔金额按订单实付金额全额赔付，含运费 [Wiki:sop_logistics_lost]（第 3.2 条）[Doc:sop_logistics_lost_v1#3.2]。\n5. **核定时效**：平台 3 个工作日核定 [Wiki:sop_logistics_lost]（第 5 条）[Doc:sop_logistics_lost_v1#sec:3]。\n\n## 建议操作步骤\n\n1. **尽快发起申请**：路径为 商家后台 → 物流管理 → 异常包裹 → 发起理赔 [Wiki:sop_logistics_lost]（第 5 条）[Doc:sop_logistics_lost_v1#sec:3]。当前停滞 12 天，距 20 天不受理上限尚有窗口，请勿拖延。\n2. **准备停滞证据**：留存物流轨迹截图（显示无更新记录），如有物流公司\"包裹丢失/破损无法投递\"的书面答复一并提交，以支撑丢失认定 [Doc:sop_logistics_lost_v1#2.1]。\n3. **核对赔付口径**：按订单实付金额全额（含运费）核对赔付金额 [Doc:sop_logistics_lost_v1#3.2]。\n4. **等待核定**：平台 3 个工作日内完成核定 [Doc:sop_logistics_lost_v1#sec:3]。\n5. **如实申报**：若包裹实际已签收，切勿虚报丢失，否则按平台欺诈处理，追回赔付并处罚 [Wiki:sop_logistics_lost]（第 3.3 条）[Doc:sop_logistics_lost_v1#3.3]。\n\n> 提示：若后续物流轨迹恢复更新或包裹被签收，请及时撤回申请，避免构成虚报。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_lost"
+      ],
+      "rag_query": "包裹物流轨迹停滞 12 天无更新 丢失认定标准 理赔申请条件与时效",
+      "reason": "该问题既需要依据包裹丢失认定与理赔规则的现行标准，又需要结合停滞 12 天没有轨迹更新这一具体场景细节进行核对。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_lost",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9876033663749695,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7643,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 519,
+        "cold": 2790,
+        "history": 3320
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16487,
+        "history": 33602
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4297,
+      "session_prefix_ratio": 0.5622137903964411,
+      "session_prefix_sha": "ee74098decf9a194",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 36826.5,
+    "error": ""
+  }
+}

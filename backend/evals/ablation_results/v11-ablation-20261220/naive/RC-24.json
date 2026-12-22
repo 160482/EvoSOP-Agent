@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:26:12.446942+00:00",
+  "finished_at": "2026-12-20T07:26:40.397759+00:00",
+  "result": {
+    "qid": "RC-24",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook",
+        "sop_it_webhook_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9955060482025146,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 925,
+      "context_budget": 925,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 754,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复完全基于证据作答，正确识别旧条款已废止并覆盖指数退避、重算签名、消息补偿三大要点，但未提及总跨度 31 分钟及接收端验签应允许时间戳窗口的要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- **还能补救**：重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取；但**能否补到取决于消息是否仍在补偿接口时间窗内**，片段未给出时间窗长度，无法确定。\n- **签名**：按 2026-12-05 生效的新重试策略，**每次重试会重新计算签名（时间戳更新）**；但**已丢弃后走“消息补偿”接口拉取时是否重算签名，片段未说明，无法确定**。接收端应按 `X-Evosop-Signature` 验签。\n\n**依据**\n- 公告 `notice_20261205_webhook#body`：2026-12-05 起，Webhook 推送失败重试改为指数退避：按 **1/2/4/8/16 分钟重试共 5 次**，**每次重试重新计算签名（时间戳更新）**；旧“固定间隔 5 分钟、最多 5 次后丢弃”条款停止适用。\n- SOP `sop_it_webhook_v1#sec:3`：重试耗尽丢弃的消息可通过开放平台“消息补偿”接口按时间窗拉取。\n- SOP `sop_it_webhook_v1#2.2`：推送消息带签名头 `X-Evosop-Signature`，接收端应验签。\n- 工单 `TK-20261207-603#summary`：网络抖动 20 分钟导致按 5 分钟间隔重试丢消息，处置为同步指数退避新策略与消息补偿接口兜底方案。\n\n**建议操作**\n1. 立即到开放平台查看“消息补偿”接口的**时间窗**，按消息发生时间拉取被丢弃消息；若已超出时间窗，片段不足以判断是否还能补。\n2. 核对事件发生时间与策略：2026-12-05 后应执行指数退避；若实际仍按固定 5 分钟重试，建议提交工单核查策略执行情况。\n3. 对补偿拉取到的消息做验签：检查 `X-Evosop-Signature`；若补偿接口返回签名头，按接口文档验签。\n4. **补偿拉取是否需重算签名，请以开放平台接口文档或平台确认结果为准**，不要自行假定；重试场景下则按新规则每次重试重算签名。\n5. 补偿消息建议做幂等处理，避免重复消费。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 925,
+      "budget": 925,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 52044.0,
+    "error": ""
+  }
+}

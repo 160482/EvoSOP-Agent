@@ -1,0 +1,80 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:02:02.414725+00:00",
+  "finished_at": "2026-12-20T07:02:41.248841+00:00",
+  "result": {
+    "qid": "NZ-14",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_it_dashboard_v1",
+        "TK-20261209-604"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9798341393470764,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 18462,
+      "context_budget": 18462,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 17769
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 574,
+      "history_input_tokens": 17769,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "支付数据以支付成功时间为准、不含风控拦截订单（证据摘录中无此口径依据）"
+      ],
+      "rationale": "主要结论与延迟标准、工单流程、CSV临时对账均正确，但额外加入了无证据支持的支付数据口径，且未覆盖大促积压一般会自动追平回补这一要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "**结论：按现行规则，40 分钟未更新不属于正常范围，已超过大促期间放宽后的 ≤15 分钟标准；晚上对账可先用订单明细 CSV 作为临时口径。**\n\n**依据**\n- 《数据看板延迟与口径规则》：实时看板延迟标准 ≤5 分钟；大促期间放宽至 ≤15 分钟，且平台应提前公告。\n- 异常处理要求：看板延迟超标先查系统公告确认是否属于大促放宽，再提工单，IT 值班 30 分钟内响应。\n- 同类工单 TK-20261209-604：大促预热期实时看板延迟 40 分钟，根因是数据链路积压导致延迟超标准（40 分钟 > 15 分钟放宽口径）；处置为提交 IT 值班加急工单，并建议临时使用订单明细 CSV 对账。\n- 对话历史显示：店铺 M-88921 自 19:35 起停留在 19:30 数据，已提交加急工单 IT-20261209-887。\n\n**建议操作**\n1. 先查看系统公告，确认当前是否处于大促延迟放宽公告窗口；即便放宽，40 分钟仍超过 ≤15 分钟上限。\n2. 今晚对账先用**订单明细 CSV**作为临时口径，避免直接依赖延迟看板。\n3. 核对时注意统一口径：支付数据以支付成功时间为准、不含风控拦截订单；退款在退款成功当日从当日交易扣减，不追溯历史。\n4. 继续留意加急工单 IT-20261209-887 的站内信/处理进度；片段未给出具体追平时间或“必然自动回补”的规则，无法确定何时恢复，需以 IT 值班反馈为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 18462,
+      "budget": 18462,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 17769
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 54846.0,
+    "error": ""
+  }
+}

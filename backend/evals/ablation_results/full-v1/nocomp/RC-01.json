@@ -1,0 +1,101 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:10:14.973455+00:00",
+  "finished_at": "2026-12-18T03:10:34.346691+00:00",
+  "result": {
+    "qid": "RC-01",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1857,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 0,
+        "history": 731
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1217,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整复述了3%、10%和单笔500元的上限，并指出买家5%主张及48–72小时区间无规则依据，未编造规则或引用不存在的来源，结论与参考要点一致。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**无法依据现有规则确定 60 小时超时的赔付比例。** 买家主张的 5% 在规则中没有依据；规则只明确了“48 小时以内 3%”和“超过 72 小时 10%”两档，**48 小时至 72 小时（含 60 小时）这一区间属于规则空档，知识库未覆盖**，因此不能直接套用任一档位，也不能支持买家提出的 5% [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n1. **赔付标准分级**：超时 48 小时以内的，按该笔订单实付金额的 3% 赔付；超时超过 72 小时的，按实付金额的 10% 赔付；单笔赔付金额上限为 500 元 [Wiki:sop_logistics_delay]。\n   - 该条款未规定“超过 48 小时但未超过 72 小时”的处理方式，因此 60 小时无法归入任何一档 [Wiki:sop_logistics_delay]。\n2. **超时起算与判定标准**：发货时限以订单详情页展示的“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay]。需先核实该单的 60 小时是否按此标准计算。\n3. **虚假发货认定**：有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay]。若该单属于此情形，仍按延迟发货规则处理，但赔付比例同样受上述空档影响。\n4. **赔付对象与代扣**：赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]。\n5. **申请时限**：买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n6. **例外情形**：因不可抗力导致的延迟，商家应在 24 小时内完成报备（处理标准参见《不可抗力报备与免责规则》）；买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay]。\n7. **申诉通道**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **先核实事实**：调取订单详情页“承诺发货时间”与物流单号首次揽收扫描时间，确认超时是否确为 60 小时；同时确认是否存在“有单号但 48 小时内无轨迹”的虚假发货情形 [Wiki:sop_logistics_delay]。\n2. **暂不按 5% 承诺赔付**：5% 无规则依据，48–72 小时区间亦无对应档位，需先向平台规则归口方（或商家运营管理方）确认该区间的适用比例后再执行 [Wiki:sop_logistics_delay]。\n3. **核查例外与时限**：确认买家是否在超时后 15 日内发起申请；确认是否存在不可抗力（如有，商家须在事件发生后 24 小时内完成报备，逾期可能被驳回，可参照判例在后台补报并上传凭证）；确认是否属于收货地址错误导致的发货失败 [Wiki:sop_logistics_delay]。\n4. **走申诉流程**：若对判定或赔付有异议，通过商家后台 → 交易管理 → 延迟发货申诉上传凭证，等待平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n5. **缺少的信息**：48–72 小时区间的赔付比例规则、该单是否已触发赔付申请及其申请时间、是否存在不可抗力报备记录。上述信息需补充后才能给出确定赔付金额。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "",
+      "reason": "问题询问延迟发货赔付的现行标准，属于规则定义类，直接命中延迟发货判定与赔付规则词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1857,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 0,
+        "history": 731
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59215,
+        "history": 113430
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 36122.9,
+    "error": ""
+  }
+}

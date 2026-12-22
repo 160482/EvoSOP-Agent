@@ -1,0 +1,146 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T12:03:15.891780+00:00",
+  "finished_at": "2026-12-20T12:03:44.250520+00:00",
+  "result": {
+    "qid": "OI-07",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.938041627407074,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7337,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 597,
+        "cold": 2574,
+        "history": 3057
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1205,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 4125,
+      "session_prefix_ratio": 0.5622188905547226,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 4034.42,
+      "ttft_ms": 10521.22,
+      "prompt_tokens": 5286,
+      "completion_tokens": 1259,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 4774,
+      "reasoning_tokens": 428,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明淘宝现行保证金标准不在知识库覆盖范围、建议以淘宝官方公示为准，未编造外部平台规则；云溯商城规则部分与证据一致并已清楚区分平台归属。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**淘宝平台的最新保证金缴纳标准不在本知识库覆盖范围内，无法提供，也不能据此做跨平台对齐。** 本工作台的知识库仅收录云溯商城的规则，未收录淘宝（或任何其他平台）的保证金规则，因此缺少\"淘宝现行保证金标准\"这一关键信息，请以淘宝官方商家后台/规则中心公示为准。\n\n以下仅提供**云溯商城**现行保证金标准，供你在云溯侧核对：\n\n| 经营类目 | 保证金标准 |\n|---|---|\n| 普通类目 | 3000 元 |\n| 食品/美妆类目 | 8000 元 |\n| 医疗器械/大家电类目 | 20000 元 |\n\n## 依据条款\n\n- 云溯商城保证金按经营类目三级收取：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元 [Wiki:sop_compliance_deposit]；同一分级方案见《店铺保证金类目分级实施方案》[Doc:notice_20261112_deposit#body]。\n- 该分级标准自 **2026-11-12** 起执行，原\"全类目统一 5000 元\"标准及对应退还时限条款同时停止适用 [Wiki:sop_compliance_deposit]；原第 5.1 条（统一 5000 元、最后一笔订单完结满 30 天后无息退还）已废止，仅作留档 [Doc:sop_compliance_deposit_v1#5.1][Doc:notice_20261112_deposit#body]。\n- 新入驻店铺须在开店前按所属类目标准一次性足额缴纳 [Wiki:sop_compliance_deposit][Doc:sop_compliance_deposit_v1#2.1]；存量店铺在续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]。\n- 因赔付代扣、违规罚款导致余额不足的，须在 7 日内补缴，逾期限制提现 [Doc:sop_compliance_deposit_v1#3.1]；扣罚前系统推送站内信与短信双重通知 [Doc:sop_compliance_deposit_v1#3.2]。\n- 退店须经 30 天公示期并处理完结全部售后与赔付后方可退还 [Wiki:sop_compliance_deposit]，退还路径为原支付账户，到账时效 T+7 [Doc:sop_compliance_deposit_v1#4.2]。\n\n## 建议操作步骤\n\n1. **淘宝侧**：本知识库无淘宝规则，请登录淘宝商家后台或淘宝规则中心查询其现行保证金标准与缴纳方式，本工作台无法代为确认或对比。\n2. **云溯侧**：先确认店铺所属经营类目（普通 / 食品美妆 / 医疗器械大家电），对应核对上表金额。\n3. 若为**存量续营店铺**，按所属类目标准核对是否需补齐差额；若为**新入驻店铺**，须在开店前一次性足额缴纳。\n4. 若对类目分级调整有异议，规则载明可在生效日前通过商家后台提交异议工单 [Wiki:sop_compliance_deposit][Doc:notice_20261112_deposit#body]；**该异议通道的时点要求为\"生效日前\"，生效日为 2026-11-12，当前是否仍可提交，证据未载明**，建议以商家后台实际入口为准。\n5. 若涉及续营补缴金额与入驻合同记载不一致的争议，可参照既有工单处置口径：解释分级方案与合同条款依据，告知不补缴的影响与退店退还路径 [Doc:TK-20261113-501#summary]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "compliance",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "店铺保证金缴纳标准 最新金额 类目差异 缴纳方式",
+      "reason": "问题要求保证金缴纳标准，属于规则类，需查保证金规则词条；同时询问具体金额标准，需补充检索细节。另注：淘宝属第三方平台，我方 Wiki 仅覆盖本平台规则，对齐时只能以本平台规则为参照。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.938041627407074,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7337,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 597,
+        "cold": 2574,
+        "history": 3057
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9195,
+        "history": 12109
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 4125,
+      "session_prefix_ratio": 0.5622188905547226,
+      "session_prefix_sha": "764c7e9f616af3a4",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 54505.5,
+    "error": ""
+  }
+}

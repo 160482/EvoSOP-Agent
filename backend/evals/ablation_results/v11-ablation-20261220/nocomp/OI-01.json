@@ -1,0 +1,154 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:36:42.146645+00:00",
+  "finished_at": "2026-12-20T08:37:06.889367+00:00",
+  "result": {
+    "qid": "OI-01",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 12,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#3.3",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_delay_v2#4.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9695371389389038,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8241,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 2652,
+        "history": 3595
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1655,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4568,
+      "session_prefix_ratio": 0.5543016624196093,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2299.15,
+      "ttft_ms": 4125.55,
+      "prompt_tokens": 5670,
+      "completion_tokens": 1254,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5158,
+      "reasoning_tokens": 99,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库不覆盖拼多多平台规则、拒绝跨平台比较并建议查对方官方规则，随后仅补充云溯商城现行规则且所有数值、条款与来源均可在证据摘录中逐一对应，无编造内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**关于拼多多平台的延迟发货赔付规则，知识库未覆盖，无法作答，也无法进行跨平台宽松度比较。** 本次检索到的全部知识均为云溯商城自身规则（含一份已废止旧条款留档与两份历史工单），不含任何拼多多平台规则条款；缺少的信息包括：拼多多平台现行延迟发货判定标准、赔付比例与上限、免责与报备要求、规则生效日期及官方出处。在缺少上述信息的情况下，任何对比结论都属推测，不予给出。\n\n以下仅就**云溯商城现行规则**作说明，供你对照自查。\n\n## 依据条款（云溯商城现行规则）\n\n**1. 判定标准**\n- 发货时限以订单详情页展示的“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#2.1]）\n- 有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#2.2]）\n\n**2. 赔付标准（现行，2026-11-01 起生效）**\n- 超时 48 小时以内：按该笔订单实付金额的 **3%** 赔付\n- 超时超过 72 小时：按该笔订单实付金额的 **10%** 赔付\n- 单笔赔付金额上限 **500 元** [Wiki:sop_logistics_delay]\n\n**3. 旧标准已废止，不得再引用**\n- 原“一律按实付金额 5% 赔付、上不封顶”条款已被《关于调整延迟发货赔付标准的通知》废止，自 2026-11-01 起停止适用 [Doc:notice_20261101_logistics_delay#body]。检索命中的旧条款片段 [Doc:sop_logistics_delay_v2#3.2] 仅作历史留档，不作为现行依据；工单 [Doc:TK-20261103-102#summary] 中“5% 无上限”的表述亦属旧规则口径，不可作为答复依据。\n\n**4. 赔付对象与代扣**\n- 赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#3.1]）\n\n**5. 申请与申诉时限**\n- 买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#3.3]）\n- 商家申诉路径：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#sec:3]）\n\n**6. 例外情形**\n- 不可抗力：商家应在事件发生后 24 小时内完成报备，报备成功后报备起止时间内的发货延迟不纳入赔付 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#4.1]、[Doc:sop_logistics_force_v1#3.1]）\n- 买家填写的收货地址错误导致发货失败，不纳入延迟发货判定 [Wiki:sop_logistics_delay]（同 [Doc:sop_logistics_delay_v2#4.2]）\n\n**7. 规则未覆盖的区间（重要）**\n- 超时落在 **48–72 小时区间**的赔付比例，现行规则未作规定（仅定义“48 小时以内 3%”“超过 72 小时 10%”）。按实战判例口径：**不推定适用比例**，仅可答复单笔上限 500 元，并提示等待规则补充 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **跨平台对比类问题**：向商家/客户明确说明知识库不含拼多多平台规则，无法给出宽松度比较结论；如需对比，请其提供对方平台官方规则原文，或由平台规则归口部门出具对照口径。\n2. **若商家实际诉求是自身赔付争议**：先确认订单超时时长落在哪个区间——\n   - ≤48 小时：按实付金额 3%，且不超过 500 元；\n   - >72 小时：按实付金额 10%，且不超过 500 元；\n   - 48–72 小时：不推定比例，答复单笔上限 500 元并说明规则待补充。\n3. **若商家主张免责**：核查是否在事件发生后 24 小时内完成不可抗力报备；未报备的，引导其在商家后台补报并上传凭证（如红色预警证明），审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]。\n4. **若商家对赔付标准调整有异议**：告知异议工单须在调整生效日前提交；自生效日起一律按现行分级标准执行，旧标准停止适用 [Wiki:sop_logistics_delay]。\n5. **时效口径**：申诉反馈为 3 个工作日内，不得向商家承诺规则之外的时效。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "logistics",
+        "payment"
+      ],
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货赔付规则 赔付标准 比例 金额 判定时效 与拼多多对比",
+      "reason": "问本平台延迟发货赔付的规则定义（需 wiki 词条），同时要对照具体赔付标准与另一平台比较（需检索细节）。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#3.3",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_delay_v2#4.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9695371389389038,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8241,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 2652,
+        "history": 3595
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58990,
+        "history": 110464
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4568,
+      "session_prefix_ratio": 0.5543016624196093,
+      "session_prefix_sha": "7d6e4a1015d4c534",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 45243.7,
+    "error": ""
+  }
+}

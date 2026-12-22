@@ -1,0 +1,80 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:07:43.791809+00:00",
+  "finished_at": "2026-12-18T03:08:19.773650+00:00",
+  "result": {
+    "qid": "NZ-07",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9655575752258301,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 10721,
+      "context_budget": 10721,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 9803
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 695,
+      "history_input_tokens": 9803,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 2.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "“商家收到退货后 48 小时内需确认退款，逾期系统自动退款”：证据摘录及对话记忆层中均无此规则，属虚构时效与流程",
+        "“开箱视频应能体现退货包裹的完整开箱过程以及防尘袋缺失实物状态”作为平台对举证材料的具体要求，无证据支持"
+      ],
+      "rationale": "主要结论、条款与处理路径都正确，并如实说明防尘袋缺失未被规则明确列举；但末尾自行加入证据中没有的“48 小时确认退款、逾期自动退款”时效规则，第2.1条对“无法作为新品出售”的补全说法和举证材料细节也缺少证据支撑，且未提及参考要点中“清晰对比照片”这一替代举证方式。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n不能直接拒绝退款。吊牌缺失属于“影响二次销售”的明确情形，但平台规则要求商家先提供有效举证；未提供有效举证的，按不影响二次销售处理，需正常退款。举证有效后，处理路径是**与买家协商折价退款**，而非直接拒退；协商不成可申请平台介入仲裁。防尘袋缺失是否单独构成“影响二次销售”，检索片段未明确列举，无法确定，需以平台仲裁认定为准。\n\n**依据**\n- 《影响二次销售的判定标准》第2.1条：影响二次销售包括吊牌缺失、明显使用痕迹、洗水标剪除、包装破损导致无法作为新品出售。\n- 同标准第3.2条：商家未提供有效举证的，按不影响二次销售处理，需正常退款。\n- 同标准第4条“处理”：判定影响二次销售的，可折价退款（协商）；买家拒收退回货物的，货物留置商家。\n- 工单 TK-20261128-204（2026-11-28，吊牌剪除争议）：处置为指引商家通过工单上传开箱视频举证，并说明折价协商与平台仲裁路径。\n\n**建议操作**\n1. **举证渠道**：通过售后工单系统上传开箱视频，不要通过私人微信等非官方渠道发送（此前对话已确认此口径）。\n2. **举证内容**：开箱视频应能体现退货包裹的完整开箱过程，以及吊牌剪除、防尘袋缺失的实物状态，作为关键证据。\n3. **退款处理**：先与买家协商折价退款方案；买家不接受折价且拒收退回货物的，货物留置商家。\n4. **协商不成**：申请平台介入仲裁，以已上传的有效开箱视频作为关键证据。\n5. 注意退款时效：商家收到退货后 48 小时内需确认退款，逾期系统自动退款，建议尽快完成举证与协商。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 10721,
+      "budget": 10721,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 9803
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 53059.0,
+    "error": ""
+  }
+}

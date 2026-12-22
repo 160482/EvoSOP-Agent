@@ -1,0 +1,105 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:10:41.889638+00:00",
+  "finished_at": "2026-12-18T03:11:04.903116+00:00",
+  "result": {
+    "qid": "RC-08",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261111-401#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9971051812171936,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3384,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1525,
+        "history": 1488
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1404,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确覆盖T+2、重试5次/间隔10分钟及银行通道升级原因，明确旧3次条款已废止，引用均来自给定证据，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **到账时效由 T+1 调整为 T+2**：自 2026-11-10 起生效，原因是银行通道升级后 T+1 达成率下降，因此延长到账时效并增加一道资金风控复核 [Doc:notice_20261110_withdraw#body]。\n2. **自动重试已不再是 3 次**：新规为 **5 次**（每次间隔 10 分钟）；旧规则中的“3 次、T+1 到账”条款已停止适用 [Doc:notice_20261110_withdraw#body]。\n3. 说明：本问题属于支付结算与提现规则，当前 Wiki 索引仅收录“运费险理赔与运费承担规则”“延迟发货判定与赔付规则”两个词条，**未覆盖提现规则**，以下结论均依据检索到的公告与工单证据。\n\n## 依据条款\n\n| 事项 | 现行规则 | 依据 |\n|---|---|---|\n| 到账时效 | T+2（增加一道资金风控复核） | [Doc:notice_20261110_withdraw#body] |\n| 自动重试 | 5 次，每次间隔 10 分钟 | [Doc:notice_20261110_withdraw#body] |\n| 变更原因 | 银行通道升级后 T+1 达成率下降，延长时效并增加重试次数以提升成功率 | [Doc:notice_20261110_withdraw#body] |\n| 旧条款（已废止） | 原第 2.3 条：重试 3 次、间隔 10 分钟、T+1 日内到账 | [Doc:sop_payment_withdraw_v1#2.3]、[Doc:notice_20261110_withdraw#body] |\n| 生效与衔接 | 2026-11-10 生效日起按新规则执行，旧条款同时停止适用；异议可在生效日前提交工单 | [Doc:notice_20261110_withdraw#body] |\n\n同类工单佐证：\n- 商家按旧规则预期 T+1 到账、第 2 天未到账来电催办，根因是到账时效已调整为 T+2，商家仍按旧规则判断异常 [Doc:TK-20261117-402#summary]。\n- 换绑银行卡触发提现风控人工审核时，需向商家解释风控审核流程与新版重试/到账时效（T+2、5 次）的叠加关系 [Doc:TK-20261111-401#summary]。\n- 银行卡通道异常连续失败时，商家常按旧规则（3 次）误判剩余机会，应按新规 5 次同步，并说明耗尽后资金回退机制 [Doc:TK-20261208-405#summary]。\n\n## 建议操作步骤\n\n1. **先确认时间点**：核对商家提现申请/失败发生时间是否在 2026-11-10 及之后；生效日起一律按新规（T+2、5 次）口径答复 [Doc:notice_20261110_withdraw#body]。\n2. **解释变更原因**：向商家说明是银行通道升级后 T+1 达成率下降，平台延长到账时效并增加一道资金风控复核，同时把重试次数提高到 5 次以提升成功率 [Doc:notice_20261110_withdraw#body]。\n3. **纠正预期**：明确“第 2 天未到账”不等于异常，按 T+2 预期判断；若商家仍以 T+1 催办，按新时效解释并确认到账时间预期 [Doc:TK-20261117-402#summary]。\n4. **重试次数口径**：告知自动重试为 5 次、每次间隔 10 分钟；若商家已连续失败 4 次，说明按新规仍有剩余机会，而非“只剩最后一次” [Doc:notice_20261110_withdraw#body]、[Doc:TK-20261208-405#summary]。\n5. **叠加风控场景**：若提现失败后进入风控人工审核（如换绑银行卡触发），需分别说明风控审核流程与重试/到账时效的叠加关系，并等待审核结果 [Doc:TK-20261111-401#summary]。\n6. **知识库缺口提示**：重试次数耗尽后的“资金回退机制”具体规则、风控人工审核的时限，检索证据中仅有工单提及、未给出条款原文，如需向商家承诺具体时效或回退路径，建议先向支付结算团队核实后再答复 [Doc:TK-20261208-405#summary]、[Doc:TK-20261111-401#summary]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "提现到账时间由 T+1 变更为 T+2 的原因；提现自动重试次数规则是否为 3 次",
+      "reason": "问题涉及提现到账时效变更与自动重试次数，Wiki 目录中仅有运费险与延迟发货两个主题，无相关内容，需走 RAG 检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261111-401#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9971051812171936,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3384,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1525,
+        "history": 1488
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113328
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 40571.9,
+    "error": ""
+  }
+}

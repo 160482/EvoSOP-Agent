@@ -1,0 +1,104 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:14:35.083854+00:00",
+  "finished_at": "2026-12-20T07:15:05.687352+00:00",
+  "result": {
+    "qid": "RC-06",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Wiki:sop_marketing_coupon"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2963,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 913,
+        "cold": 0,
+        "history": 877
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1644,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "准确说明了价保补差改为等额平台优惠券（不可提现、90天有效）及处理流程，且未编造原因，但遗漏参考要点中“原现金补差通道被批量套利用于刷单回流”的关键原因，导致“为什么改发券”未答。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **现行规则已明确：大促价保补差一律以等额平台优惠券形式发放，不再以现金退还差价**，该规则自 2026-11-08 起生效，商家按现行规则执行即可，没有现金补差的规则依据 [Wiki:sop_marketing_priceprotect]。\n2. **关于“平台为什么改成发券”的原因/背景，知识库未覆盖**：现有词条只规定了调整内容与生效时间，未记载调整动机、政策目的或官方解释口径，因此无法给出平台侧的官方理由，也不应自行编造理由向买家解释。\n3. 商家对买家的解释应聚焦**规则事实**（补差形式、券的性质与有效期、出资方）与**处理路径**（价保期、比价流程、异议渠道），而非推测平台动机。\n\n## 依据条款\n\n- **补差方式**：自 2026-11-08 起，大促价保补差一律以等额平台优惠券形式发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价 [Wiki:sop_marketing_priceprotect]。\n- **价保义务不因商品下架/店铺闭店免除**：价保期内商品下架或店铺闭店的，商家仍需履行价保义务 [Wiki:sop_marketing_priceprotect]。\n- **适用范围**：仅适用于大促（618、双11、双12）期间标有“价保”标识的商品 [Wiki:sop_marketing_priceprotect]。\n- **价保期**：活动结束后 15 天，商家可承诺更长价保期；价保期自订单支付时间起算 [Wiki:sop_marketing_priceprotect]。\n- **补差基准**：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；因叠加跨店满减产生的优惠按分摊价计算 [Wiki:sop_marketing_priceprotect]。\n- **处理流程**：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Wiki:sop_marketing_priceprotect]。\n- **规则调整的异议处理**：对补差方式调整有异议的商家，可在 2026-11-08 生效日前通过商家后台提交异议工单；自生效日起按调整后的规则执行 [Wiki:sop_marketing_priceprotect]。\n- **券的出资与性质**：平台券全平台通用、由平台出资 [Wiki:sop_marketing_coupon]；券不可抵扣运费 [Wiki:sop_marketing_coupon]；退款时按实付比例退回，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]。\n\n## 建议操作步骤\n\n1. **先核验是否属于价保范围**：确认订单商品在大促期间标有“价保”标识，且买家申请时间在价保期内（活动结束后 15 天，自订单支付时间起算；商家承诺更长则按承诺期）[Wiki:sop_marketing_priceprotect]。\n2. **按流程走系统比价**：引导买家在价保期内一键申请，系统自动比价后，商家在 24 小时内完成确认 [Wiki:sop_marketing_priceprotect]。\n3. **按公式核算差价**：以价保期内同一商品最低成交价减去买家实付单价（不含运费）；若涉及跨店满减，按分摊价计算 [Wiki:sop_marketing_priceprotect]。\n4. **以等额平台优惠券发放补差**，并明确告知买家三点事实：等额发放、不可提现、有效期 90 天 [Wiki:sop_marketing_priceprotect]；该券为平台券、由平台出资 [Wiki:sop_marketing_coupon]。\n5. **对买家坚持要现金的沟通口径**（只讲规则，不推测动机）：\n   - 说明这是平台自 2026-11-08 起统一执行的价保补差规则，商家端按平台规则执行，无权限自行改为现金补差 [Wiki:sop_marketing_priceprotect]；\n   - 说明券为等额平台优惠券、平台出资，且不可提现、有效期 90 天 [Wiki:sop_marketing_priceprotect][Wiki:sop_marketing_coupon]；\n   - 提示券不可抵扣运费 [Wiki:sop_marketing_coupon]，避免买家在运费场景产生误解；\n   - 若买家对补差形式本身有异议，商家侧规则仅规定了**商家**在生效日前提交异议工单的渠道，且自生效日起按调整后规则执行 [Wiki:sop_marketing_priceprotect]；买家侧投诉/申诉入口知识库未覆盖，建议转平台客服渠道处理，不要向买家承诺现金补差。\n6. **例外情形提醒**：即使商品已下架或店铺闭店，只要在价保期内，商家仍需履行价保义务 [Wiki:sop_marketing_priceprotect]。\n\n**知识缺口说明**：平台调整补差方式的决策原因、官方解释话术、以及买家对补差形式不服的申诉入口，均未在知识库中覆盖；如需对外统一口径，请向平台运营/客服条线获取官方说明。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_marketing_priceprotect",
+        "sop_marketing_coupon"
+      ],
+      "rag_query": "",
+      "reason": "问题涉及大促价保的差价补偿形式及优惠券规则，属于平台政策与执行标准，应优先查现行规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Wiki:sop_marketing_coupon"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2963,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 913,
+        "cold": 0,
+        "history": 877
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8896,
+        "history": 16973
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 55892.4,
+    "error": ""
+  }
+}

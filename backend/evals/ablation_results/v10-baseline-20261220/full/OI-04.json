@@ -1,0 +1,113 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:21:29.985774+00:00",
+  "finished_at": "2026-12-20T07:21:52.682570+00:00",
+  "result": {
+    "qid": "OI-04",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:TK-20261112-202#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.7709605097770691,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6966,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 459,
+        "cold": 2424,
+        "history": 2910
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1296,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库仅覆盖云溯商城规则、无抖音电商条款，拒绝编造对比，所引云溯条款与证据完全一致。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**知识库未覆盖该问题，无法给出抖音电商与云溯商城仅退款仲裁标准的条款差异对比。**\n\n现有知识库（Wiki 与检索证据）中仅包含云溯商城自身的《仅退款仲裁标准》，**没有任何抖音电商的仅退款规则条文**，检索也未命中任何抖音电商相关规则文档。因此无法逐条比对差异，任何\"抖音电商规定为……\"的表述都属于外部记忆编造，本系统不予输出。\n\n## 依据条款\n\n**云溯商城侧可对照的条款（仅单边，供后续比对时使用）：**\n\n| 条款 | 内容 | 引用 |\n|---|---|---|\n| 适用范围 | 适用于买家申请\"仅退款不退货\"的争议仲裁 | [Doc:sop_aftersales_refund_only_v1#sec:2] |\n| 2.1 | 商品存在质量问题的，凭照片、视频凭证支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.1] |\n| 2.2 | 商品金额 ≤ 10 元且退货成本高于商品价值的，系统可自动支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.2] |\n| 2.3 | 生鲜商品签收后 24 小时内坏果率超过 30% 的，支持仅退款 | [Doc:sop_aftersales_refund_only_v1#2.3] |\n| 3.1 | 高价值商品（金额 ≥ 1000 元）原则上不支持仅退款，需走退货退款流程 | [Doc:sop_aftersales_refund_only_v1#3.1] |\n| 3.2 | 买家近 90 天内有 ≥ 5 次仅退款申请被驳回，属历史仅退款滥用，该申请进入人工审核 | [Doc:sop_aftersales_refund_only_v1#3.2] |\n| 4.1 / 4.2 | 商家不服仲裁结果可在结果下发后 7 日内提交二次申诉，平台 3 个工作日内完成复核 | [Doc:sop_aftersales_refund_only_v1#sec:3] |\n\n**缺失的信息（无法作答的原因）：**\n1. 抖音电商《仅退款仲裁标准》的官方规则原文或条款清单（含生效版本与生效日期）；\n2. 抖音电商侧的支持/不支持仅退款条件、金额门槛、生鲜时限、滥用判定阈值、申诉时效等具体数值；\n3. 对比口径说明：是否限定同类目、同版本周期，以及是否需对齐\"平台规则 vs 平台规则\"还是\"平台规则 vs 云溯商城规则\"。\n\n## 建议操作步骤\n\n1. **补充规则来源**：请提供抖音电商仅退款相关官方规则文档（或授权本系统接入该规则库），并注明版本号与生效日期。\n2. **明确对比口径**：确认需对比的维度（适用范围、支持条件、不支持条件、申诉机制）及类目范围，避免跨版本、跨类目错配。\n3. **完成入库后再比对**：规则入库后，可按上表云溯商城 7 个条款逐条映射，输出差异清单（含\"仅云溯有\"\"仅抖音有\"\"阈值不同\"三类标注）。\n4. **过渡期处置**：在抖音规则未入库前，涉及跨平台规则对比的咨询，建议统一按\"知识库未覆盖\"回复，仅提供云溯商城侧条款，不作差异判断。\n\n> 补充提示：若商家实际诉求是\"云溯商城仅退款仲裁结果不服\"，可直接按 [Doc:sop_aftersales_refund_only_v1#sec:3] 的 7 日申诉通道处理；若涉及买家滥用仅退款且拒不退货，可参考工单 [Doc:TK-20261112-202#summary] 的处置路径（引导商家提交欺诈投诉单，平台核实后限制账户并评估补偿）。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "仅退款仲裁标准 抖音电商 对比 云溯商城 条款差异",
+      "reason": "需要调取我方现行仅退款仲裁规则，同时检索抖音电商相关标准做条款对比，属多跳对照问题。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:TK-20261112-202#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.7709605097770691,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6966,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 459,
+        "cold": 2424,
+        "history": 2910
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9340,
+        "history": 15617
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 43077.6,
+    "error": ""
+  }
+}

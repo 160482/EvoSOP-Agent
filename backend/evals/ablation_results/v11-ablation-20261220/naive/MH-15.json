@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:27:38.183547+00:00",
+  "finished_at": "2026-12-20T07:27:54.903113+00:00",
+  "result": {
+    "qid": "MH-15",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_payment_invoice_v1",
+        "TK-20261129-403"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9540961384773254,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 595,
+      "context_budget": 595,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 600,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复所有事实性陈述均可在证据摘录中找到依据，未编造；覆盖了1次免费换开、先红冲原票及两类发票时效等主要要点，但遗漏了“红冲后原票失效”“电子发票无需寄回”以及“已全额退款订单不可开票”等参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 10 月平台服务费发票抬头错一个字：可按“先红冲原票、再换开”的流程处理；规则明确抬头/税号错误支持 **1 次免费换开**。\n- 开票时效：平台服务费发票为 **月结后 5 个工作日内可开具**；买家订单发票为 **买家申请后 48 小时内开具（商家自营部分）**。\n- 具体红冲换开的操作步骤、所需材料及换开时效差异，检索片段未给出，无法确定。\n\n**依据**\n- 《电子发票开具规则》第 3.1 条：抬头/税号错误的，支持 1 次免费换开，需先红冲原票。\n- 《电子发票开具规则》第 2.1 条：平台服务费发票月结后 5 个工作日内可开具。\n- 《电子发票开具规则》第 2.2 条：买家订单发票买家申请后 48 小时内开具（商家自营部分）。\n- 工单摘要仅说明需走红冲换开流程，并说明红冲换开流程、时效及两类发票时效差异，但未展开具体操作细节。\n\n**建议操作**\n1. 先核对正确的发票抬头信息，确认仅抬头错一个字，并确认该发票是否尚未换开过，以适用 1 次免费换开。\n2. 联系在线客服或按支付结算工单走红冲换开：先申请红冲原发票，再提交换开申请。\n3. 平台服务费发票的开具时效按“月结后 5 个工作日内”判断；10 月发票是否已月结、当前能否立即换开，需以实际月结状态为准。\n4. 买家订单发票如为商家自营部分，按“买家申请后 48 小时内开具”判断；非商家自营部分片段未覆盖，无法确定。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 595,
+      "budget": 595,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 30210.0,
+    "error": ""
+  }
+}

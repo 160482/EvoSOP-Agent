@@ -1,0 +1,107 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:45:56.590131+00:00",
+  "finished_at": "2026-12-18T03:46:21.422192+00:00",
+  "result": {
+    "qid": "OI-01",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_force_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9339026808738708,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7225,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2691,
+        "history": 3408
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1276,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库未覆盖拼多多规则、拒绝编造跨平台对比并建议以官方公告原文为依据，引用的云溯规则及废止说明均有证据支持。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**知识库未覆盖拼多多平台的延迟发货赔付规则**，因此无法给出“哪个平台更宽松”的对比结论。现有 Wiki 与检索证据只包含云溯商城自身的规则，没有拼多多平台规则的任何条款或公告；任何跨平台比较都需要外部依据，我不能凭记忆补充。\n\n可以确定的是云溯商城**现行**的延迟发货赔付标准（见下），供你在拿到拼多多规则原文后自行比对。\n\n## 依据条款\n\n**1. 云溯商城现行赔付标准（分级、有上限）**\n- 超时 48 小时以内：按该笔订单实付金额的 3% 赔付；\n- 超时超过 72 小时：按该笔订单实付金额的 10% 赔付；\n- 单笔赔付金额上限 500 元 [Wiki:sop_logistics_delay]。\n\n**2. 旧标准已废止，勿再引用**\n- 原第 3.2 条“一律按实付金额 5% 赔付、上不封顶”已被《关于调整延迟发货赔付标准的通知》废止，该通知自 **2026-11-01** 起生效，生效日起按新规则执行、旧条款停止适用 [Doc:notice_20261101_logistics_delay#body]。\n- 旧条款原文仅作留档参考 [Doc:sop_logistics_delay_v2#3.2]。\n- 提示：检索到的工单 TK-20261103-102 中“生效中的旧规则（5% 无上限）”的表述与上述通知的生效日期相冲突，应以通知为准，该工单摘要不宜作为标准依据 [Doc:TK-20261103-102#summary]。\n\n**3. 与赔付相关的其他现行要点（对比时需一并考虑）**\n- 判定口径：以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay]；\n- 虚假发货：有物流单号但 48 小时内无物流轨迹的，视同延迟发货 [Wiki:sop_logistics_delay]；\n- 赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]；\n- 买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]；\n- 例外：不可抗力需商家在 24 小时内报备 [Wiki:sop_logistics_delay]，报备成功后报备起止时间内的延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]；买家收货地址填写错误导致发货失败的不纳入判定 [Wiki:sop_logistics_delay]；\n- 申诉路径：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **补齐外部依据**：请提供拼多多平台现行延迟发货/虚假发货规则的官方公告原文（含生效日期、赔付比例、上限、判定口径、免责与申诉条款），我再据此做逐条对照。\n2. **明确对比维度**：跨平台“宽松”不能只看赔付比例，建议至少对齐以下 5 项——① 发货时限起算与判定口径；② 赔付比例与单笔上限；③ 免责/不可抗力报备时限；④ 买家申请时限；⑤ 申诉通道与处理时效。\n3. **云溯侧核算**：若当前有具体争议订单，可按现行分级标准（3% / 10%，上限 500 元）先算出应赔金额，再与拼多多规则同口径比对 [Wiki:sop_logistics_delay]。\n4. **注意版本时效**：对外解释时统一引用 2026-11-01 生效的新标准，避免误用已废止的 5% 无上限旧条款 [Doc:notice_20261101_logistics_delay#body]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "拼多多平台延迟发货赔付规则 与自身平台延迟发货赔付规则对比",
+      "reason": "该问题既要用 Wiki 条目 sop_logistics_delay 说明本平台现行赔付规则，又要用 RAG 检索拼多多平台的规则来做宽松度对比。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_force_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9339026808738708,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7225,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2691,
+        "history": 3408
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59215,
+        "history": 110875
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 46040.3,
+    "error": ""
+  }
+}

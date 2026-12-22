@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:19:14.864398+00:00",
+  "finished_at": "2026-12-18T03:19:46.845650+00:00",
+  "result": {
+    "qid": "RC-04",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#2.2",
+        "Doc:sop_aftersales_7days_v1#sec:2",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9980093836784363,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3245,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1459,
+        "history": 1415
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1594,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论、生效日期、截止时点及旧条款已废止均准确引自公告与工单原文，无编造；附加引用虽与起算时间无关但来源真实，属冗余不扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**按现行规则，七天无理由退货期限自买家签收商品「当日 24:00」起算，不再按「签收次日」起算。** 该调整自 **2026-11-05** 生效，原《七天无理由退货执行细则》第 2.1 条“自签收次日起算”的旧条款已同时停止适用 [Doc:notice_20261105_aftersales_7days#body]。截止时点为**第 8 日 0 点前（含）仍可提交退货申请** [Doc:notice_20261105_aftersales_7days#body]。\n\n> 注：本结论来自知识库检索到的公告与工单证据；Wiki 索引中未收录“七天无理由退货”独立词条，故仅以检索证据角标引用。\n\n## 依据条款\n\n1. **现行规则（新）**：《关于七天无理由退货起算时间的调整公告》（生效日期 2026-11-05）修改《七天无理由退货执行细则》第 2.1 条，变更后规则为“七天无理由退货期限改为自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请”；变更原因为原“签收次日”起算与买家直觉存在偏差、客诉率偏高 [Doc:notice_20261105_aftersales_7days#body]。\n2. **旧条款已废止**：原第 2.1 条“自买家签收商品的次日起算，第 8 日 0 点起不再受理退货申请”已作为被修改条款留档，公告明确“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261105_aftersales_7days#body][Doc:sop_aftersales_7days_v1#2.1]。\n3. **同类争议已有处置先例**：工单《第 7 天 23:50 申请七天无理由争议》（2026-11-06）中，买家在签收第 7 天深夜提交退货、商家按旧口径以超时效拒绝引发投诉，根因为“起算时间规则已由‘签收次日’改为‘签收当日 24:00’，商家仍按旧口径拒绝退货”，处置为告知商家新规生效、引导同意在期限内的退货申请 [Doc:TK-20261106-201#summary]。\n4. **配套规则（仍有效）**：\n   - 商家承诺更长时效（如 15 天无理由）的，按商家承诺执行 [Doc:sop_aftersales_7days_v1#2.2]；\n   - 适用范围为支持七天无理由退货商品，生鲜、定制、贴身衣物等特殊类目除外 [Doc:sop_aftersales_7days_v1#sec:2]；\n   - 商家收到退货后 48 小时内确认退款，逾期系统自动退款 [Doc:sop_aftersales_7days_v1#4.1]。\n\n## 建议操作步骤\n\n1. **统一口径**：向商家/客服明确告知起算点已改为“签收当日 24:00”，截止为“第 8 日 0 点前（含）”，禁止再以“签收次日”旧口径拒收退货申请 [Doc:notice_20261105_aftersales_7days#body][Doc:TK-20261106-201#summary]。\n2. **核查在途争议单**：对 2026-11-05 及之后提交、被商家以“超时效”拒绝的七天无理由申请逐单复核，凡落在新规期限内的，引导商家同意退货申请 [Doc:TK-20261106-201#summary]。\n3. **叠加商家承诺校验**：若商品页面/商家承诺更长无理由时效（如 15 天），按承诺时效判定，不按 7 天口径拒绝 [Doc:sop_aftersales_7days_v1#2.2]。\n4. **类目排除校验**：先确认商品不属于生鲜、定制、贴身衣物等特殊类目，再适用七天无理由时效 [Doc:sop_aftersales_7days_v1#sec:2]。\n5. **后续退款跟进**：商家同意退货后，跟踪“收到退货后 48 小时内确认退款”，逾期走系统自动退款 [Doc:sop_aftersales_7days_v1#4.1]。\n\n## 知识库未覆盖 / 需补充确认的信息\n\n- **跨生效日的适用口径**：公告仅说明“生效日起按新规则执行”，未明确“签收在 2026-11-05 之前、申请在生效日之后”的订单按签收日还是申请日划分新旧规则，需向规则归口部门确认。\n- **“签收当日”的取值依据**：公告未说明以物流签收时间戳还是系统订单签收状态时间为准，以及签收时间缺失/异常时的认定方式。\n- **“第 8 日 0 点前（含）”的具体日期换算示例**：公告未给出示例，实际判定时建议以公告原文表述为准，必要时由规则归口部门出具换算口径。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "七天无理由退货期限从签收当天还是签收次日开始起算",
+      "reason": "Wiki目录中无七天无理由退货起算规则相关主题，需检索具体规则依据。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Doc:sop_aftersales_7days_v1#2.1",
+        "Doc:TK-20261106-201#summary",
+        "Doc:sop_aftersales_7days_v1#2.2",
+        "Doc:sop_aftersales_7days_v1#sec:2",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9980093836784363,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3245,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1459,
+        "history": 1415
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17277
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 61715.4,
+    "error": ""
+  }
+}

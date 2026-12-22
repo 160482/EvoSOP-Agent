@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:32:58.366337+00:00",
+  "finished_at": "2026-12-18T03:33:18.141413+00:00",
+  "result": {
+    "qid": "MH-06",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261115_logistics_lost",
+        "sop_logistics_lost_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9384883046150208,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 723,
+      "context_budget": 723,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 646,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖10天新时效、平台先行垫付再追偿、按实付金额含运费全额赔付，并正确指出SOP旧口径与工单新公告的冲突，所引来源均真实存在，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 按工单摘要反映的 **11-15 公告新口径（停滞满 10 天）**，包裹已停滞 11 天，**已达到理赔申请时效，可以申请**。\n- 但检索片段中的 SOP 仍写“停滞满 15 天”，与工单摘要存在口径冲突；片段未收录公告原文，**最终能否被系统受理需以平台最新公告/系统校验为准**，若按旧口径可能被驳回，需人工复核。\n- 责任方为物流公司时，**由平台先行垫付，再向物流公司追偿**。\n- 理赔金额按**订单实付金额全额赔付，含运费**。\n\n**依据**\n- `sop_logistics_lost_v1#3.4`：SOP 写理赔申请时效为物流状态停滞满 15 天。\n- `TK-20261116-104#summary`：工单摘要显示 11-15 公告已将时效缩短为 10 天，并按“停滞满 10 天”口径重新受理。\n- `sop_logistics_lost_v1#3.1`：责任方为物流公司时，平台先行垫付再追偿。\n- `sop_logistics_lost_v1#3.2`：理赔金额按订单实付金额全额赔付，含运费。\n- `sop_logistics_lost_v1#2.1`：认定标准为物流状态停滞且无轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”。\n\n**建议操作**\n1. 提交理赔申请，附物流停滞 11 天的轨迹截图/记录，并注明依据 **11-15 公告的 10 天时效口径**。\n2. 若系统按旧 SOP 的 15 天口径驳回，引用工单 `TK-20261116-104` 的处置先例申请人工复核。\n3. 理赔金额按订单实付金额（含运费）核定；责任方为物流公司时走平台先行垫付流程。\n4. 提交前向平台确认最新公告原文，避免旧口径误判。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 723,
+      "budget": 723,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 36886.4,
+    "error": ""
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:14:17.647898+00:00",
+  "finished_at": "2026-12-20T07:14:35.082711+00:00",
+  "result": {
+    "qid": "RC-03",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1947,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 401,
+        "cold": 0,
+        "history": 373
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 760,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论正确，明确指出签收当日24:00起算、第8日0点前（含）可提交，第7天23点仍在期限内不得拒收，并附类目适用前提与后续审核步骤，全部引用均来自 sop_aftersales_7days，无编造或已废止旧口径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不可以按超时效拒绝。** 买家在签收后第 7 天 23:00 提交申请，仍在七天无理由退货期限内，商家不得以“超过时效”为由拒绝 [Wiki:sop_aftersales_7days]。\n\n## 依据条款\n\n1. **起算点与截止点**：七天无理由退货期限自买家**签收商品当日 24:00 起算**，**第 8 日 0 点前（含）**仍可提交退货申请 [Wiki:sop_aftersales_7days]。因此，签收当日为第 0 日，第 7 天 23:00 尚未到第 8 日 0 点，属于有效申请区间 [Wiki:sop_aftersales_7days]。\n2. **商家承诺优先**：若商家承诺更长时效（如 15 天无理由），按商家承诺执行，此时该申请更在时效内 [Wiki:sop_aftersales_7days]。\n3. **适用范围前提**：该规则仅适用于支持七天无理由退货的商品；生鲜、定制、贴身衣物等特殊类目不适用 [Wiki:sop_aftersales_7days]。\n\n## 建议操作步骤\n\n1. **先核类目**：确认该订单商品是否属于支持七天无理由退货的类目；若属生鲜、定制、贴身衣物等特殊类目，则不适用本规则，可另行按类目规则处理 [Wiki:sop_aftersales_7days]。\n2. **核时效**：以买家签收当日 24:00 为起点计算，第 7 天 23:00 提交在期限内，**不得以超时效为由拒绝** [Wiki:sop_aftersales_7days]。\n3. **按退货条件审核**：转而对商品完好性、是否影响二次销售进行判定（判定标准参见《影响二次销售的判定标准》）；赠品需一并退回，赠品缺失可按赠品成本扣减退款 [Wiki:sop_aftersales_7days]。\n4. **注意退款时效**：商家收到退货后须在 **48 小时内**确认退款，逾期系统将自动退款 [Wiki:sop_aftersales_7days]。\n\n> 说明：知识库未覆盖“签收时间以物流签收记录还是买家确认收货为准”的争议认定口径，若买家对签收日期有异议，需补充该信息后再判定。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_aftersales_7days"
+      ],
+      "rag_query": "",
+      "reason": "问题属于七天无理由退货时效规则的具体适用，应查询七天无理由退货执行规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1947,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 401,
+        "cold": 0,
+        "history": 373
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9398,
+        "history": 17977
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 32710.7,
+    "error": ""
+  }
+}

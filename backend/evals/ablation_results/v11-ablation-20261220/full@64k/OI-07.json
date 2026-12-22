@@ -1,0 +1,132 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:07:53.508102+00:00",
+  "finished_at": "2026-12-20T09:08:07.967660+00:00",
+  "result": {
+    "qid": "OI-07",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2175,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 0,
+        "history": 564
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 854,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1537,
+      "session_prefix_ratio": 0.7066666666666667,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2056.87,
+      "ttft_ms": 3407.07,
+      "prompt_tokens": 1461,
+      "completion_tokens": 633,
+      "cached_tokens": 1280,
+      "cache_miss_tokens": 181,
+      "reasoning_tokens": 72,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "明确说明知识库未覆盖淘宝标准并拒绝编造，仅以证据内的云溯商城类目分级保证金规则作对照，数值与条款均准确无虚构。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**知识库未覆盖淘宝平台的保证金缴纳标准**，我无法提供淘宝的最新规则；本工作台仅收录云溯商城的平台规则，严禁依据外部记忆作答。若需对齐两个平台，建议你直接查阅淘宝官方规则中心或招商页面。\n\n作为对照参考，云溯商城现行保证金标准如下（自 2026-11-12 起按经营类目三级收取）[Wiki:sop_compliance_deposit]：\n\n| 经营类目 | 保证金标准 |\n|---|---|\n| 普通类目 | 3000 元 |\n| 食品/美妆类目 | 8000 元 |\n| 医疗器械/大家电类目 | 20000 元 |\n\n## 依据条款\n\n- 缴纳标准按经营类目三级收取：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元 [Wiki:sop_compliance_deposit]。\n- 新入驻店铺须在开店前按所属类目标准一次性足额缴纳；存量店铺续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]。\n- 自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用 [Wiki:sop_compliance_deposit]。\n- 若因赔付代扣、违规罚款导致保证金余额不足，须在 7 日内补缴，逾期限制提现 [Wiki:sop_compliance_deposit]。\n\n## 建议操作步骤\n\n1. **确认云溯商城店铺所属类目**：在商家后台核对你的经营类目，按上表确定应缴金额；若为存量店铺且此前按旧标准缴纳，续营时需补齐差额 [Wiki:sop_compliance_deposit]。\n2. **对分级标准有异议**：可在生效日前通过商家后台提交异议工单 [Wiki:sop_compliance_deposit]。\n3. **淘宝侧标准**：本知识库无相关规则，请以淘宝官方规则中心/招商页面公示为准，本工作台不作承诺。\n4. **保证金余额监控**：留意站内信与短信通知（扣罚前系统会双重推送），避免因余额不足逾期未补缴而被限制提现 [Wiki:sop_compliance_deposit]。\n\n> 说明：如需进一步核对退店退还流程（30 天公示期、原支付账户退还、T+7 到账），可另行说明，我再为你展开 [Wiki:sop_compliance_deposit]。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "compliance",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "",
+      "reason": "询问平台保证金缴纳标准，属于现行规则类问题，已加载的合规经营域中直接包含店铺保证金规则词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2175,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 0,
+        "history": 564
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28003,
+        "history": 70293
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1537,
+      "session_prefix_ratio": 0.7066666666666667,
+      "session_prefix_sha": "1225026fc026d940",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 27110.2,
+    "error": ""
+  }
+}

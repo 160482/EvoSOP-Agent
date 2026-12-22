@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:03:32.600597+00:00",
+  "finished_at": "2026-12-18T03:03:59.441313+00:00",
+  "result": {
+    "qid": "RC-01",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9953011274337769,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1005,
+      "context_budget": 1005,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 692,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖新规分级标准、3%/10%比例、500元上限及旧5%无上限条款已废止，并合理指出60小时落在通知未明确的区间，未编造规则或来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：不能按买家要求的“订单金额 5%”直接赔付。现行通知已于 **2026-11-01** 废止原“5% 无上限”条款，改为分级赔付并设 **单笔上限 500 元**；但该单延迟 **60 小时**落在“48 小时以内”和“超过 72 小时”之间，通知未明确该区间适用比例，因此**仅凭现有片段无法确定 60 小时对应的具体赔付比例**。\n\n**依据**：\n- `notice_20261101_logistics_delay#body`：2026-11-01 生效，废止《延迟发货判定与赔付规则》第 3.2 条；变更后为分级标准：超时 48 小时以内按实付金额 3%，超过 72 小时按 10%，单笔赔付上限 500 元；生效日起旧条款停止适用。\n- `sop_logistics_delay_v2#3.2`：原规则为 5% 且上不封顶，但已被上述通知废止。\n- `sop_logistics_delay_v2#3.1`：赔付对象为买家，平台从商家保证金中代扣。\n- `sop_logistics_delay_v2#3.3`：买家需在订单超时后 15 日内发起赔付申请。\n- `TK-20261103-102#summary` 显示 2026-11-03 仍有“旧标准 5% 无上限”争议记录，与 2026-11-01 生效通知存在时间/适用冲突，不能据此确认本单适用旧标准。\n\n**建议操作**：\n1. 先核对该单延迟发生时间、赔付申请时间是否在 **2026-11-01 之后**；若在生效后，旧 5% 无上限规则不适用。\n2. 对 60 小时这一“48—72 小时”区间，向规则发布方或最新细则确认适用档位，不要自行按 5% 或 3%/10% 推定。\n3. 确认档位后按新规核算，并注意单笔赔付上限 **500 元**；同时核对买家是否在超时后 **15 日内**发起申请。\n4. 若规则口径仍不明确，提交规则解释/争议工单留痕后再处理赔付。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1005,
+      "budget": 1005,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 44836.9,
+    "error": ""
+  }
+}

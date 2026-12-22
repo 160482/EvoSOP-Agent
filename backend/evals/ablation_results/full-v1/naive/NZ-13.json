@@ -1,0 +1,81 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:08:31.299095+00:00",
+  "finished_at": "2026-12-18T03:09:21.204169+00:00",
+  "result": {
+    "qid": "NZ-13",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook",
+        "sop_it_webhook_v1",
+        "TK-20261207-603"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9885125160217285,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 11791,
+      "context_budget": 11791,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 10832
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1278,
+      "history_input_tokens": 10832,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 2.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "引用 sop_it_webhook_v1#2.1「接收端须在 3 秒内返回 2xx，超时或非 2xx 即视为推送失败」——证据摘录中既无该来源原文，也无 3 秒/2xx 阈值条款"
+      ],
+      "rationale": "三条参考要点（指数退避 1/2/4/8/16 共 5 次、31 分钟，消息补偿接口按时间窗拉取、单次 24 小时，重试重算签名且验签窗口 ±5 分钟）均覆盖且数值正确，但对未在证据中出现的 sop_it_webhook_v1#2.1 条款（3 秒内 2xx）作了具体引用与断言，属虚构来源与虚构数值规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n12 月 6 日晚的抖动发生在 12-05 新策略生效之后，因此适用**指数退避重试（1/2/4/8/16 分钟共 5 次）**，不再适用“固定 5 分钟 × 5 次”的旧规则。补救分两条线：**① 用开放平台“消息补偿”接口按时间窗拉取重试耗尽被丢弃的消息**（这是片段中唯一明确的兜底通道）；**② 售后超时本身能否豁免或申诉，检索片段中没有对应规则，无法确定**，需提工单确认。\n\n## 依据\n\n- **旧条款已废止**：`notice_20261205_webhook#body`（生效 2026-12-05）修改《消息推送 Webhook 重试规则》第 3.2 条，明确“生效日起按新规则执行，旧条款同时停止适用”。旧条款原文（固定间隔 5 分钟、最多 5 次后丢弃）仅作留档。\n- **新重试规则**：同公告——失败后按 1/2/4/8/16 分钟重试共 5 次，**每次重试重新计算签名（时间戳更新）**；变更原因是固定间隔在短时网络抖动场景恢复过慢。\n- **补偿通道**：`sop_it_webhook_v1#sec:3`——重试耗尽丢弃的消息可通过开放平台“消息补偿”接口按时间窗拉取；`sop_it_webhook_v1#sec:2` 说明适用范围含订单/售后/物流消息。\n- **同类工单处置口径**：`TK-20261207-603#summary`（同样是网络抖动 20 分钟、按 5 分钟间隔重试丢消息）根因为“抖动时长超过旧固定间隔策略的恢复能力，重试耗尽被丢弃”，处置为“同步指数退避新策略与消息补偿接口兜底方案”。\n- **不能保证不丢**：`sop_it_webhook_v1#2.1` 规定接收端须在 3 秒内返回 2xx，超时或非 2xx 即视为推送失败。指数退避总跨度虽为 31 分钟（1+2+4+8+16），但若抖动期间重试全部失败，仍会耗尽丢弃——所以补偿接口必须作为兜底，不能只靠重试。\n- **无法确定的部分**：片段中没有“售后超时豁免/时效顺延/申诉”的任何规则；也没有补偿接口时间窗的具体参数（历史对话中曾告知“单次最多拉取 24 小时窗口、全量消息类型均可拉取”，但本次检索片段未包含该参数原文，请以开放平台接口文档为准）。\n\n## 建议操作\n\n1. **先拉补偿**：接入开放平台“消息补偿”接口，按抖动发生的时间窗（12 月 6 日晚那 20 分钟及其后重试耗尽区间）拉取被丢弃的售后消息，补推给自建系统并补做售后处理。\n2. **核对验签逻辑**：新规则下每次重试都会重新计算签名、时间戳更新，请确认接收端验签允许时间戳偏移（历史对话口径为 ±5 分钟，需以接口文档确认），避免补偿/重试消息被误判验签失败。\n3. **确认重试策略已切换**：如自建系统侧仍按旧“5 分钟固定间隔”预期做监控或告警，同步改为指数退避口径。\n4. **售后超时单独提工单**：向 IT 值班/客服工单说明抖动时段、受影响售后单号与超时情况，确认是否有超时豁免或人工处理通道（片段无此规则，不要自行承诺）。\n5. **长期兜底**：把“补偿接口定时拉取”做成常态兜底任务，而非仅本次应急。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 11791,
+      "budget": 11791,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 10832
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 77768.2,
+    "error": ""
+  }
+}

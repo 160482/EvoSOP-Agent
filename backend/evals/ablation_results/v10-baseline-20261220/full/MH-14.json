@@ -1,0 +1,105 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:18:01.798786+00:00",
+  "finished_at": "2026-12-20T07:18:26.641486+00:00",
+  "result": {
+    "qid": "MH-14",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2944,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 900,
+        "cold": 0,
+        "history": 871
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1266,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "“违约金按买家实付定金金额计算，而非膨胀后的抵扣金额”属证据未明确的推断",
+        "“补缴金额建议补至所属类目标准足额水平”属无直接依据的操作建议"
+      ],
+      "rationale": "核心结论与7日补缴、逾期限制提现等要点正确，但自行推定违约金基数为实付定金且不含膨胀部分，并补充了证据未明确的操作建议，忠实度扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **预售缺货的定金处理**：商家预售缺货时，应向买家支付**与定金等额的违约金**，并**全额退还定金**。这是定金“支付后不支持退款”规则的例外情形 [Wiki:sop_marketing_presale]。\n2. **保证金余额不足的影响**：因赔付代扣导致保证金余额不足的，商家须在 **7 日内补缴**；**逾期未补缴将被限制提现** [Wiki:sop_compliance_deposit]。扣罚发生前，系统会向商家推送**站内信与短信双重通知** [Wiki:sop_compliance_deposit]。\n\n## 依据条款\n\n**一、预售缺货定金处理**\n- 《预售定金与尾款规则》4.1：商家预售缺货的，应向买家支付与定金等额的违约金，并全额退还定金 [Wiki:sop_marketing_presale]。\n- 《预售定金与尾款规则》2.1：定金支付后不支持退款，七天无理由退货规则不适用于定金 [Wiki:sop_marketing_presale]。该条为一般规则，缺货违约情形按 4.1 特殊处理，即定金需全额退还。\n- 补充参考：2.2 定金膨胀比例以商品详情页明示为准（如 100 抵 200）[Wiki:sop_marketing_presale]。违约金按“与定金等额”计算，即按买家**实付定金金额**计算，而非膨胀后的抵扣金额。\n\n**二、保证金余额不足的后果**\n- 《店铺保证金规则》3.1：赔付代扣、违规罚款导致保证金余额不足的，须在 7 日内补缴；逾期限制提现 [Wiki:sop_compliance_deposit]。\n- 《店铺保证金规则》3.2：保证金扣罚前，系统向商家推送站内信与短信双重通知 [Wiki:sop_compliance_deposit]。\n- 相关缴纳标准（用于判断补缴后是否达标）：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元 [Wiki:sop_compliance_deposit]；存量店铺续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]。\n\n## 建议操作步骤\n\n1. **确认缺货事实与订单范围**：核对缺货商品对应的预售订单清单及买家实付定金金额。\n2. **执行赔付与退款**：按“定金等额”计算违约金支付给买家，同时全额退还定金；注意违约金基数为实付定金，不含膨胀部分 [Wiki:sop_marketing_presale]。\n3. **关注保证金余额**：赔付代扣后核查保证金余额是否低于所属类目标准（3000/8000/20000 元）[Wiki:sop_compliance_deposit]。\n4. **7 日内完成补缴**：若余额不足，务必在 7 日内补缴，避免触发限制提现 [Wiki:sop_compliance_deposit]；补缴金额建议补至所属类目标准足额水平 [Wiki:sop_compliance_deposit]。\n5. **留意通知**：扣罚前系统会发站内信与短信双重通知，请指定专人查收，避免遗漏 [Wiki:sop_compliance_deposit]。\n6. **如对类目分级有异议**：可在生效日前通过商家后台提交异议工单 [Wiki:sop_compliance_deposit]。\n\n## 知识库未覆盖部分\n\n- “限制提现”的**具体范围与解除条件**（如是否限制全部提现、补缴后多久解除）在本次检索到的片段中未明确；Wiki 索引中存在《商家提现规则》（sop_payment_withdraw），但本次未检索到其正文，建议调取该词条确认。\n- 赔付代扣的**执行时效与扣款顺序**（如是否优先从保证金扣、是否影响结算账户）知识库未覆盖，需补充相关信息。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_marketing_presale",
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "",
+      "reason": "问题涉及预售定金处理与保证金余额不足影响，需对照预售规则和店铺保证金规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2944,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 900,
+        "cold": 0,
+        "history": 871
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8906,
+        "history": 16993
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 42766.9,
+    "error": ""
+  }
+}

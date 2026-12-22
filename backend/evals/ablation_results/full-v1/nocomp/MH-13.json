@@ -1,0 +1,115 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:13:50.207371+00:00",
+  "finished_at": "2026-12-18T03:14:17.631191+00:00",
+  "result": {
+    "qid": "MH-13",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:sop_marketing_presale_v1#2.1",
+        "Doc:sop_marketing_presale_v1#3.2",
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Doc:sop_marketing_presale_v1#3.3",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Doc:sop_marketing_presale_v1#2.2",
+        "Doc:sop_marketing_presale_v1#3.1",
+        "Doc:TK-20261203-304#summary",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9831517934799194,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2855,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1209,
+        "history": 1275
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1378,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复忠实引用证据，涵盖“未按时支付尾款则定金不退、商家不得追讨差价”和“尾款支付期内降价按价保规则补差”，无编造，并正确指出无关工单；但遗漏参考要点中“价保补差现为发放等额平台优惠券（不可提现、90 天有效）”这一关键处理路径，准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **定金能否退**：买家支付定金后，定金本身不支持退款（7 天无理由也不适用于定金）；若买家**未在尾款支付期内支付尾款**，定金不退，且商家不得追讨差价 [Doc:sop_marketing_presale_v1#2.1] [Doc:sop_marketing_presale_v1#3.2]。**例外**：若缺货方是商家（预售缺货），则商家需向买家支付定金等额违约金并全额退还定金 [Doc:sop_marketing_presale_v1#sec:3]。\n2. **尾款期内降价**：尾款支付期内商品降价的，**按价保规则补差** [Doc:sop_marketing_presale_v1#3.3]。\n\n## 依据条款\n\n| 事项 | 规则 | 引用 |\n|---|---|---|\n| 适用范围 | 适用于预售模式商品（定金膨胀/定金立减）的订单处理 | [Doc:sop_marketing_presale_v1#sec:2] |\n| 定金性质 | 定金支付后不支持退款（7 天无理由不适用定金） | [Doc:sop_marketing_presale_v1#2.1] |\n| 定金膨胀 | 定金膨胀比例以商品详情页明示为准（如 100 抵 200） | [Doc:sop_marketing_presale_v1#2.2] |\n| 尾款支付期 | 定金支付成功后第 2 天 0 点起 72 小时 | [Doc:sop_marketing_presale_v1#3.1] |\n| 未按时付尾款 | 定金不退，商家不得追讨差价 | [Doc:sop_marketing_presale_v1#3.2] |\n| 尾款期内降价 | 按价保规则补差 | [Doc:sop_marketing_presale_v1#3.3] |\n| 商家缺货违约 | 向买家支付定金等额违约金并全额退还定金 | [Doc:sop_marketing_presale_v1#sec:3] |\n| 争议升级处置参考 | 买家未按时付尾款、定金按规则不退但情绪升级威胁举报时：确认页面明示有效，建议商家提供小额柔性补偿化解升级 | [Doc:TK-20261203-304#summary] |\n\n## 建议操作步骤\n\n1. **先判定订单状态**：核对定金支付时间，按“定金支付成功后第 2 天 0 点起 72 小时”计算尾款支付期，确认买家是否已超期未付 [Doc:sop_marketing_presale_v1#3.1]。\n2. **超期未付尾款**：按规则答复买家定金不退，商家不得追讨差价 [Doc:sop_marketing_presale_v1#3.2]；同时核查商品详情页/下单页对定金不退、尾款支付期的明示是否有效留存 [Doc:TK-20261203-304#summary]。\n3. **买家情绪升级（扬言举报等）**：可参考既有工单处置口径，在确认页面明示有效的前提下，建议商家提供小额柔性补偿化解升级，避免争议扩大 [Doc:TK-20261203-304#summary]。\n4. **若为商家缺货导致无法履约**：不适用“定金不退”，应全额退还定金并另行支付定金等额违约金 [Doc:sop_marketing_presale_v1#sec:3]。\n5. **尾款期内降价**：按价保规则为买家办理补差 [Doc:sop_marketing_presale_v1#3.3]；涉及定金膨胀的，膨胀比例以商品详情页明示为准（如 100 抵 200）核算 [Doc:sop_marketing_presale_v1#2.2]。\n\n## 知识库未覆盖 / 需补充的信息\n\n- **价保规则的具体条款**（补差计算口径、申请入口、时限、是否可与定金膨胀叠加）未在本次检索证据中出现，仅指向“按价保规则补差” [Doc:sop_marketing_presale_v1#3.3]，无法给出确定算法，需调取价保规则原文。\n- **“未按时支付尾款”的例外情形**（如平台系统故障、商家原因导致无法付尾款）知识库未覆盖，需补充相应规则。\n- 检索命中的《退货商品吊牌剪除影响二次销售争议》工单 [Doc:TK-20261128-204#summary] 与本次预售定金问题无关，不予采用。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "预售商品买家支付定金后未付尾款，定金能否退还；尾款支付期内商品降价如何处理",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_marketing_presale_v1#2.1",
+        "Doc:sop_marketing_presale_v1#3.2",
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Doc:sop_marketing_presale_v1#3.3",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Doc:sop_marketing_presale_v1#2.2",
+        "Doc:sop_marketing_presale_v1#3.1",
+        "Doc:TK-20261203-304#summary",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9831517934799194,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2855,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1209,
+        "history": 1275
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113660
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 50345.2,
+    "error": ""
+  }
+}

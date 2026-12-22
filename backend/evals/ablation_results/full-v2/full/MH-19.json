@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:52:27.646000+00:00",
+  "finished_at": "2026-12-18T03:52:51.805935+00:00",
+  "result": {
+    "qid": "MH-19",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2",
+        "Doc:sop_it_dashboard_v1#sec:2",
+        "Doc:sop_it_dashboard_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9908535480499268,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6012,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2794,
+        "history": 2847
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1223,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复严格依据证据覆盖了延迟标准、大促放宽、先查公告再提工单、IT 30 分钟响应及 CSV 临时对账等主要要点，未编造来源；但遗漏了参考要点中的“链路积压一般自动追平并回补”和“明细数据准时”两点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n该问题属于商家端数据看板延迟范畴，可按《数据看板延迟与口径规则》处理：**先核对系统公告确认是否处于大促放宽口径，再提交 IT 值班工单（30 分钟内响应）**。40 分钟已超出大促期间放宽后的 ≤15 分钟标准，属于超标，应升级为加急工单 [Doc:sop_it_dashboard_v1#2.2][Doc:sop_it_dashboard_v1#sec:3][Doc:TK-20261209-604#summary]。\n\n关于“临时对账口径”：**知识库中没有专门的“临时对账口径”规则条款**，仅有同类工单的处置经验建议——临时使用订单明细 CSV 对账 [Doc:TK-20261209-604#summary]；对账时的统计口径可参照统一口径条款（支付口径、退款口径）[Doc:sop_it_dashboard_v1#3.1][Doc:sop_it_dashboard_v1#3.2]。\n\n## 依据条款\n\n1. **适用范围**：本规则适用于商家端数据看板（交易/流量/售后）的数据延迟与统计口径问题 [Doc:sop_it_dashboard_v1#sec:2]。\n2. **延迟标准**：实时看板延迟标准 ≤5 分钟；离线报表 T+1 上午 10 点前产出 [Doc:sop_it_dashboard_v1#2.1]。\n3. **大促放宽**：大促期间实时看板延迟标准放宽至 ≤15 分钟，且需提前公告 [Doc:sop_it_dashboard_v1#2.2]。\n4. **异常处理流程**：看板延迟超标的，先查系统公告（是否大促放宽），再提工单，IT 值班 30 分钟内响应 [Doc:sop_it_dashboard_v1#sec:3]。\n5. **同类工单处置先例**：大促预热期实时看板延迟 40 分钟，判定为“40 分钟 > 15 分钟放宽口径”超标，处置为提交 IT 值班加急工单，并建议临时使用订单明细 CSV 对账 [Doc:TK-20261209-604#summary]。\n6. **统一口径（对账参照）**：\n   - 支付口径：以支付成功时间为准，不含风控拦截订单 [Doc:sop_it_dashboard_v1#3.1]；\n   - 退款口径：退款成功当日从当日交易中扣减（非追溯）[Doc:sop_it_dashboard_v1#3.2]。\n\n## 建议操作步骤\n\n1. **先查系统公告**：确认双12预热是否已发布“大促放宽至 ≤15 分钟”的提前公告 [Doc:sop_it_dashboard_v1#sec:3][Doc:sop_it_dashboard_v1#2.2]。\n   - 若已公告：40 分钟 > 15 分钟，判定超标；\n   - 若未公告：按常规 ≤5 分钟标准判定，超标更严重。\n2. **提交 IT 值班加急工单**：按超标异常提交，IT 值班 30 分钟内响应 [Doc:sop_it_dashboard_v1#sec:3]；参照先例走加急通道 [Doc:TK-20261209-604#summary]。\n3. **临时对账方案（工单经验建议，非正式规则条款）**：引导商家临时使用订单明细 CSV 对账，避免依赖延迟的实时看板数据 [Doc:TK-20261209-604#summary]。\n4. **对账口径对齐**：向商家说明支付口径（以支付成功时间为准、剔除风控拦截订单）与退款口径（退款成功当日扣减、不追溯），减少“对账不平”的误判 [Doc:sop_it_dashboard_v1#3.1][Doc:sop_it_dashboard_v1#3.2]。\n5. **信息缺口提示**：知识库未覆盖“临时对账口径”的正式 SOP、CSV 导出口径与字段定义、以及延迟超标的赔付/补偿规则；如需向商家承诺补偿或出具正式对账口径文件，需补充上述信息或上报确认。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "双12预热交易看板数据延迟40分钟未更新，超出数据更新标准，商家紧急对账的处理流程与临时对账口径",
+      "reason": "Wiki 目录只有运费险与延迟发货两条，均不涉及交易看板数据延迟与对账口径，需走 RAG 检索具体处理方案。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2",
+        "Doc:sop_it_dashboard_v1#sec:2",
+        "Doc:sop_it_dashboard_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9908535480499268,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6012,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2794,
+        "history": 2847
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 15938
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 44619.2,
+    "error": ""
+  }
+}

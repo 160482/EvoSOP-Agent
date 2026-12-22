@@ -1,0 +1,104 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:05:52.113958+00:00",
+  "finished_at": "2026-12-20T07:06:15.259215+00:00",
+  "result": {
+    "qid": "MH-01",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Wiki:sop_logistics_lost"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 4015,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1427,
+        "cold": 0,
+        "history": 1415
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1493,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确认定虚假发货视同延迟发货，完整覆盖48小时内3%、超72小时10%、上限500元及48-72小时区间无条款不推定等要点，全部引用均源自证据摘录，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**算延迟发货。** 该订单“已填快递单号但 48 小时内无物流轨迹”，按规则应认定为**虚假发货，视同延迟发货** [Wiki:sop_logistics_delay]。\n\n赔付标准**不按固定 5% 计算**（旧标准已废止），而是按**超时时长分级**执行，且单笔上限 500 元 [Wiki:sop_logistics_delay]。但需注意：**必须先确认“超时时长”才能定比例**——若超时落在 48～72 小时区间，现行规则没有对应条款，不得推定适用比例 [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n1. **虚假发货认定**：有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay]（第 3 条）。\n2. **发货时限判定基准**：以订单详情页展示的“承诺发货时间”为准，以物流单号**首次揽收扫描时间**为准 [Wiki:sop_logistics_delay]（第 2 条）。\n3. **赔付标准（分级）** [Wiki:sop_logistics_delay]（第 5 条）：\n   - 超时 48 小时以内：按该笔订单实付金额的 **3%** 赔付；\n   - 超时超过 72 小时：按该笔订单实付金额的 **10%** 赔付；\n   - 单笔赔付金额上限 **500 元**；\n   - 原“一律按实付金额 5% 赔付、上不封顶”的标准已废止，不再适用。\n4. **48～72 小时区间无条款**：规则仅定义“48 小时内 3%”与“超 72 小时 10%”，该区间无条款，**不推定适用比例**，仅可答复单笔上限 500 元并提示等待规则补充 [Wiki:sop_logistics_delay]（实战判例 2026-12-18）。\n5. **赔付对象与代扣**：赔付对象为买家，款项由平台从**商家保证金**中代扣 [Wiki:sop_logistics_delay]（第 4 条）。\n6. **买家申请时限**：买家需在订单超时后 **15 日内**发起赔付申请 [Wiki:sop_logistics_delay]（第 6 条）。\n7. **例外情形**：因不可抗力导致的延迟，商家应在 **24 小时内**完成报备方可免责 [Wiki:sop_logistics_delay]（第 7 条）；买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay]（第 8 条）。\n\n## 建议操作步骤\n\n1. **核实两个时间点**：调取订单详情页“承诺发货时间”与物流单号“首次揽收扫描时间”，计算实际超时时长；同时确认 48 小时内确无任何物流轨迹（固定虚假发货证据截图）。\n2. **按超时时长定档**：\n   - 超时 ≤ 48 小时 → 按实付金额 3% 计算，封顶 500 元；\n   - 超时 > 72 小时 → 按实付金额 10% 计算，封顶 500 元；\n   - 超时落在 48～72 小时 → **不推定比例**，向买家说明现行规则该区间暂无条款，仅告知单笔上限 500 元，并提示等待规则补充。\n3. **排查例外情形**：确认是否属于不可抗力（如台风红色预警等）——若是，需在事件发生后 **24 小时内**在商家后台完成不可抗力报备并上传凭证；若超时未报备，申诉会被驳回，需补报并上传凭证后申请原路退回 [Wiki:sop_logistics_delay]。同时确认买家收货地址是否填写错误。\n4. **核对申请时效**：确认买家是否在订单超时后 15 日内发起申请，超期可据此答复 [Wiki:sop_logistics_delay]。\n5. **商家申诉路径**（如对判定或赔付有异议）：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 **3 个工作日内**反馈 [Wiki:sop_logistics_delay]。\n6. **资金侧提示**：赔付款项由平台从商家保证金代扣，请提醒商家预留保证金余额 [Wiki:sop_logistics_delay]。\n\n> 说明：本问题所需规则均已被知识库覆盖；若该订单同时存在物流轨迹长期停滞、派送失败 3 次以上等情形，可能另行触发《包裹丢失认定与理赔规则》的认定与理赔流程 [Wiki:sop_logistics_lost]，建议一并核查物流轨迹。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_logistics_delay",
+        "sop_logistics_lost"
+      ],
+      "rag_query": "快递单号已填写但48小时无物流轨迹 是否判定延迟发货 赔付标准",
+      "reason": "问题核心是延迟发货的判定口径与赔付标准，属规则类，直接查延迟发货规则，并辅以包裹丢失认定规则判断无轨迹情形。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Wiki:sop_logistics_lost"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 4015,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1427,
+        "cold": 0,
+        "history": 1415
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58559,
+        "history": 112118
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 43348.7,
+    "error": ""
+  }
+}

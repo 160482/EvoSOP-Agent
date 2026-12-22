@@ -1,0 +1,119 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:13:51.005599+00:00",
+  "finished_at": "2026-12-18T03:14:24.014208+00:00",
+  "result": {
+    "qid": "MH-14",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:TK-20261103-102#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_deposit_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.963850200176239,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5113,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1652,
+        "history": 2335
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1980,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复对预售缺货定金处理及赔付代扣来源均有证据支持且无虚构，但遗漏了保证金余额不足需7日内补缴、逾期限制提现这一关键规则，仅称知识库未覆盖。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**问题一（预售缺货时买家定金的处理）**：商家预售缺货的，应向买家**支付与定金等额的违约金**，并**全额退还定金** [Doc:sop_marketing_presale_v1#sec:3]。该规则适用于预售模式商品（定金膨胀、定金立减）的订单 [Doc:sop_marketing_presale_v1#sec:2]。\n\n**问题二（赔付导致保证金余额不足的影响）**：**知识库未覆盖**。现有知识只能确认“延迟发货赔付款项由平台从商家保证金中代扣” [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]，但没有任何条款说明保证金余额不足时的处置方式（例如是否补缴、是否限制店铺功能、是否影响店铺经营），因此无法给出确定结论。\n\n---\n\n## 依据条款\n\n**1. 预售缺货的定金处理**\n- 《预售定金与尾款规则》4. 缺货违约：商家预售缺货的，向买家支付定金等额违约金并全额退还定金 [Doc:sop_marketing_presale_v1#sec:3]。\n- 适用范围：预售模式商品（定金膨胀、定金立减）订单 [Doc:sop_marketing_presale_v1#sec:2]。\n\n**2. 赔付代扣来源**\n- 延迟发货的赔付对象为买家，赔付款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]。\n\n**3. 现行赔付标准（如同时触发延迟发货判定）**\n- 超时 48 小时以内：按订单实付金额 3% 赔付；超时超过 72 小时：按 10% 赔付；单笔上限 500 元 [Wiki:sop_logistics_delay]。\n- 该分级标准自 2026-11-01 起生效，原“一律按实付金额 5% 赔付、上不封顶”的第 3.2 条已废止 [Doc:notice_20261101_logistics_delay#body]。\n\n**4. 判定与例外（供判断是否叠加延迟发货责任）**\n- 发货时限以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay]。\n- 有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.2]。\n- 买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.2]。\n- 因不可抗力导致延迟的，商家应在 24 小时内完成报备；未报备的申诉会被驳回，补报并上传凭证审核通过后，赔付申诉原路退回 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n\n**5. 申诉通道**\n- 商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:3]。\n\n---\n\n## 建议操作步骤\n\n1. **先确定订单性质**：确认该订单是否属于预售模式（定金膨胀、定金立减）[Doc:sop_marketing_presale_v1#sec:2]；如果是，则按缺货违约处理。\n2. **执行定金处置**：向买家支付与定金等额的违约金，并全额退还定金 [Doc:sop_marketing_presale_v1#sec:3]；同时留存缺货说明与沟通记录。\n3. **核查是否同时构成延迟发货**：比对订单详情页“承诺发货时间”与物流首次揽收时间 [Wiki:sop_logistics_delay]；如果已生成物流单号但 48 小时内没有物流轨迹，则按虚假发货视同延迟发货 [Wiki:sop_logistics_delay]。\n4. **按现行分级标准核算赔付**：按 3%、10% 两档及单笔 500 元上限核算 [Wiki:sop_logistics_delay]；**注意不要沿用已废止的“5% 无上限”旧标准** [Doc:notice_20261101_logistics_delay#body]。\n5. **存在不可抗力情形时**：在事件发生后 24 小时内于商家后台完成不可抗力报备并上传凭证（如红色预警截图），避免申诉被驳回 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。\n6. **对扣罚有异议时**：走“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”通道，等待 3 个工作日反馈 [Wiki:sop_logistics_delay]。\n7. **保证金余额不足问题**：知识库无对应规则，建议转交财务或商家运营负责人，或提交工单确认；不要依据现有知识向商家承诺任何处置结果。\n\n---\n\n## 需补充的信息（知识库缺口）\n\n- **保证金余额不足的后果**：缺少保证金管理规则（补缴时限、催缴流程、余额不足时是否暂停店铺功能或限制提现等）。\n- **预售缺货与延迟发货赔付是否叠加**：现有条款分别规定“定金等额违约金 + 全额退还定金”与“延迟发货按实付金额比例赔付”，但未说明同一订单同时触发时是否并行适用、是否重复计赔。\n- **48 小时至 72 小时区间的赔付档位**：现行分级标准只规定“48 小时以内 3%”与“超过 72 小时 10%”，中间区间未作规定 [Wiki:sop_logistics_delay]，需要向平台规则方确认。\n- **证据冲突提示**：工单 TK-20261103-102 记录中称“5% 无上限”为“生效中的旧规则” [Doc:TK-20261103-102#summary]，但该工单日期（2026-11-03）晚于通知生效日（2026-11-01），与通知“生效日起按新规则执行、旧条款停止适用”相冲突 [Doc:notice_20261101_logistics_delay#body]；建议以现行 Wiki 与通知为准，并核实该工单记录是否需更正。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "预售商品商家缺货无法发货 买家定金如何处理 延迟发货赔付导致保证金余额不足的影响",
+      "reason": "延迟发货判定与赔付可查Wiki，但预售定金处理及保证金不足影响需检索具体规则与场景细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:TK-20261103-102#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.963850200176239,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5113,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1652,
+        "history": 2335
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59215,
+        "history": 111878
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 59232.2,
+    "error": ""
+  }
+}

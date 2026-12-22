@@ -1,0 +1,106 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:08:32.611363+00:00",
+  "finished_at": "2026-12-20T07:09:03.121950+00:00",
+  "result": {
+    "qid": "MH-20",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Wiki:sop_api_gateway",
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:TK-20261206-602#summary",
+        "Doc:TK-20261202-601#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9932629466056824,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9432,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 749,
+        "cold": 3476,
+        "history": 4034
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1522,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "事实与引用均有证据支持且正确识别旧条款废止、60 QPS、Retry-After 与配额申请路径，但遗漏了参考要点中“改用增量推送（Webhook）替代轮询拉单”的建议。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **现行阈值**：自 2026-12-01 起，单应用（app_key）限流阈值为 **60 QPS**，读接口与写接口共享该应用级配额；触发限流返回 **429**，且响应**必须携带 `Retry-After` 头（单位：秒）** [Wiki:sop_api_gateway]。原「100 QPS、响应体不附加额外头信息」的旧条款（第 4.1 条）已被 2026-12-01 公告废止，不再适用 [Doc:notice_20261201_apigateway#body]。\n2. **双12期间阈值可能更低**：大促期间按预案**动态下调**阈值，并提前 72 小时通过站内信公告 [Wiki:sop_api_gateway]。因此双12的实际阈值需以您收到的站内信公告为准——知识库未给出本次双12的具体下调数值，无法确定当前实际生效阈值。\n3. **重试逻辑**：客户端遇到 429 应**按响应头 `Retry-After` 的值退避重试** [Wiki:sop_api_gateway]；若个别接口 429 响应缺失 `Retry-After`（已知存在网关版本未全量发布导致的契约缺失问题），临时以**指数退避兜底**，并提交工单请网关团队核查 [Doc:TK-20261206-602#summary]。\n4. **配额提升**：通过**工单提交业务说明**申请配额提升 [Wiki:sop_api_gateway]。\n\n## 依据条款\n\n| 事项 | 规则内容 | 来源 |\n|---|---|---|\n| 限流维度 | 按应用（app_key）维度限流，不按接口细分（大促预案除外） | [Wiki:sop_api_gateway] |\n| 常规阈值 | 读接口与写接口共享应用级配额 | [Wiki:sop_api_gateway] |\n| 阈值与响应契约 | 自 2026-12-01 起单应用 60 QPS；429 必须携带 `Retry-After`（秒） | [Wiki:sop_api_gateway] |\n| 旧条款废止 | 废止原第 4.1 条「100 QPS、响应体不附加额外头信息」 | [Doc:notice_20261201_apigateway#body] |\n| 大促调整 | 按预案动态下调，提前 72 小时站内信公告 | [Wiki:sop_api_gateway] |\n| 处理建议 | 按 `Retry-After` 退避重试；持续触发可通过工单+业务说明申请配额提升 | [Wiki:sop_api_gateway] |\n| 同类工单处置口径 | 阈值 100→60 全局下调，轮询拉单方式触发限流；建议读取退避头 + 降频 + 申请配额提升 | [Doc:TK-20261202-601#summary] |\n| 契约缺失兜底 | 部分接口 429 缺失 `Retry-After`，违反 12-01 公告契约，疑似网关版本未全量发布；临时建议客户端指数退避兜底 | [Doc:TK-20261206-602#summary] |\n\n## 建议操作步骤\n\n**一、确认当前生效阈值**\n1. 查看商家后台站内信，核对双12大促预案公告（应提前 72 小时发布）中的下调后阈值 [Wiki:sop_api_gateway]；在未收到公告前，按 60 QPS 基线执行 [Wiki:sop_api_gateway]。\n2. 注意限流按 app_key 维度、读写共享配额，订单同步与其他接口会互相挤占配额，需整体核算调用量 [Wiki:sop_api_gateway]。\n\n**二、改造客户端重试逻辑**\n1. 捕获 429 后读取响应头 `Retry-After`（秒），按该值等待后再重试，不要固定间隔重试 [Wiki:sop_api_gateway]。\n2. 若响应缺失 `Retry-After`，启用指数退避兜底，并记录该接口与时间点 [Doc:TK-20261206-602#summary]。\n3. 将「轮询拉单」改为降频/错峰拉取，避免高频轮询在新阈值下持续触发限流 [Doc:TK-20261202-601#summary]。\n4. 对 429 做本地限速（令牌桶/并发上限），把出站 QPS 控制在阈值以内，避免重试风暴 [Doc:TK-20261206-602#summary]。\n\n**三、申请配额提升**\n1. 通过工单提交**业务说明**（场景、峰值 QPS 需求、调用时段、限流影响面）申请配额提升 [Wiki:sop_api_gateway]。\n2. 若确认是 429 缺失 `Retry-After` 的契约问题，另行提交工单请网关团队核查版本发布情况 [Doc:TK-20261206-602#summary]。\n\n**知识库未覆盖部分**：本次双12预案的具体下调阈值、配额提升的审批时限与上限，知识库均未给出，需以站内信公告或工单回复为准。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_api_gateway",
+        "sop_it_webhook"
+      ],
+      "rag_query": "开放平台 API 网关 429 限流阈值 双12 大促 客户端重试退避策略 配额提升申请流程",
+      "reason": "限流阈值与配额申请属于现行规则，但也需要具体 429 重试改造和大促场景细节；因此同时查 API 网关与 Webhook 主题，并检索重试与配额细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_api_gateway",
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:TK-20261206-602#summary",
+        "Doc:TK-20261202-601#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9932629466056824,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9432,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 749,
+        "cold": 3476,
+        "history": 4034
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59229,
+        "history": 110105
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 56061.1,
+    "error": ""
+  }
+}

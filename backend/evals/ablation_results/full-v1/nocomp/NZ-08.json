@@ -1,0 +1,111 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:16:09.280968+00:00",
+  "finished_at": "2026-12-18T03:17:08.649967+00:00",
+  "result": {
+    "qid": "NZ-08",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#sec:2",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Wiki:sop_aftersales_freight"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.937012255191803,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 13522,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1283,
+        "history": 11438
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 959,
+      "history_input_tokens": 9707,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "结论与依据均来自所引规则与工单摘要，无编造，但遗漏了“理赔需退货运单号、物流轨迹截图、商品价值凭证”这一关键要点，仅笼统建议向平台确认核定口径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **责任归属**：退货包裹在运输环节丢失，责任方为物流公司，平台先行垫付买家退款，商家无需承担该笔退款 [Doc:TK-20261202-205#summary][Doc:sop_logistics_lost_v1#3.1]。\n2. **货物损失**：商家可对退货运单发起物流理赔，由平台核定后向物流公司追偿 [Doc:sop_logistics_lost_v1#3.1][Doc:TK-20261202-205#summary]。**但本次加载的知识库未包含理赔金额/货损赔付标准的计算条款**，因此\"货物损失具体赔多少\"无法给出确定结论，需补充该条款或由平台核定结果为准。\n3. **退货率**：可同步申请\"责任外退货标记\"，避免该笔计入店铺退货率 [Doc:TK-20261202-205#summary]。\n\n## 依据条款\n\n- **适用范围**：本规则适用于物流轨迹长期停滞、派送异常最终认定丢失的包裹处理 [Doc:sop_logistics_lost_v1#sec:2]。\n- **丢失认定**：物流状态停滞且无任何轨迹更新，或物流公司明确答复\"包裹丢失/破损无法投递\" [Doc:sop_logistics_lost_v1#2.1]；派送异常（派送失败 3 次以上且无买家自提记录）视同疑似丢失 [Doc:sop_logistics_lost_v1#2.2]。本案\"派送失败后无轨迹\"符合第 2.1 条情形。\n- **理赔发起与垫付**：买家或商家可发起理赔，责任方为物流公司时由平台先行垫付再向物流追偿 [Doc:sop_logistics_lost_v1#3.1]。\n- **风险提示**：虚报丢失（实际已签收）按平台欺诈处理，追回赔付并处罚 [Doc:sop_logistics_lost_v1#3.3]。\n- **运费险不适用说明**：运费险自动理赔以\"退货完成（商家签收）\"为前提 [Wiki:sop_aftersales_freight]，本案退货未签收即丢失，故不走运费险路径，而走物流丢失理赔路径。\n\n## 建议操作步骤\n\n1. **买家退款**：由平台先行垫付买家退款，商家侧无需重复退款 [Doc:sop_logistics_lost_v1#3.1][Doc:TK-20261202-205#summary]。\n2. **发起物流理赔**：商家在商家后台就退货运单发起理赔，由平台核定 [Doc:sop_logistics_lost_v1#3.1]。\n3. **申请责任外退货标记**：同步申请，剔除该笔对店铺退货率的影响 [Doc:TK-20261202-205#summary]。\n4. **补充确认**：货损赔付金额标准本次知识库未覆盖，建议向平台确认理赔金额核定口径（是否按订单实付金额全额赔付、是否含运费）后再向商家答复。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "退货包裹派送失败后物流无轨迹认定丢失，退款处理与货物损失赔付责任如何计算",
+      "reason": "需同时对照运费险/运费承担规则与退货丢件场景的赔付细节，目录无专门丢件词条故需RAG补充。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:TK-20261202-205#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#sec:2",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#2.2",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Wiki:sop_aftersales_freight"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.937012255191803,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 13522,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1283,
+        "history": 11438
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59543,
+        "history": 112903
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 113934.2,
+    "error": ""
+  }
+}

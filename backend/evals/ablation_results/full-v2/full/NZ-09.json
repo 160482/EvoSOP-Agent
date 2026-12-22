@@ -1,0 +1,105 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:54:08.588514+00:00",
+  "finished_at": "2026-12-18T03:54:54.657115+00:00",
+  "result": {
+    "qid": "NZ-09",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Wiki:sop_aftersales_freight",
+        "Doc:TK-20261202-205#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9735462665557861,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 15242,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 3543,
+        "history": 10898
+      },
+      "saved_by_masking": 8168,
+      "masked_tool_obs": 5,
+      "truncated_count": 0,
+      "output_tokens": 1010,
+      "history_input_tokens": 15319,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复所有事实都有证据或对话记忆支撑，没有编造来源或数值；主处理路径（提交欺诈投诉单、平台核实后限制账户并评估补偿、7日内二次申诉）正确，但遗漏了“近90天≥5次仅退款被驳回的买家进入人工审核风控”这一参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n这 298 元货款目前**没有可直接向买家强制追回的依据**，知识库给出的路径是：由您提交**欺诈投诉单**，平台核实买家存在滥用仅退款、拒不退货行为后，对其账户采取限制措施，并**评估补偿**您的损失 [Doc:TK-20261112-202#summary]。需要说明的是，知识库**未覆盖**“买家声称货物已丢弃”情形下平台是否必然全额补偿、补偿比例与到账时效，这部分需以平台核实结论为准。\n\n## 依据条款\n\n1. **同类工单处置口径**：平台判定仅退款后买家实际拒退货物，根因认定为“仅退款仲裁存在误判，买家滥用仅退款且拒不退货，商家损失 298 元”；处置为“引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿” [Doc:TK-20261112-202#summary]。\n2. **对仲裁结果不服的申诉通道**：商家对仲裁结果不服的，可在结果下发后 7 日内提交二次申诉，平台 3 个工作日复核 [Doc:sop_aftersales_refund_only_v1#sec:3]。请核对您的仲裁结果下发日期是否仍在 7 日窗口内。\n3. **不适用本场景的条款（避免误用）**：\n   - 运费险与运费承担规则仅适用于退货运费理赔与运费划分，不涉及货款本身 [Wiki:sop_aftersales_freight]；\n   - 退货包裹运输途中丢失的责任划分适用于“退货在途丢失、责任归属物流公司”的场景，与本案“买家自述已丢弃”不同 [Doc:TK-20261202-205#summary]。\n\n## 建议操作步骤\n\n1. **提交欺诈投诉单**：在售后工单中提交欺诈投诉，附上仲裁单号、仅退款判定记录、您上传的挂拍举证材料，以及买家“东西扔了不退了”的沟通记录截图 [Doc:TK-20261112-202#summary]。\n2. **同步核对二次申诉时效**：若仲裁结果下发未满 7 日，同时提交二次申诉，平台 3 个工作日内复核 [Doc:sop_aftersales_refund_only_v1#sec:3]；若已超期，则以欺诈投诉路径为主。\n3. **保留举证材料**：挂拍图、发货底单、与买家的完整聊天记录，供平台核实买家滥用行为时使用 [Doc:TK-20261112-202#summary]。\n4. **投诉对象为工单而非个人**：如需反馈处理人员，请按工单号提交反馈，平台会记录您的诉求（不提供具体人员姓名）。\n5. **等待核实结论**：平台核实后对买家账户作限制处理并评估补偿，具体补偿金额与时效以平台通知为准——该部分知识库未覆盖，无法预先承诺。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "平台判定仅退款后货款已退买家，买家称货物已丢弃，商家 298 元损失向谁追偿、申诉渠道与赔付规则",
+      "reason": "需对照售后运费与赔付规则，并检索仅退款后商家货款损失追偿的具体处理细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Wiki:sop_aftersales_freight",
+        "Doc:TK-20261202-205#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9735462665557861,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 15242,
+      "budget": 16384,
+      "saved_by_masking": 8168,
+      "masked_tool_obs": 5,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 3543,
+        "history": 10898
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9373,
+        "history": 14521
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 88313.3,
+    "error": ""
+  }
+}

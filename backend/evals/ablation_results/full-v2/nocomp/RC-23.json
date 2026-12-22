@@ -1,0 +1,113 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:40:01.360015+00:00",
+  "finished_at": "2026-12-18T03:40:35.868032+00:00",
+  "result": {
+    "qid": "RC-23",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:TK-20261202-601#summary",
+        "Doc:TK-20261206-602#summary",
+        "Doc:sop_api_gateway_v1#4.1",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9887017011642456,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7171,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3447,
+        "history": 3353
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1639,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "覆盖现行60 QPS阈值、Retry-After退避契约、大促提前72小时公告及工单申请配额提升等全部要点，正确区分已废止旧条款，引用来源均有证据支持。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **现行阈值：单应用 60 QPS**（按 app_key 维度限流，读接口与写接口共享同一应用级配额）。原「100 QPS、429 不附加响应头」的旧条款已于 2026-12-01 被公告废止，不再适用 [Doc:notice_20261201_apigateway#body]。\n2. **双 12 期间实际阈值可能低于 60 QPS**：大促期间网关会按预案动态下调阈值，并提前 72 小时通过站内信公告，需以最新站内信为准 [Doc:sop_api_gateway_v1#4.2]。\n3. **有配额提升通道**：持续触发限流的应用可提交工单并附业务说明申请配额提升 [Doc:sop_api_gateway_v1#sec:3]；同类工单的处置口径也是「告知新阈值与 Retry-After 契约 + 建议读取退避头、降频、申请配额提升」[Doc:TK-20261202-601#summary]。\n4. **注意异常情况**：已有商家反馈部分接口 429 响应未携带 Retry-After 头，与 12-01 公告的响应契约不符（疑似网关版本未全量发布），此类情况临时建议客户端用指数退避兜底 [Doc:TK-20261206-602#summary]。\n\n> 说明：本系统 Wiki 词条仅覆盖「运费险理赔与运费承担」「延迟发货判定与赔付」，**未覆盖 API 限流阈值与配额提升问题**，以上结论全部来自检索到的公告、SOP 与运维工单证据。\n\n## 依据条款\n\n| 事项 | 规则内容 | 来源 |\n|---|---|---|\n| 现行阈值 | 单应用限流阈值下调为 60 QPS；429 响应必须携带 Retry-After 头（秒），客户端应按该值退避重试 | [Doc:notice_20261201_apigateway#body] |\n| 旧条款状态 | 原第 4.1 条「100 QPS、响应体不附加额外头信息」已被废止，仅作原文留档 | [Doc:notice_20261201_apigateway#body]、[Doc:sop_api_gateway_v1#4.1] |\n| 限流维度 | 按应用（app_key）维度限流，不按接口细分（大促预案除外） | [Doc:sop_api_gateway_v1#2.1] |\n| 配额共享 | 读接口与写接口共享应用级配额 | [Doc:sop_api_gateway_v1#3.1] |\n| 大促下调 | 大促期间按预案动态下调，提前 72 小时站内信公告 | [Doc:sop_api_gateway_v1#4.2] |\n| 处理建议 | 遇到 429 应读取响应头限流提示字段并退避重试；持续触发限流的应用可申请配额提升（工单 + 业务说明） | [Doc:sop_api_gateway_v1#sec:3] |\n| 适用范围 | 适用于商家自研系统/ISV 通过开放平台调用云溯商城 API 的限流管理 | [Doc:sop_api_gateway_v1#sec:2] |\n| 同类工单口径 | 阈值 100→60 QPS 全局下调，轮询拉单方式在新阈值下触发限流；建议读取退避头 + 降频 + 申请配额提升 | [Doc:TK-20261202-601#summary] |\n| 契约异常 | 部分接口 429 缺失 Retry-After 头，违反 12-01 公告契约，已受理网关团队核查工单 | [Doc:TK-20261206-602#summary] |\n\n## 建议操作步骤\n\n1. **先核对最新阈值口径**：查看双 12 期间站内信公告，确认是否在 60 QPS 基础上按大促预案进一步下调（预案下调会提前 72 小时公告）[Doc:sop_api_gateway_v1#4.2]。\n2. **改造客户端退避逻辑**：429 时读取响应头 `Retry-After`（秒）并按该值退避重试，不要固定间隔立即重试 [Doc:notice_20261201_apigateway#body]。\n3. **若响应未带 Retry-After**：按指数退避兜底，并保留请求日志/响应头截图，作为向网关团队反馈契约异常的证据 [Doc:TK-20261206-602#summary]。\n4. **降频与错峰**：将轮询拉单改为降频/错峰调用，注意读写接口共享同一 app_key 配额，需整体核算调用量而非单接口核算 [Doc:sop_api_gateway_v1#3.1]、[Doc:sop_api_gateway_v1#2.1]、[Doc:TK-20261202-601#summary]。\n5. **申请配额提升**：若降频后仍持续触发限流，提交工单并附业务说明（调用场景、峰值 QPS 需求、时段）申请配额提升 [Doc:sop_api_gateway_v1#sec:3]。\n\n**知识库未覆盖的信息**：配额提升工单的具体提交入口/表单名称、审批时限与可提升上限、双 12 预案的具体下调数值，均未在现有知识中给出，需以商家后台工单页说明或最新站内信公告为准。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "自研系统 API 429 限流阈值 配额提升申请通道 大促双12",
+      "reason": "问题属于具体接口报错与配额申请操作细节，Wiki 目录中仅有售后运费与延迟发货两个无关词条，需走检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:TK-20261202-601#summary",
+        "Doc:TK-20261206-602#summary",
+        "Doc:sop_api_gateway_v1#4.1",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9887017011642456,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7171,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3447,
+        "history": 3353
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 111438
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 64599.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "doc_id": "TK-20261124-502",
+  "doc_type": "ticket",
+  "title": "资质证照临期商品被下架申诉",
+  "category": "店铺合规",
+  "channel": "工单系统",
+  "created_at": "2026-11-24 15:09",
+  "merchant_id": "M-50771",
+  "summary": "食品经营许可证过期 3 天，类目商品被下架，商家补证期间咨询缓冲期",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "15:09:49",
+      "text": "工单内容：食品经营许可证 11 月 21 日到期，今天商品全被下架了！我新证 25 号就能下来，能不能先恢复上架？",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "15:10:28",
+      "text": "您好，证照过期有 15 天缓冲期，缓冲期内补传新证并通过审核后，商品自动恢复上架，无需重复申请。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "15:11:20",
+      "text": "那这三天我的销量损失谁负责？",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "15:11:52",
+      "text": "缓冲期内因证照过期下架属于合规要求，平台不承担销量损失；建议您后续在证照到期前 30 天关注系统换证提醒。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "15:12:37",
+      "text": "提醒？我根本没收到什么提醒短信！",
+      "noise": true
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "15:12:51",
+      "text": "提醒通过站内信与商家后台消息中心推送，请检查是否开启了短信通知选项；我这边帮您登记触达问题的反馈。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "15:13:05",
+      "text": "行吧。25 号证下来了我就传。",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "15:13:52",
+      "text": "好的，上传路径：商家后台-店铺资质。审核 2 个工作日内完成，届时商品自动恢复。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "15:14:42",
+      "text": "我这批是月饼礼盒，下架一周损失惨重，谁来赔我？",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "15:15:36",
+      "text": "行，谢谢。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "食品经营许可证过期触发类目下架，商家误以为无缓冲期。",
+    "action": "说明 15 天缓冲期与自动恢复机制，登记提醒触达问题反馈。",
+    "related_docs": [
+      "sop_compliance_license_v1"
+    ]
+  }
+}

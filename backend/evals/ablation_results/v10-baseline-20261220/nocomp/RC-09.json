@@ -1,0 +1,101 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:04:10.936422+00:00",
+  "finished_at": "2026-12-20T07:04:30.149982+00:00",
+  "result": {
+    "qid": "RC-09",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2320,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 0,
+        "history": 550
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 721,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确给出食品类目保证金8000元，并正确说明旧5000元标准已停止适用，全部引用均来自有效来源；但未覆盖普通类目3000元、医疗器械/大家电类目20000元及存量店铺续营补差等参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n食品类目新入驻店铺需在**开店前一次性足额缴纳保证金 8000 元** [Wiki:sop_compliance_deposit]。\n\n## 依据条款\n\n1. **缴纳标准**：食品/美妆类目店铺保证金为 8000 元 [Wiki:sop_compliance_deposit]（第 2.2 条）。\n2. **缴纳时点**：新入驻店铺须在开店前按所属类目标准一次性足额缴纳 [Wiki:sop_compliance_deposit]（第 2.4 条）。\n3. **旧标准已停止适用**：自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用 [Wiki:sop_compliance_deposit]（第 5.2 条）。因此，不能再按 5000 元缴纳。\n4. **后续补缴义务**：若因赔付代扣、违规罚款导致保证金余额不足，须在 7 日内补缴，逾期将限制提现 [Wiki:sop_compliance_deposit]（第 3.1 条）；扣罚前系统会推送站内信与短信双重通知 [Wiki:sop_compliance_deposit]（第 3.2 条）。\n\n## 建议操作步骤\n\n1. 在商家后台确认店铺所属经营类目已准确登记为「食品/美妆」，避免类目归属错误导致缴纳金额不符。\n2. 在开店前按 8000 元标准一次性足额缴纳保证金，完成后再提交开店申请。\n3. 若对类目分级调整有异议，可在生效日前通过商家后台提交异议工单 [Wiki:sop_compliance_deposit]（第 5.1 条）。\n4. 若后续计划退店：申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还，退还路径为原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit]（第 4.1、4.2 条）。\n\n**知识库未覆盖的补充说明**：若该店铺同时经营多个类目（例如食品 + 大家电），规则未明确多类目并存时保证金是分别缴纳还是按最高标准收取，建议通过商家后台工单确认后再缴纳。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "食品类目店铺入驻保证金金额标准",
+      "reason": "用户询问开店保证金的缴纳标准，属于平台政策规则类问题，应直接查询保证金规则词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2320,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 0,
+        "history": 550
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59365,
+        "history": 113730
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 33156.8,
+    "error": ""
+  }
+}

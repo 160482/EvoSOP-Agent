@@ -1,0 +1,112 @@
+[
+  {
+    "pair_id": "notice_20261101_logistics_delay__sop_logistics_delay_v2#3.2",
+    "notice_id": "notice_20261101_logistics_delay",
+    "notice_date": "2026-11-01",
+    "sop_id": "sop_logistics_delay_v2",
+    "clause_no": "3.2",
+    "action": "abolish",
+    "old_clause_text": "延迟发货订单一律按该笔订单实付金额的 5% 支付违约赔付，赔付金额上不封顶。",
+    "new_rule_summary": "延迟发货赔付改为分级标准：超时 48 小时以内的按订单实付金额 3% 赔付；超过 72 小时的按 10% 赔付；单笔赔付上限 500 元。",
+    "conflict_dimension": "rule_supersede"
+  },
+  {
+    "pair_id": "notice_20261105_aftersales_7days__sop_aftersales_7days_v1#2.1",
+    "notice_id": "notice_20261105_aftersales_7days",
+    "notice_date": "2026-11-05",
+    "sop_id": "sop_aftersales_7days_v1",
+    "clause_no": "2.1",
+    "action": "modify",
+    "old_clause_text": "七天无理由退货期限自买家签收商品的次日起算，第 8 日 0 点起不再受理退货申请。",
+    "new_rule_summary": "七天无理由退货期限改为自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请。",
+    "conflict_dimension": "rule_supersede"
+  },
+  {
+    "pair_id": "notice_20261108_priceprotect__sop_marketing_priceprotect_v1#4.1",
+    "notice_id": "notice_20261108_priceprotect",
+    "notice_date": "2026-11-08",
+    "sop_id": "sop_marketing_priceprotect_v1",
+    "clause_no": "4.1",
+    "action": "abolish",
+    "old_clause_text": "大促价保订单一律以现金形式退还差价至买家原支付账户，实时到账。",
+    "new_rule_summary": "价保补差改为发放等额平台优惠券（不可提现、90 天有效），不再以现金形式退还差价。",
+    "conflict_dimension": "rule_supersede"
+  },
+  {
+    "pair_id": "notice_20261110_withdraw__sop_payment_withdraw_v1#2.3",
+    "notice_id": "notice_20261110_withdraw",
+    "notice_date": "2026-11-10",
+    "sop_id": "sop_payment_withdraw_v1",
+    "clause_no": "2.3",
+    "action": "modify",
+    "old_clause_text": "提现失败后系统自动重试 3 次，每次间隔 10 分钟，资金于 T+1 日内到账。",
+    "new_rule_summary": "提现失败自动重试次数调整为 5 次（每次间隔 10 分钟）；到账时效由 T+1 调整为 T+2（增加一道资金风控复核）。",
+    "conflict_dimension": "rule_supersede"
+  },
+  {
+    "pair_id": "notice_20261112_deposit__sop_compliance_deposit_v1#5.1",
+    "notice_id": "notice_20261112_deposit",
+    "notice_date": "2026-11-12",
+    "sop_id": "sop_compliance_deposit_v1",
+    "clause_no": "5.1",
+    "action": "abolish",
+    "old_clause_text": "全类目店铺保证金统一为 5000 元，退店时在最后一笔订单完结满 30 天后无息退还。",
+    "new_rule_summary": "保证金改为按经营类目三级收取：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元；存量店铺在续营时补齐差额。",
+    "conflict_dimension": "rule_supersede"
+  },
+  {
+    "pair_id": "notice_20261115_logistics_lost__sop_logistics_lost_v1#3.4",
+    "notice_id": "notice_20261115_logistics_lost",
+    "notice_date": "2026-11-15",
+    "sop_id": "sop_logistics_lost_v1",
+    "clause_no": "3.4",
+    "action": "modify",
+    "old_clause_text": "包裹丢失理赔申请时效为物流状态停滞满 15 天，逾期不予受理。",
+    "new_rule_summary": "包裹丢失理赔申请时效调整为物流状态停滞满 10 天即可申请，停滞满 20 天不再受理。",
+    "conflict_dimension": "rule_supersede"
+  },
+  {
+    "pair_id": "notice_20261118_subaccount__sop_account_subaccount_v1#2.2",
+    "notice_id": "notice_20261118_subaccount",
+    "notice_date": "2026-11-18",
+    "sop_id": "sop_account_subaccount_v1",
+    "clause_no": "2.2",
+    "action": "abolish",
+    "old_clause_text": "每家店铺最多可开设 20 个子账号，超出需求需联系商务经理特批。",
+    "new_rule_summary": "完成企业认证的店铺子账号上限提升至 50 个；未认证店铺维持 20 个。",
+    "conflict_dimension": "rule_supersede"
+  },
+  {
+    "pair_id": "notice_20261120_coupon__sop_marketing_coupon_v2#3.3",
+    "notice_id": "notice_20261120_coupon",
+    "notice_date": "2026-11-20",
+    "sop_id": "sop_marketing_coupon_v2",
+    "clause_no": "3.3",
+    "action": "modify",
+    "old_clause_text": "跨店满减活动与单张店铺优惠券可同时叠加使用，结算时先计算满减再核销优惠券。",
+    "new_rule_summary": "跨店满减与店铺优惠券改为互斥，买家结算时须二选一，不再先满减后核券。",
+    "conflict_dimension": "rule_supersede"
+  },
+  {
+    "pair_id": "notice_20261201_apigateway__sop_api_gateway_v1#4.1",
+    "notice_id": "notice_20261201_apigateway",
+    "notice_date": "2026-12-01",
+    "sop_id": "sop_api_gateway_v1",
+    "clause_no": "4.1",
+    "action": "abolish",
+    "old_clause_text": "开放平台单应用限流阈值为 100 QPS，触发限流时返回 429 状态码，响应体不附加额外头信息。",
+    "new_rule_summary": "单应用限流阈值下调为 60 QPS；429 响应必须携带 Retry-After 头（秒），客户端应按该值退避重试。",
+    "conflict_dimension": "rule_supersede"
+  },
+  {
+    "pair_id": "notice_20261205_webhook__sop_it_webhook_v1#3.2",
+    "notice_id": "notice_20261205_webhook",
+    "notice_date": "2026-12-05",
+    "sop_id": "sop_it_webhook_v1",
+    "clause_no": "3.2",
+    "action": "modify",
+    "old_clause_text": "Webhook 推送失败后按固定间隔 5 分钟重试，最多重试 5 次后丢弃该消息。",
+    "new_rule_summary": "推送失败重试改为指数退避：失败后按 1/2/4/8/16 分钟重试共 5 次，每次重试重新计算签名（时间戳更新）。",
+    "conflict_dimension": "rule_supersede"
+  }
+]

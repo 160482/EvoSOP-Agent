@@ -1,0 +1,105 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:44:35.127457+00:00",
+  "finished_at": "2026-12-18T03:45:26.668038+00:00",
+  "result": {
+    "qid": "NZ-09",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Wiki:sop_aftersales_freight"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9830673336982727,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 22308,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 2898,
+        "history": 18609
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1037,
+      "history_input_tokens": 15319,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复覆盖了发起欺诈投诉并提交仲裁单号、平台核实后限制账户并视情况评估补偿、近90天≥5次仅退款被驳回进入人工审核等全部要点，引用来源均存在且未编造规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n这 298 元货款损失，知识库中没有“平台必然赔付”的规则条款；可依据的处置路径是**按同类判例提交欺诈投诉单**，由平台核实买家是否存在滥用仅退款、拒不退货的行为，核实后对买家账户采取限制措施并**评估补偿**（是否补偿、补偿金额由平台核实后评估，规则未给出固定标准）[Doc:TK-20261112-202#summary]。\n\n需要说明：知识库未覆盖“仅退款仲裁误判后商家损失的赔付比例、上限与到账时效”，这部分无法给出确定承诺。\n\n## 依据条款\n\n1. **同类判例（高度对应）**：平台判定仅退款后买家实际拒退货物，根因为仅退款仲裁存在误判、买家滥用仅退款且拒不退货，商家损失 298 元；处置为引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿 [Doc:TK-20261112-202#summary]。\n2. **买家滥用仅退款的识别口径**：买家历史仅退款滥用（近 90 天 ≥ 5 次被驳回）应进入人工审核 [Doc:sop_aftersales_refund_only_v1#3.2]；本案买家若符合该特征，可作为投诉单中的佐证。\n3. **仅退款支持条件（用于说明仲裁依据是否成立）**：商品存在质量问题的，凭照片/视频凭证支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.1]。您已上传挂拍图举证，可在投诉单中一并说明凭证情况。\n4. **不适用条款提示**：《运费险理赔与运费承担规则》仅适用于退货运费理赔与运费承担划分 [Wiki:sop_aftersales_freight]，与本案“货物未退回造成的货款损失”不是同一事项，不能据此向买家主张 298 元货款。\n\n## 建议操作步骤\n\n1. **提交欺诈投诉单**：在售后工单中提交欺诈投诉，注明订单号、仅退款仲裁单号、退款金额 298 元，以及“买家明确表示货物已丢弃/拒不退回”的沟通记录截图 [Doc:TK-20261112-202#summary]。\n2. **附举证材料**：上传您此前的挂拍图等商品无质量问题凭证 [Doc:sop_aftersales_refund_only_v1#2.1]，并附买家拒退货物的聊天/通话记录。\n3. **补充买家历史记录线索**：如该买家近 90 天存在多次仅退款被驳回记录，在投诉单中注明，便于平台按滥用口径人工审核 [Doc:sop_aftersales_refund_only_v1#3.2]。\n4. **等待平台核实结论**：平台核实后会对买家账户采取限制措施并评估补偿 [Doc:TK-20261112-202#summary]；补偿结果以平台反馈为准，规则未规定具体比例与时效，请以工单回复为准。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "平台判定仅退款已退款给买家，买家称商品已丢弃不退回，商家货款298元如何追偿、费用由谁承担",
+      "reason": "该问题既涉及费用或货款承担规则的判定，又涉及仅退款后买家不退货这一具体场景的处理细节，因此需要同时检索规则与案例。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Wiki:sop_aftersales_freight"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9830673336982727,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 22308,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 2898,
+        "history": 18609
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59543,
+        "history": 111356
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 99187.2,
+    "error": ""
+  }
+}

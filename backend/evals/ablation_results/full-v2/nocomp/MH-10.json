@@ -1,0 +1,117 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:41:30.816919+00:00",
+  "finished_at": "2026-12-18T03:41:58.130998+00:00",
+  "result": {
+    "qid": "MH-10",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:sop_logistics_return_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_refund_only_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9864223003387451,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6660,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 2706,
+        "history": 3153
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1557,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复事实均有证据依据且无虚构来源，但遗漏“质量问题仅退款需照片/视频凭证、无凭证协商折中”的参考要点，并误称知识库未覆盖质量举证要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **超出保额部分（18 元 − 10 元 = 8 元）按责任归属划分**：若质量问题的责任成立，即属于商家责任，这 8 元由商家承担；若质量问题的责任不成立，即属于买家原因，这 8 元由买家承担。运费险本身只按保单额度理赔，默认首重 10 元，不会因为买家选择了顺丰、实付 18 元就提高保额。[Wiki:sop_aftersales_freight] [Doc:sop_aftersales_freight_v1#2.1] [Doc:sop_aftersales_freight_v1#2.2]\n2. **“不得以未投保抗辩”这条规则在本单不适用**：该例外只针对“质量问题退货且**未投保**”的情形；本单已投保运费险，因此超保额部分仍按上述责任划分处理。[Doc:sop_aftersales_freight_v1#4.1]\n3. **关于“商家如何抗辩质量问题”，知识库未覆盖**：现有规则只规定了责任划分的结果，没有规定质量争议的举证标准、抗辩流程或申诉仲裁口径。可参考的仅有工单处置经验：引导商家向买家索要质量凭证，以确认责任归属。[Doc:TK-20261120-203#summary]\n\n## 依据条款\n\n| 事项 | 规则 | 引用 |\n|---|---|---|\n| 运费险自动理赔、额度以保单为准（默认首重 10 元） | 退货完成（商家签收）后自动理赔 | [Doc:sop_aftersales_freight_v1#2.1] |\n| 超出保额部分按责任划分 | 商家责任由商家承担，买家责任由买家承担 | [Doc:sop_aftersales_freight_v1#2.2] |\n| 未投保且属商家责任（质量、错发、漏发） | 退货运费全额由商家承担 | [Doc:sop_aftersales_freight_v1#3.1] |\n| 未投保且属买家原因（七天无理由、拍错） | 运费由买家承担 | [Doc:sop_aftersales_freight_v1#3.2] |\n| 质量问题退货且未投保 | 商家承担全部运费，不得以“未投保”抗辩 | [Doc:sop_aftersales_freight_v1#4.1] |\n| 买家原因退货的费用承担 | 有运费险的先走运费险 | [Doc:sop_logistics_return_v1#sec:3] |\n| 质量争议处置参考 | 说明理赔时效与超保额责任划分，引导商家向买家索要质量凭证 | [Doc:TK-20261120-203#summary] |\n\n**知识库未覆盖、需要补充的信息**：\n- 质量问题的认定标准与举证材料要求（照片、视频、检测报告等）及抗辩、申诉流程；\n- 买家自行选择高价快递（顺丰 18 元）时，超出部分是否受“合理运费”限制。检索到的《退货上门揽收与自寄规则》第 3.1 条“自寄报销上限为揽收运费的等值金额”仅适用于**平台补贴运费**场景，不能直接套用到本单。[Doc:sop_logistics_return_v1#3.1]\n\n## 建议操作步骤\n\n1. **确认保单与理赔状态**：核对本单运费险保单额度（默认首重 10 元）；退货签收后，运费险会自动理赔，如果尚未到账，先确认是否仍在正常理赔时效内。[Doc:sop_aftersales_freight_v1#2.1] [Doc:TK-20261120-203#summary]\n2. **先确定责任归属，再谈 8 元差额**：向买家索要质量问题的照片或视频凭证；如果凭证成立，则属于商家责任，8 元由商家承担；如果凭证不成立，或属于七天无理由、拍错等买家原因，则 8 元由买家承担。[Doc:sop_aftersales_freight_v1#2.2] [Doc:TK-20261120-203#summary]\n3. **不要以“已投保运费险”为由拒绝承担商家责任**：本单已投保，因此超保额部分按责任划分；但如果最终认定为商家质量责任，商家应承担这 8 元，不能以“保额只有 10 元”为由推给买家。[Doc:sop_aftersales_freight_v1#2.2]\n4. **就质量抗辩的具体口径，请升级咨询**：由于知识库未覆盖质量争议的举证与抗辩规则，建议就“质量责任认定标准、买家拒绝提供凭证时的处理方式”向平台售后仲裁或规则归口部门确认，再回复买家。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "买家质量问题退货 运费险保额不足 超出部分运费承担 商家抗辩质量问题 举证责任",
+      "reason": "运费险赔付与运费承担比例属现行规则（wiki），而商家如何抗辩质量问题的具体举证与操作细节需检索案例（rag）。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:TK-20261120-203#summary",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:sop_logistics_return_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9864223003387451,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6660,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 2706,
+        "history": 3153
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59543,
+        "history": 111541
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 50361.0,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:04:21.075516+00:00",
+  "finished_at": "2026-12-18T03:04:34.280044+00:00",
+  "result": {
+    "qid": "RC-14",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261118_subaccount",
+        "sop_account_subaccount_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.8546274900436401,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 832,
+      "context_budget": 832,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 485,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖企业认证后上限50、未认证维持20的核心要点，正确区分已废止旧条款，并引用证据中的实名与资金权限规则，无编造内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：按现行规则，子账号上限提升到 50 个的前提是“完成企业认证”；未认证店铺仍维持 20 个。因此你的店铺开不了第 21 个，最可能的原因是店铺尚未完成企业认证。现有片段无法确认你店铺的具体认证状态。\n\n**依据**：\n- 2026-11-18 生效的《子账号数量上限扩容公告》明确：完成企业认证的店铺子账号上限提升至 50 个；未认证店铺维持 20 个。\n- 同一公告废止了原《子账号开设与权限规则》第 2.2 条“每家店铺最多可开设 20 个子账号”的旧条款。\n- 旧 SOP 第 2.2 条仍显示 20 个上限，但已被上述公告废止，不再适用。\n- 另需注意：子账号须实名（手机号 + 员工真实姓名）；资金操作（提现、保证金）仅主账号可用，子账号一律无权限。\n\n**建议操作**：\n1. 到商家后台查看店铺“企业认证”状态。\n2. 若未完成企业认证：先完成企业认证，再尝试开设第 21 个子账号。\n3. 若已显示完成企业认证但仍无法开设：核对新增子账号是否已按“手机号 + 员工真实姓名”完成实名，并记录具体报错信息。\n4. 若仍失败，提交商家后台工单或联系在线客服，附店铺 ID、认证状态截图和报错提示，请其核查是否属于认证状态同步或其他账号限制。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 832,
+      "budget": 832,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 23851.0,
+    "error": ""
+  }
+}

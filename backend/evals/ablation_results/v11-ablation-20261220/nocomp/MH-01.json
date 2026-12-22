@@ -1,0 +1,134 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:29:48.289439+00:00",
+  "finished_at": "2026-12-20T08:30:11.295283+00:00",
+  "result": {
+    "qid": "MH-01",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2964,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 970
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1308,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6474358974358975,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2318.6,
+      "ttft_ms": 8508.29,
+      "prompt_tokens": 1923,
+      "completion_tokens": 1452,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 1411,
+      "reasoning_tokens": 532,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论与参考要点一致：虚假发货视同延迟发货，赔付分级为超时48小时以内按实付金额3%、超过72小时按10%，单笔上限500元，并准确补充48–72小时区间无条款，不推定比例；所有陈述均有证据摘录支撑，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**算。** 有物流单号但 48 小时内无物流轨迹的，认定为**虚假发货，视同延迟发货** [Wiki:sop_logistics_delay]。但**赔付比例不能仅凭“48 小时无轨迹”直接确定**，还需核对订单的“承诺发货时间”以计算实际超时时长，再按分级标准适用；若超时时长落在 48–72 小时区间，现行规则无对应条款，不得推定比例 [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n1. **虚假发货认定**：有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay]。\n2. **发货时限判定基准**：以订单详情页展示的“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay]。\n3. **赔付标准（分级执行）** [Wiki:sop_logistics_delay]：\n   - 超时 48 小时以内：按该笔订单实付金额的 **3%** 赔付；\n   - 超时超过 72 小时：按该笔订单实付金额的 **10%** 赔付；\n   - 单笔赔付金额上限 **500 元**。\n   - 原“一律按实付金额 5% 赔付、上不封顶”的标准**已废止，不再适用** [Wiki:sop_logistics_delay]。\n4. **48–72 小时区间无条款**：实战判例明确，超时 60 小时落在该区间时，规则仅定义 48 小时内 3%、超 72 小时 10%，该区间无条款，**不推定适用比例**，仅答复单笔上限 500 元并提示等待规则补充 [Wiki:sop_logistics_delay]。\n5. **赔付对象与代扣**：赔付对象为买家，赔付款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]。\n6. **买家申请时限**：买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n7. **例外情形**：买家填写收货地址错误导致发货失败的，不纳入延迟发货判定 [Wiki:sop_logistics_delay]；因不可抗力导致的延迟，商家应在事件发生后 24 小时内完成报备方可免责 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **核对订单信息**：调取订单详情页“承诺发货时间”与物流单号首次揽收扫描时间，确认是否确实超过承诺发货时限且 48 小时内无轨迹 [Wiki:sop_logistics_delay]。\n2. **计算实际超时时长**，据此确定赔付比例：\n   - ≤48 小时 → 实付金额 3%；\n   - >72 小时 → 实付金额 10%；\n   - 落在 48–72 小时区间 → 不推定比例，仅告知单笔上限 500 元并说明等待规则补充 [Wiki:sop_logistics_delay]。\n3. **核算金额并封顶**：按上述比例计算后，单笔不超过 500 元 [Wiki:sop_logistics_delay]。\n4. **确认买家申请时效**：核实买家是否在订单超时后 15 日内发起申请 [Wiki:sop_logistics_delay]。\n5. **排查例外情形**：确认是否存在买家收货地址填写错误 [Wiki:sop_logistics_delay]；如属不可抗力，核查商家是否已在事件发生后 24 小时内完成报备，逾期报备不享受免责 [Wiki:sop_logistics_delay]。\n6. **资金与申诉提示**：赔付款项从商家保证金代扣，需提醒商家关注保证金余额；商家如有异议，可通过“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”提交，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n> 说明：本次仅依据知识库《延迟发货判定与赔付规则》作答；若需精确到具体订单的赔付金额，还需补充该订单的承诺发货时间、实付金额与首次揽收扫描时间。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "",
+      "reason": "问题核心是延迟发货的判定标准与赔付标准，属现行规则定义类，物流域子索引中 sop_logistics_delay（延迟发货判定与赔付规则）直接对应；无物流轨迹是否等同于未发货亦在该规则判定范围内。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2964,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 970
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58990,
+        "history": 112980
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6474358974358975,
+      "session_prefix_sha": "2fcf805714fe4d53",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 43850.2,
+    "error": ""
+  }
+}

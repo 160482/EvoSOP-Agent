@@ -1,0 +1,154 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T11:48:56.055163+00:00",
+  "finished_at": "2026-12-20T11:50:07.365615+00:00",
+  "result": {
+    "qid": "NZ-11",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 11,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:notice_20261118_subaccount#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9777162671089172,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 13572,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 384,
+        "cold": 2632,
+        "history": 9447
+      },
+      "saved_by_masking": 8761,
+      "masked_tool_obs": 4,
+      "truncated_count": 0,
+      "output_tokens": 1640,
+      "history_input_tokens": 15251,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 10511,
+      "session_prefix_ratio": 0.7744621279104038,
+      "mask_pending_tokens": 2796,
+      "first_token_ms": 2088.63,
+      "ttft_ms": 19194.4,
+      "prompt_tokens": 10455,
+      "completion_tokens": 2489,
+      "cached_tokens": 10240,
+      "cache_miss_tokens": 215,
+      "reasoning_tokens": 1276,
+      "attempts": 2
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "回复称子账号可授予「订单管理、商品管理、营销管理、售后处理」类权限，证据中并无这些具体权限类目，仅有『子账号具备勾选权限范围』『资金操作仅主账号可用』"
+      ],
+      "rationale": "核心锁定规则（连续 5 次验证失败后锁定 2 小时、锁定期间资金冻结）与人工通道 1 个工作日的时效均引用正确，未编造时效；但遗漏了佐证材料清单与「商品与订单履约不受影响」两个参考要点，并错误地声称证据未载明，同时自行编造了具体子账号权限类目。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n您的情况属于“绑定手机不可用 + 连续 5 次验证失败锁定”的叠加场景：锁定本身是连续 5 次验证失败触发的 2 小时锁定，解锁后失败次数重新计数 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#3.1]；由于验证码默认发送至主账号绑定手机 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#2.1]，而该手机已注销，短信通道无法完成验证，应改走“实名信息 + 佐证材料”人工通道，规则明示时效为 1 个工作日 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#2.2]。锁定期间资金操作全部冻结 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#3.2]。\n\n关于双12备货的紧急诉求：同类工单的处置记录为“走实名信息 + 佐证材料人工通道加急换绑，说明锁定影响范围” [Doc:TK-20261209-506#summary]，但**规则明示的人工通道时效为 1 个工作日** [Doc:sop_account_2fa_v1#2.2]，我无法向您承诺规则之外的更快时效。\n\n## 依据条款\n\n1. **验证方式**：二次验证默认短信验证码，发送至主账号绑定手机 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#2.1]；适用于主账号异地登录及改绑手机、改绑银行卡、提现等敏感操作 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#sec:2]。\n2. **人工通道**：绑定手机不可用的，走“实名信息 + 佐证材料”人工通道，时效 1 个工作日 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#2.2]。\n3. **失败锁定**：连续 5 次验证失败锁定 2 小时，解锁后重新计数 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#3.1]。\n4. **锁定影响**：锁定期间资金操作全部冻结 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#3.2]。\n5. **同类工单处置**：绑定手机注销导致二次验证失败 5 次锁定，处置为人工通道加急换绑并说明锁定影响范围 [Doc:TK-20261209-506#summary]。\n6. **子账号可分担的范围**：子账号须实名（手机号 + 员工真实姓名）[Doc:sop_account_subaccount_v1#2.1]；开设流程为“主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活” [Doc:sop_account_subaccount_v1#sec:3]；资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Doc:sop_account_subaccount_v1#3.2]。子账号数量上限：完成企业认证的店铺 50 个，未认证店铺 20 个 [Doc:notice_20261118_subaccount#body]。\n\n## 建议操作步骤\n\n1. **先停止重复尝试验证码**：锁定为 2 小时，解锁后失败次数重新计数 [Doc:sop_account_2fa_v1#3.1]；继续尝试只会再次触发锁定。\n2. **提交人工通道申请**：提供实名信息并提交佐证材料，走人工通道完成验证/换绑，规则时效 1 个工作日 [Doc:sop_account_2fa_v1#2.2]。\n3. **同步说明双12备货影响范围**：按同类工单处置做法，在申请中说明锁定对备货的影响 [Doc:TK-20261209-506#summary]。\n4. **备货操作可由子账号承接**：订单管理、商品管理、营销管理、售后处理类权限可授予子账号，但资金操作（提现、保证金）子账号一律无权限，仍需主账号 [Doc:sop_account_subaccount_v1#3.2]；注意子账号开设流程的起点是主账号操作 [Doc:sop_account_subaccount_v1#sec:3]。\n5. **换绑成功后**：异地登录成功会向原绑定手机推送安全提醒短信 [Wiki:sop_account_2fa]，原号已注销则收不到，属规则所述行为。\n\n## 知识库未覆盖 / 证据未载明\n\n- **具体佐证材料清单**（如身份证、营业执照、流水截图等）：本次知识库与检索证据均未载明，需以人工通道实际要求为准。\n- **锁定期间除资金操作外的功能是否受影响**（如商品上架、订单发货是否可用）：证据仅载明“资金操作全部冻结” [Doc:sop_account_2fa_v1#3.2]，其余功能状态证据未载明。\n- **人工通道能否早于 1 个工作日完成**：规则时效为 1 个工作日 [Doc:sop_account_2fa_v1#2.2]，工单记录提到“加急换绑” [Doc:TK-20261209-506#summary]，但加急后的具体时限证据未载明。\n- **主账号锁定状态下能否新开子账号**：开设流程起点为主账号 [Doc:sop_account_subaccount_v1#sec:3]，锁定期间该操作是否可行证据未载明。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "account",
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_account_2fa"
+      ],
+      "rag_query": "账号二次验证 手机号已注销 验证码收不到 五次失败账号锁定 解锁与换绑流程 大促期间紧急处理",
+      "reason": "既需依据账号二次验证规则判定换绑与解锁条件，又需检索账号被锁、收不到验证码这一具体场景的处理流程。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:notice_20261118_subaccount#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9777162671089172,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 13572,
+      "budget": 65536,
+      "saved_by_masking": 8761,
+      "masked_tool_obs": 4,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 384,
+        "cold": 2632,
+        "history": 9447
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28218,
+        "history": 61392
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 10511,
+      "session_prefix_ratio": 0.7744621279104038,
+      "session_prefix_sha": "8ad9f072377a15a9",
+      "mask_pending_tokens": 2796,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 135296.1,
+    "error": ""
+  }
+}

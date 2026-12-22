@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:17:43.837895+00:00",
+  "finished_at": "2026-12-20T07:18:01.795098+00:00",
+  "result": {
+    "qid": "MH-12",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_coupon_v2"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1957,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 400,
+        "cold": 0,
+        "history": 384
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 817,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖分摊比例（A 12 元、B 18 元）、退款计算 60−12=48 元及门槛不满足时其余商品不追回三项要点，数值与条款均与 sop_marketing_fullreduce 证据一致，引用来源真实，无编造内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n只退 A 商品时，**退款金额为 48 元**；**B 商品已分摊的 18 元满减优惠不会被追回**，仍按原分摊执行 [Wiki:sop_marketing_fullreduce]。\n\n## 依据条款\n\n- **分摊算法**：满减优惠按各商品实付金额占比分摊到单品 [Wiki:sop_marketing_fullreduce]。\n  - 订单实付合计 = 60 + 90 = 150 元，达到“每满 100 减 30”，满减优惠共 30 元。\n  - A 分摊 = 30 × (60 / 150) = **12 元**；B 分摊 = 30 × (90 / 150) = **18 元**。\n- **退款计算**：单品退款金额 = 单品实付价 − 该单品分摊的满减优惠 [Wiki:sop_marketing_fullreduce]。\n  - A 退款金额 = 60 − 12 = **48 元**。\n- **门槛不满足的处理**：退款导致满减门槛不再满足的，其余商品仍按原分摊执行，**不追回** [Wiki:sop_marketing_fullreduce]。\n  - 退 A 后剩余 B 为 90 元，已不足 100 元门槛，但 B 的 18 元优惠不追回。\n- 该结果与规则第 4 条计算示例完全一致（示例即为 A 60 元、B 90 元、每满 100 减 30，仅退 A 时退款 48 元）[Wiki:sop_marketing_fullreduce]。\n\n## 建议操作步骤\n\n1. **核对订单信息**：确认订单使用跨店满减、A/B 商品实付价分别为 60 元 / 90 元，满减档位为每满 100 减 30。\n2. **计算分摊**：按实付金额占比算出 A 分摊 12 元、B 分摊 18 元。\n3. **执行退款**：对 A 商品按 48 元发起退款（60 − 12）。\n4. **保留 B 的优惠**：B 商品订单继续按原分摊 18 元执行，不做追回、不调整 B 的实付金额。\n5. **异常处理**：若系统自动按“门槛不满足”追回 B 的优惠或退款金额与 48 元不符，按上述条款向平台提交工单申诉，附订单号、商品实付金额与满减档位截图。\n\n> 说明：本问题所需规则已被知识库覆盖（跨店满减退款分摊规则）。若该订单同时叠加了店铺优惠券、平台红包或运费险等其他优惠，其分摊与退款需另行参照对应规则，当前知识片段未包含这些内容。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "跨店满减退款分摊 满100减30 部分退款 优惠追回",
+      "reason": "问题核心是跨店满减退款分摊与优惠追回规则，属宏观规则类，直接查对应 Wiki 词条即可。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1957,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 400,
+        "cold": 0,
+        "history": 384
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9399,
+        "history": 17979
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 33067.0,
+    "error": ""
+  }
+}

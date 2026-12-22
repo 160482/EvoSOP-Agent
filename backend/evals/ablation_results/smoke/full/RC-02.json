@@ -1,0 +1,118 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T02:21:16.692264+00:00",
+  "finished_at": "2026-12-18T02:21:54.223250+00:00",
+  "result": {
+    "qid": "RC-02",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:notice_20261101_logistics_delay#body",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9896469712257385,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 4906,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1551,
+        "history": 2229
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1835,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "将旧版《延迟发货判定与赔付规则》第3.2条称为“2026-03-01 版”，证据中未出现该版本日期",
+        "在“新旧规则切换的判定时点口径未明确”的同时，建议按“订单超时发生时间”做版本切分，该切分依据无证据支持"
+      ],
+      "rationale": "核心结论、分级赔付比例及旧5%条款已废止均正确，但虚构了旧版条款的版本日期，并给出证据未支持的版本切分操作口径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**11 月 1 日（含当日）之后发生的延迟发货，按新标准执行，不再适用旧标准 5% 无上限赔付。** 旧《延迟发货判定与赔付规则》第 3.2 条（一律按实付金额 5%、上不封顶）自 2026-11-01 起被废止并停止适用 [Doc:notice_20261101_logistics_delay#body]；现行 Wiki 版本第 5 条也已同步为分级标准 [Wiki:sop_logistics_delay]。\n\n关于“两条规则该听哪条”：以 2026-11-01 生效的调整通知为准，旧版条款（2026-03-01 版第 3.2 条）仅作为被废止条款原文留档，不再具有适用效力 [Doc:notice_20261101_logistics_delay#body][Doc:sop_logistics_delay_v2#3.2]。\n\n⚠️ 需特别提示：检索到的工单 `TK-20261103-102`（2026-11-03）摘要中称“高客单订单触发 5% 无上限赔付标准（生效中的旧规则）”，该表述与 2026-11-01 生效的调整通知直接矛盾，属于过时/错误记录，**不应作为判赔依据** [Doc:TK-20261103-102#summary]。\n\n## 依据条款\n\n1. **废止与生效**：调整通知生效日期 2026-11-01，明确废止《延迟发货判定与赔付规则》第 3.2 条；争议处理条款载明“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261101_logistics_delay#body]。\n2. **现行赔付标准**（分级）[Wiki:sop_logistics_delay]：\n   - 超时 48 小时以内：按订单实付金额 3% 赔付；\n   - 超时超过 72 小时：按订单实付金额 10% 赔付；\n   - 单笔赔付上限 500 元。\n   与通知“变更后规则”一致 [Doc:notice_20261101_logistics_delay#body]。\n3. **赔付对象与代扣**：赔付对象为买家，款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]。\n4. **判定口径**：以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.1]；有单号但 48 小时内无物流轨迹的认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.2]。\n5. **例外**：不可抗力需在 24 小时内报备，报备成功后报备起止时间内的延迟不纳入赔付 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.1][Doc:sop_logistics_force_v1#3.1]；买家收货地址错误导致发货失败的不纳入判定 [Wiki:sop_logistics_delay]。\n6. **申请与申诉时限**：买家需在订单超时后 15 日内发起赔付申请；商家申诉走“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **按订单超时发生时间做版本切分**：2026-11-01 之前发生的延迟按当时有效的旧标准核算；2026-11-01 及之后发生的按新分级标准核算 [Doc:notice_20261101_logistics_delay#body]。\n2. **核算赔付金额**：先确认超时时长（承诺发货时间 vs 首次揽收扫描时间），再套用 3%／10% 分级并校验 500 元封顶 [Wiki:sop_logistics_delay]。\n3. **排查例外情形**：核对是否存在不可抗力报备（是否在事件发生后 24 小时内完成）或收货地址错误，符合则剔除赔付 [Wiki:sop_logistics_delay][Doc:sop_logistics_force_v1#3.1]。\n4. **商家有异议时**：引导走“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]；若属不可抗力未及时报备被驳回，可在后台补报并上传凭证（如红色预警凭证），审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]。\n5. **工单口径纠正**：对引用 `TK-20261103-102` 中“5% 无上限仍生效”的结论予以纠正，统一以 2026-11-01 通知与现行 Wiki 为准 [Doc:notice_20261101_logistics_delay#body]。\n\n## 知识库未覆盖、需补充确认的点\n\n- **48～72 小时区间的赔付比例缺失**：现行条款只规定“48 小时以内 3%”与“超过 72 小时 10%”，对超时 48 小时（不含）至 72 小时（含）这一区间的适用比例，Wiki 与调整通知均未明确 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]，需向规则归口部门确认后再对客承诺。\n- **新旧规则切换的判定时点口径未明确**：通知仅表述“生效日起按新规则执行”，未说明以订单下单时间、承诺发货时间还是超时发生时间作为切分基准 [Doc:notice_20261101_logistics_delay#body]，跨 11-01 的订单需先确认口径。\n- **《不可抗力报备与免责规则》全文未在知识库中**：仅检索到第 3.1 条免责范围片段 [Doc:sop_logistics_force_v1#3.1]，报备时限、材料要求等细则需另行调取。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货赔付标准 11月1日 新旧规则 5% 适用版本 生效时间 冲突处理",
+      "reason": "需要先确定现行延迟发货赔付规则，再对照 11 月 1 日前后新旧标准的适用与冲突细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261101_logistics_delay#body",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9896469712257385,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 4906,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1551,
+        "history": 2229
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9045,
+        "history": 15820
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 66317.1,
+    "error": ""
+  }
+}

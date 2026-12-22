@@ -1,0 +1,134 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:48:58.323602+00:00",
+  "finished_at": "2026-12-20T08:49:13.215199+00:00",
+  "result": {
+    "qid": "RC-07",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261110_withdraw"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1957,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 492,
+        "cold": 0,
+        "history": 451
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 802,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1432,
+      "session_prefix_ratio": 0.7317322432294328,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1847.47,
+      "ttft_ms": 3134.5,
+      "prompt_tokens": 1375,
+      "completion_tokens": 699,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 863,
+      "reasoning_tokens": 92,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心数值（重试5次、间隔10分钟、T+2到账含风控复核）与现行条款一致，未使用已废止的3次/T+1口径；仅「人工审核情形不适用T+2常规时效」为无明文依据的推断，略扣忠实度。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n商家提现失败后，系统会自动重试 **5 次**，每次间隔 **10 分钟**；资金于 **T+2 日内到账**（含一道资金风控复核）[Wiki:sop_payment_withdraw]。\n\n## 依据条款\n\n- **《商家提现规则》第 4 条 提现失败重试与到账时效**：提现失败后，系统自动重试 5 次，每次间隔 10 分钟；资金于 T+2 日内到账（含一道资金风控复核）。本条自 2026-11-10 起执行 [Wiki:sop_payment_withdraw]。\n- **第 7 条 银行卡信息错误导致的失败处理**：因银行卡信息错误导致的提现失败**不占用**自动重试次数，商户修正后可重新发起提现 [Wiki:sop_payment_withdraw]。\n- **第 5 条 风控审核**：若提现触发账号异动、换绑银行卡、交易异常等风控情形，将进入人工审核，审核时效为 **1-3 个工作日**；审核期间资金冻结在平台账户，商户可见不可提（第 6 条）[Wiki:sop_payment_withdraw]。此类情形下到账时间会受人工审核时效影响，不适用上述 T+2 的常规时效。\n\n## 建议操作步骤\n\n1. **先判断失败原因**：查看提现失败提示，确认是否属于「银行卡信息错误」。若属于，请商户修正银行卡信息后重新发起提现，该次失败不占用 5 次自动重试额度 [Wiki:sop_payment_withdraw]。\n2. **非银行卡信息错误导致的失败**：无需手动干预，等待系统自动重试（最多 5 次，间隔 10 分钟）；重试完成后资金按 T+2 日内到账 [Wiki:sop_payment_withdraw]。\n3. **核查是否触发风控**：若提现因账号异动、换绑银行卡、交易异常等进入人工审核，需按 1-3 个工作日的人工审核时效向商户说明，并告知审核期间资金为「可见不可提」状态 [Wiki:sop_payment_withdraw]。\n4. **核对可提现余额**：如商户对可提现金额有疑问，按「可提现余额 = 已结算金额 − 待售后金额 − 违规冻结金额」核算 [Wiki:sop_payment_withdraw]。\n5. **大额提现提示**：单日提现上限为 50 万元，超过该额度需提前 1 个工作日预约大额通道 [Wiki:sop_payment_withdraw]。\n\n> 说明：以上时效均以规则明示为准，请勿向商家承诺规则之外的到账时效。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "payment",
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "商家提现失败 自动重试次数 重试间隔 资金到账时间",
+      "reason": "用户询问提现失败后的重试次数、间隔与到账时效，属于商家提现规则的定义类问题，支付结算域子索引中已有对应词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1957,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 492,
+        "cold": 0,
+        "history": 451
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16506,
+        "history": 36289
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1432,
+      "session_prefix_ratio": 0.7317322432294328,
+      "session_prefix_sha": "bf22cfa56df7b794",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 27109.6,
+    "error": ""
+  }
+}

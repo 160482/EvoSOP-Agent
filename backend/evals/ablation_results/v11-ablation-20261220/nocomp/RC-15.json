@@ -1,0 +1,140 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:28:43.958206+00:00",
+  "finished_at": "2026-12-20T08:29:09.091996+00:00",
+  "result": {
+    "qid": "RC-15",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2503,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 0,
+        "history": 724
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1234,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1702,
+      "session_prefix_ratio": 0.6799840191769876,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2879.38,
+      "ttft_ms": 7725.37,
+      "prompt_tokens": 1745,
+      "completion_tokens": 1275,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 1233,
+      "reasoning_tokens": 378,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "规则更新日期“2026-11-20”在证据摘录中无依据",
+        "称“满减均不抵扣运费”超出证据，证据仅说明券不可抵扣运费"
+      ],
+      "rationale": "核心结论与参考要点一致且引用条款正确，但加入了证据未支持的更新日期及满减不抵扣运费的表述。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能同时叠加使用。** 跨店满减活动与店铺优惠券目前互斥，买家在结算时只能二选一；平台已不再采用“先计算满减、再核销优惠券”的旧算法 [Wiki:sop_marketing_coupon]。\n\n## 依据条款\n\n1. **互斥规则**：跨店满减活动与店铺优惠券互斥，买家结算时须二选一，不可叠加使用，不再采用先计算满减后核销优惠券的方式 [Wiki:sop_marketing_coupon]（3.3，规则更新日期 2026-11-20）。\n2. **其他叠加边界**（同一订单内）：\n   - 最多使用 1 张平台券 + 1 张店铺券 [Wiki:sop_marketing_coupon]（3.1）；\n   - 店铺券与商品券互斥，不可同时使用 [Wiki:sop_marketing_coupon]（3.2）；\n   - 券不可抵扣运费 [Wiki:sop_marketing_coupon]（3.4）。\n3. **结算与退款算法（买家选择满减时）**：\n   - 满减优惠按各商品实付金额占比分摊到单品 [Wiki:sop_marketing_fullreduce]（2.1）；\n   - 部分退款时仅退还该单品分摊的优惠部分，单品退款金额 = 单品实付价 − 该单品分摊的满减优惠 [Wiki:sop_marketing_fullreduce]（2.2、3.1）；\n   - 退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Wiki:sop_marketing_fullreduce]（3.2）。\n   - 示例：A 商品 60 元、B 商品 90 元，跨店每满 100 减 30，则 A 分摊 12 元、B 分摊 18 元；仅退 A 时退款金额 = 60 − 12 = 48 元 [Wiki:sop_marketing_fullreduce]（4）。\n4. **结算与退款算法（买家选择店铺券时）**：退款按实付比例退回，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]（4.1）；店铺券由商家出资（平台补贴活动除外）[Wiki:sop_marketing_coupon]（2.2）。\n\n## 建议操作步骤\n\n1. **向买家说明**：结算页只能勾选“跨店满减”或“店铺优惠券”其中之一，系统不会自动叠加，也不存在先满减后核销券的计算方式 [Wiki:sop_marketing_coupon]。\n2. **确认活动配置**：检查店铺券与跨店满减活动的生效时间是否重叠；若希望买家优先使用店铺券，需在活动说明中明确提示二选一，避免结算争议。\n3. **按所选玩法核算退款**：\n   - 走满减：按各商品实付金额占比分摊满减，单品退款 = 单品实付价 − 分摊满减；门槛不再满足不追回 [Wiki:sop_marketing_fullreduce]；\n   - 走店铺券：按实付比例退回，已核销券不返还 [Wiki:sop_marketing_coupon]。\n4. **运费单独处理**：券与满减均不抵扣运费，运费按物流域规则另行核算 [Wiki:sop_marketing_coupon]（3.4）。\n\n## 知识库未覆盖的部分\n\n- 当同一订单同时使用“1 张平台券 + 1 张店铺券”时，两张券的**抵扣先后顺序**及对实付金额、分摊比例的具体计算方式，知识库未明示；如需精确到分的结算口径，请补充对应规则或提供订单明细由平台侧核对。\n- 跨店满减与**平台券**是否可叠加，知识库未单独说明（3.3 仅约束跨店满减与店铺优惠券），建议以结算页实际校验结果为准。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "marketing",
+        "payment"
+      ],
+      "wiki_topics": [
+        "sop_marketing_coupon",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "跨店满减 店铺优惠券 叠加 结算 计算规则",
+      "reason": "询问优惠券与满减的现行叠加规则及结算计算方式，属营销玩法定义类问题，直接查营销域词条即可。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2503,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 0,
+        "history": 724
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59220,
+        "history": 113440
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1702,
+      "session_prefix_ratio": 0.6799840191769876,
+      "session_prefix_sha": "30bf762ea3101699",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 44496.4,
+    "error": ""
+  }
+}

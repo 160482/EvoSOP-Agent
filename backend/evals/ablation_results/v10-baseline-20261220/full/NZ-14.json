@@ -1,0 +1,111 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:20:49.563562+00:00",
+  "finished_at": "2026-12-20T07:21:12.286154+00:00",
+  "result": {
+    "qid": "NZ-14",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_it_dashboard",
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#2.1",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9831761121749878,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 15759,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 443,
+        "cold": 3166,
+        "history": 10977
+      },
+      "saved_by_masking": 10128,
+      "masked_tool_obs": 7,
+      "truncated_count": 0,
+      "output_tokens": 1108,
+      "history_input_tokens": 17639,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "规则条款、工单案例与口径引用均在证据中有据，无编造；40分钟超标判定、先查公告再提工单、IT 30分钟响应、先用订单明细 CSV 对账均正确，仅略去“链路积压自动追平并回补、明细数据准时”的表述，故准确率小扣。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不正常，已超出标准。** 双12预热属于大促期间，实时看板延迟标准放宽至 ≤ 15 分钟；您反馈的 40 分钟已明显超标，属于延迟异常，需要按异常流程处理 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#2.2]。\n\n**今晚对账请先用订单明细 CSV 导出数据**，看板数据待链路追平后再复核 [Doc:TK-20261209-604#summary]。\n\n## 依据条款\n\n1. **延迟标准**：实时看板数据延迟应 ≤ 5 分钟；离线报表应于 T+1 上午 10:00 前产出 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#2.1]。\n2. **大促放宽**：大促期间实时看板延迟标准放宽至 ≤ 15 分钟，且平台应提前公告 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#2.2]。40 分钟 > 15 分钟，即使按放宽口径也超标。\n3. **异常处理流程**：看板延迟超标时，商家应先查看系统公告，确认是否属于大促期间放宽情形；确认不属于公告放宽情形的，提交工单，IT 值班应在 30 分钟内响应 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#sec:3]。\n4. **同类工单处置参考**：大促预热期数据链路积压导致看板延迟超标（40 分钟 > 15 分钟放宽口径）的案例，处置为提交 IT 值班加急工单，并建议临时使用订单明细 CSV 对账 [Doc:TK-20261209-604#summary]。\n5. **对账时需注意的统计口径**（看板与明细核对时可能产生差异）：\n   - 支付口径：以支付成功时间为准，**不含风控拦截订单** [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#3.1]；\n   - 退款口径：退款数据在退款成功当日从当日交易中扣减，**不追溯调整历史数据** [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#3.2]。\n\n> 说明：知识库仅给出“临时使用订单明细 CSV 对账”的处置建议，**未覆盖** CSV 与看板口径逐项映射、以及数据追平的具体时限规则；如需确认追平时间点，请以 IT 工单回复为准。\n\n## 建议操作步骤\n\n1. **先查系统公告**：确认当前双12预热是否在平台公告的大促放宽窗口内（放宽后仍为 ≤ 15 分钟）[Wiki:sop_it_dashboard]。\n2. **确认工单状态**：您店铺 M-88921 的加急工单 IT-20261209-887 已提交，IT 值班应在 30 分钟内响应，请留意站内信/工单进度 [Wiki:sop_it_dashboard]。\n3. **今晚对账用 CSV**：导出订单明细 CSV 作为临时对账依据，避免使用尚未追平的看板数据 [Doc:TK-20261209-604#summary]。\n4. **核对时对齐口径**：按“支付成功时间、剔除风控拦截订单”核支付；退款按“退款成功当日扣减、不追溯历史”核退款，避免把口径差异误判为账目不平 [Wiki:sop_it_dashboard]。\n5. **看板恢复后复核**：待数据链路追平后，用看板数据与 CSV 结果二次比对；若仍有差异，在工单中补充差异订单号与截图，由 IT 值班继续排查。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_it_dashboard"
+      ],
+      "rag_query": "双12预热期间交易看板 40 分钟未更新是否属于正常延迟，对账应优先使用看板还是 CSV 导出数据核对",
+      "reason": "需依据看板延迟与口径规则判断 40 分钟未更新是否正常，同时检索对账取数的大促实操细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_dashboard",
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#2.1",
+        "Doc:sop_it_dashboard_v1#sec:3",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9831761121749878,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 15759,
+      "budget": 16384,
+      "saved_by_masking": 10128,
+      "masked_tool_obs": 7,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 443,
+        "cold": 3166,
+        "history": 10977
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9352,
+        "history": 14847
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 40033.0,
+    "error": ""
+  }
+}

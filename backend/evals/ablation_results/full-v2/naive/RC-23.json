@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:32:14.286462+00:00",
+  "finished_at": "2026-12-18T03:32:36.328721+00:00",
+  "result": {
+    "qid": "RC-23",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway",
+        "sop_api_gateway_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9979343414306641,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 980,
+      "context_budget": 980,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 768,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖60 QPS新阈值、Retry-After退避、大促动态下调与72小时公告、工单申请配额提升等全部要点，并明确旧100 QPS条款已废止，未编造来源或数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 现行单应用限流阈值是 **60 QPS**，不是旧规则里的 100 QPS。自 **2026-12-01** 起，原《开放平台 API 网关限流规则》第 4.1 条（100 QPS、429 不附加额外头信息）已废止。\n- 双12属于大促期间，规则中存在“按预案动态下调、提前 72 小时站内信公告”的机制；但检索片段没有给出双12具体下调数值或公告内容，因此**无法确定双12期间是否还有低于 60 QPS 的临时阈值**，应以站内信公告为准。\n- **有配额提升通道**：持续触发限流的应用可申请配额提升，需提交**工单 + 业务说明**。\n\n**依据**\n- `notice_20261201_apigateway#body`：2026-12-01 生效，废止旧第4.1条；变更后单应用限流阈值下调为 **60 QPS**；429 响应必须携带 **Retry-After 头（秒）**，客户端应按该值退避重试。\n- `TK-20261202-601#summary`：大促期间商家自研 ERP 高频 429，根因为网关阈值 **100→60 QPS 全局下调**，商家轮询拉单方式在新阈值下触发限流；处置为告知新阈值与 Retry-After 契约，建议读取退避头 + 降频 + 申请配额提升。\n- `sop_api_gateway_v1#sec:3`：客户端遇到 429 应读取响应头中的限流提示字段并退避重试；持续触发限流的应用可申请配额提升（工单 + 业务说明）。\n- `sop_api_gateway_v1#4.2`：大促期间按预案动态下调，提前 72 小时站内信公告。\n\n**建议操作**\n1. 按 **60 QPS** 作为当前基线排查，不要继续按旧 100 QPS 设计轮询频率。\n2. 检查 429 响应中的 **Retry-After**，按该值退避重试；同时降低轮询频率、改为增量拉单或平滑调度。\n3. 查看商家后台/站内信是否有双12大促阈值下调公告；若没有公告，不能自行假定低于 60 QPS 的具体值。\n4. 若持续触发限流，提交**配额提升工单 + 业务说明**，说明调用场景、峰值 QPS、轮询方式和双12业务量。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 980,
+      "budget": 980,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 40860.0,
+    "error": ""
+  }
+}

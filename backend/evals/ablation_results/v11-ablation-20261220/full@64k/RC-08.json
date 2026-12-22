@@ -1,0 +1,139 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T08:59:16.321839+00:00",
+  "finished_at": "2026-12-20T08:59:37.686103+00:00",
+  "result": {
+    "qid": "RC-08",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Wiki:sop_payment_withdraw",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9981915354728699,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8160,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 819,
+        "cold": 2846,
+        "history": 3481
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1156,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4455,
+      "session_prefix_ratio": 0.5459558823529411,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3310.82,
+      "ttft_ms": 5579.94,
+      "prompt_tokens": 6295,
+      "completion_tokens": 1062,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5783,
+      "reasoning_tokens": 199,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心规则、生效日期、调整原因及边界条件均与证据一致且引用准确；仅“升级至支付结算侧核查”的操作建议在证据摘录中无直接依据，属轻微推断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **到账时效由 T+1 调整为 T+2**：自 2026-11-10 起生效，原因是银行通道升级后 T+1 达成率下降，平台延长到账时效并增加一道资金风控复核，同时提高重试次数以提升成功率 [Doc:notice_20261110_withdraw#body]。\n2. **自动重试已不是 3 次**：现行规则为**自动重试 5 次，每次间隔 10 分钟**；旧的“3 次 / T+1”条款已停止适用，仅作留档，不能作为现行依据 [Wiki:sop_payment_withdraw][Doc:notice_20261110_withdraw#body]。\n\n## 依据条款\n\n- 现行《商家提现规则》第 4 条“提现失败重试与到账时效”：提现失败后，系统自动重试 **5 次**，每次间隔 **10 分钟**；资金于 **T+2 日内**到账（含一道资金风控复核）。本条自 2026-11-10 起执行 [Wiki:sop_payment_withdraw]。\n- 《商家提现重试与到账时效调整公告》（生效日期 2026-11-10）：变更后规则为“提现失败自动重试次数调整为 5 次（每次间隔 10 分钟）；到账时效由 T+1 调整为 T+2（增加一道资金风控复核）”；变更原因为“银行通道升级后 T+1 达成率下降，延长到账时效并增加重试次数以提升成功率”；原第 2.3 条“重试 3 次、T+1 到账”已废止留档，生效日起按新规则执行 [Doc:notice_20261110_withdraw#body]。\n- 同类工单佐证：商家按旧规则预期 T+1 到账而催办，根因即“到账时效已调整为 T+2，商家仍按旧规则预期判断异常” [Doc:TK-20261117-402#summary]；连续失败场景中商家按旧规则（3 次）误判剩余重试机会，实际按新规 5 次 [Doc:TK-20261208-405#summary]。\n- 补充边界：因**银行卡信息错误**导致的提现失败**不占用**自动重试次数，商户修正后可重新发起提现 [Wiki:sop_payment_withdraw]；若提现触发风控（账号异动、换绑银行卡、交易异常等），进入人工审核，审核时效 1–3 个工作日，审核期间资金冻结在平台账户、可见不可提 [Wiki:sop_payment_withdraw]。\n\n## 建议操作步骤\n\n1. **更正预期口径**：向商家说明现行到账时效为 T+2（含资金风控复核），重试为 5 次、间隔 10 分钟，不再按 T+1 / 3 次判断是否异常 [Wiki:sop_payment_withdraw][Doc:notice_20261110_withdraw#body]。\n2. **区分失败原因**：先确认失败是否为银行卡信息错误——若是，不占用重试次数，指导商户修正卡信息后重新发起提现 [Wiki:sop_payment_withdraw]。\n3. **核查风控状态**：若提现因换绑银行卡、账号异动、交易异常等进入人工审核，按 1–3 个工作日审核时效答复，并说明审核期间资金冻结、可见不可提，不做规则外时效承诺 [Wiki:sop_payment_withdraw]。\n4. **超时仍未到账再升级**：确认已超过 T+2 且非风控审核中、非银行卡信息错误情形，再按提现异常工单升级至支付结算侧核查（可参照工单 TK-20261117-402 的处置路径）[Doc:TK-20261117-402#summary]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "payment",
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_payment_withdraw",
+        "sop_it_webhook"
+      ],
+      "rag_query": "提现到账时间由 T+1 调整为 T+2 的规则说明；Webhook 消息推送自动重试次数与重试间隔规则",
+      "reason": "该问题同时询问提现到账时效的现行规则变更，以及消息推送自动重试次数的具体规则细节，因此需要对照提现规则与 Webhook 重试规则词条，并检索相关公告或变更说明。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Wiki:sop_payment_withdraw",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9981915354728699,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8160,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 819,
+        "cold": 2846,
+        "history": 3481
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27791,
+        "history": 67152
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4455,
+      "session_prefix_ratio": 0.5459558823529411,
+      "session_prefix_sha": "63561f4067648aeb",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 38563.2,
+    "error": ""
+  }
+}

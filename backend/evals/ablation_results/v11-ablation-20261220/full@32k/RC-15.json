@@ -1,0 +1,141 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:49:39.534141+00:00",
+  "finished_at": "2026-12-20T08:50:00.944766+00:00",
+  "result": {
+    "qid": "RC-15",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2503,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 0,
+        "history": 724
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1096,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1702,
+      "session_prefix_ratio": 0.6799840191769876,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3467.17,
+      "ttft_ms": 4791.18,
+      "prompt_tokens": 1745,
+      "completion_tokens": 1010,
+      "cached_tokens": 1536,
+      "cache_miss_tokens": 209,
+      "reasoning_tokens": 263,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "优惠券规则更新日期 2026-11-20、满减分摊规则更新日期 2026-09-25（证据摘录中均无日期信息）",
+        "基于上述虚构日期推断“两份规则更新日期不同、以优惠券规则为准”的时效比较结论",
+        "“系统不会同时核销两者”的结算页勾选行为细节，证据中未描述系统界面操作"
+      ],
+      "rationale": "核心结论（满减与店铺券互斥、二选一、不再先满减后核券）与参考要点一致且条款引用准确，但凭空编造了两份规则的生效日期并据此做冲突时效推断，属无依据数值，扣忠实度。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能同时叠加使用。** 按现行规则，跨店满减活动与店铺优惠券互斥，买家在结算时只能**二选一**：要么使用跨店满减，要么使用店铺优惠券，二者不可叠加；并且平台已**不再采用“先计算满减、再核销优惠券”**的旧算法 [Wiki:sop_marketing_coupon]。\n\n因此，不存在“满减和店铺券同时生效后如何合并计算”的结算公式；结算时只按买家选中的那一种优惠计算。\n\n## 依据条款\n\n1. **互斥与二选一**：跨店满减活动与店铺优惠券互斥，买家结算时须二选一，不可叠加使用，不再采用先计算满减后核销优惠券的方式 [Wiki:sop_marketing_coupon]（3.3，规则更新日期 2026-11-20）。\n2. **券叠加上限**：同一订单最多使用 1 张平台券 + 1 张店铺券 [Wiki:sop_marketing_coupon]（3.1）；店铺券与商品券互斥，不可同时使用 [Wiki:sop_marketing_coupon]（3.2）。\n3. **运费**：券不可抵扣运费 [Wiki:sop_marketing_coupon]（3.4）。\n4. **若买家选择跨店满减**：满减优惠按各商品实付金额占比分摊到单品；部分退款时，仅退还该单品分摊的优惠部分，单品退款金额 = 单品实付价 − 该单品分摊的满减优惠；退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Wiki:sop_marketing_fullreduce]（2.1、2.2、3.1、3.2）。\n5. **规则时效**：两份规则更新日期不同（优惠券规则 2026-11-20 晚于满减分摊规则 2026-09-25），冲突时以生效日期最新者为准，故叠加问题以优惠券规则 3.3 为准 [Wiki:sop_marketing_coupon]。\n\n## 建议操作步骤\n\n1. **向买家或客服明确说明**：结算页只能勾选跨店满减或店铺优惠券其中之一，系统不会同时核销两者。\n2. **引导买家自行比价选择**：分别试算“仅满减”与“仅店铺券”两种方案的实付金额，选择更优惠的一种下单。\n3. **若买家已选跨店满减并发生部分退款**：按分摊算法核算退款金额（单品实付价 − 该单品分摊满减），并告知其余商品分摊不追回。\n4. **若买家已选店铺券并发生退款**：按实付比例退回，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]（4.1）。\n5. **若买家主张“先满减再核销券”**：说明该方式已废止，现行规则为二选一，不得按旧算法为其补算差额。\n\n> 说明：以上结论仅依据知识库中的《优惠券叠加与核销规则》与《跨店满减退款分摊规则》；若涉及平台补贴活动、特定大促的临时玩法或订单具体金额核算，知识库未覆盖该部分信息，需另行确认活动规则与订单明细。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "marketing",
+        "payment"
+      ],
+      "wiki_topics": [
+        "sop_marketing_coupon",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "",
+      "reason": "问题涉及优惠券叠加与跨店满减的现行规则及结算算法，属宏观规则类，应查营销域词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2503,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 0,
+        "history": 724
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16258,
+        "history": 35793
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1702,
+      "session_prefix_ratio": 0.6799840191769876,
+      "session_prefix_sha": "30bf762ea3101699",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 38725.5,
+    "error": ""
+  }
+}

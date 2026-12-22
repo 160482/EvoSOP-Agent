@@ -1,0 +1,101 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:03:57.145994+00:00",
+  "finished_at": "2026-12-20T07:04:10.933712+00:00",
+  "result": {
+    "qid": "RC-07",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261110_withdraw"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2116,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 492,
+        "cold": 0,
+        "history": 451
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 679,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确引用《商家提现规则》现行条款，完整覆盖重试 5 次、间隔 10 分钟、T+2 到账等要点，未引用已废止旧条款且无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n商家提现失败后，系统会自动重试 **5 次**，每次间隔 **10 分钟**；资金于 **T+2 日内到账**（含一道资金风控复核）。该规则自 2026-11-10 起执行 [Wiki:sop_payment_withdraw]。\n\n## 依据条款\n\n- **自动重试与到账时效**：提现失败后，系统自动重试 5 次，每次间隔 10 分钟；资金于 T+2 日内到账（含一道资金风控复核）。本条自 2026-11-10 起执行 [Wiki:sop_payment_withdraw]。\n- **例外情形（不占用重试次数）**：因银行卡信息错误导致的提现失败不占用自动重试次数，商户修正后可重新发起提现 [Wiki:sop_payment_withdraw]。\n- **可能延长时效的情形**：出现账号异动、换绑银行卡、交易异常等风控触发情形的提现，进入人工审核，审核时效为 1-3 个工作日；风控审核期间资金冻结在平台账户，商户可见不可提 [Wiki:sop_payment_withdraw]。\n\n## 建议操作步骤\n\n1. 先确认提现失败原因：若为**银行卡信息错误**，按第 7 条修正卡信息后重新发起提现，不占用 5 次自动重试额度 [Wiki:sop_payment_withdraw]。\n2. 若为其他原因导致的失败，等待系统自动重试（最多 5 次、间隔 10 分钟），无需重复提交 [Wiki:sop_payment_withdraw]。\n3. 若提现触发了账号异动、换绑银行卡、交易异常等风控情形，需按人工审核流程等待 1-3 个工作日，期间资金为可见不可提状态 [Wiki:sop_payment_withdraw]。\n4. 到账时效按 T+2 日内预估（含资金风控复核），如超时未到账，建议核对是否属于风控人工审核或银行卡信息错误情形 [Wiki:sop_payment_withdraw]。\n\n> 说明：本次检索仅命中《商家提现规则》一条知识，未提供其他证据片段；若需确认具体提现单的重试次数与到账进度，还需该笔提现单的流水状态信息。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "商家提现失败 自动重试次数 间隔 到账时间",
+      "reason": "问题询问提现失败后的重试次数、间隔与到账时效，属于提现规则范畴，Wiki 目录中有 sop_payment_withdraw 词条直接对应。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2116,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 492,
+        "cold": 0,
+        "history": 451
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59468,
+        "history": 113936
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 26081.0,
+    "error": ""
+  }
+}

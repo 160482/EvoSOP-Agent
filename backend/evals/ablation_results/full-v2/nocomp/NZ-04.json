@@ -1,0 +1,105 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:43:35.442425+00:00",
+  "finished_at": "2026-12-18T03:44:44.841402+00:00",
+  "result": {
+    "qid": "NZ-04",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 3,
+      "citations": [
+        "Doc:TK-20261106-201#summary",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Wiki:sop_aftersales_freight"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_7days_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9966263771057129,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 29309,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 4366,
+        "history": 24142
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1048,
+      "history_input_tokens": 19852,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖新起算规则、期限内判断及主动同意建议，引用来源均来自证据摘录，无虚构规则或来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**应当同意这笔退货申请。** 买家在签收第 7 天 23:50 提交，按现行规则仍在受理期限内，您按旧口径以“超时”拒绝属于规则适用错误，投诉成立风险高，建议立即改为同意并引导完成退货 [Doc:TK-20261106-201#summary][Doc:notice_20261105_aftersales_7days#body]。\n\n## 依据条款\n\n1. **起算时间已调整**：自 2026-11-05 起，《七天无理由退货执行细则》第 2.1 条修改为“七天无理由退货期限自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请”；原“签收次日起算、第 8 日 0 点起不再受理”的旧条款同时停止适用 [Doc:notice_20261105_aftersales_7days#body]。本单签收日为 10 月 30 日，买家于 11 月 6 日 23:50 提交，处于第 8 日 0 点之前，属期限内申请。\n\n2. **同类工单处置口径一致**：工单《第 7 天 23:50 申请七天无理由争议》的根因即为“起算时间规则已由‘签收次日’改为‘签收当日 24:00’，商家仍按旧口径拒绝退货”，处置为“告知商家新规生效，引导同意在期限内的退货申请” [Doc:TK-20261106-201#summary]。\n\n3. **运费承担（后续环节参考）**：本单属买家原因（七天无理由）退货，运费由买家承担；若订单已投保运费险，则退货完成（商家签收）后由运费险自动理赔，额度以保单为准（默认首重 10 元），超出保额部分按责任划分 [Wiki:sop_aftersales_freight]。\n\n## 建议操作步骤\n\n1. **立即撤回拒绝、改为同意**退货申请，并在投诉页回复中说明系按 2026-11-05 生效的新起算口径复核后同意，避免投诉升级 [Doc:TK-20261106-201#summary]。\n2. **核对退货条件**：确认商品完好、不影响二次销售，赠品是否一并退回（如有缺失可按成本扣减）——此部分细则未在本次检索片段中完整给出，如需据此扣减请先调取《七天无理由退货执行细则》第 3 章原文核对。\n3. **告知买家退货方式**：默认上门揽收；若出现地址超区或两次无人导致揽收失败，可转自寄。\n4. **签收退货后及时确认退款**，并留意运费险自动理赔到账情况 [Wiki:sop_aftersales_freight]。\n5. **内部同步**：将 11-05 起算口径调整同步给售后审核人员，避免同类订单再次按旧规则误拒 [Doc:notice_20261105_aftersales_7days#body]。\n\n> 说明：关于“商家规则公告的触达/推送机制”以及“投诉页长篇内容的处理话术”，本次知识库与检索证据均未覆盖，无法给出确定规则；如需，请补充相关制度文档或转交对应条线确认。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "买家第7天23:50提交退货是否属于超时、超时拒绝退货被投诉后应如何处理、能否同意退货",
+      "reason": "涉及退货时限与售后运费承担规则，且需结合具体超时拒绝被投诉场景判断是否应同意，故规则与案例并行检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:TK-20261106-201#summary",
+        "Doc:notice_20261105_aftersales_7days#body",
+        "Wiki:sop_aftersales_freight"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9966263771057129,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 29309,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 4366,
+        "history": 24142
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59543,
+        "history": 109859
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 129520.3,
+    "error": ""
+  }
+}

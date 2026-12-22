@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:26:44.532802+00:00",
+  "finished_at": "2026-12-20T07:27:01.341081+00:00",
+  "result": {
+    "qid": "MH-05",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_return_v1",
+        "sop_aftersales_freight_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9896824955940247,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 659,
+      "context_budget": 659,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 583,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "流程、责任归属和凭证要求均忠实于证据，无编造；但遗漏了平台补贴退货自寄报销上限为揽收运费等值金额这一关键口径，并称无法确定。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 可以按“揽收失败转自寄”处理，先安抚买家并引导其转自寄退货。\n- 转自寄运费由谁承担，**仅凭现有片段无法直接确定**：要看该退货是否属于商家责任、是否属于买家原因，以及是否有运费险。片段只明确了两条口径：商家责任导致退货，自寄运费全额报销；买家原因退货由买家承担，有运费险的先走运费险。\n- 片段提到“报销上限与凭证要求”，但**未给出具体上限数值**，不能编造。\n\n**依据**\n- 《退货上门揽收与自寄规则》2.2：揽收失败（地址超区/两次无人）可转自寄。\n- 同规则3.2：商家责任导致的退货，自寄运费全额报销，需提供运单与支付凭证。\n- 同规则4：买家原因退货由买家承担运费，有运费险的先走运费险。\n- 工单摘要：两次上门揽收失败后，处置为引导买家转自寄，并说明报销上限与凭证要求。\n\n**建议操作**\n1. 先安抚买家，避免继续激化；说明可转自寄完成退货。\n2. 留存两次预约揽收失败/快递员未上门的记录，作为后续责任核实依据。\n3. 核实退货原因和责任归属：若属商家责任，按规则走自寄运费全额报销，并收集运单与支付凭证；若属买家原因，按“买家承担、有运费险先走运费险”处理。\n4. 向买家说明报销需凭证；具体报销上限请查对应规则或工单口径后再告知，当前片段不足以给出数值。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 659,
+      "budget": 659,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 29054.6,
+    "error": ""
+  }
+}

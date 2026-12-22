@@ -1,0 +1,82 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:59:20.260202+00:00",
+  "finished_at": "2026-12-20T07:00:00.144303+00:00",
+  "result": {
+    "qid": "NZ-01",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_force_v1",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.8517447113990784,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16182,
+      "context_budget": 16182,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15433
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 942,
+      "history_input_tokens": 15433,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 2.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "引用《不可抗力报备与免责规则》3.2“已产生的赔付待商家申诉后原路退回”属于证据摘录未收录的条款内容",
+        "虚构“实战判例（2026-12-17）”来源",
+        "虚构商家后台“交易管理→延迟发货申诉→上传凭证，平台3个工作日内反馈”的处理路径与时限"
+      ],
+      "rationale": "主要要点基本覆盖，但将“现在补报可以”弱化为逾期补报且能否免责以审核为准，并多处引用证据中不存在的条款、判例与申诉流程。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n- 按规则，报备应在事件发生后 24 小时内完成；逾期未报备的订单原则上不享受免责。您已超过 24 小时，属于逾期补报，规则本身没有“逾期补报必然受理”的条款，因此能否免责要以平台审核结果为准。\n- 但平台实践中存在补报通道：同类台风红色预警工单的处置方式是引导商家补报不可抗力并上传红色预警凭证，审核通过后相关赔付申诉原路退回。因此建议您立即补报，不要放弃。\n- 材料：气象部门红色预警截图、政府红头文件或物流公司停运公告，三者任选其一即可（红色预警截图最贴合您的情况）。\n\n**依据**\n- 《不可抗力报备与免责规则》2.1：不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备；2.3：未按期报备的，相关订单不享受免责。\n- 同规则 2.2：报备需上传官方证明材料：气象部门红色预警截图、政府红头文件或物流公司停运公告。\n- 同规则 3.1：报备成功后，报备起止时间内的发货延迟不纳入赔付；3.2：已产生的赔付待商家申诉后原路退回。\n- 同规则 4（处理流程）：商家后台 → 物流管理 → 不可抗力报备 → 上传材料 → 平台 2 个工作日审核。\n- 工单 TK-20261102-101（2026-11-02）及实战判例（2026-12-17）：台风红色预警属不可抗力，商家未在 24 小时内报备导致订单进入赔付流程；处置为引导补报并上传红色预警凭证，审核通过后赔付申诉原路退回。\n- 《延迟发货判定与赔付规则》4.1：因不可抗力导致的延迟，商家应在 24 小时内完成报备，处理标准参见《不可抗力报备与免责规则》。\n\n**建议操作**\n1. 立即在商家后台 → 物流管理 → 不可抗力报备提交补报，上传气象部门红色预警截图（或政府红头文件、物流公司停运公告任一），并如实填写事件起止时间（停工三天期间）。\n2. 等待平台 2 个工作日审核；审核通过后，报备起止时间内的延迟发货不纳入赔付。\n3. 若已有订单被扣赔付，走商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证（平台 3 个工作日内反馈），审核通过后赔付原路退回。\n4. 注意：补报受理与免责认定最终以平台审核为准，规则未对逾期补报作出必然受理的承诺，请以审核结论为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 16182,
+      "budget": 16182,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15433
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 53928.0,
+    "error": ""
+  }
+}

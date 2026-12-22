@@ -1,0 +1,111 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:49:06.121359+00:00",
+  "finished_at": "2026-12-18T03:49:30.563465+00:00",
+  "result": {
+    "qid": "RC-17",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#4.1",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:TK-20261202-601#summary",
+        "Doc:TK-20261206-602#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9952958226203918,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6169,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2897,
+        "history": 2901
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1440,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心结论（60 QPS、429 必须携带 Retry-After、旧 100 QPS 条款已废止）与证据及参考要点完全一致；仅个别操作建议（保留请求日志、反馈抓包证据等）为证据外的合理延伸，未编造规则或来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自 **2026-12-01** 起，开放平台**单应用限流阈值为 60 QPS**（原 100 QPS 条款已废止）；触发限流时返回 **429 状态码**，且响应**必须携带 `Retry-After` 头（单位：秒）**，客户端应按该值退避重试 [Doc:notice_20261201_apigateway#body]。\n\n> 说明：Wiki 索引中未收录 API 网关限流相关词条，以下结论均来自检索证据（公告与《开放平台 API 网关限流规则》）。\n\n## 依据条款\n\n1. **现行阈值与响应契约（新规，2026-12-01 生效）**\n   - 废止《开放平台 API 网关限流规则》第 4.1 条；单应用限流阈值下调为 **60 QPS**；**429 响应必须携带 `Retry-After` 头（秒）**，客户端应按该值退避重试 [Doc:notice_20261201_apigateway#body]。\n   - 变更原因：双 12 前压测显示 100 QPS 阈值下网关抖动明显，故收紧阈值并规范限流响应契约 [Doc:notice_20261201_apigateway#body]。\n\n2. **旧条款（已废止，仅作留档对照）**\n   - 原第 4.1 条：单应用限流阈值 100 QPS，触发限流返回 429，响应体不附加额外头信息 [Doc:sop_api_gateway_v1#4.1]。该条自 2026-12-01 起停止适用 [Doc:notice_20261201_apigateway#body]。\n\n3. **限流维度与配额口径（仍适用）**\n   - 按应用（app_key）维度限流，不按接口细分（大促预案除外）[Doc:sop_api_gateway_v1#2.1]。\n   - 读接口与写接口共享应用级配额 [Doc:sop_api_gateway_v1#3.1]。\n   - 大促期间按预案动态下调，提前 72 小时站内信公告 [Doc:sop_api_gateway_v1#4.2]。\n\n4. **处理建议（规则原文）**\n   - 客户端遇到 429 应读取响应头中的限流提示字段并退避重试；持续触发限流的应用可申请配额提升（工单 + 业务说明）[Doc:sop_api_gateway_v1#sec:3]。\n\n5. **同类工单佐证**\n   - 大促期间高频 429 工单：根因为网关阈值 100→60 QPS 全局下调，轮询拉单方式在新阈值下触发限流；处置为告知新阈值与 `Retry-After` 契约，建议读取退避头 + 降频 + 申请配额提升 [Doc:TK-20261202-601#summary]。\n   - 另有工单反馈**部分接口 429 响应缺失 `Retry-After` 头**，与 12-01 公告承诺不符，疑似网关版本未全量发布；已受理网关团队核查工单，临时建议客户端**指数退避兜底** [Doc:TK-20261206-602#summary]。\n\n## 建议操作步骤\n\n1. **核对客户端限流配置**：将单应用调用速率上限按 60 QPS 重新评估（读写接口共用同一应用级配额），排查是否存在轮询拉单等高频调用模式 [Doc:notice_20261201_apigateway#body][Doc:sop_api_gateway_v1#3.1][Doc:TK-20261202-601#summary]。\n2. **按新契约实现退避**：收到 429 时优先读取 `Retry-After` 头并按该秒数退避重试，不再依赖\"响应无附加头\"的旧行为 [Doc:notice_20261201_apigateway#body][Doc:sop_api_gateway_v1#sec:3]。\n3. **增加兜底逻辑**：若个别接口 429 未返回 `Retry-After`，采用指数退避兜底，避免重试风暴，并保留请求日志（接口名、时间、响应头）[Doc:TK-20261206-602#summary]。\n4. **大促前预留余量**：大促期间阈值会按预案动态下调并提前 72 小时站内信公告，需提前关注公告并降频 [Doc:sop_api_gateway_v1#4.2]。\n5. **持续触发限流时申请配额提升**：通过工单提交业务说明申请配额提升 [Doc:sop_api_gateway_v1#sec:3]。\n6. **如遇 429 缺失 `Retry-After`**：按响应契约不符提交网关团队核查工单，并同步反馈接口清单与抓包证据 [Doc:TK-20261206-602#summary]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "开放平台 单应用 接口限流阈值 触发限流 返回错误码 限流提示",
+      "reason": "目录中仅有运费险与延迟发货两个主题，均与开放平台限流无关，需改用 RAG 检索具体限流阈值与返回内容。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#4.1",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:TK-20261202-601#summary",
+        "Doc:TK-20261206-602#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9952958226203918,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6169,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2897,
+        "history": 2901
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 15837
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 45720.7,
+    "error": ""
+  }
+}

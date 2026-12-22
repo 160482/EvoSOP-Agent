@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:29:19.924720+00:00",
+  "finished_at": "2026-12-20T07:30:10.764282+00:00",
+  "result": {
+    "qid": "NZ-05",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect",
+        "sop_marketing_priceprotect_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9658510088920593,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 17544,
+      "context_budget": 17544,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 16528
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 929,
+      "history_input_tokens": 16528,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心规则与参考要点全部准确覆盖；仅“规则第3.2条”等条款编号引注在证据中无原文支撑，属引注过度精确，未构成实质编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n不是平台针对买家“搞鬼”，而是价保补差方式已按公开公告统一调整：自 2026-11-08 起，大促价保补差一律发放**等额平台优惠券**（不可提现、90 天有效），不再以现金退还差价。商家可按新规口径向买家解释，但不宜自行承诺现金补差。\n\n**依据**\n- 《大促价保补差方式调整通知》（2026-11-08 生效）：废止原《大促价保执行规则》第 4.1 条“现金退还至原支付账户”，改为发放等额平台优惠券；变更原因是现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者。\n- 现行《大促价保执行规则》第 4 条：自 2026-11-08 起补差一律以等额平台优惠券形式发放，不可提现、有效期 90 天，不再现金退还。\n- 工单 TK-20261109-301：同类争议根因是“商家仍按旧口径向买家解释”，处置为向商家提供新规解释口径与出资说明。\n- 差价口径（如买家追问 86 元怎么算）：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；叠加跨店满减产生的优惠按分摊价计算（规则第 3.1、3.2 条）。\n- 出资：平台券由平台出资（《优惠券叠加与核销规则》2.1）；对话历史中助手已说明本次公告未改变商家侧义务。片段未给出价保补差场景下商家成本承担的更细条款，如需精确到账单科目，建议以商家后台账单/工单答复为准。\n\n**建议操作**\n1. 统一对买家话术：“您这单价保差价 86 元已按 11 月 8 日生效的新规，以等额平台优惠券发放，券不可提现、有效期 90 天，下单可直接抵扣。调整原因是原现金通道被批量套利刷单，为保障真实消费者改为定向券，并非针对您个人。”\n2. 先核对 86 元差价是否按“最低成交价 − 实付单价（不含运费）”计算、跨店满减是否按分摊价计入，避免口径错误引发二次争议。\n3. 买家坚持要现金时，不自行承诺现金补差；可引导买家通过平台客服/工单反馈，由平台按现行规则答复。\n4. 商家若对调整本身有异议：规则仅允许在 2026-11-08 生效日前通过商家后台提交异议工单，生效日起按新规执行；现已过生效日，只能按新规口径执行。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 17544,
+      "budget": 17544,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 16528
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 72008.9,
+    "error": ""
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T02:18:40.595496+00:00",
+  "finished_at": "2026-12-18T02:19:00.946502+00:00",
+  "result": {
+    "qid": "MH-02",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 0,
+      "context_budget": 0,
+      "layer_breakdown": {},
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 0,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": null,
+      "accuracy": null,
+      "fabrications": [],
+      "rationale": "",
+      "judge_model": "",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {},
+    "answer": "",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": null,
+    "duration_ms": 0.0,
+    "error": "NameError: cannot access free variable 'count_tokens' where it is not associated with a value in enclosing scope"
+  }
+}

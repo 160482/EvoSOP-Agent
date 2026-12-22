@@ -1,0 +1,155 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:31:07.365594+00:00",
+  "finished_at": "2026-12-20T08:31:42.848421+00:00",
+  "result": {
+    "qid": "MH-10",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 12,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:TK-20261120-203#summary",
+        "Wiki:sop_aftersales_resale"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.978400707244873,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8010,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 790,
+        "cold": 2656,
+        "history": 3550
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1626,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4502,
+      "session_prefix_ratio": 0.562047440699126,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3959.97,
+      "ttft_ms": 14281.07,
+      "prompt_tokens": 5576,
+      "completion_tokens": 1963,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 5576,
+      "reasoning_tokens": 826,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "该回复正确引用运费险 10 元保额、超出部分按责任划分和质量问题由商家承担，并列出凭证要求；但遗漏参考要点中的“无凭证建议协商折中”，且“无需商家先行垫付”没有证据支持，只能算轻微推断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **超出保额的 8 元由商家承担**（前提是退货原因确属质量问题，即商家责任）。运费险在商家签收退货后自动理赔，额度以保单为准（本例 10 元）；超出保额部分按责任划分，质量问题属商家责任，超出部分由商家承担 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#2.1][Doc:sop_aftersales_freight_v1#2.2]。\n2. **若最终认定不属质量问题（属买家原因，如七天无理由、拍错），则超出保额的 8 元由买家承担** [Doc:sop_aftersales_freight_v1#2.2][Doc:sop_aftersales_freight_v1#3.2]。\n3. **关于“商家如何抗辩质量问题”：知识库未覆盖商家侧抗辩质量问题的具体举证标准与判定流程**，仅能给出以下可依据的间接口径（见下）。\n\n## 依据条款\n\n- 运费险自动理赔：退货完成（商家签收）后自动理赔，额度以保单为准（默认首重 10 元）[Doc:sop_aftersales_freight_v1#2.1]。\n- 超保额责任划分：超出保额部分按责任划分，商家责任商家承担，买家责任买家承担 [Doc:sop_aftersales_freight_v1#2.2]。\n- 商家责任范围：质量、错发、漏发属商家责任，未投保时退货运费全额由商家承担 [Doc:sop_aftersales_freight_v1#3.1]；质量问题退货未投保的，商家承担全部运费，不得以“未投保”抗辩 [Doc:sop_aftersales_freight_v1#4.1]（本例已投保，此条为责任归属逻辑的旁证）。\n- 买家原因范围：七天无理由、拍错属买家原因，运费由买家承担 [Doc:sop_aftersales_freight_v1#3.2]；买家原因退货由买家承担运费，有运费险的先走运费险 [Doc:sop_logistics_return_v1#sec:3]。\n- 自寄（买家自行寄顺丰）报销口径：商家责任导致的退货，自寄运费全额报销，需提供运单与支付凭证 [Doc:sop_logistics_return_v1#3.2]；平台补贴运费的退货，自寄报销上限为揽收运费的等值金额 [Doc:sop_logistics_return_v1#3.1]。\n- 质量问题的凭证口径：商品存在质量问题的，凭照片/视频凭证支持仅退款 [Doc:sop_aftersales_refund_only_v1#2.1]；同类工单处置口径为“超出保额部分责任需按退货原因划分，引导商家向买家索要质量凭证” [Doc:TK-20261120-203#summary]。\n- 若争议落在退货商品状态而非质量问题本身：商家主张商品影响二次销售的，需提供开箱视频或清晰对比照片；未提供有效举证的，按不影响二次销售处理，需正常退款 [Wiki:sop_aftersales_resale]。\n\n## 建议操作步骤\n\n1. **先定责任，再定运费**：核对买家退货原因选项与聊天记录，确认是“质量问题”还是“七天无理由/拍错”。责任归属直接决定 8 元超保额部分的承担方 [Doc:sop_aftersales_freight_v1#2.2]。\n2. **运费险走自动理赔**：商家签收退货后由运费险自动理赔 10 元，无需商家先行垫付该部分 [Doc:sop_aftersales_freight_v1#2.1]。\n3. **超保额 8 元的处理**：\n   - 认定为商家责任：由商家承担，可结合自寄报销口径，凭顺丰运单与支付凭证申请报销 [Doc:sop_logistics_return_v1#3.2]；若该单属平台补贴运费情形，报销上限为揽收运费的等值金额 [Doc:sop_logistics_return_v1#3.1]。\n   - 认定为买家原因：向买家说明超出保额部分由其自行承担 [Doc:sop_aftersales_freight_v1#2.2][Doc:sop_aftersales_freight_v1#3.2]。\n4. **质量问题的抗辩动作（有限口径）**：向买家索要质量问题的照片/视频凭证 [Doc:TK-20261120-203#summary][Doc:sop_aftersales_refund_only_v1#2.1]；同时留存自身开箱视频或清晰对比照片，以应对商品状态争议 [Wiki:sop_aftersales_resale]。\n5. **需补充的信息**：知识库未覆盖“商家抗辩质量问题的举证清单、判定主体与时限”，若需给出确定口径，请补充：商品品类、买家提交的凭证类型、商家是否已拍摄开箱视频、退货商品是否已质检。缺少这些信息时，不得向商家承诺规则之外的处理时效或结论。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_freight",
+        "sop_aftersales_resale"
+      ],
+      "rag_query": "买家质量问题退货 顺丰运费18元 运费险保额10元 超出运费谁承担 商家对质量问题举证抗辩 退货验货",
+      "reason": "先查运费险理赔与运费承担及二次销售判定的现行规则，再结合具体场景检索超额运费承担与商家抗辩的实操细节",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#2.1",
+        "Doc:sop_aftersales_freight_v1#2.2",
+        "Doc:sop_aftersales_freight_v1#3.2",
+        "Doc:sop_aftersales_freight_v1#3.1",
+        "Doc:sop_aftersales_freight_v1#4.1",
+        "Doc:sop_logistics_return_v1#sec:3",
+        "Doc:sop_logistics_return_v1#3.2",
+        "Doc:sop_logistics_return_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:TK-20261120-203#summary",
+        "Wiki:sop_aftersales_resale"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.978400707244873,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8010,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 790,
+        "cold": 2656,
+        "history": 3550
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59202,
+        "history": 110914
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4502,
+      "session_prefix_ratio": 0.562047440699126,
+      "session_prefix_sha": "10454eac768a3bd1",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 66542.9,
+    "error": ""
+  }
+}

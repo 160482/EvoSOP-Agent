@@ -1,0 +1,103 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:23:57.245185+00:00",
+  "finished_at": "2026-12-18T03:24:19.463379+00:00",
+  "result": {
+    "qid": "MH-23",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:sop_compliance_license_v1#3.2",
+        "Doc:sop_compliance_license_v1#sec:3",
+        "Doc:TK-20261124-502#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9834982752799988,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3699,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1658,
+        "history": 1670
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1019,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复核心结论与 15 天缓冲期、补传新证自动恢复、2 个工作日审核等数值均与证据一致，引用来源全部真实存在且无虚构规则；仅“从证照过期日起算 15 天”“提前联系平台”属小幅合理推断，且未覆盖参考要点中的临期 30 天提醒与平台免责说明（该两项在证据摘录中亦无出处）。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n可以恢复，但**必须在 15 天缓冲期内完成新证补传并通过平台审核**，商品才会自动恢复上架；缓冲期本身不会让商品自动恢复，恢复的触发条件是“补传新证 + 审核通过”。[Doc:sop_compliance_license_v1#3.1] [Doc:sop_compliance_license_v1#3.2]\n\n需要提醒：审核需 **2 个工作日**，因此新证办下来的时间加上审核时间，都要落在 15 天缓冲期内，否则可能来不及。[Doc:sop_compliance_license_v1#sec:3]\n\n## 依据条款\n\n1. **下架与缓冲期**：证照过期未更新的，相关类目商品下架，但保留 **15 天缓冲期**。[Doc:sop_compliance_license_v1#3.1]\n2. **恢复条件**：缓冲期内补传新证并通过审核的，商品**自动恢复上架**。[Doc:sop_compliance_license_v1#3.2]\n3. **处理流程**：商家后台 → 店铺资质 → 上传新证 → 平台 2 个工作日审核 → 商品恢复。[Doc:sop_compliance_license_v1#sec:3]\n4. **同类工单佐证**：此前有商家因食品经营许可证过期 3 天导致类目商品下架，误以为无缓冲期；实际处置为说明 15 天缓冲期与自动恢复机制。[Doc:TK-20261124-502#summary]\n\n## 建议操作步骤\n\n1. **先确认缓冲期剩余天数**：从证照过期日起算 15 天，扣除已过天数，得到剩余可用窗口。\n2. **新证办下来后立即上传**：路径为「商家后台 → 店铺资质 → 上传新证」，不要等缓冲期临近再操作。[Doc:sop_compliance_license_v1#sec:3]\n3. **预留审核时间**：上传后平台审核约需 2 个工作日，请把这段时间计入 15 天窗口内评估。[Doc:sop_compliance_license_v1#sec:3]\n4. **审核通过后确认商品状态**：审核通过后商品应自动恢复上架，可在商品列表核对是否已恢复。[Doc:sop_compliance_license_v1#3.2]\n5. **若预计新证无法在缓冲期内办下**：请提前联系平台说明情况（可参考同类工单中“登记提醒触达”的处置方式）。[Doc:TK-20261124-502#summary]\n\n## 知识库未覆盖的部分\n\n以下问题在现有知识库与检索证据中没有对应规则，无法给出确定答复，建议向平台合规/招商对接人确认：\n\n- **缓冲期 15 天届满仍未补传新证**的后果（是否延长下架、是否升级处置）；\n- **缓冲期能否申请延长**、以及延长的条件与申请入口；\n- 新证**审核未通过**时的重传次数与时限规则；\n- 缓冲期内商品是否可**部分恢复**或仅审核通过后整体恢复。\n\n同时，本问题涉及的具体判断还缺少两项信息：**该证照已过期多少天（缓冲期剩余天数）**、**新证预计办结日期**。提供这两项后可判断是否仍在窗口内。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "食品经营许可证到期 类目商品被下架 新证办理期间能否恢复上架 资质过期商品恢复流程",
+      "reason": "目录中仅有运费险与延迟发货两个主题，均与食品经营许可证到期导致商品下架无关，需走 RAG 检索具体操作与规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_compliance_license_v1#3.1",
+        "Doc:sop_compliance_license_v1#3.2",
+        "Doc:sop_compliance_license_v1#sec:3",
+        "Doc:TK-20261124-502#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9834982752799988,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3699,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1658,
+        "history": 1670
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17046
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 39470.2,
+    "error": ""
+  }
+}

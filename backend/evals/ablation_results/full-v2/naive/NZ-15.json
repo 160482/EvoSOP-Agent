@@ -1,0 +1,81 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:36:43.002877+00:00",
+  "finished_at": "2026-12-18T03:37:37.787965+00:00",
+  "result": {
+    "qid": "NZ-15",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit",
+        "sop_compliance_deposit_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9975327253341675,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 18997,
+      "context_budget": 18997,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 18001
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1116,
+      "history_input_tokens": 18001,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 2.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "《店铺保证金规则》第4.1条（申请退店后30天公示期）：证据摘录与对话记忆中均无该条文编号，仅旧版第5.1条与坐席口述含类似时间口径",
+        "《店铺保证金规则》第4.2条（原支付账户退还、T+7到账）：证据摘录中无该条文编号"
+      ],
+      "rationale": "分级新规与退店30天/T+7要点基本正确，但把仅见于坐席口述的退还细节包装成现行《店铺保证金规则》第4.1/4.2条（摘录中无此条文，属虚构引用），且对参考要点中\"不补缴进入限流与限制提现、不影响已售订单履约\"的明确后果未作答复而是称无法确定。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n\n1. **补缴到 8000 的依据**：2026-11-12 生效的《店铺保证金类目分级实施方案》已废止原“全类目统一 5000 元”的第 5.1 条，改为按类目收取；食品/美妆类目为 8000 元，存量店铺在续营时补齐差额。因此系统要求补 3000 元，是按新规执行。\n2. **不补缴会怎样**：现有片段**不能完整确定**“类目分级差额不补缴”的全部后果。片段仅明确：因赔付代扣、违规罚款导致保证金余额不足的，需 7 日内补缴，逾期限制提现。历史对话中已告知“会进入限流与限制提现状态，不影响已售订单履约”，但该表述在检索片段中未见对应条文，建议以系统通知/工单为准。\n3. **退店钱什么时候退**：按现行退店退还条款，申请退店后进入 **30 天公示期**，处理完结全部售后与赔付后退还；退还路径为**原支付账户**，到账时效 **T+7**。至于退的是原 5000 元还是补缴后的总额，片段未明确，**无法确定**。\n\n**依据**\n\n- 《店铺保证金类目分级实施方案》（2026-11-12）：废止《店铺保证金规则》第 5.1 条；普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元；存量店铺续营时补齐差额。\n- 原第 5.1 条已废止，原文为“全类目店铺保证金统一为 5000 元，退店时在最后一笔订单完结满 30 天后无息退还”，不能再作为现行退店时间依据。\n- 《店铺保证金规则》第 3.1 条：赔付代扣、违规罚款导致余额不足的，需在 7 日内补缴，逾期限制提现。\n- 《店铺保证金规则》第 4.1 条：申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还。\n- 《店铺保证金规则》第 4.2 条：退还路径为原支付账户，到账时效 T+7。\n- 工单 TK-20261113-501 摘要：争议根因为“保证金类目分级新规与商家入驻时的统一标准冲突”，处置为解释分级方案与合同条款依据、告知不补缴影响与退店退还路径。\n\n**建议操作**\n\n1. 先核对店铺经营类目是否属于食品/美妆类目，并查看续营补差通知中的金额与期限。\n2. 若暂不补缴，建议向平台客服/工单确认当前店铺是否已被限流或限制提现，以及补缴截止日；不要仅依据历史对话中的口头说明判断。\n3. 若考虑退店，提交退店申请后按 30 天公示期处理完售后与赔付，退款原路退回、到账 T+7；退店前先确认应退金额是 5000 元还是补缴后的总额。\n4. 对合同 5000 元与分级新规冲突有异议的，可按平台争议处理渠道提交工单/异议，确认是否有合同条款异议通道；片段仅明确“生效日前可提交异议工单”，生效后通道需另行确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 18997,
+      "budget": 18997,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 18001
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 87121.0,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:58:16.381187+00:00",
+  "finished_at": "2026-12-20T06:58:29.816593+00:00",
+  "result": {
+    "qid": "MH-14",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_presale_v1",
+        "sop_compliance_deposit_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9683277606964111,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 667,
+      "context_budget": 667,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 745,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "所引条款与来源均与摘录一致，缺货违约金、7日补缴及逾期限制提现表述准确，无编造；仅对预售缺货赔付是否同延迟发货走保证金代扣未给出参考要点要求的肯定结论（保守表述为无法确定），扣少量准确率。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **预售缺货时买家的定金处理**：商家应向买家支付**与定金等额的违约金**，并**全额退还定金**。也就是说，买家最终拿回定金，同时获得一笔与定金金额相同的违约金。\n2. **赔付导致保证金余额不足的影响**：商家需在 **7 日内补缴**；**逾期未补缴将被限制提现**。\n\n## 依据\n\n- 《预售定金与尾款规则》第 4 条「缺货违约」（sop_marketing_presale_v1#sec:3，2026-09-01）：商家预售缺货的，向买家支付定金等额违约金并全额退还定金。\n- 《店铺保证金规则》第 3.1 条（sop_compliance_deposit_v1#3.1，2026-02-01）：赔付代扣、违规罚款导致余额不足的，需在 7 日内补缴，逾期限制提现。\n- 补充说明：片段中「平台从商家保证金中代扣」这一表述出现在《延迟发货判定与赔付规则》第 3.1 条（sop_logistics_delay_v2#3.1），该条针对**延迟发货**场景；预售缺货的赔付是否同样走保证金代扣，检索片段未明确写明，**无法确定**，建议以平台实际扣款通知为准。\n- 另需区分：工单 TK-20261203-304 是「买家未按时付尾款、定金不退」的争议，与本次「商家缺货」情形相反，不适用于本问题。\n\n## 建议操作\n\n1. 确认该订单属于预售模式（定金膨胀/定金立减），并核对缺货事实与订单定金金额。\n2. 按规则向买家**全额退还定金**，并**另行支付与定金等额的违约金**，保留沟通与打款记录。\n3. 关注保证金账户余额：若因本次赔付代扣导致余额不足，**在 7 日内完成补缴**，避免逾期触发提现限制。\n4. 若对扣款渠道或金额有异议，以平台扣款明细/站内通知为准，必要时向平台客服核实预售缺货赔付的具体代扣路径（片段未覆盖）。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 667,
+      "budget": 667,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 23161.2,
+    "error": ""
+  }
+}

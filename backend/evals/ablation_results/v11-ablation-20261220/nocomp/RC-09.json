@@ -1,0 +1,133 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:28:07.000081+00:00",
+  "finished_at": "2026-12-20T08:28:25.611521+00:00",
+  "result": {
+    "qid": "RC-09",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2161,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 0,
+        "history": 550
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 633,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1537,
+      "session_prefix_ratio": 0.7112447940768163,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 5422.81,
+      "ttft_ms": 6267.07,
+      "prompt_tokens": 1457,
+      "completion_tokens": 548,
+      "cached_tokens": 0,
+      "cache_miss_tokens": 1457,
+      "reasoning_tokens": 99,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "核心结论正确（食品类目为8000元，须在开店前足额缴纳，旧统一5000元标准已停止适用），没有编造；仅将2026-11-12表述为规则“更新”日期、把存量店铺需补缴的差额示例写为“补3000元”，这属于推断细节；未列出普通类目3000元和医疗器械、大家电类目20000元这两档标准。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n食品类目店铺的保证金标准为 **8000 元**，须在开店前一次性足额缴纳。[Wiki:sop_compliance_deposit]\n\n## 依据条款\n\n- 《店铺保证金规则》（更新 2026-11-12）第 2.2 条：食品/美妆类目店铺保证金为 8000 元。[Wiki:sop_compliance_deposit]\n- 第 2.4 条：新入驻店铺须在开店前按所属类目标准一次性足额缴纳保证金。[Wiki:sop_compliance_deposit]\n- 第 5.2 条：自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用。因此，不能再按旧的 5000 元标准缴纳。[Wiki:sop_compliance_deposit]\n\n## 建议操作步骤\n\n1. 确认店铺经营类目为“食品/美妆”，对应标准为 8000 元；若同时经营其他类目，请按所属类目标准核对。[Wiki:sop_compliance_deposit]\n2. 在开店前完成 8000 元一次性足额缴纳，未缴足无法开店。[Wiki:sop_compliance_deposit]\n3. 若为存量店铺续营，按所属类目标准补齐差额（如原按 5000 元缴纳，需补 3000 元）。[Wiki:sop_compliance_deposit]\n4. 若对类目分级调整有异议，可在生效日前通过商家后台提交异议工单。[Wiki:sop_compliance_deposit]\n5. 后续若因赔付代扣、违规罚款导致保证金余额不足，须在 7 日内补缴，逾期将限制提现；扣罚前系统会推送站内信与短信双重通知。[Wiki:sop_compliance_deposit]\n\n> 说明：以上仅依据知识库《店铺保证金规则》作答；若您的店铺涉及特殊类目或地方性要求，知识库未覆盖，需另行确认。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "食品类目店铺入驻保证金金额标准",
+      "reason": "询问入驻保证金缴纳标准，属于合规经营域的规则类问题，直接查阅保证金规则词条即可。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2161,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 0,
+        "history": 550
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59365,
+        "history": 113730
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1537,
+      "session_prefix_ratio": 0.7112447940768163,
+      "session_prefix_sha": "1225026fc026d940",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 31988.3,
+    "error": ""
+  }
+}

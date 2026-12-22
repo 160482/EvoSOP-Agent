@@ -1,0 +1,134 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:55:02.595437+00:00",
+  "finished_at": "2026-12-20T08:55:52.766649+00:00",
+  "result": {
+    "qid": "NZ-06",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_aftersales_freight"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 10707,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 430,
+        "cold": 0,
+        "history": 9263
+      },
+      "saved_by_masking": 11667,
+      "masked_tool_obs": 9,
+      "truncated_count": 0,
+      "output_tokens": 754,
+      "history_input_tokens": 20519,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 10220,
+      "session_prefix_ratio": 0.9545157373680769,
+      "mask_pending_tokens": 3944,
+      "first_token_ms": 2867.27,
+      "ttft_ms": 5318.07,
+      "prompt_tokens": 7927,
+      "completion_tokens": 672,
+      "cached_tokens": 7680,
+      "cache_miss_tokens": 247,
+      "reasoning_tokens": 159,
+      "attempts": 2
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复准确引用了运费险自动理赔及超保额按责任划分的条款，无虚构来源；但遗漏了“一般1-3个工作日到账、3天属正常时效”及“无法提供凭证时建议协商折中”的关键要点，并含有“提交工单核查”等无证据支持的操作建议。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **运费险到账时效**：知识库未覆盖\"运费险理赔到账需要多久\"的时效规则，因此无法判断\"三天未到账\"是否属于异常，也无法给出到账承诺。仅能确认：退货完成（商家签收）后，运费险会自动理赔，额度以保单为准（默认首重 10 元）[Wiki:sop_aftersales_freight]。\n2. **超出保额的 8 元由谁承担**：按责任划分——属商家责任（如质量问题、错发、漏发）的由商家承担；属买家原因（如七天无理由、拍错）的由买家承担 [Wiki:sop_aftersales_freight]。\n\n## 依据条款\n\n- 《运费险理赔与运费承担规则》第 2 条：退货完成（商家签收）后，运费险自动理赔，额度以保单为准（默认首重 10 元）[Wiki:sop_aftersales_freight]。\n- 同规则第 3 条：超出保额部分按责任划分，商家责任的由商家承担，买家责任的由买家承担 [Wiki:sop_aftersales_freight]。\n- 同规则第 4、6 条：未投保订单中属商家责任（质量、错发、漏发）的，退货运费全额由商家承担；质量问题退货且未投保的，商家不得以\"未投保\"抗辩 [Wiki:sop_aftersales_freight]。\n\n## 建议操作步骤\n\n1. **先定责，再谈 8 元**：核实本次退货的原因归属（质量问题/错发/漏发 → 商家责任；七天无理由/拍错 → 买家责任），据此确定超出保额的 8 元由哪一方承担 [Wiki:sop_aftersales_freight]。\n2. **质量问题需有凭证支撑**：若主张为商家责任的质量问题，建议要求买家提供照片、视频等凭证后再确认承担，避免无凭证直接认责。\n3. **到账问题**：因知识库未覆盖理赔到账时效，建议核对保单信息与理赔状态（是否已完成签收触发自动理赔、保单额度是否为 10 元），如状态异常可提交工单由平台核查；**不要向买家承诺具体到账天数**（规则未明示时效）。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "aftersales",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "运费险理赔到账时效 保额不足部分运费由谁承担",
+      "reason": "该问题询问运费险到账时效与超出保额运费的承担方，属于运费险理赔规则的适用问题，需引用《运费险理赔与运费承担规则》词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_aftersales_freight"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 10707,
+      "budget": 32768,
+      "saved_by_masking": 11667,
+      "masked_tool_obs": 9,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 430,
+        "cold": 0,
+        "history": 9263
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16581,
+        "history": 36439
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 10220,
+      "session_prefix_ratio": 0.9545157373680769,
+      "session_prefix_sha": "679a74f7f1904798",
+      "mask_pending_tokens": 3944,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 92680.1,
+    "error": ""
+  }
+}

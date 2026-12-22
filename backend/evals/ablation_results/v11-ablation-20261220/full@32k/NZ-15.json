@@ -1,0 +1,134 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:56:33.028484+00:00",
+  "finished_at": "2026-12-20T08:57:11.527734+00:00",
+  "result": {
+    "qid": "NZ-15",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8807,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 0,
+        "history": 7196
+      },
+      "saved_by_masking": 9455,
+      "masked_tool_obs": 5,
+      "truncated_count": 0,
+      "output_tokens": 1145,
+      "history_input_tokens": 16076,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 8157,
+      "session_prefix_ratio": 0.9261950721017372,
+      "mask_pending_tokens": 2339,
+      "first_token_ms": 3096.93,
+      "ttft_ms": 8407.45,
+      "prompt_tokens": 6487,
+      "completion_tokens": 1233,
+      "cached_tokens": 5888,
+      "cache_miss_tokens": 599,
+      "reasoning_tokens": 409,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "保证金分级标准、存量补齐、退店30天公示及T+7退回均正确引用证据，但未按参考要点说明不补缴会导致限流与限制提现且不影响已售订单履约，反而称知识库未覆盖，遗漏关键处理路径；无虚构来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **补缴到 8000 元有现行规则依据**：食品/美妆类目店铺保证金标准为 8000 元，存量店铺续营时须按所属类目标准补齐差额；自 2026-11-12 起，原统一 5000 元标准已停止适用 [Wiki:sop_compliance_deposit]。\n2. **不补缴的后果**：现行规则只明确了一种情形：因赔付代扣、违规罚款导致保证金**余额不足**时，须在 7 日内补缴，逾期限制提现 [Wiki:sop_compliance_deposit]。对于“类目分级差额未补缴”本身的处置措施（如是否限流、限制提现），**知识库未明确覆盖**，我无法给出确定结论，需以系统通知或合规工单口径为准。\n3. **退店退款**：申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还；退还路径为原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit]。\n\n## 依据条款\n\n| 事项 | 条款 |\n|---|---|\n| 食品/美妆类目保证金 8000 元 | 《店铺保证金规则》2.2 [Wiki:sop_compliance_deposit] |\n| 存量店铺续营须补齐差额 | 《店铺保证金规则》2.5 [Wiki:sop_compliance_deposit] |\n| 原 5000 元统一标准及对应退还时限条款自 2026-11-12 停止适用 | 《店铺保证金规则》5.2 [Wiki:sop_compliance_deposit] |\n| 余额不足 7 日内补缴，逾期限制提现 | 《店铺保证金规则》3.1 [Wiki:sop_compliance_deposit] |\n| 退店 30 天公示期、售后与赔付完结后退还 | 《店铺保证金规则》4.1 [Wiki:sop_compliance_deposit] |\n| 原支付账户退回，T+7 到账 | 《店铺保证金规则》4.2 [Wiki:sop_compliance_deposit] |\n| 对分级调整有异议可在生效日前提交异议工单 | 《店铺保证金规则》5.1 [Wiki:sop_compliance_deposit] |\n\n## 建议操作步骤\n\n1. **确认类目归属**：核对店铺经营类目是否属于食品/美妆（对应 8000 元）；若属普通类目应为 3000 元、医疗器械/大家电为 20000 元，如类目判定有误可提交工单更正 [Wiki:sop_compliance_deposit]。\n2. **确认补缴性质**：查看系统通知是“类目分级差额补缴”还是“余额不足补缴”。后者适用 7 日内补缴、逾期限制提现的规则，请优先处理 [Wiki:sop_compliance_deposit]。\n3. **异议通道**：规则约定的异议工单提交时点为生效日（2026-11-12）前，现已过期；生效后的异议受理方式知识库未覆盖，建议通过商家后台客服工单确认是否仍可受理 [Wiki:sop_compliance_deposit]。\n4. **若选择退店**：提交退店申请 → 等待 30 天公示期 → 处理完结全部售后与赔付 → 保证金原路退回，T+7 到账 [Wiki:sop_compliance_deposit]。\n5. **决策前先算清账**：退店需先完结所有售后与赔付，若尚有在途订单或未结赔付，退还时间会相应顺延，建议先核对在途订单与待处理售后清单再决定补缴或退店 [Wiki:sop_compliance_deposit]。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "compliance",
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "",
+      "reason": "问题核心是保证金补缴后果与退店退款时点的现行规则，属于合规经营域保证金规则。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8807,
+      "budget": 32768,
+      "saved_by_masking": 9455,
+      "masked_tool_obs": 5,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 0,
+        "history": 7196
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16403,
+        "history": 36083
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 8157,
+      "session_prefix_ratio": 0.9261950721017372,
+      "session_prefix_sha": "50c3c3a51c9cbb0f",
+      "mask_pending_tokens": 2339,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 60571.4,
+    "error": ""
+  }
+}

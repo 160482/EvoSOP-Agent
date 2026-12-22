@@ -1,0 +1,111 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:39:26.652951+00:00",
+  "finished_at": "2026-12-18T03:39:51.773621+00:00",
+  "result": {
+    "qid": "RC-17",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:sop_api_gateway_v1#sec:2",
+        "Doc:TK-20261202-601#summary",
+        "Doc:TK-20261206-602#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9954354166984558,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6180,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2909,
+        "history": 2900
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1467,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确引用 12-01 生效公告中 60 QPS 与 429 必带 Retry-After 的现行规则，明确标注旧 100 QPS 条款已废止、仅作留档；补充的限流维度、配额共享、大促预案及工单异常情形均有证据支撑，所有引用来源均在摘录中可查，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **现行单应用限流阈值为 60 QPS**（原 100 QPS 条款已于 2026-12-01 废止）。\n2. **触发限流返回 429 状态码，且响应必须携带 `Retry-After` 头（单位：秒）**，客户端应按该值退避重试。\n3. 限流按**应用（app_key）维度**执行，不按接口细分（大促预案除外）；读接口与写接口**共享**应用级配额。\n4. 需注意：已有工单反馈**部分接口 429 响应缺失 `Retry-After` 头**，与公告契约不符，疑似网关版本未全量发布，客户端应做指数退避兜底。\n\n## 依据条款\n\n| 事项 | 现行规则 | 引用 |\n|---|---|---|\n| 限流阈值 | 单应用限流阈值下调为 **60 QPS**；同时**废止**《开放平台 API 网关限流规则》第 4.1 条（原 100 QPS、响应体不附加额外头信息） | [Doc:notice_20261201_apigateway#body] |\n| 限流响应契约 | 429 响应**必须携带 `Retry-After` 头（秒）**，客户端应按该值退避重试 | [Doc:notice_20261201_apigateway#body] |\n| 限流维度 | 按应用（app_key）维度限流，不按接口细分（大促预案除外） | [Doc:sop_api_gateway_v1#2.1] |\n| 配额共享 | 读接口与写接口共享应用级配额 | [Doc:sop_api_gateway_v1#3.1] |\n| 大促调整 | 大促期间按预案动态下调，提前 72 小时站内信公告 | [Doc:sop_api_gateway_v1#4.2] |\n| 处理建议 | 客户端遇 429 应读取响应头中的限流提示字段并退避重试；持续触发限流的应用可申请配额提升（工单 + 业务说明） | [Doc:sop_api_gateway_v1#sec:3] |\n| 适用范围 | 适用于商家自研系统/ISV 通过开放平台调用云溯商城 API 的限流管理 | [Doc:sop_api_gateway_v1#sec:2] |\n| 同类工单参考 | 大促期间高频 429：根因为阈值 100→60 QPS 全局下调，处置为告知新阈值与 Retry-After 契约，建议读取退避头 + 降频 + 申请配额提升 | [Doc:TK-20261202-601#summary] |\n| 异常情形 | 部分接口 429 响应缺失 `Retry-After` 头，违反 12-01 公告响应契约，疑似网关版本未全量发布；临时建议客户端指数退避兜底 | [Doc:TK-20261206-602#summary] |\n\n> 说明：知识库中《开放平台 API 网关限流规则》第 4.1 条原文（100 QPS、不附加额外头信息）仅作为**被废止条款留档**存在，不得再作为现行口径答复商家 [Doc:notice_20261201_apigateway#body]。\n\n## 建议操作步骤\n\n1. **核对生效时间**：确认当前时间在 2026-12-01 之后，一律按 60 QPS 与 `Retry-After` 契约口径答复；若商家仍按 100 QPS 预期判断异常，需明确告知旧条款已废止 [Doc:notice_20261201_apigateway#body]。\n2. **客户端改造**：\n   - 遇 429 时优先读取 `Retry-After` 头，按该秒数退避重试 [Doc:notice_20261201_apigateway#body]；\n   - 若响应缺失该头，采用**指数退避兜底**，避免重试风暴 [Doc:TK-20261206-602#summary]；\n   - 降低轮询拉单频率（如拉长轮询间隔、改为增量拉取），因读写接口共享同一应用级配额 [Doc:sop_api_gateway_v1#3.1]。\n3. **配额提升申请**：持续触发限流的应用，通过工单提交配额提升申请并附业务说明（业务量、峰值 QPS 预估、调用场景） [Doc:sop_api_gateway_v1#sec:3]。\n4. **大促预案确认**：大促前关注站内信公告，确认是否按预案动态下调阈值（提前 72 小时公告） [Doc:sop_api_gateway_v1#4.2]。\n5. **异常上报**：若发现 429 响应未携带 `Retry-After` 头，按响应契约不符提交网关团队核查工单，并同步告知商家临时使用指数退避 [Doc:TK-20261206-602#summary]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "开放平台 单应用 接口限流阈值 触发限流 返回错误码 响应",
+      "reason": "Wiki 目录仅有运费险与延迟发货两个主题，无限流相关词条，需通过 RAG 检索开放平台限流规则与报错信息。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261201_apigateway#body",
+        "Doc:sop_api_gateway_v1#2.1",
+        "Doc:sop_api_gateway_v1#3.1",
+        "Doc:sop_api_gateway_v1#4.2",
+        "Doc:sop_api_gateway_v1#sec:3",
+        "Doc:sop_api_gateway_v1#sec:2",
+        "Doc:TK-20261202-601#summary",
+        "Doc:TK-20261206-602#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9954354166984558,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6180,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2909,
+        "history": 2900
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 111977
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 47322.3,
+    "error": ""
+  }
+}

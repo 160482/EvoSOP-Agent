@@ -1,0 +1,144 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:50:03.071046+00:00",
+  "finished_at": "2026-12-20T08:50:41.562890+00:00",
+  "result": {
+    "qid": "RC-20",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:sop_it_webhook_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.994038462638855,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7424,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 399,
+        "cold": 2901,
+        "history": 3110
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1484,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4094,
+      "session_prefix_ratio": 0.5514547413793104,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 10750.71,
+      "ttft_ms": 18714.16,
+      "prompt_tokens": 5654,
+      "completion_tokens": 1793,
+      "cached_tokens": 768,
+      "cache_miss_tokens": 4886,
+      "reasoning_tokens": 690,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心结论正确：模型明确说明每次重试都会重新计算签名并更新时间戳，重试节奏为 1/2/4/8/16 分钟，共 5 次（指数退避），并指出旧“固定 5 分钟”条款已废止；所有引用都能在证据中找到，未覆盖的内容也明确标出。仅“验签失败通常是接收端实现问题、缓存首次签名”等诊断属于证据未直接支持的轻微推断，但已作保留表述，因此未判为虚构。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **签名不会因重试而\"失效\"**：按现行规则，每次重试都会**重新计算签名，签名时间戳同步更新**，因此重试请求携带的是当次新生成的签名与时间戳，而不是首次推送的旧签名 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。\n2. **\"时间戳变了导致验签失败\"通常不是平台侧签名失效，而是接收端验签实现问题**（如缓存了首次推送的签名/时间戳、或把时间戳与首次推送时间做比对）。知识库仅要求接收端对推送消息进行验签，**未规定验签失败的具体处置流程**（见下方\"知识库未覆盖\"部分）。\n3. 现行重试策略为**指数退避**（1/2/4/8/16 分钟各重试一次，共 5 次，耗尽后丢弃），旧的\"固定 5 分钟间隔\"条款已废止，不得再作为依据 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。\n\n## 依据条款\n\n| 事项 | 规则 | 引用 |\n|---|---|---|\n| 签名头 | 推送消息带签名头 `X-Evosop-Signature`，接收端应进行验签 | [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#2.2] |\n| 重试时签名 | 每次重试均重新计算签名，签名时间戳同步更新 | [Wiki:sop_it_webhook] |\n| 变更确认 | 2026-12-05 生效公告：重试改为指数退避，每次重试重新计算签名（时间戳更新） | [Doc:notice_20261205_webhook#body] |\n| 失败判定 | 接收端须在 3 秒内返回 2xx；超时或返回非 2xx 均视为推送失败 | [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#2.1] |\n| 重试节奏 | 失败后按 1/2/4/8/16 分钟各重试一次，共 5 次，耗尽后丢弃 | [Wiki:sop_it_webhook] |\n| 队列顺序 | 失败消息进入重试队列，按先进先出顺序重试 | [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#3.1] |\n| 兜底补偿 | 重试耗尽被丢弃的消息，可通过开放平台\"消息补偿\"接口按时间窗拉取 | [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:3] |\n| 适用范围 | 订单、售后、物流消息通过 Webhook 推送至商家自建系统的失败重试 | [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:2] |\n\n**知识库未覆盖的部分**（无法给出确定结论，需补充信息）：\n- 验签的具体算法、密钥/公钥获取与轮换方式；\n- 接收端验签失败时应返回的状态码，以及验签失败是否计入 5 次重试；\n- 签名时间戳的**可容忍时间窗口**（时钟偏移容差）标准；\n- 验签失败导致消息被丢弃后的专项申诉/补推流程（现有规则仅提供\"消息补偿\"接口这一通用兜底）。\n\n## 建议操作步骤\n\n1. **改造验签逻辑**：接收端对每一次请求（含重试请求）都从 `X-Evosop-Signature` 头重新读取签名，并使用**本次请求携带的时间戳**参与验签，禁止缓存首次推送的签名或时间戳 [Wiki:sop_it_webhook]。\n2. **排查时间戳比对写法**：若代码中存在\"与首次推送时间戳比对\"\"固定时间戳白名单\"等逻辑，应改为按当次请求时间戳校验；时间戳容差窗口的具体取值请向开放平台技术支持确认（知识库未覆盖）。\n3. **保证响应时效**：验签与业务处理须在 **3 秒内**返回 2xx，避免因超时被判定为推送失败而触发重试 [Wiki:sop_it_webhook]。\n4. **确认重试节奏预期**：向商家/研发同步现行指数退避节奏（1/2/4/8/16 分钟，共 5 次），不要按已废止的\"固定 5 分钟\"口径解释 [Doc:notice_20261205_webhook#body]。\n5. **兜底取数**：若消息已重试耗尽被丢弃，通过开放平台\"消息补偿\"接口按时间窗拉取补回 [Wiki:sop_it_webhook]。\n6. **升级咨询**：验签算法、密钥获取、时间戳容差、验签失败是否计入重试等细节，提交开放平台（open_platform）工单由技术支持确认。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform",
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_it_webhook"
+      ],
+      "rag_query": "Webhook 消息推送重试 签名验签失败 时间戳变化 处理方式",
+      "reason": "既需 Webhook 重试规则的现行定义，又需具体验签失败报错的处理细节，二者对照更稳妥。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:sop_it_webhook_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.994038462638855,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7424,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 399,
+        "cold": 2901,
+        "history": 3110
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16603,
+        "history": 33715
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4094,
+      "session_prefix_ratio": 0.5514547413793104,
+      "session_prefix_sha": "1e4cf138e0d752a5",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 72742.8,
+    "error": ""
+  }
+}

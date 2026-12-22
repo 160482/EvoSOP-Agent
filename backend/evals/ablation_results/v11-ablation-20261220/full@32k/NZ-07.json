@@ -1,0 +1,144 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:55:10.145812+00:00",
+  "finished_at": "2026-12-20T08:55:43.592852+00:00",
+  "result": {
+    "qid": "NZ-07",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_resale_v1#2.1",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Wiki:sop_aftersales_7days",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9190823435783386,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 18106,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 1148,
+        "cold": 4018,
+        "history": 11926
+      },
+      "saved_by_masking": 6043,
+      "masked_tool_obs": 3,
+      "truncated_count": 0,
+      "output_tokens": 1268,
+      "history_input_tokens": 13136,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 12892,
+      "session_prefix_ratio": 0.7120291616038882,
+      "mask_pending_tokens": 2775,
+      "first_token_ms": 5896.68,
+      "ttft_ms": 12151.6,
+      "prompt_tokens": 12609,
+      "completion_tokens": 1270,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 12097,
+      "reasoning_tokens": 470,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖参考要点：吊牌缺失属影响二次销售、需开箱视频/清晰照片举证并经工单上传、无有效举证需正常退款、有效则协商折价或申请平台仲裁；引用来源均见于证据摘录与对话记忆层，并如实说明防尘袋缺失在知识库中无对应条款，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能直接拒绝退款。** 吊牌缺失属于规则明示的\"影响二次销售\"情形，但商家主张影响二次销售**必须先完成有效举证**；未提供有效举证的，按不影响二次销售处理，需正常退款。举证有效后，规则给出的处理路径是**与买家协商折价退款**（而非直接拒退）；买家拒收退回货物的，货物由商家留置。\n\n另外，**\"防尘袋缺失\"在知识库中未被明确列为影响二次销售的判定情形**，缺少对应条款，不建议单独以此作为拒退或折价依据。\n\n## 依据条款\n\n1. **吊牌缺失属于影响二次销售**：影响二次销售的情形包括吊牌缺失、有明显使用痕迹、洗水标被剪除、包装破损导致商品无法作为新品出售 [Wiki:sop_aftersales_resale]（同条见 [Doc:sop_aftersales_resale_v1#2.1]）。\n2. **举证责任在商家**：商家主张商品影响二次销售的，需提供开箱视频或清晰对比照片 [Wiki:sop_aftersales_resale]；商家未提供有效举证的，按不影响二次销售处理，需正常退款 [Wiki:sop_aftersales_resale]（同条见 [Doc:sop_aftersales_resale_v1#3.2]）。\n3. **处理方式为折价协商，非直接拒退**：判定影响二次销售的，可与买家协商折价退款；买家拒收退回货物的，该货物由商家留置 [Wiki:sop_aftersales_resale]。\n4. **七天无理由的退货条件**：商品完好、不影响二次销售，判定标准参见《影响二次销售的判定标准》 [Wiki:sop_aftersales_7days]。\n5. **退款确认时效**：商家收到退货后 48 小时内确认退款，逾期系统自动退款 [Wiki:sop_aftersales_7days]（同条见 [Doc:sop_aftersales_7days_v1#4.1]）。\n6. **同类工单处置口径**：指引商家通过工单上传开箱视频举证，说明折价协商与平台仲裁路径 [Doc:TK-20261128-204#summary]。\n\n## 建议操作步骤\n\n1. **先固定证据**：拍摄/导出**开箱视频**（建议从完整未拆封包裹开始、连续无剪辑展示吊牌缺失状态）或**清晰对比照片**（吊牌缺失、防尘袋缺失分别取景，可与商品详情页/发货前照片对比）。\n2. **通过工单系统上传举证材料**，不要通过私人渠道发送，以保障双方权益。\n3. **在收到退货后 48 小时内**完成退款确认动作，避免逾期系统自动退款 [Wiki:sop_aftersales_7days]；如处于争议协商中，同步在工单中留痕说明。\n4. **与买家协商折价退款**（折价金额由双方协商确定，规则未规定固定比例）；协商时明确告知吊牌缺失属于影响二次销售情形。\n5. **买家不接受折价**：可申请平台介入仲裁，以已上传的开箱视频作为关键证据 [Doc:TK-20261128-204#summary]；若买家拒收退回货物，该货物由商家留置 [Wiki:sop_aftersales_resale]。\n6. **防尘袋部分**：知识库未覆盖\"防尘袋缺失\"的判定口径，建议仅作为辅助说明（如主张属于\"包装破损导致商品无法作为新品出售\"），核心举证与主张仍以吊牌缺失为主；如需明确口径，请补充该商品类目与包装完整性信息后另行确认。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_resale",
+        "sop_aftersales_7days",
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "买家退货连衣裙吊牌剪除、防尘袋缺失，商家能否拒绝退款及举证材料与操作流程",
+      "reason": "需依据影响二次销售判定与七天无理由退货规则，同时检索该具体场景的拒退举证操作细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_resale",
+        "Doc:sop_aftersales_resale_v1#2.1",
+        "Doc:sop_aftersales_resale_v1#3.2",
+        "Wiki:sop_aftersales_7days",
+        "Doc:sop_aftersales_7days_v1#4.1",
+        "Doc:TK-20261128-204#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9190823435783386,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 18106,
+      "budget": 32768,
+      "saved_by_masking": 6043,
+      "masked_tool_obs": 3,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 1148,
+        "cold": 4018,
+        "history": 11926
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 15895,
+        "history": 31186
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 12892,
+      "session_prefix_ratio": 0.7120291616038882,
+      "session_prefix_sha": "c3bba3edcd6f8c80",
+      "mask_pending_tokens": 2775,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 62180.5,
+    "error": ""
+  }
+}

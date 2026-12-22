@@ -1,0 +1,107 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:13:24.848813+00:00",
+  "finished_at": "2026-12-18T03:14:19.792953+00:00",
+  "result": {
+    "qid": "MH-11",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261126-303#summary",
+        "Doc:TK-20261109-301#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9627034664154053,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3942,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1792,
+        "history": 1779
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 955,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "差价37元、满减分摊口径及2026-11-08起改为等额平台券（不可提现、90天有效）均完整准确覆盖，全部引用来源均见于证据摘录，无编造；结尾步骤略有截断但不影响结论。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\nWiki 索引中的两个词条（运费险、延迟发货）未覆盖价保问题；依据检索到的价保规则与调整通知：\n\n- **应补差价：37 元**。计算口径为：新低价需计入跨店满减分摊，即 `228 - 15 = 213 元`；再与买家 10 月实付 `250 元` 比较，`250 - 213 = 37 元`。[Doc:sop_marketing_priceprotect_v1#3.1][Doc:sop_marketing_priceprotect_v1#3.2][Doc:sop_marketing_fullreduce_v1#2.1]\n- **补差方式：按现行规则发放等额平台优惠券，不是现金**。原“现金退还”条款已于 2026-11-08 废止，改为等额平台券（不可提现、90 天有效）。[Doc:notice_20261108_priceprotect#body]\n\n## 依据条款\n\n1. 《大促价保执行规则》第 3.1 条：差价按价保期内同一商品最低成交价与买家实付单价（不含运费）计算。[Doc:sop_marketing_priceprotect_v1#3.1]\n2. 《大促价保执行规则》第 3.2 条：叠加跨店满减产生的优惠按分摊价计算。[Doc:sop_marketing_priceprotect_v1#3.2]\n3. 《跨店满减退款分摊规则》第 2.1 条：满减优惠按各商品实付金额占比分摊到单品。[Doc:sop_marketing_fullreduce_v1#2.1]\n4. 《大促价保补差方式调整通知》：2026-11-08 起废止原第 4.1 条现金补差规则，改为发放等额平台优惠券，不可提现、90 天有效。[Doc:notice_20261108_priceprotect#body]\n5. 工单口径亦确认：价保差价基数需计入跨店满减分摊优惠，且补差方式按新规为平台券。[Doc:TK-20261126-303#summary][Doc:TK-20261109-301#summary]\n\n## 建议操作步骤\n\n1. **核实金额口径**：确认 250 元是否含运费；若含运费，应先剔除运费后再计算。[Doc:sop_marketing_priceprotect_v1#3.1]\n2. **确认 15 元性质**：若 15 元是该商品分摊后的满减金额，直接按 `228 - 15 = 213 元` 作为新低价；若 15 元是整单满减总额，需先按各商品实付金额占比分摊到单品后再计算。[Doc:sop_marketing_fullreduce_v1#2.1]\n3. **计算补差**：`250 - 213 = 37 元`，按 37 元补差。[Doc:sop_marketing_priceprotect_v1#3.1][Doc:sop_marketing_priceprotect_v1#3.2]\n4. **按新规发放**：以等额平台优惠券发放 37 元，不可提现、90 天有效；不要按旧第 4.1 条向买家解释为现金退还。[Doc:notice_20261108_priceprotect#body]\n5. **核对处理时点**：若",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "价保申请 差价计算 跨店满减分摊 实付到手价 补差方式 现金还是优惠券",
+      "reason": "Wiki 目录仅收录运费险与延迟发货规则，没有价保相关主题，只能走 RAG 检索价保差价计算与补差形式的具体规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261126-303#summary",
+        "Doc:TK-20261109-301#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9627034664154053,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3942,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1792,
+        "history": 1779
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113069
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 106979.4,
+    "error": ""
+  }
+}

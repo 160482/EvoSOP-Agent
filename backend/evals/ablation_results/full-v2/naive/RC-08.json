@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:31:29.836944+00:00",
+  "finished_at": "2026-12-18T03:31:47.537931+00:00",
+  "result": {
+    "qid": "RC-08",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261110_withdraw",
+        "sop_payment_withdraw_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9952924251556396,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 964,
+      "context_budget": 964,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 772,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "完整准确覆盖新规则（5次、10分钟间隔、T+2、风控复核、2026-11-10生效及银行通道升级原因），并明确旧条款已废止停止适用，引用来源均可在证据中找到，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n- **到账时效从 T+1 调整为 T+2**：自 **2026-11-10** 起生效，原因是银行通道升级后 **T+1 达成率下降**，因此延长到账时效，并增加一道资金风控复核，以提升成功率。\n- **自动重试不再是 3 次**：新规则调整为 **5 次，每次间隔 10 分钟**。原“重试 3 次、T+1 到账”的旧条款已被修改，并自生效日起停止适用。\n\n## 依据\n- 《商家提现重试与到账时效调整公告》（2026-11-10）明确：修改《商家提现规则》第 2.3 条；提现失败自动重试次数调整为 **5 次**，每次间隔 **10 分钟**；到账时效由 **T+1 调整为 T+2**，增加一道资金风控复核；变更原因是银行通道升级后 T+1 达成率下降。\n- 公告留档的旧条款为：提现失败后系统自动重试 **3 次**，每次间隔 10 分钟，资金于 **T+1 日内**到账；该旧条款已被修改，生效日起停止适用。\n- 工单《提现到账超过 T+1 追问》（2026-11-17）显示：商家按旧规则预期 T+1 到账，实际第 2 天未到账；根因是到账时效已调整为 T+2，商家仍按旧规则判断异常。\n- 工单《提现进入风控审核到账时效咨询》（2026-11-11）也按新版规则解释：**T+2、5 次**，并等待风控审核结果。\n\n## 建议操作\n1. 向商家说明：自 **2026-11-10** 起按新规则执行，到账预期应为 **T+2**，提现失败自动重试为 **5 次、间隔 10 分钟**，不是旧规则的 3 次。\n2. 若商家在第 2 天仍未到账，先确认是否仍在 T+2 时效内；若提现进入风控人工审核，需等待审核结果，并说明审核与重试机制可能叠加。\n3. 若涉及 **2026-11-10 生效日前**发生或跨生效日的具体提现，片段不足以判断应适用哪一版规则，建议查具体工单和提现时间后再答复；对调整有异议的商家，公告说明可在生效日前通过商家后台提交异议工单。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 964,
+      "budget": 964,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 33425.8,
+    "error": ""
+  }
+}

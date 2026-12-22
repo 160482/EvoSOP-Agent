@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:32:40.678862+00:00",
+  "finished_at": "2026-12-18T03:32:58.365523+00:00",
+  "result": {
+    "qid": "MH-02",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_force_v1",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9940589666366577,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 738,
+      "context_budget": 738,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 556,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖了 24 小时报备、报备起止时间内延迟免赔、申诉后原路退回三项要点，引用条文与工单摘要均见于证据，并合理提示报备审核状态不确定，无编造内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 如果不可抗力报备已审核成功，则**报备起止时间内的发货延迟不纳入赔付**，报备期间订单不需要赔。\n- 之前已被扣的赔付，**在补报/报备审核通过后可通过赔付申诉原路退回**；但能否退回取决于报备是否审核通过、被扣订单是否落在报备起止时间内。仅“已上传气象预警截图”不等于报备已成功，当前无法确定。\n\n**依据**\n- 《不可抗力报备与免责规则》第3.1条：报备成功后，报备起止时间内的发货延迟不纳入赔付。\n- 工单摘要：台风红色预警属不可抗力；商家未在24小时内完成报备，导致延迟发货订单进入赔付流程。处置为引导商家补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回。\n- 《延迟发货判定与赔付规则》第3.1条：延迟发货赔付对象为买家，平台从商家保证金中代扣。\n\n**建议操作**\n1. 先核实该笔不可抗力报备的**审核状态和报备起止时间**，确认泉州仓库停工三天是否完整覆盖。\n2. 若报备未成功或超过24小时未报备，按工单处置路径**补报不可抗力**，上传红色预警凭证及仓库停工证明。\n3. 对已扣赔付发起**赔付申诉**，并附报备审核通过记录、预警截图、停工通知等材料；审核通过后按摘要所述原路退回。\n4. 若报备未审核通过，或订单不在报备起止时间内，则无法依据现有片段确认可免赔/可退回。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 738,
+      "budget": 738,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 30721.0,
+    "error": ""
+  }
+}

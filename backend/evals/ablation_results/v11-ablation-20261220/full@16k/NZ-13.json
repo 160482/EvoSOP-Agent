@@ -1,0 +1,159 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:29:36.578306+00:00",
+  "finished_at": "2026-12-20T09:30:26.138139+00:00",
+  "result": {
+    "qid": "NZ-13",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:TK-20261207-603#summary",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9426410794258118,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 15883,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 399,
+        "cold": 3636,
+        "history": 10834
+      },
+      "saved_by_masking": 11840,
+      "masked_tool_obs": 6,
+      "truncated_count": 2,
+      "output_tokens": 1264,
+      "history_input_tokens": 19779,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 11803,
+      "session_prefix_ratio": 0.7431215765283636,
+      "mask_pending_tokens": 3273,
+      "first_token_ms": 5564.89,
+      "ttft_ms": 26728.56,
+      "prompt_tokens": 11608,
+      "completion_tokens": 2493,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 11096,
+      "reasoning_tokens": 1576,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "重试策略、补偿接口、签名重算等要点均有证据支撑，来源引用均真实存在；但遗漏了验签时间戳窗口 ±5 分钟这一关键数值，并冗余引用了与本题无关的《七天无理由退货执行细则》48 小时退款条款，对“20 分钟抖动已被第 31 分钟重试覆盖”的推断略显武断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n网络抖动导致 Webhook 消息丢失后，**兜底补救方式是调用开放平台“消息补偿”接口，按时间窗拉取重试耗尽被丢弃的消息** [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:3]。但需先确认消息是否真的“重试耗尽被丢弃”——按 2026-12-05 生效的新重试策略，20 分钟抖动理论上可能已被指数退避重试覆盖 [Doc:notice_20261205_webhook#body]。至于“因消息丢失导致售后超时”的责任认定或免责申诉，**知识库未覆盖**，需另行提交工单确认。\n\n## 依据条款\n\n1. **重试策略（现行）**：推送失败后按指数退避重试，第 1/2/4/8/16 分钟各一次，共 5 次，重试耗尽后丢弃该消息 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]。旧“固定 5 分钟间隔”条款已废止，仅作留档 [Doc:notice_20261205_webhook#body]。\n2. **补偿接口**：重试耗尽被丢弃的消息，可通过开放平台“消息补偿”接口按时间窗拉取 [Wiki:sop_it_webhook] [Doc:sop_it_webhook_v1#sec:3]。适用范围覆盖订单、售后、物流消息 [Doc:sop_it_webhook_v1#sec:2]。\n3. **签名**：每次重试均重新计算签名、时间戳同步更新 [Wiki:sop_it_webhook] [Doc:notice_20261205_webhook#body]；接收端验签逻辑需允许时间戳更新 [Doc:sop_it_webhook_v1#2.2]。\n4. **推送要求**：接收端须在 3 秒内返回 2xx，超时或非 2xx 视为推送失败 [Doc:sop_it_webhook_v1#2.1]。\n5. **同类工单处置口径**：网络抖动超时丢消息的案例，处置为“同步指数退避新策略与消息补偿接口兜底方案” [Doc:TK-20261207-603#summary]。\n6. **时间窗**：补偿接口按时间窗拉取 [Doc:sop_it_webhook_v1#sec:3]；单次窗口上限此前已确认为 24 小时（全量消息类型可拉取），具体参数以接口文档为准。\n\n## 建议操作步骤\n\n1. **先核对是否真的丢弃**：指数退避 5 次总跨度约 31 分钟（1+2+4+8+16），20 分钟抖动理论上第 5 次重试（第 31 分钟）应已恢复。先查重试记录/补偿接口，确认哪些消息确实重试耗尽被丢弃，避免重复处理。\n2. **调用“消息补偿”接口拉取**：按抖动时段划分时间窗（单次最多 24 小时），拉取订单/售后/物流消息 [Doc:sop_it_webhook_v1#sec:3]。\n3. **优先处理售后消息**：对拉取到的售后消息尽快补处理，避免继续超时；若涉及退货退款确认，注意商家收到退货后 48 小时内确认退款、逾期系统自动退款 [Doc:sop_aftersales_7days_v1#4.1]。\n4. **检查接收端**：确认 3 秒内返回 2xx [Doc:sop_it_webhook_v1#2.1]，验签逻辑允许每次重试的时间戳更新 [Wiki:sop_it_webhook]。\n5. **售后超时后果的申诉/免责**：知识库未覆盖“因 Webhook 消息丢失导致售后超时”的责任认定与免责规则，缺少该场景的处置口径；建议提交工单，附网络抖动时段、重试记录与补偿接口拉取记录作为凭证。\n\n**知识库未覆盖的信息**：补偿接口的具体请求参数、返回示例与分页/幂等规则；因消息丢失造成售后超时的免责或申诉规则。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_it_webhook"
+      ],
+      "rag_query": "Webhook 消息推送 丢失 未收到 重试 补推 售后超时 网络抖动 补救",
+      "reason": "既需确认 Webhook 重试与补推的现行规则，也需针对消息丢失导致售后超时的具体场景检索处理办法。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_webhook",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:TK-20261207-603#summary",
+        "Doc:sop_aftersales_7days_v1#4.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9426410794258118,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 15883,
+      "budget": 16384,
+      "saved_by_masking": 11840,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 399,
+        "cold": 3636,
+        "history": 10834
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9395,
+        "history": 11308
+      },
+      "truncated_items": [
+        {
+          "layer": "history",
+          "item_id": "turn:1",
+          "dropped_tokens": 422,
+          "reason": "超出 History 配额（阶梯淘汰，起点对齐步长 2）"
+        },
+        {
+          "layer": "history",
+          "item_id": "turn:2",
+          "dropped_tokens": 342,
+          "reason": "超出 History 配额（阶梯淘汰，起点对齐步长 2）"
+        }
+      ],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 11803,
+      "session_prefix_ratio": 0.7431215765283636,
+      "session_prefix_sha": "6b4bcea4f8f40bc1",
+      "mask_pending_tokens": 3273,
+      "eviction_floor_turn": 3
+    },
+    "duration_ms": 91089.0,
+    "error": ""
+  }
+}

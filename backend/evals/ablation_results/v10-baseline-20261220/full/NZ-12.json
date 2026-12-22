@@ -1,0 +1,69 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:20:43.873778+00:00",
+  "finished_at": "2026-12-20T07:20:49.562451+00:00",
+  "result": {
+    "qid": "NZ-12",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway",
+        "sop_api_gateway_v1",
+        "TK-20261202-601"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9777114987373352,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 0,
+      "context_budget": 0,
+      "layer_breakdown": {},
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 0,
+      "history_input_tokens": 18574,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 0.0,
+      "accuracy": 0.0,
+      "fabrications": [],
+      "rationale": "模型未产出任何回复，未覆盖任何参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": false,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_api_gateway"
+      ],
+      "rag_query": "开放平台 API 429 限流 QPS 配额调整 12月 公告 提额申请",
+      "reason": "429 属 API 网关限流问题，既需查限流规则词条，也需检索近期配额调整公告以确认 100 QPS 变化原因。",
+      "adjusted": false
+    },
+    "guard_report": null,
+    "context_audit": null,
+    "duration_ms": 9888.2,
+    "error": "ContextBudgetError: 组装后总 Token 18040 超出预算 16384（实现缺陷，禁止放行）"
+  }
+}

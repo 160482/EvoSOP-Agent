@@ -1,0 +1,138 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:55:02.105964+00:00",
+  "finished_at": "2026-12-20T08:55:31.631131+00:00",
+  "result": {
+    "qid": "NZ-05",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:notice_20261108_priceprotect#body",
+        "Wiki:sop_marketing_coupon",
+        "Doc:TK-20261109-301#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9771299958229065,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14555,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 913,
+        "cold": 3623,
+        "history": 9005
+      },
+      "saved_by_masking": 10722,
+      "masked_tool_obs": 5,
+      "truncated_count": 0,
+      "output_tokens": 1379,
+      "history_input_tokens": 15471,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 9972,
+      "session_prefix_ratio": 0.6851253864651322,
+      "mask_pending_tokens": 474,
+      "first_token_ms": 3517.33,
+      "ttft_ms": 11943.62,
+      "prompt_tokens": 10872,
+      "completion_tokens": 1532,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 10360,
+      "reasoning_tokens": 566,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖生效日期、等额平台券（不可提现、90天有效）、刷单套利调整原因、平台出资且未改变商家侧义务、券可下单抵扣等要点，条款与数值均与证据一致，引用的 Wiki 与公告来源均真实存在，无编造内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n不是平台“搞鬼”，而是**规则调整**：自 2026-11-08 起，大促价保补差一律改为发放**等额平台优惠券**（不可提现、有效期 90 天），不再以现金形式退还差价。买家这 86 元差价按新规就是以 86 元平台券形式发放，金额本身没有缩水，只是形式变了。向买家解释时应统一使用新规口径，不要再用“现金退还”的旧说法。\n\n## 依据条款\n\n1. **补差方式已改为平台券**：自 2026-11-08 起，大促价保补差一律以等额平台优惠券形式发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价 [Wiki:sop_marketing_priceprotect]。\n2. **调整原因（可用于向买家说明）**：现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者 [Doc:notice_20261108_priceprotect#body]。\n3. **旧现金条款已废止**：原《大促价保执行规则》第 4.1 条“一律以现金形式退还差价至买家原支付账户，实时到账”已被 2026-11-08 公告废止，仅作留档，不得作为现行依据 [Doc:notice_20261108_priceprotect#body]。\n4. **差价金额口径**：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；因叠加跨店满减产生的优惠按分摊价计算 [Wiki:sop_marketing_priceprotect]。\n5. **券的出资方**：平台券全平台通用，由平台出资 [Wiki:sop_marketing_coupon]；本次调整未改变商家侧义务。\n6. **券的使用限制**：券不可抵扣运费 [Wiki:sop_marketing_coupon]；退款时已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]。\n7. **处理流程**：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Wiki:sop_marketing_priceprotect]。\n8. **同类工单口径**：此前已有“价保补差由现金改券”争议工单，根因是商家仍按旧口径向买家解释，处置为向商家提供新规解释口径与出资说明 [Doc:TK-20261109-301#summary]。\n\n## 建议操作步骤\n\n1. **先核对金额**：确认 86 元差价按“价保期内最低成交价 − 买家实付单价（不含运费）”计算，若新低价含跨店满减，按分摊价计入 [Wiki:sop_marketing_priceprotect]。\n2. **统一解释口径**（可直接对买家说）：\n   - 这是 2026-11-08 起生效的平台统一规则调整，不是针对您个人；\n   - 调整原因是原现金通道被批量套利用于刷单，改为定向券是为了保障真实消费者权益 [Doc:notice_20261108_priceprotect#body]；\n   - 您的 86 元差价以等额平台券发放，金额一致，券全平台通用、由平台出资、有效期 90 天，下单可直接抵扣（不可提现、不可抵扣运费）[Wiki:sop_marketing_coupon]。\n3. **告知券的状态与用法**：说明券的到账情况、90 天有效期，提醒在有效期内使用；如订单后续退款，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]。\n4. **不要承诺现金补差**：现行规则不支持现金退还，且不得向买家承诺规则之外的时效或方案。\n5. **如买家仍不接受**：说明规则调整的异议通道为“生效日前通过商家后台提交异议工单”，2026-11-08 生效日已过，现按调整后规则执行 [Wiki:sop_marketing_priceprotect]；可引导买家通过平台客服渠道反馈，但不要自行承诺补偿。\n6. **内部同步**：将本次解释口径同步给客服/运营同事，避免再出现按旧“现金补差”口径答复的情况 [Doc:TK-20261109-301#summary]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_marketing_priceprotect",
+        "sop_marketing_coupon"
+      ],
+      "rag_query": "价保差价返还形式 优惠券而非现金 原因 规则依据 客服解释口径",
+      "reason": "需要查阅现行价保执行规则确认差价返还形式，同时检索差价以优惠券返还的具体口径用于向买家解释。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:notice_20261108_priceprotect#body",
+        "Wiki:sop_marketing_coupon",
+        "Doc:TK-20261109-301#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9771299958229065,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14555,
+      "budget": 32768,
+      "saved_by_masking": 10722,
+      "masked_tool_obs": 5,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 913,
+        "cold": 3623,
+        "history": 9005
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16104,
+        "history": 31994
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 9972,
+      "session_prefix_ratio": 0.6851253864651322,
+      "session_prefix_sha": "85bf9272fa03f9dd",
+      "mask_pending_tokens": 474,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 55299.9,
+    "error": ""
+  }
+}

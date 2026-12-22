@@ -1,0 +1,133 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T12:01:57.531998+00:00",
+  "finished_at": "2026-12-20T12:02:28.022193+00:00",
+  "result": {
+    "qid": "RC-22",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2271,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 597,
+        "cold": 0,
+        "history": 565
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1256,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 1632,
+      "session_prefix_ratio": 0.7186261558784677,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2051.13,
+      "ttft_ms": 11074.42,
+      "prompt_tokens": 1536,
+      "completion_tokens": 1583,
+      "cached_tokens": 1280,
+      "cache_miss_tokens": 256,
+      "reasoning_tokens": 676,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复全部有据、未编造且正确识别知识库缺口，但遗漏参考要点中“限流”及“不影响已售订单履约”的关键后果，覆盖不完整。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **补缴要求**：食品/美妆类目保证金标准为 8000 元；存量店铺在续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]。\n2. **不补缴的后果**：规则中**明确写出的后果仅针对\"赔付代扣、违规罚款导致保证金余额不足\"的情形——须在 7 日内补缴，逾期限制提现** [Wiki:sop_compliance_deposit]。至于\"续营补差额\"逾期未补是否有额外处置（如限制经营、下架等），**知识库未载明**，无法给出确定结论。\n3. **退店退还**：申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还；退还路径为原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit]。\n\n## 依据条款\n\n| 事项 | 规则原文要点 | 引用 |\n|---|---|---|\n| 类目标准 | 食品/美妆类目店铺保证金为 8000 元 | [Wiki:sop_compliance_deposit] |\n| 存量补齐 | 存量店铺在续营时须按所属类目标准补齐差额 | [Wiki:sop_compliance_deposit] |\n| 补缴与逾期 | 赔付代扣、违规罚款导致保证金余额不足的，须在 7 日内补缴；逾期限制提现 | [Wiki:sop_compliance_deposit] |\n| 扣罚通知 | 保证金扣罚前，系统向商家推送站内信与短信双重通知 | [Wiki:sop_compliance_deposit] |\n| 退店公示 | 商家申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还 | [Wiki:sop_compliance_deposit] |\n| 退还路径与时效 | 退还路径为原支付账户，到账时效 T+7 | [Wiki:sop_compliance_deposit] |\n| 新旧衔接 | 自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用 | [Wiki:sop_compliance_deposit] |\n| 异议渠道 | 对类目分级调整有异议的商家，可在生效日前通过商家后台提交异议工单 | [Wiki:sop_compliance_deposit] |\n\n补充说明：原统一 5000 元标准\"对应退还时限条款\"已停止适用，但**该原条款的具体时限内容证据未载明**；现行退还时效以 4.2 的 T+7 为准 [Wiki:sop_compliance_deposit]。\n\n## 建议操作步骤\n\n1. **核对类目与差额**：确认店铺所属经营类目是否为食品/美妆（对应 8000 元），并核对当前保证金余额与标准的差额 [Wiki:sop_compliance_deposit]。\n2. **如对类目分级有异议**：规则给出的渠道是在**生效日（2026-11-12）前**通过商家后台提交异议工单；生效日之后是否仍可提交，证据未载明，建议先与平台运营确认 [Wiki:sop_compliance_deposit]。\n3. **按时补缴**：若因赔付代扣或违规罚款出现余额不足，务必在 7 日内补缴，避免触发限制提现 [Wiki:sop_compliance_deposit]；扣罚前系统会推送站内信与短信双重通知，注意查收 [Wiki:sop_compliance_deposit]。\n4. **退店前准备**：先处理完结全部售后与赔付事项，再提交退店申请，随后进入 30 天公示期 [Wiki:sop_compliance_deposit]。\n5. **退款到账**：退还至原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit]。\n\n**需向平台进一步确认的缺口**：续营补差额逾期未补的具体处置措施、生效日后异议工单是否仍受理、原 5000 元标准对应退还时限条款的原内容——以上三项知识库均未覆盖。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "店铺保证金补缴逾期后果 退店保证金退还流程",
+      "reason": "问题问保证金补缴后果与退店退款规则，属宏观规则类，由compliance域保证金词条直接作答。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2271,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 597,
+        "cold": 0,
+        "history": 565
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9195,
+        "history": 14518
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 1632,
+      "session_prefix_ratio": 0.7186261558784677,
+      "session_prefix_sha": "b2a44e4f66209f65",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 52159.0,
+    "error": ""
+  }
+}

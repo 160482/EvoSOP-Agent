@@ -1,0 +1,111 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:55:33.410758+00:00",
+  "finished_at": "2026-12-18T03:55:54.996045+00:00",
+  "result": {
+    "qid": "OI-07",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9790858626365662,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5467,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2561,
+        "history": 2535
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1152,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "该回复明确说明知识库未覆盖淘宝保证金标准并拒绝推测，云溯商城三级保证金、废止旧条款等数据均与证据一致；仅「当前不再受理以旧标准为由的异议」为对异议通道时效的轻微外推，无编造来源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**知识库未覆盖“淘宝平台保证金缴纳标准”**，因此无法给出淘宝的最新金额，也无法据此做跨平台对齐。现有知识仅涉及**云溯商城**的保证金规则，且该规则已于 2026-11-12 起改为按经营类目三级收取 [Doc:notice_20261112_deposit#body]。\n\n云溯商城现行标准（2026-11-12 生效）[Doc:notice_20261112_deposit#body]：\n- 普通类目：3000 元\n- 食品/美妆类目：8000 元\n- 医疗器械/大家电类目：20000 元\n- 存量店铺在续营时补齐差额\n\n## 依据条款\n\n1. **新规生效与旧条款废止**：《店铺保证金类目分级实施方案》自 2026-11-12 生效，废止《店铺保证金规则》第 5.1 条（原“全类目统一 5000 元”）[Doc:notice_20261112_deposit#body]。旧条款原文仅作留档 [Doc:sop_compliance_deposit_v1#5.1]，**不再适用**，请勿再按 5000 元口径对外答复。\n2. **缴纳时点**：新入驻店铺须在开店前一次性足额缴纳保证金 [Doc:sop_compliance_deposit_v1#2.1]。\n3. **补缴与扣罚**：因赔付代扣、违规罚款导致余额不足的，需在 7 日内补缴，逾期限制提现 [Doc:sop_compliance_deposit_v1#3.1]；扣罚前系统推送站内信与短信双重通知 [Doc:sop_compliance_deposit_v1#3.2]。\n4. **退店退还**：申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]；退还路径为原支付账户，到账时效 T+7 [Doc:sop_compliance_deposit_v1#4.2]。\n5. **同类争议参考**：已有工单显示“入驻合同写 5000 元、续营被通知补缴至 8000 元”的争议，根因为分级新规与入驻时统一标准冲突，处置口径为解释分级方案与合同条款依据、告知不补缴影响与退店退还路径 [Doc:TK-20261113-501#summary]。\n\n## 建议操作步骤\n\n1. **淘宝侧金额**：请以淘宝平台官方规则/商家后台公告为准，本知识库无相关依据，不作推测。\n2. **云溯侧核对**：先确认店铺经营类目属于普通 / 食品美妆 / 医疗器械大家电哪一档，对应 3000 / 8000 / 20000 元 [Doc:notice_20261112_deposit#body]。\n3. **存量店铺**：续营时按新档位补齐差额；若商家对补缴有异议，说明分级方案依据，并告知不补缴的影响与退店退还路径 [Doc:TK-20261113-501#summary]。\n4. **注意时效**：异议工单通道为“生效日前提交”，2026-11-12 起已按新规则执行、旧条款停止适用 [Doc:notice_20261112_deposit#body]，当前不再受理以旧标准（5000 元）为由的异议。\n5. **若需跨平台对齐**：请补充淘宝官方规则文本或截图，我可基于该材料再做逐档比对；否则仅能提供云溯侧口径。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "淘宝 店铺保证金 缴纳标准 最新 2026 类目金额 两个平台对齐",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#2.1",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9790858626365662,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5467,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2561,
+        "history": 2535
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16192
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 40221.2,
+    "error": ""
+  }
+}

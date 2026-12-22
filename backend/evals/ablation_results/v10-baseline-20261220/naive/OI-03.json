@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:02:43.218904+00:00",
+  "finished_at": "2026-12-20T07:02:53.881942+00:00",
+  "result": {
+    "qid": "OI-03",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.0019037349848076701,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1131,
+      "context_budget": 1131,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 610,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库未覆盖公司法/工商登记的认缴实缴期限问题并拒绝编造年限，同时对检索片段的内容转述准确、无虚构来源或条款。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：无法确定。您的问题涉及公司注册资本变更及认缴出资实缴期限的法律规定，属于公司法/工商登记范畴，与本次检索到的云溯商城运营规则片段无关，我不能据此给出年限结论。\n\n**依据**：检索片段仅包含以下内容，均不涉及注册资本或认缴实缴期限：\n- 《不可抗力报备与免责规则》2.2、2.3（报备材料与未报备不享受免责）\n- 《资质证照核验与失效处理》2.1（证照须在有效期内，平台每季度批量核验）\n- 2026-11-01《关于调整延迟发货赔付标准的通知》（延迟发货赔付改为分级、上限 500 元）\n- 2026-11-05《关于七天无理由退货起算时间的调整公告》（自签收当日 24:00 起算）\n\n对话历史中也没有与注册资本相关的信息。因此，对于“认缴期限几年内实缴到位”，我无法依据现有材料给出确定答案，也不应编造具体年限。\n\n**建议操作**：\n1. 该问题请以现行《公司法》及市场监管部门的登记要求为准，建议咨询公司法务或专业律师，或向企业注册地市场监管部门确认。\n2. 若您实际想问的是平台侧的**资质证照核验**问题（如营业执照信息变更后是否需在平台更新、核验周期），可依据片段说明：证照须在有效期内，平台每季度批量核验一次；具体变更报备流程片段未覆盖，需另行确认。\n3. 如需我协助排查商城运营类问题（延迟发货赔付、七天无理由退货、不可抗力报备等），请提供具体订单或场景，我可依据上述规则给出结论。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1131,
+      "budget": 1131,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 19523.6,
+    "error": ""
+  }
+}

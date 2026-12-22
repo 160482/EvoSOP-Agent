@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:08:32.116135+00:00",
+  "finished_at": "2026-12-18T03:09:06.851711+00:00",
+  "result": {
+    "qid": "NZ-14",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_it_dashboard_v1",
+        "TK-20261209-604"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9800727367401123,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8699,
+      "context_budget": 8699,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 8001
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 775,
+      "history_input_tokens": 8001,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "结论、延迟标准、异常处理和 CSV 临时对账均正确且有据，但未明确说明大促积压一般会自动追平、明细数据准时这两处参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不正常。** 双12预热属于大促期间，实时看板延迟标准放宽至 ≤ 15 分钟；当前 40 分钟未更新，已明显超出放宽后的标准，属于延迟超标异常，需要按异常流程处理。\n\n**对账先用订单明细 CSV。** 看板数据尚未追平前，不要用看板数字对账；订单明细 CSV 可作为临时对账口径。\n\n## 依据\n\n- 《数据看板延迟与口径规则》第 2.1 条：实时看板延迟标准 ≤ 5 分钟；离线报表 T+1 上午 10 点前产出。\n- 同规则第 2.2 条：大促期间实时看板延迟标准放宽至 ≤ 15 分钟，提前公告。\n- 同规则第 4 条（异常处理）：看板延迟超标的，先查系统公告（是否大促放宽），再提工单，IT 值班 30 分钟内响应。\n- 工单 TK-20261209-604《看板数据延迟 40 分钟对账不平》：大促预热期数据链路积压导致看板延迟超标准（40 分钟 > 15 分钟放宽口径）；处置为提交 IT 值班加急工单，并建议临时使用订单明细 CSV 对账。\n- 对话历史：已就店铺 M-88921（19:35 起停留在 19:30 数据）提交加急工单 IT-20261209-887。\n\n## 建议操作\n\n1. **确认公告**：先查看系统公告，确认当前是否处于大促放宽窗口及放宽口径（≤15 分钟）；40 分钟已超，可直接按超标处理。\n2. **跟进工单**：留意加急工单 IT-20261209-887 的处理进度与站内信通知，IT 值班响应时限为 30 分钟。\n3. **临时对账**：今晚对账使用导出的**订单明细 CSV** 作为临时口径，不要以延迟中的看板数字为准。\n4. **追平后复核**：看板数据回补追平后，用看板数据与 CSV 结果做一次复核，确认差异是否消除。\n\n**无法确定的部分**：片段与对话历史中未给出数据追平的具体时限，也未说明追不平时的对账差异调整规则，因此无法承诺何时追平或追不平如何处理；若工单处理后仍追不平，需由 IT 值班给出结论后再定对账口径。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 8699,
+      "budget": 8699,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 8001
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 50267.3,
+    "error": ""
+  }
+}

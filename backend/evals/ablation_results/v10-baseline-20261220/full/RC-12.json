@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:15:05.746521+00:00",
+  "finished_at": "2026-12-20T07:15:17.514633+00:00",
+  "result": {
+    "qid": "RC-12",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_lost"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261115_logistics_lost"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2173,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 519,
+        "cold": 0,
+        "history": 481
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 654,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确给出申请时效，即物流停滞满10天即可申请、满20天不再受理；并引用 sop_logistics_lost 中关于丢失认定、赔付与处理流程的原文。对于超过20天后的替代处理方式，回复明确标注知识库未覆盖，没有编造规则，也没有采用已废止的15天旧规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n包裹丢失理赔的申请时效为：**物流状态停滞满 10 天即可申请，停滞满 20 天不再受理**。也就是说，超过 20 天后平台将不再受理该理赔申请。[Wiki:sop_logistics_lost]\n\n## 依据条款\n\n- **申请时效**：包裹丢失理赔申请时效为物流状态停滞满 10 天即可申请，停滞满 20 天不再受理。[Wiki:sop_logistics_lost]\n- **配套认定标准**（用于判断是否满足“停滞”前提）：\n  - 物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”的，认定为包裹丢失。[Wiki:sop_logistics_lost]\n  - 派送异常（派送失败 3 次以上且无买家自提记录）视同疑似丢失。[Wiki:sop_logistics_lost]\n- **理赔主体与金额**：买家或商家均可发起理赔；责任方为物流公司时，由平台先行垫付，再向物流公司追偿；理赔金额按订单实付金额全额赔付，含运费。[Wiki:sop_logistics_lost]\n\n## 建议操作步骤\n\n1. **核对停滞天数**：在商家后台查看该包裹物流轨迹的最后更新时间，确认停滞是否已满 10 天且未超过 20 天。\n2. **在时效窗口内发起**：路径为「商家后台 → 物流管理 → 异常包裹 → 发起理赔」，平台将在 3 个工作日内核定。[Wiki:sop_logistics_lost]\n3. **已超 20 天的处理**：按规则平台不再受理理赔申请，建议改由与物流公司直接协商或走其他争议渠道处理（该处理方式知识库未覆盖，需另行确认）。\n4. **注意事项**：若包裹实际已签收而虚报丢失，将按平台欺诈处理，追回赔付并处罚。[Wiki:sop_logistics_lost]",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_logistics_lost"
+      ],
+      "rag_query": "",
+      "reason": "询问包裹丢失理赔申请时效及超期受理规则，属现行规则定义类，直接命中包裹丢失认定与理赔规则词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_lost"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2173,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 519,
+        "cold": 0,
+        "history": 481
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9279,
+        "history": 17739
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 21509.8,
+    "error": ""
+  }
+}

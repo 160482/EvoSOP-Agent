@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:25:13.105464+00:00",
+  "finished_at": "2026-12-20T07:25:25.961038+00:00",
+  "result": {
+    "qid": "RC-11",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261115_logistics_lost",
+        "sop_logistics_lost_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9947910308837891,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 971,
+      "context_budget": 971,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 553,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确引用11-15公告的新时效（满10天可申请、满20天不受理），明确旧15天条款已停止适用，并覆盖认定标准与工单处置路径，全部陈述均有证据依据，无虚构内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论：可以申请。** 在 2026-11-15 公告生效后，包裹物流停滞满 **10 天**即可申请丢失理赔，满 **20 天**不再受理；当前停滞 **12 天且无任何轨迹更新**，处于可申请窗口内。但“可以申请”不等于必然赔付，仍需按认定标准审核。\n\n**依据：**\n- 《包裹丢失认定与理赔规则》第 2.1 条：物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”，属于认定标准情形之一。\n- 2026-11-15《包裹丢失理赔申请时效调整公告》：修改第 3.4 条，理赔申请时效调整为**停滞满 10 天即可申请，停滞满 20 天不再受理**；原“停滞满 15 天”旧条款停止适用。\n- 工单 TK-20261116-104 也显示：商家按旧规则 15 天判断未达时效被驳回，后依据新公告按满 10 天口径重新受理。\n\n**建议操作：**\n1. 尽快提交丢失理赔申请，附上物流轨迹连续 12 天无更新的截图/记录。\n2. 申请中注明依据 **2026-11-15 公告**及调整后的第 3.4 条“停滞满 10 天即可申请”。\n3. 若系统仍按旧“满 15 天”口径驳回，提交工单并引用该公告要求按新规则复核。\n4. 不要拖到停滞满 20 天后再申请，以免进入“不再受理”区间。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 971,
+      "budget": 971,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 23974.6,
+    "error": ""
+  }
+}

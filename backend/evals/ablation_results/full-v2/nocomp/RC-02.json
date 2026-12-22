@@ -1,0 +1,119 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:38:05.336535+00:00",
+  "finished_at": "2026-12-18T03:38:33.658698+00:00",
+  "result": {
+    "qid": "RC-02",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 11,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#3.3",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:TK-20261102-101#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.986677885055542,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7415,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2782,
+        "history": 3507
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1538,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖参考要点：新分级标准 3%/10%/上限500元、2026-11-01 生效且旧 5% 无上限条款废止；正确指出 TK-20261103-102 的 5% 表述为滞后口径而非规则依据，所有引用来源均在证据摘录中存在，对 48~72 小时区间与跨生效日情形的知识库空白说明合理，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**11 月 1 日之后发生的延迟发货订单，按新标准执行，不再适用 5% 无上限的旧标准。**\n\n- 新标准（分级赔付）：超时 48 小时以内按订单实付金额 **3%** 赔付；超时超过 72 小时按 **10%** 赔付；**单笔赔付上限 500 元** [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。\n- 旧标准（一律 5%、上不封顶）所依据的《延迟发货判定与赔付规则》第 3.2 条已被 2026-11-01 生效的调整通知**明文废止**，自生效日起停止适用 [Doc:notice_20261101_logistics_delay#body][Doc:sop_logistics_delay_v2#3.2]。\n\n## 依据条款\n\n1. **新旧规则冲突的取舍**：《关于调整延迟发货赔付标准的通知》生效日期为 2026-11-01，变更范围为“废止《延迟发货判定与赔付规则》第 3.2 条”，并明确“生效日起按新规则执行，旧条款同时停止适用” [Doc:notice_20261101_logistics_delay#body]。因此 11 月 1 日及之后发生的延迟发货，一律适用新分级标准。\n2. **现行 Wiki 规则已同步为新标准**：Wiki《延迟发货判定与赔付规则》（更新 2026-12-17）第 5 条“赔付标准”即为 3% / 10% / 上限 500 元的分级口径，与调整通知一致 [Wiki:sop_logistics_delay]。\n3. **需注意的一处矛盾证据**：工单 TK-20261103-102（2026-11-03）摘要中称 5% 无上限为“生效中的旧规则” [Doc:TK-20261103-102#summary]，该表述与 11-01 生效通知相冲突，属于工单记录口径滞后/有误，**不能作为规则依据**；规则效力以正式通知与现行 Wiki 为准 [Doc:notice_20261101_logistics_delay#body][Wiki:sop_logistics_delay]。\n4. **配套判定口径（未变更部分）**：发货时限以订单详情页“承诺发货时间”为准、以物流单号首次揽收扫描时间为准 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.1]；有单号但 48 小时内无轨迹视为虚假发货、视同延迟发货 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.2]；赔付对象为买家、从商家保证金代扣 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]；买家需在超时后 15 日内发起申请 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.3]。\n\n**知识库未覆盖的细节（需另行确认）**：\n- 分级标准只写了“超时 48 小时以内”和“超时超过 72 小时”，**48～72 小时（含 72 小时）区间适用哪一档比例未作规定**，知识库未覆盖，需向平台规则口径确认后再对商家解释。\n- 若订单在 11-01 前下单、延迟行为跨生效日，按“发生时间”还是“下单时间”适用新旧规则，知识库未明确。\n\n## 建议操作步骤\n\n1. **对商家解释口径**：明确告知 11-01 起旧 5% 无上限条款已废止，现行按 3% / 10% / 单笔上限 500 元分级赔付 [Doc:notice_20261101_logistics_delay#body][Wiki:sop_logistics_delay]；若商家仍引用 5% 口径（如工单 TK-20261103-102 中的表述），按新规纠正 [Doc:TK-20261103-102#summary]。\n2. **核算具体订单**：先按承诺发货时间与首次揽收扫描时间计算超时时长 [Doc:sop_logistics_delay_v2#2.1]，再对照分级标准计算赔付额并校验 500 元上限 [Wiki:sop_logistics_delay]；落在 48～72 小时区间的，先向平台规则口径确认档位后再出结论。\n3. **商家有异议时**：引导走商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:3]。\n4. **涉不可抗力场景**：提醒商家须在事件发生后 24 小时内完成报备，报备起止时间内的延迟不纳入赔付；未及时报备的可补报并上传凭证（如红色预警凭证），审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay][Doc:sop_logistics_force_v1#3.1][Doc:TK-20261102-101#summary]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货赔付标准 5% 新旧规则 生效时间 以哪条为准 11月1日",
+      "reason": "需查现行延迟发货赔付规则的生效版本，同时检索新旧标准冲突的具体条款与适用时点。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#3.3",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:TK-20261102-101#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.986677885055542,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7415,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 2782,
+        "history": 3507
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59215,
+        "history": 110783
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 54006.0,
+    "error": ""
+  }
+}

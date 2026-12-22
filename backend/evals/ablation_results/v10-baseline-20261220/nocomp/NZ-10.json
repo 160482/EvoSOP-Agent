@@ -1,0 +1,104 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:10:52.093600+00:00",
+  "finished_at": "2026-12-20T07:11:33.242593+00:00",
+  "result": {
+    "qid": "NZ-10",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261118_subaccount"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 23423,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 849,
+        "cold": 0,
+        "history": 21401
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1015,
+      "history_input_tokens": 20579,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "子账号上限与子账号无提现权限均准确且不编造，但遗漏企业认证免费、提交材料、1个工作日审核及通过后自动提升等关键要点，且误称知识库未覆盖认证流程。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **子账号开满 20 个**：按现行规则，20 个是**未完成企业认证店铺**的上限；完成企业认证的店铺上限为 50 个。因此，扩容路径是完成企业认证，认证通过后即可在 50 个额度内继续开设 [Wiki:sop_account_subaccount]。\n2. **财务子账号代提现：不可行**。资金操作（提现、保证金）仅主账号可用，子账号一律无权限，这是硬性权限红线，无法通过勾选权限绕过 [Wiki:sop_account_subaccount]。\n\n## 依据条款\n\n- 数量上限：已完成企业认证的店铺每家最多 50 个子账号；未完成企业认证的店铺每家最多 20 个；本条自 2026-11-18 起执行 [Wiki:sop_account_subaccount]。\n- 权限分级：订单管理、商品管理、营销管理、售后处理四类权限可独立勾选授予子账号；资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Wiki:sop_account_subaccount]。\n- 实名要求：子账号须实名开设，登记员工手机号与真实姓名 [Wiki:sop_account_subaccount]。\n- 提现规则适用范围为商家可提现余额的提现申请、审核与到账处理，其中未设置子账号代提现通道 [Wiki:sop_payment_withdraw]。\n\n## 建议操作步骤\n\n**A. 扩容子账号**\n1. 先确认店铺是否已完成企业认证（当前卡在 20 个，说明尚未完成认证）[Wiki:sop_account_subaccount]。\n2. 完成企业认证后，按流程开设：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 [Wiki:sop_account_subaccount]。\n3. 为双 11 临时客服按需勾选订单管理、售后处理等四类权限，不要勾选资金类（本身也不可授予）[Wiki:sop_account_subaccount]。\n\n**B. 出差期间的提现安排**\n- 子账号无法代提，只能由主账号操作提现 [Wiki:sop_account_subaccount]；提现受单日 50 万元上限约束，超过需提前 1 个工作日预约大额通道 [Wiki:sop_payment_withdraw]。\n- 若提现触发风控（账号异动、换绑银行卡、交易异常等），将进入人工审核，时效 1–3 个工作日，审核期间资金冻结在平台账户、可见不可提 [Wiki:sop_payment_withdraw]；出差前建议预留审核时间。\n- 提现失败系统自动重试 5 次（间隔 10 分钟），资金 T+2 日内到账 [Wiki:sop_payment_withdraw]。\n\n## 知识库未覆盖的部分\n\n- **企业认证的具体办理入口、所需材料、审核时效及是否收费**：知识库未覆盖（现有《资质证照核验与失效处理规则》仅涉及营业执照/行业许可证/品牌授权书的核验与失效处理，不含企业认证办理流程与费用），需以商家后台认证页面或商务经理口径为准。\n- **删除子账号是否立即释放名额**：规则仅说明删除后操作日志保留 180 天 [Wiki:sop_account_subaccount]，未说明名额释放机制，无法给出确定结论。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_account_subaccount",
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "",
+      "reason": "问题涉及子账号数量上限及子账号提现权限，属于账号权限与提现规则，直接对应 Wiki 中的子账号规则和商家提现规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 23423,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 849,
+        "cold": 0,
+        "history": 21401
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59122,
+        "history": 113244
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 75997.0,
+    "error": ""
+  }
+}

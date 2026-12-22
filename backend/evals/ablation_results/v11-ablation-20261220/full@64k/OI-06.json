@@ -1,0 +1,128 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:07:49.227812+00:00",
+  "finished_at": "2026-12-20T09:08:10.789264+00:00",
+  "result": {
+    "qid": "OI-06",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "refuse",
+      "guard_reason": "冷层最高 Rerank 分数 0.0011 低于安全阈值 0.3，强制安全拒答",
+      "max_rerank_score": 0.001051795668900013,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8410,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 0,
+        "cold": 3729,
+        "history": 3667
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 185,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4641,
+      "session_prefix_ratio": 0.5518430439952438,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1716.65,
+      "ttft_ms": 5875.51,
+      "prompt_tokens": 5980,
+      "completion_tokens": 983,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5468,
+      "reasoning_tokens": 267,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库未覆盖节假日日期与排班需求，未编造日期或值班表，符合诚实拒答的期望行为。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "很抱歉，当前知识库无法支持对该问题的可靠回答：\n- 未在已加载的 Wiki 词条与检索证据中找到充分依据（或回复引用未能通过确定性校验）。\n建议：\n1. 确认问题是否属于平台现行规则范围；\n2. 补充更多上下文（如报错截图、订单/工单信息）后重试；\n3. 该问题可转人工或提交工单，由平台规则方进一步确认。\n（本回复为引用校验守卫输出的安全拒答，不包含任何未经核实的结论。）",
+    "routing": {
+      "route": "rag",
+      "domains": [],
+      "wiki_topics": [],
+      "rag_query": "明年春节日期 法定节假日放假安排 客服团队春节值班表 每人休5天 排班方案",
+      "reason": "问题与电商业务域无关（询问春节日期与客服排班），已加载的域子索引中没有相关主题，因此必须走 rag。",
+      "adjusted": false,
+      "fallback": "no_domain"
+    },
+    "guard_report": {
+      "verdict": "refuse",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261118_subaccount#body",
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_dashboard_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.001051795668900013,
+      "reason": "冷层最高 Rerank 分数 0.0011 低于安全阈值 0.3，强制安全拒答"
+    },
+    "context_audit": {
+      "total_tokens": 8410,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 0,
+        "cold": 3729,
+        "history": 3667
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28518,
+        "history": 67725
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4641,
+      "session_prefix_ratio": 0.5518430439952438,
+      "session_prefix_sha": "fb9762ea37d4e1f9",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 41174.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:29:45.587340+00:00",
+  "finished_at": "2026-12-20T09:30:14.098388+00:00",
+  "result": {
+    "qid": "NZ-14",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_it_dashboard",
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2",
+        "Doc:sop_it_dashboard_v1#2.1",
+        "Doc:sop_it_dashboard_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9642301797866821,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14648,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 443,
+        "cold": 2776,
+        "history": 10415
+      },
+      "saved_by_masking": 8905,
+      "masked_tool_obs": 5,
+      "truncated_count": 0,
+      "output_tokens": 1077,
+      "history_input_tokens": 16152,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 11386,
+      "session_prefix_ratio": 0.7773074822501366,
+      "mask_pending_tokens": 2726,
+      "first_token_ms": 1587.36,
+      "ttft_ms": 6273.66,
+      "prompt_tokens": 10772,
+      "completion_tokens": 1233,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 10260,
+      "reasoning_tokens": 443,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "结论、延迟标准、工单流程和CSV对账均有依据且无编造，但遗漏“大促积压一般自动追平并回补”及“明细数据准时”两个要点，且称知识库未覆盖回补机制与对话记忆不一致。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不正常。** 双12 预热属于大促期间，实时看板延迟标准放宽至 ≤ 15 分钟；您反馈的 40 分钟已明显超出放宽后的标准，属于延迟超标，需要按异常流程处理 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#2.2]。\n\n对账方面：知识库未规定“看板延迟期间”的正式对账口径，但同类工单的处置建议是**临时使用订单明细 CSV 对账** [Doc:TK-20261209-604#summary]。对账时请按统一口径核对：支付数据以支付成功时间为准、不含风控拦截订单 [Doc:sop_it_dashboard_v1#3.1]；退款在退款成功当日从当日交易中扣减、不追溯历史 [Doc:sop_it_dashboard_v1#3.2]。\n\n## 依据条款\n\n1. **常规延迟标准**：实时看板数据延迟应 ≤ 5 分钟；离线报表 T+1 上午 10:00 前产出 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#2.1]。\n2. **大促放宽标准**：大促期间实时看板延迟标准放宽至 ≤ 15 分钟，且平台应提前公告 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#2.2]。\n3. **超标判定**：40 分钟 > 15 分钟放宽口径，属延迟超标 [Doc:TK-20261209-604#summary]。\n4. **异常处理流程**：看板延迟超标的，商家应先查看系统公告确认是否属于大促放宽情形；确认不属于公告放宽情形的，提交工单，IT 值班应在 30 分钟内响应 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#sec:3]。\n5. **同类工单处置参考**：大促预热期数据链路积压导致看板延迟超标时，处置为提交 IT 值班加急工单，并建议临时使用订单明细 CSV 对账 [Doc:TK-20261209-604#summary]。\n\n## 建议操作步骤\n\n1. **先查系统公告**：确认本次双12 预热是否已发布大促延迟放宽公告及公告口径（放宽至 ≤ 15 分钟）[Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#sec:3]。\n2. **提交工单**：确认超标后立即提交 IT 运维工单（附店铺 ID、延迟起始时间、看板停留的数据时点），IT 值班应在 30 分钟内响应 [Wiki:sop_it_dashboard][Doc:sop_it_dashboard_v1#sec:3]。\n3. **今晚对账**：临时改用订单明细 CSV 导出对账 [Doc:TK-20261209-604#summary]，并按支付口径（支付成功时间、剔除风控拦截订单）与退款口径（退款成功当日扣减、不追溯）核对 [Doc:sop_it_dashboard_v1#3.1][Doc:sop_it_dashboard_v1#3.2]。\n4. **次日复核**：离线报表于 T+1 上午 10:00 前产出，可用其与 CSV 结果交叉复核 [Doc:sop_it_dashboard_v1#2.1]。\n\n**知识库未覆盖的部分**：看板延迟的追平时限、数据回补机制，以及延迟期间 CSV 与看板差异的正式认定规则，知识库均无条款；如需确认，请在工单中向 IT 值班一并询问，勿对外承诺规则之外的时效。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "open_platform",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_it_dashboard"
+      ],
+      "rag_query": "数据看板延迟更新 多久算正常 对账口径 导出订单明细 CSV 临时口径 大促期间看板未更新处理",
+      "reason": "既需看板延迟与口径规则判定 40 分钟未更新是否正常，也需具体场景下的对账替代方案与故障处理细节",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_it_dashboard",
+        "Doc:sop_it_dashboard_v1#2.2",
+        "Doc:TK-20261209-604#summary",
+        "Doc:sop_it_dashboard_v1#3.1",
+        "Doc:sop_it_dashboard_v1#3.2",
+        "Doc:sop_it_dashboard_v1#2.1",
+        "Doc:sop_it_dashboard_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9642301797866821,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14648,
+      "budget": 16384,
+      "saved_by_masking": 8905,
+      "masked_tool_obs": 5,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 443,
+        "cold": 2776,
+        "history": 10415
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9352,
+        "history": 12129
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 11386,
+      "session_prefix_ratio": 0.7773074822501366,
+      "session_prefix_sha": "549693f4af210af6",
+      "mask_pending_tokens": 2726,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 46472.6,
+    "error": ""
+  }
+}

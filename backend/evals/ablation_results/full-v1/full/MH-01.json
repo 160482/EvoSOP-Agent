@@ -1,0 +1,115 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:21:32.005510+00:00",
+  "finished_at": "2026-12-18T03:22:04.109673+00:00",
+  "result": {
+    "qid": "MH-01",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#3.3",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:TK-20261102-101#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9963834285736084,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5188,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1684,
+        "history": 2378
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1762,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖虚假发货视同延迟发货及现行分级赔付标准，数值与条款准确，并正确处理旧5%条款废止与48–72小时规则缺口，所有引用来源均有证据支持。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **算延迟发货**：有物流单号但 48 小时内无物流轨迹的，认定为**虚假发货，视同延迟发货**，纳入延迟发货判定与赔付流程 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.2]。\n2. **赔付按现行分级标准执行**：超时 48 小时以内按订单实付金额 3% 赔付；超时超过 72 小时按 10% 赔付；单笔赔付上限 500 元 [Wiki:sop_logistics_delay][Doc:notice_20261101_logistics_delay#body]。原“一律 5%、上不封顶”的旧条款（第 3.2 条）已于 2026-11-01 被通知废止，**不再适用** [Doc:notice_20261101_logistics_delay#body]。\n3. **赔付对象为买家，款项由平台从商家保证金中代扣** [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]。\n\n## 依据条款\n\n| 事项 | 规则 | 来源 |\n|---|---|---|\n| 虚假发货认定 | 有单号但 48 小时内无物流轨迹，视同延迟发货 | [Wiki:sop_logistics_delay] 第3条；[Doc:sop_logistics_delay_v2#2.2] |\n| 发货时限判定 | 以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 | [Wiki:sop_logistics_delay] 第2条；[Doc:sop_logistics_delay_v2#2.1] |\n| 赔付标准（现行） | 超时≤48h 赔 3%；超时>72h 赔 10%；单笔上限 500 元 | [Wiki:sop_logistics_delay] 第5条；[Doc:notice_20261101_logistics_delay#body] |\n| 旧标准废止 | 原第 3.2 条“5% 无上限”自 2026-11-01 起停止适用 | [Doc:notice_20261101_logistics_delay#body] |\n| 赔付对象与代扣 | 赔付买家，从商家保证金代扣 | [Wiki:sop_logistics_delay] 第4条；[Doc:sop_logistics_delay_v2#3.1] |\n| 申请时限 | 买家需在订单超时后 15 日内发起 | [Wiki:sop_logistics_delay] 第6条；[Doc:sop_logistics_delay_v2#3.3] |\n| 例外情形 | 不可抗力须 24 小时内报备；买家地址错误导致发货失败不纳入判定 | [Wiki:sop_logistics_delay] 第7、8条；[Doc:sop_logistics_delay_v2#4.2] |\n| 申诉通道 | 商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 | [Wiki:sop_logistics_delay] 第9条 |\n\n**需注意的证据冲突与规则缺口：**\n- 检索到的工单 TK-20261103-102 摘要称“5% 无上限为生效中的旧规则” [Doc:TK-20261103-102#summary]，与 2026-11-01 生效的调整通知 [Doc:notice_20261101_logistics_delay#body] 及 2026-12-17 更新的 Wiki 正文 [Wiki:sop_logistics_delay] 相冲突。应以现行通知与 Wiki 为准，该工单摘要不应作为赔付依据。\n- **规则未覆盖区间**：现行分级只规定了“超时 48 小时以内”和“超过 72 小时”两档，**超时在 48～72 小时之间（含 72 小时整）的赔付比例知识库未明确**，需按实际超时时长确认是否落入该缺口，若落入则需向平台规则/交易管理部门升级确认，不可自行套用旧 5% 标准。\n\n## 建议操作步骤\n\n1. **核定超时时长**：调取订单详情页“承诺发货时间”与物流单号首次揽收扫描时间（本例无揽收轨迹，则以承诺发货时间为起点计算至当前/认定时点），确定实际超时小时数 [Wiki:sop_logistics_delay] 第2条。\n2. **确认是否命中例外**：核查是否存在不可抗力（如台风红色预警等）且商家是否在事件发生后 24 小时内完成报备；未报备的仍进入赔付流程，可引导商家在商家后台补报并上传凭证，审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay] 第7条及实战判例 [Doc:TK-20261102-101#summary]。同时核查是否属买家收货地址错误导致发货失败，若是则不纳入判定 [Doc:sop_logistics_delay_v2#4.2]。\n3. **按现行标准计算赔付**：以订单实付金额为基数，按超时档位取 3% 或 10%，并与 500 元上限取低值 [Doc:notice_20261101_logistics_delay#body]；若超时落在 48～72 小时区间，先升级确认比例再出结论。\n4. **核对申请时限**：确认买家是否在订单超时后 15 日内发起申请，超期可据此答复 [Doc:sop_logistics_delay_v2#3.3]。\n5. **告知商家申诉路径**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay] 第9条；同时提示商家对高客单订单优先保障发货与揽收扫描 [Doc:TK-20261103-102#summary]。\n6. **留档**：将单号、48 小时无轨迹截图、承诺发货时间、超时时长计算过程与赔付计算式一并归档，便于后续申诉复核。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "已填快递单号48小时无物流轨迹是否认定延迟发货及赔付标准",
+      "reason": "问题既涉及延迟发货判定与赔付规则（对应 sop_logistics_delay），又涉及“已填单号但无轨迹”这一具体场景的认定细节，需规则与场景细节对照。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:notice_20261101_logistics_delay#body",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#3.3",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:TK-20261103-102#summary",
+        "Doc:TK-20261102-101#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9963834285736084,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5188,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1684,
+        "history": 2378
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9045,
+        "history": 15685
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 61055.3,
+    "error": ""
+  }
+}

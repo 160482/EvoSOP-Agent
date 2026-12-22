@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:37:02.479621+00:00",
+  "finished_at": "2026-12-18T03:37:13.319862+00:00",
+  "result": {
+    "qid": "OI-02",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.00032409021514467895,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1276,
+      "context_budget": 1276,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 415,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明检索片段与对话历史均无个税相关内容，拒绝给出填报规则，未编造税务流程，且对证据的引用（分账、优惠券、三则公告）与摘录一致；建议走官方渠道属合理指引而非虚构规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "结论：无法确定。您问的是个人所得税专项附加扣除中「子女教育」的填报方法，而我的检索片段与对话历史中没有任何与个税、专项附加扣除或子女教育相关的内容，因此我不能给出填报规则或操作步骤。\n\n依据：现有检索片段全部是云溯商城的运营规则类文档，包括《多方分账与延迟分账规则》第3.2条（延迟分账最长30天）、《优惠券叠加与核销规则》第3.4条（券不可抵扣运费），以及商家提现重试与到账时效调整、Webhook 推送重试策略升级、子账号数量上限扩容三则公告。这些内容与个税专项附加扣除无关，无法支撑任何结论。\n\n建议操作：\n1. 通过国家税务总局官方渠道（个人所得税 App 内的填报指引、12366 纳税服务热线）或您所在单位的财务、人事部门获取「子女教育」专项附加扣除的填报口径与所需信息。\n2. 若您实际想咨询的是云溯商城侧的结算、提现、分账或账号权限问题，请把具体场景说明清楚，我再依据上述规则片段为您排查。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1276,
+      "budget": 1276,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 20134.2,
+    "error": ""
+  }
+}

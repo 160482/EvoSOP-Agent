@@ -1,0 +1,115 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:41:34.997919+00:00",
+  "finished_at": "2026-12-18T03:42:12.640135+00:00",
+  "result": {
+    "qid": "MH-11",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:sop_marketing_priceprotect_v1#4.2",
+        "Doc:TK-20261126-303#summary",
+        "Doc:notice_20261120_coupon#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9693105220794678,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6604,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3098,
+        "history": 3135
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1673,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复正确计算差价37元，说明满减按分摊价计入最低成交价，并准确引用2026-11-08起改为等额平台券（不可提现、90天有效）的新规，所引来源均存在于证据摘录且无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**1）差价按 37 元补。** 新低价需按跨店满减分摊后的到手价计算：228 − 15 = **213 元**；差价 = 买家实付单价 250 − 最低成交价 213 = **37 元**（不含运费）[Doc:sop_marketing_priceprotect_v1#3.1][Doc:sop_marketing_priceprotect_v1#3.2]。\n\n**2）补差给等额平台优惠券，不给现金。** 自 2026-11-08 起，《大促价保执行规则》第 4.1 条（现金退还）已被废止，改为发放**等额平台优惠券（不可提现、90 天有效）**；生效日起按新规则执行，旧条款停止适用 [Doc:notice_20261108_priceprotect#body]。若该价保申请的补差发放发生在 2026-11-08 之后，即按券执行；工单亦已确认\"补差由现金改为等额平台券\"的口径 [Doc:TK-20261109-301#summary]。\n\n> 说明：Wiki_Index 中仅收录\"运费险理赔与运费承担\"\"延迟发货判定与赔付\"两个词条，**未覆盖价保/满减分摊规则**；以上结论全部依据检索证据中的《大促价保执行规则》《跨店满减退款分摊规则》及两份平台公告。\n\n## 依据条款\n\n| 事项 | 规则 | 引用 |\n|---|---|---|\n| 差价公式 | 差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费） | [Doc:sop_marketing_priceprotect_v1#3.1] |\n| 满减如何计入 | 叠加跨店满减产生的优惠按**分摊价**计算（参见《跨店满减退款分摊规则》） | [Doc:sop_marketing_priceprotect_v1#3.2] |\n| 分摊算法 | 满减优惠按各商品实付金额占比分摊到单品 | [Doc:sop_marketing_fullreduce_v1#2.1] |\n| 补差方式（现行） | 废止原 4.1 条现金退还；改为等额平台优惠券（不可提现、90 天有效） | [Doc:notice_20261108_priceprotect#body] |\n| 补差方式（旧条款，已停用） | 原 4.1 条：一律以现金退还至原支付账户，实时到账 | [Doc:sop_marketing_priceprotect_v1#4.1] |\n| 处理流程 | 买家价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 | [Doc:sop_marketing_priceprotect_v1#sec:3] |\n| 例外情形 | 价保期内商品下架或店铺闭店的，仍需履行价保义务 | [Doc:sop_marketing_priceprotect_v1#4.2] |\n| 同类争议口径 | 确认买家差价算法正确（计入满减分摊），并同步补差方式为新规口径（平台券） | [Doc:TK-20261126-303#summary] |\n\n**计算过程（供核对）**\n- 新低价（最低成交价）= 228 − 15（跨店满减分摊）= 213 元\n- 差价 = 250 − 213 = **37 元**\n- 补差形式 = 37 元等额平台优惠券（不可提现、90 天有效）\n\n## 建议操作步骤\n\n1. **先核价保期与申请时点**：确认买家在价保期内提交申请，并确认补差发放时点是否在 2026-11-08 之后——在之后按\"平台券\"口径，若在生效日前已按旧规发放现金则属旧条款适用期，需单独说明 [Doc:notice_20261108_priceprotect#body]。\n2. **按分摊价核定新低价**：取 228 − 15 = 213 元作为最低成交价，不要用未扣满减的 228 元，也不要直接用\"到手价\"以外的其他口径 [Doc:sop_marketing_priceprotect_v1#3.2][Doc:sop_marketing_fullreduce_v1#2.1]。\n3. **走系统比价流程**：引导买家在价保期内一键申请 → 系统自动比价 → 商家在 24 小时内确认 → 发放补差 [Doc:sop_marketing_priceprotect_v1#sec:3]。\n4. **按新规发放 37 元平台券**：向买家明确\"不可提现、90 天有效\"，并同步出资说明，避免商家仍按旧口径（现金）解释引发二次争议 [Doc:notice_20261108_priceprotect#body][Doc:TK-20261109-301#summary]。\n5. **话术同步**：参照工单口径向买家说明\"差价算法正确、补差方式已调整为平台券\"；若商品已下架或店铺闭店，仍需履行价保义务，不得以此拒赔 [Doc:TK-20261126-303#summary][Doc:sop_marketing_priceprotect_v1#4.2]。\n6. **补充提示**：2026-11-20 起跨店满减与店铺优惠券改为互斥（结算二选一）[Doc:notice_20261120_coupon#body]，若后续新低价涉及\"满减+店铺券\"叠加，需先确认该叠加是否成立，再据实计算分摊价；本案新低价为满减分摊，不受该互斥调整影响。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "价保申请 差价计算 跨店满减分摊 到手价 实付价 补差金额 现金还是优惠券",
+      "reason": "问题问价保差价的多种计算方式，以及补差给现金还是券；Wiki目录只有运费险和延迟发货两个主题，没有价保规则，因此只能走RAG检索具体口径",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#sec:3",
+        "Doc:sop_marketing_priceprotect_v1#4.2",
+        "Doc:TK-20261126-303#summary",
+        "Doc:notice_20261120_coupon#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9693105220794678,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6604,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3098,
+        "history": 3135
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 111805
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 69835.2,
+    "error": ""
+  }
+}

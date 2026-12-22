@@ -1,0 +1,82 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:08:30.930725+00:00",
+  "finished_at": "2026-12-18T03:09:18.479642+00:00",
+  "result": {
+    "qid": "NZ-12",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway",
+        "sop_api_gateway_v1",
+        "TK-20261202-601"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9532907605171204,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 11613,
+      "context_budget": 11613,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 10540
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1314,
+      "history_input_tokens": 10540,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 1.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "引用证据中不存在的条款 `sop_api_gateway_v1#2.1`，并据此虚构“按 app_key 维度限流，不按接口细分（大促预案除外）”",
+        "引用证据中不存在的条款 `sop_api_gateway_v1#4.2`，并据此虚构“大促期间按预案动态下调、提前 72 小时站内信公告”"
+      ],
+      "rationale": "核心排障结论与参考要点覆盖完整且数值正确，但编造了两条证据摘录中不存在的网关条款及具体规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n12 月起频繁 429 不是故障，而是 **12-01 生效的网关限流规则变更**所致：单应用限流阈值已从 100 QPS 下调为 **60 QPS**，且读接口与写接口**共享**同一应用级配额。你们大促峰值 90 QPS 已超出新阈值，因此必然触发限流。当前可走三条路：**按 Retry-After 退避重试 + 降频**（立即止血）、**提交工单申请配额提升**（需业务说明与预估峰值）、**用 Webhook 增量推送替代轮询拉单**（结构性降低 QPS 占用）。\n\n## 依据\n\n1. **阈值下调**：`notice_20261201_apigateway`（2026-12-01 生效）废止《开放平台 API 网关限流规则》第 4.1 条，变更后规则为\"单应用限流阈值下调为 60 QPS；429 响应必须携带 Retry-After 头（秒），客户端应按该值退避重试\"。变更原因是双 12 前压测显示 100 QPS 下网关抖动明显。\n2. **旧口径已失效**：`sop_api_gateway_v1#4.1` 中\"100 QPS、响应体不附加额外头信息\"的原文已被上述公告废止，不能再作为判断依据。\n3. **配额共享**：`sop_api_gateway_v1#3.1`——读接口与写接口共享应用级配额；`#2.1`——按应用（app_key）维度限流，不按接口细分（大促预案除外）。所以订单同步的读拉单会与其它接口争抢同一份 60 QPS。\n4. **同类工单已定性**：`TK-20261202-601` 根因即\"网关阈值 100→60 QPS 全局下调，商家轮询拉单方式在新阈值下触发限流\"，处置为\"告知新阈值与 Retry-After 契约，建议读取退避头 + 降频 + 申请配额提升\"。\n5. **提额通道存在**：`sop_api_gateway_v1#sec:3`——持续触发限流的应用可申请配额提升（工单 + 业务说明）。\n6. **重试方式需注意**：`TK-20261206-602` 记录部分接口 429 响应**缺失** Retry-After 头，违反 12-01 公告契约，疑似网关版本未全量发布，临时建议客户端**指数退避兜底**。因此你们\"固定等 1 秒重试\"的做法在缺失该头时会放大重试风暴。\n\n## 建议操作\n\n1. **立即止血（客户端改造）**\n   - 429 时优先读取 `Retry-After` 头（秒）并按该值退避；**若该头缺失，改用指数退避兜底**，不要固定 1 秒硬重试。\n   - 降低轮询频率、按订单状态过滤增量拉取，减少无效请求（历史对话中已建议将轮询间隔从 5 秒调至 15 秒）。\n2. **申请配额提升**：通过工单提交，附**业务说明与预估峰值**（你们峰值 90 QPS 是关键论据）。审批时长与是否通过，片段中无明确规则，**无法确定**，需以工单回复为准。\n3. **结构性降载**：接入 Webhook 增量推送替代轮询拉单，可显著降低 QPS 占用。改造工期片段中无官方口径（历史对话中助手曾口头估\"约 1-2 个工作日\"），**建议以开放平台文档与研发评估为准**，不要据此排期。\n4. **若确认 429 响应缺 Retry-After**：可另提工单请网关团队核查（参照 `TK-20261206-602` 的受理方式），同时保留指数退避兜底。\n5. **大促前关注公告**：`sop_api_gateway_v1#4.2` 规定大促期间按预案动态下调、提前 72 小时站内信公告——双 12 前仍可能进一步收紧，建议持续盯站内信。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 11613,
+      "budget": 11613,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 10540
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 71634.8,
+    "error": ""
+  }
+}

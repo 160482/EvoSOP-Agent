@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:14:54.279292+00:00",
+  "finished_at": "2026-12-20T07:15:16.343385+00:00",
+  "result": {
+    "qid": "RC-10",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2339,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 0,
+        "history": 569
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1314,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖三级类目保证金标准（3000/8000/20000）及存量店铺续营补齐差额的要点，明确旧统一5000元标准已停止适用，并针对不同类目给出核实与处理路径；所有引用均出自 sop_compliance_deposit，未编造来源或规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**是否合理，取决于店铺所属经营类目**。按现行《店铺保证金规则》，自 2026-11-12 起已改为按类目三级标准收取，原统一 5000 元标准停止适用；存量店铺在续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]。\n\n- 若店铺属于**食品/美妆类目**（标准 8000 元）：系统要求补缴至 8000 元**符合规则**，需补差额 3000 元 [Wiki:sop_compliance_deposit]。\n- 若店铺属于**普通类目**（标准 3000 元）：已缴 5000 元高于标准，**不应要求补缴**，需核对系统类目归属是否有误 [Wiki:sop_compliance_deposit]。\n- 若店铺属于**医疗器械/大家电类目**（标准 20000 元）：应补至 20000 元，而非 8000 元，需核对通知金额 [Wiki:sop_compliance_deposit]。\n\n## 依据条款\n\n1. 缴纳标准按经营类目三级收取：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元 [Wiki:sop_compliance_deposit]（第 2.1–2.3 条）。\n2. 存量店铺在续营时须按所属类目标准**补齐差额** [Wiki:sop_compliance_deposit]（第 2.5 条）——这是本次补缴要求的直接依据。\n3. 自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用 [Wiki:sop_compliance_deposit]（第 5.2 条）。\n4. 对类目分级调整有异议的商家，可在**生效日前**通过商家后台提交异议工单 [Wiki:sop_compliance_deposit]（第 5.1 条）。\n5. 保证金扣罚前系统会推送站内信与短信双重通知；因赔付代扣、违规罚款导致余额不足的须 7 日内补缴，逾期限制提现 [Wiki:sop_compliance_deposit]（第 3.1、3.2 条）。\n\n## 建议操作步骤\n\n1. **先核实类目**：在商家后台确认店铺当前经营类目（普通 / 食品美妆 / 医疗器械大家电），据此判断应缴标准是 3000、8000 还是 20000 元 [Wiki:sop_compliance_deposit]。\n2. **类目为食品/美妆**：补缴要求成立，按通知在续营前补足 3000 元差额即可 [Wiki:sop_compliance_deposit]。\n3. **类目为普通类目或金额与标准不符**：属类目归属或金额异常，先按第 1 步截图留证，再走异议/工单渠道核实。\n4. **如对类目分级调整本身有异议**：通过商家后台提交异议工单；注意规则限定为\"生效日前\"提交，若已过 2026-11-12 生效日，该条款下的异议窗口可能已关闭，需与平台另行确认 [Wiki:sop_compliance_deposit]。\n5. **关注时限与影响**：若因未补缴产生余额不足，须在 7 日内补缴，逾期将被限制提现 [Wiki:sop_compliance_deposit]。\n\n## 知识库未覆盖之处\n\n- 无法从现有知识判断该店铺实际所属类目，需以商家后台类目信息为准。\n- 规则未说明\"生效日（2026-11-12）之后\"是否仍可提交类目异议工单，也未说明存量店铺补缴差额的具体截止时限与逾期后果（第 3.1 条的 7 日补缴针对的是赔付代扣/违规罚款导致的余额不足，未明确是否适用于续营补差）。\n- 规则未说明普通类目店铺已缴 5000 元超出 3000 元标准时，超出部分如何处理（退还或抵扣）。以上需向平台客服或通过工单确认。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "",
+      "reason": "问题涉及店铺保证金缴纳标准与补缴处理规则，属于宏观政策类，应查保证金规则词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2339,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 597,
+        "cold": 0,
+        "history": 569
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9195,
+        "history": 17571
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 41156.6,
+    "error": ""
+  }
+}

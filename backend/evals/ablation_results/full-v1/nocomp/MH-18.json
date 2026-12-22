@@ -1,0 +1,109 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:14:19.793790+00:00",
+  "finished_at": "2026-12-18T03:14:46.170933+00:00",
+  "result": {
+    "qid": "MH-18",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:TK-20261209-506#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9795979857444763,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2717,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1142,
+        "history": 1204
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1287,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "所有引用来源均真实存在，锁定规则、资金冻结、子账号无资金权限和人工通道先例均有依据，且未编造子账号可代为执行的操作；但未明确指出子账号可在已勾选的权限范围内操作，也遗漏了人工通道的1个工作日时效，因此准确率扣1分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **锁定事实**：主账号异地登录触发二次验证，连续 5 次验证失败后会被锁定 2 小时，解锁后失败次数重新计数 [Doc:sop_account_2fa_v1#3.1]。\n2. **资金操作：子账号无法顶替，主账号也被冻结**。锁定期间主账号的资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]；同时，资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Doc:sop_account_subaccount_v1#3.2]。因此，提现、保证金等资金类操作在锁定期间**没有任何账号可以执行**，不能由子账号代为处理。\n3. **非资金类操作：知识库未覆盖**。现有检索片段只说明子账号的开设与权限分配流程（主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活）[Doc:sop_account_subaccount_v1#sec:3]，以及二次验证适用于主账号异地登录、敏感操作（改绑手机/银行卡/提现）[Doc:sop_account_2fa_v1#sec:2]；**没有条款明确列出“主账号锁定期间子账号可代为执行的操作清单”**，也没有说明主账号锁定是否影响子账号登录与操作。因此，无法给出确定的可代操作范围。\n\n## 依据条款\n\n| 事项 | 规则 | 引用 |\n|---|---|---|\n| 锁定触发与时长 | 连续 5 次验证失败锁定 2 小时，解锁后重新计数 | [Doc:sop_account_2fa_v1#3.1] |\n| 锁定期间资金 | 资金操作全部冻结 | [Doc:sop_account_2fa_v1#3.2] |\n| 子账号资金权限 | 提现、保证金仅主账号可用，子账号一律无权限 | [Doc:sop_account_subaccount_v1#3.2] |\n| 二次验证适用范围 | 主账号异地登录、敏感操作（改绑手机/银行卡/提现） | [Doc:sop_account_2fa_v1#sec:2] |\n| 默认验证方式 | 短信验证码发送至主账号绑定手机 | [Doc:sop_account_2fa_v1#2.1] |\n| 子账号权限来源 | 主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 | [Doc:sop_account_subaccount_v1#sec:3] |\n| 绑定手机失效的处置先例 | 绑定手机停机或注销导致验证失败锁定，走实名信息 + 佐证材料人工通道加急换绑，并说明锁定影响范围 | [Doc:TK-20261209-506#summary] |\n\n## 建议操作步骤\n\n1. **先向商家说明影响范围**：锁定 2 小时内主账号资金操作全部冻结，且子账号本身无提现、保证金权限，资金类诉求需等解锁后由主账号处理 [Doc:sop_account_2fa_v1#3.2] [Doc:sop_account_subaccount_v1#3.2]。\n2. **确认锁定原因**：询问是否为主账号绑定手机停机或注销，导致收不到短信验证码 [Doc:sop_account_2fa_v1#2.1] [Doc:TK-20261209-506#summary]。\n3. **若绑定手机已失效**：参照先例走实名信息 + 佐证材料的人工通道加急换绑，并向商家说明锁定影响范围 [Doc:TK-20261209-506#summary]。\n4. **若手机正常**：等待 2 小时自动解锁（解锁后失败次数重新计数），再由主账号用绑定手机短信验证码完成二次验证 [Doc:sop_account_2fa_v1#3.1] [Doc:sop_account_2fa_v1#2.1]。\n5. **非资金类操作能否由子账号顶替**：知识库未覆盖，需补充确认以下信息后再答复商家——① 该商家子账号当前已配置的权限项清单；② 主账号锁定状态是否连带限制子账号登录或操作；③ 敏感操作（改绑手机、银行卡）是否允许子账号发起。建议转账号与权限团队核实，不要自行推断。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "主账号异地登录二次验证连续失败被锁定 2 小时，子账号可代为执行的操作范围及资金类操作权限限制",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:TK-20261209-506#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9795979857444763,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2717,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1142,
+        "history": 1204
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113723
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 48585.7,
+    "error": ""
+  }
+}

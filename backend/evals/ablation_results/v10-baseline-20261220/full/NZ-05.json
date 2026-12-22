@@ -1,0 +1,110 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:19:56.966716+00:00",
+  "finished_at": "2026-12-20T07:20:32.567399+00:00",
+  "result": {
+    "qid": "NZ-05",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:TK-20261126-303#summary",
+        "Wiki:sop_marketing_coupon",
+        "Doc:TK-20261109-301#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9775742888450623,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14749,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 913,
+        "cold": 3747,
+        "history": 8916
+      },
+      "saved_by_masking": 8006,
+      "masked_tool_obs": 10,
+      "truncated_count": 0,
+      "output_tokens": 1520,
+      "history_input_tokens": 12587,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "主体内容与参考要点一致（11-08 起改等额平台券、不可提现 90 天、刷单套利原因、平台出资、可正常抵扣），引用来源均真实存在；扣分点为遗漏“公告未改变商家侧义务”这一要点，且“若金额有误走 24 小时确认环节修正”“避免二次争议”属证据未明示的轻微推断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n不是平台针对该买家“搞鬼”，而是**规则已统一调整**：自 2026-11-08 起，大促价保补差一律改为发放**等额平台优惠券**（不可提现、有效期 90 天），不再以现金形式退还差价 [Wiki:sop_marketing_priceprotect] [Doc:notice_20261108_priceprotect#body]。原“现金退还至原支付账户、实时到账”的旧条款已同时废止 [Doc:sop_marketing_priceprotect_v1#4.1]。该 86 元差价本身的计算口径未变，只是**发放形式**变了。\n\n## 依据条款\n\n1. **补差方式（现行）**：自 2026-11-08 起，大促价保补差一律以等额平台优惠券形式发放，优惠券不可提现、有效期 90 天，不再以现金形式退还差价 [Wiki:sop_marketing_priceprotect]。\n2. **变更原因（可向买家解释）**：现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者 [Doc:notice_20261108_priceprotect#body]。\n3. **旧条款已废止**：原《大促价保执行规则》第 4.1 条“一律以现金形式退还差价至买家原支付账户，实时到账”已停止适用 [Doc:notice_20261108_priceprotect#body] [Doc:sop_marketing_priceprotect_v1#4.1]。\n4. **差价金额口径未变**：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）；因叠加跨店满减产生的优惠，按分摊价计算 [Wiki:sop_marketing_priceprotect]。若新低价使用了跨店满减分摊，差价基数需计入该分摊优惠 [Doc:TK-20261126-303#summary]。\n5. **价保期**：活动结束后 15 天，自订单支付时间起算 [Wiki:sop_marketing_priceprotect]。\n6. **处理流程**：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Wiki:sop_marketing_priceprotect]。\n7. **券的出资与使用**：平台券由平台出资 [Wiki:sop_marketing_coupon]；券不可抵扣运费 [Wiki:sop_marketing_coupon]；同一订单最多使用 1 张平台券 + 1 张店铺券 [Wiki:sop_marketing_coupon]。\n8. **异议处理**：对补差方式调整有异议的商家，可在 2026-11-08 生效日前通过商家后台提交异议工单；自生效日起按调整后的规则执行 [Wiki:sop_marketing_priceprotect] [Doc:notice_20261108_priceprotect#body]。同类争议工单的处置口径为：向商家提供新规解释口径与出资说明 [Doc:TK-20261109-301#summary]。\n\n## 建议操作步骤\n\n1. **先讲“规则变更”，不讲“个案”**：告知买家 2026-11-08 起价保补差统一改为等额平台券，属全平台统一调整，非针对个人；旧现金条款已废止 [Doc:notice_20261108_priceprotect#body]。\n2. **解释变更原因**：现金通道被批量套利用于刷单回流，改定向券是为保障真实消费者 [Doc:notice_20261108_priceprotect#body]。\n3. **说明券的实际价值**：86 元为等额平台券，不可提现、有效期 90 天，可在后续下单抵扣（不可抵扣运费）[Wiki:sop_marketing_priceprotect] [Wiki:sop_marketing_coupon]。\n4. **核对 86 元金额是否正确**：按“价保期内最低成交价 − 实付单价（不含运费）”复核，若新低价含跨店满减，需按分摊价计入 [Wiki:sop_marketing_priceprotect] [Doc:TK-20261126-303#summary]。若金额有误，走商家 24 小时内确认环节修正 [Wiki:sop_marketing_priceprotect]。\n5. **买家坚持要现金时**：明确说明现行规则下无现金补差通道，无法按旧口径执行 [Wiki:sop_marketing_priceprotect]；不要按旧口径承诺现金，避免二次争议 [Doc:TK-20261109-301#summary]。\n6. **商家侧如有异议**：异议工单的提交窗口为 2026-11-08 生效日前，现已过；生效日起按新规执行 [Wiki:sop_marketing_priceprotect] [Doc:notice_20261108_priceprotect#body]。\n\n**知识库未覆盖的部分**：该 86 元的具体计算明细（最低成交价、实付单价、满减分摊额）需以订单实际数据核对，知识库无法判定该笔金额是否准确；若买家情绪升级，知识库未提供价保场景的柔性补偿规则，需另行上报。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_marketing_priceprotect",
+        "sop_marketing_coupon"
+      ],
+      "rag_query": "价保差价以优惠券形式返还 买家质疑 解释口径 价保差额发放方式",
+      "reason": "价保差价返还形式属于价保规则，但买家具体质疑需结合规则与场景检索口径；因此需同时查大促价保、优惠券规则和实际话术。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_priceprotect",
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:TK-20261126-303#summary",
+        "Wiki:sop_marketing_coupon",
+        "Doc:TK-20261109-301#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9775742888450623,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14749,
+      "budget": 16384,
+      "saved_by_masking": 8006,
+      "masked_tool_obs": 10,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 913,
+        "cold": 3747,
+        "history": 8916
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8896,
+        "history": 13362
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 64972.2,
+    "error": ""
+  }
+}

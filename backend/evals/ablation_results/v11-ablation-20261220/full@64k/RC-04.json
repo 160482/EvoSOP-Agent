@@ -1,0 +1,137 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T08:58:46.226320+00:00",
+  "finished_at": "2026-12-20T08:59:16.320972+00:00",
+  "result": {
+    "qid": "RC-04",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1778,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 401,
+        "cold": 0,
+        "history": 363
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 844,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1341,
+      "session_prefix_ratio": 0.7542182227221598,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2171.94,
+      "ttft_ms": 12762.36,
+      "prompt_tokens": 1200,
+      "completion_tokens": 1555,
+      "cached_tokens": 1024,
+      "cache_miss_tokens": 176,
+      "reasoning_tokens": 930,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "“签收当天白天不进入可申请窗口，窗口从签收当日 24:00 开启”——规则原文只规定期限自签收当日 24:00 起算及第 8 日 0 点前（含）可提交，并未规定签收当日白天不能申请，属无依据推断",
+        "“第 8 日的日序以签收日为第 1 日推算”——证据未给出该日序推算口径，属自行补充"
+      ],
+      "rationale": "核心结论与条款引用均正确（自签收当日 24:00 起算、第 8 日 0 点前含仍可提交、非次日起算），但额外推出“签收当天白天不可申请”“以签收日为第 1 日推算”等证据未支持的操作口径，误导性推断扣忠实度。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n七天无理由退货期限**不是从签收当天 0 点起算，也不是从签收次日重新起算一天**，而是按规则原文：**自买家签收商品当日 24:00 起算**（即签收当天结束的时刻，与次日 0 点为同一时点），截止到**第 8 日 0 点前（含）**仍可提交退货申请 [Wiki:sop_aftersales_7days]。\n\n也就是说：\n- 签收当天白天不进入可申请窗口，窗口从签收当日 24:00 开启；\n- \"第 8 日\"的日序以签收日为第 1 日推算，第 8 日 0 点前（含）为最后可提交时点；\n- 若商家承诺更长时效（如 15 天无理由），按商家承诺执行，不适用上述 7 天口径 [Wiki:sop_aftersales_7days]。\n\n## 依据条款\n\n- 《七天无理由退货执行规则》2.1：七天无理由退货期限自买家签收商品当日 24:00 起算，第 8 日 0 点前（含）仍可提交退货申请 [Wiki:sop_aftersales_7days]。\n- 同规则 2.2：商家承诺更长时效（如 15 天无理由）的，按商家承诺执行 [Wiki:sop_aftersales_7days]。\n- 同规则 1：特殊类目（生鲜、定制、贴身衣物等）不适用七天无理由退货，此类订单不涉及本时效计算 [Wiki:sop_aftersales_7days]。\n\n## 建议操作步骤\n\n1. **先确认类目**：核对商品是否属于生鲜、定制、贴身衣物等不适用七天无理由的特殊类目；若属于，则不按本规则计算时效 [Wiki:sop_aftersales_7days]。\n2. **确认商家是否承诺更长时效**：查看商品详情或商家承诺（如 15 天无理由），有承诺则按承诺时效判定，不按 7 天口径 [Wiki:sop_aftersales_7days]。\n3. **取签收时间作为起算基准**：以物流签收时间为准，起算时点取\"签收当日 24:00\"，截止时点取\"第 8 日 0 点前（含）\"，据此判断买家提交的退货申请是否在时效内 [Wiki:sop_aftersales_7days]。\n4. **如仍需精确判定某笔订单**：请提供该订单的物流签收时间与商品类目，我可据此给出具体的可提交截止时点；知识库未覆盖\"签收时间以物流系统记录还是买家确认收货时间为准\"的取值口径，如需该口径请另行确认。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "aftersales",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_7days"
+      ],
+      "rag_query": "七天无理由退货 期限起算 签收次日 签收当天",
+      "reason": "该问题询问七天无理由退货期限的起算规则，属于标准条款定义类，应查售后域七天无理由退货执行规则词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1778,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 401,
+        "cold": 0,
+        "history": 363
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28206,
+        "history": 70699
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1341,
+      "session_prefix_ratio": 0.7542182227221598,
+      "session_prefix_sha": "85b6b3bd590556f6",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 52475.3,
+    "error": ""
+  }
+}

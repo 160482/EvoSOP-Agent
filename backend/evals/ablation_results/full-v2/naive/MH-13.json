@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:33:26.680930+00:00",
+  "finished_at": "2026-12-18T03:33:42.419604+00:00",
+  "result": {
+    "qid": "MH-13",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_presale_v1",
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9836031198501587,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 631,
+      "context_budget": 631,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 554,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复引用条款准确、无编造，且如实说明信息不足；但遗漏参考要点中价保补差以等额平台优惠券发放（不可提现、90 天有效）这一关键处理路径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**\n1. 预售商品买家已付定金但未付尾款：若属于“未按时支付尾款”，按现有规则**定金不退**；若尚未超过尾款支付期，片段未给出可退规则，**无法确定**。\n2. 尾款支付期内商品降价：按**价保规则补差**；但具体补差金额、申请流程和时限，片段未提供，**无法确定**。\n\n**依据**\n- 《预售定金与尾款规则》3.2条：未按时支付尾款的，定金不退，商家不得追讨差价。\n- 《预售定金与尾款规则》2.1条：定金支付后不支持退款，7天无理由不适用定金。\n- 《预售定金与尾款规则》3.3条：尾款支付期内商品降价的，按价保规则补差。\n- 工单 TK-20261203-304 摘要：买家未按时付尾款，定金按规则不退；确认页面明示有效后，建议商家提供小额柔性补偿化解升级。\n\n**建议操作**\n- 先核实订单是否已超过尾款支付期，以及预售页面是否明示“未按时付尾款定金不退”。\n- 若已超期：按规则向买家说明定金不退，7天无理由不适用定金；如买家情绪升级，可参考工单做法，视情况提供小额柔性补偿，但不要表述为规则规定的退款义务。\n- 若在尾款支付期内发生降价：引导买家按平台价保规则申请补差，具体以价保页面/流程为准。\n- 若买家尚未超期或订单状态不明确：先不要下“定金不退”的确定结论，需进一步核实订单尾款支付期状态。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 631,
+      "budget": 631,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 29106.0,
+    "error": ""
+  }
+}

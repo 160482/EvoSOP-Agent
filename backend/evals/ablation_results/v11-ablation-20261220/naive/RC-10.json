@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:25:12.252627+00:00",
+  "finished_at": "2026-12-20T07:25:42.035203+00:00",
+  "result": {
+    "qid": "RC-10",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261112_deposit",
+        "sop_compliance_deposit_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9976106882095337,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 962,
+      "context_budget": 962,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1101,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖类目分级三档金额与存量店铺续营补差额要点，正确标注旧统一5000元条款已废止，并结合工单与通知给出核对类目、异议时效等处理路径，所有引用均有证据依据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n不能只凭“原来统一 5000、现在通知补到 8000”就直接判定不合理。按检索片段，2026-11-12 生效的《店铺保证金类目分级实施方案》已废止原“全类目统一 5000 元”条款，改为按经营类目分级收取，存量店铺续营时补齐差额。\n\n因此：\n\n- 若你的店铺属于**食品/美妆类目**，续营补到 **8000 元**有规则依据；\n- 若属于**普通类目**，应为 **3000 元**；\n- 若属于**医疗器械/大家电类目**，应为 **20000 元**。\n\n但片段没有说明你的店铺实际经营类目，所以**无法确定 8000 元是否对应你的类目**。工单摘要也把该争议归因为“保证金类目分级新规与商家入驻时的统一标准冲突”。\n\n## 依据\n\n1. `notice_20261112_deposit#body`：2026-11-12 生效，废止《店铺保证金规则》第 5.1 条；保证金按类目三级收取：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元；存量店铺在续营时补齐差额。\n2. 同通知“争议处理”：对调整有异议的商家，可在**生效日前**通过商家后台提交异议工单；**生效日起按新规则执行，旧条款同时停止适用**。\n3. `sop_compliance_deposit_v1#5.1`：原规则为全类目统一 5000 元，退店时在最后一笔订单完结满 30 天后无息退还；但该条已被上述通知废止，不能直接作为现行退款依据。\n4. `TK-20261113-501#summary`：商家入驻合同写 5000 元、续营被通知补缴至 8000 元，根因是类目分级新规与入驻时统一标准冲突。\n5. `sop_compliance_deposit_v1#3.1`：赔付代扣、违规罚款导致余额不足的，需 7 日内补缴，逾期限制提现；该条针对的是扣罚导致余额不足，不等同于续营补差额。\n\n## 建议操作\n\n1. **先核对类目和金额**：确认店铺经营类目，再对照 3000/8000/20000 三档，判断 8000 元是否匹配。\n2. **若确属食品/美妆类目且续营发生在 2026-11-12 之后**：8000 元按新规执行，需评估补缴续营或退店；退店退还路径片段未给出新规则，需向平台确认，不能直接引用旧“30 天无息退还”条款。\n3. **若类目不是食品/美妆却被通知 8000 元**：可能是类目认定或通知金额问题，建议提交工单/联系客服，附合同、类目证明和通知截图，要求按类目分级复核。\n4. **异议窗口注意**：通知写的是“生效日前”提交异议工单；若已过生效日，片段未说明生效后的异议流程，需向平台客服确认，不要自行推定。\n5. 在未确认类目和适用规则前，不建议直接认定“不合理”或拒缴；先书面确认类目、适用规则和补缴依据。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 962,
+      "budget": 962,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 57201.4,
+    "error": ""
+  }
+}

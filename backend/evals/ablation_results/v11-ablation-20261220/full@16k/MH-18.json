@@ -1,0 +1,149 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:26:50.882027+00:00",
+  "finished_at": "2026-12-20T09:27:23.727747+00:00",
+  "result": {
+    "qid": "MH-18",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_2fa_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9742257595062256,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8315,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 741,
+        "cold": 3001,
+        "history": 3559
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1378,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4521,
+      "session_prefix_ratio": 0.5437161755862898,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 4192.17,
+      "ttft_ms": 15028.17,
+      "prompt_tokens": 6108,
+      "completion_tokens": 1839,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5596,
+      "reasoning_tokens": 852,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖锁定规则、资金冻结、子账号权限边界及人工通道时效，引用来源均真实存在，对未明确事项明确标注知识库未覆盖，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **子账号可承接的日常经营操作**：订单管理、商品管理、营销管理、售后处理四类权限，只要主账号此前已为子账号勾选授予，子账号即可在其权限范围内操作 [Wiki:sop_account_subaccount]。知识库未规定主账号验证失败锁定会连带限制子账号的这些权限（规则仅冻结资金操作，见下条）。\n2. **资金操作无法由子账号顶替**：子账号对资金操作（提现、保证金）**一律无权限** [Wiki:sop_account_subaccount]；同时主账号处于验证失败锁定期间，**资金操作全部冻结** [Wiki:sop_account_2fa]。两条叠加，锁定期间提现、保证金等资金动作既不能由子账号代办，主账号侧也处于冻结状态。\n3. **知识库未覆盖的点**：规则未明确“分账”是否属于“资金操作全部冻结”的列举范围（条款仅列举提现、保证金），也未明确锁定对子账号是否存在其他连带限制；如需确认分账类操作，建议按资金类从严处理并向平台核实。\n\n## 依据条款\n\n- 连续 5 次验证失败，账号锁定 2 小时；解锁后失败次数重新计数 [Doc:sop_account_2fa_v1#3.1]（同 [Wiki:sop_account_2fa] 第4条）。\n- 账号处于验证失败锁定期间，资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]（同 [Wiki:sop_account_2fa] 第5条）。\n- 子账号权限分级：订单管理、商品管理、营销管理、售后处理四类权限可独立勾选授予子账号 [Wiki:sop_account_subaccount] 第5.1条。\n- 资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Doc:sop_account_subaccount_v1#3.2]（同 [Wiki:sop_account_subaccount] 第5.2条）。\n- 二次验证适用于主账号异地登录及改绑手机、改绑银行卡、提现等敏感操作 [Doc:sop_account_2fa_v1#sec:2]。\n- 绑定手机不可用的，可走“实名信息 + 佐证材料”人工通道，时效 1 个工作日 [Doc:sop_account_2fa_v1#2.2]（同 [Wiki:sop_account_2fa] 第3条）。\n- 同类工单处置参考：绑定手机失效触发锁定，走实名信息 + 佐证材料人工通道加急换绑，并向商家说明锁定影响范围 [Doc:TK-20261209-506#summary]。\n\n## 建议操作步骤\n\n1. **先确认锁定状态与解锁时间**：连续 5 次失败后锁定 2 小时，解锁后失败次数重新计数 [Doc:sop_account_2fa_v1#3.1]；等待期间不要继续反复尝试验证。\n2. **绑定手机可用**：等待 2 小时自动解锁后，由主账号完成短信验证码验证（默认发送至主账号绑定手机）[Doc:sop_account_2fa_v1#2.1]。\n3. **绑定手机不可用（停机/注销）**：改走人工通道，提交实名信息与佐证材料，处理时效 1 个工作日 [Doc:sop_account_2fa_v1#2.2]；可参照工单处置口径向商家说明锁定影响范围 [Doc:TK-20261209-506#summary]。\n4. **锁定期间安排业务**：由已获授权的子账号承接订单管理、商品管理、营销管理、售后处理等日常操作 [Wiki:sop_account_subaccount]；若子账号尚未获得相应权限，需待主账号解锁后在“店员管理”中配置（主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活）[Wiki:sop_account_subaccount] 第6条。\n5. **资金类需求**：明确告知商家提现、保证金等资金操作子账号一律无权限 [Doc:sop_account_subaccount_v1#3.2]，且锁定期间资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]，须待主账号解锁后由主账号本人操作；不得向商家承诺规则之外的到账或处理时效。\n6. **分账等未列举的资金动作**：知识库未明确其是否在冻结范围内，建议按资金类从严暂缓，并向平台规则口径核实后再答复商家。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "account",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_account_2fa",
+        "sop_account_subaccount"
+      ],
+      "rag_query": "主账号二次验证连续失败5次被锁定期间，子账号可执行的操作权限范围，以及提现、分账等资金操作限制",
+      "reason": "账号域子索引含二次验证与子账号权限规则，可直接回答主账号锁定期间子账号可执行哪些操作；资金操作属支付结算域且本轮未加载该域子索引，需同时检索补齐.",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_2fa_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9742257595062256,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8315,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 741,
+        "cold": 3001,
+        "history": 3559
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9064,
+        "history": 11609
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4521,
+      "session_prefix_ratio": 0.5437161755862898,
+      "session_prefix_sha": "74b452a54367d119",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 61310.9,
+    "error": ""
+  }
+}

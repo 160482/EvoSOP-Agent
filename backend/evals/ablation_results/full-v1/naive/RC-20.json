@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:04:43.383196+00:00",
+  "finished_at": "2026-12-18T03:05:02.189416+00:00",
+  "result": {
+    "qid": "RC-20",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook",
+        "sop_it_webhook_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9823164343833923,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 797,
+      "context_budget": 797,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 876,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确说明新规则下每次重试重新计算签名并更新时间戳，完整覆盖指数退避与重试次数，明确旧固定间隔条款已废止，并对验签失败处置未覆盖部分如实说明无法确定、未编造规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **重试时签名不会因“沿用旧签名”而失效**：按 2026-12-05 生效的新规则，每次重试都会**重新计算签名并更新时间戳**，所以每次重试请求携带的都是当次新生成的签名。\n2. **但接收端必须用当次请求中的新时间戳验签**，不能缓存首次推送的时间戳或签名，否则会验签失败。\n3. **验签失败的具体处理方式（时间戳容差窗口、应返回什么状态码、是否计入重试次数、是否丢弃消息）在检索片段中没有规定，无法确定**，需另行确认。\n\n## 依据\n\n- `notice_20261205_webhook#body`（2026-12-05 生效）：修改《消息推送 Webhook 重试规则》第 3.2 条，推送失败重试改为指数退避，**按 1/2/4/8/16 分钟重试共 5 次，每次重试重新计算签名（时间戳更新）**；原“固定间隔 5 分钟、最多 5 次后丢弃”的旧条款同时停止适用。\n- `sop_it_webhook_v1#2.2`：推送消息带签名头 `X-Evosop-Signature`，**接收端应验签**。\n- `sop_it_webhook_v1#3.1`：失败消息进入重试队列，按先进先出顺序重试。\n- `sop_it_webhook_v1#sec:2`：适用范围为订单、售后、物流消息通过 Webhook 推送到商家自建系统的失败重试。\n\n补充说明：片段只描述了**新规则**下“每次重试重新计算签名”。对于 2026-12-05 之前按旧规则（固定 5 分钟间隔）重试时是否也重算签名，片段未提及，**无法确定**。\n\n## 建议操作\n\n1. **验签逻辑改造**：以本次 HTTP 请求头中的 `X-Evosop-Signature` 和本次请求携带的时间戳为准，实时计算并比对；不要复用首次推送时缓存的时间戳或签名结果。\n2. **排查验签失败的常见原因**：服务器时钟未同步（建议开启 NTP）、签名串拼接顺序或字段与文档不一致、密钥配置错误、代理或网关改写了请求头。\n3. **确认失败处置策略**：验签失败时返回什么响应、是否让平台继续重试、是否需要落库补偿，片段中无规定，建议向平台对接人确认，或查阅《消息推送 Webhook 重试规则》完整版及签名算法文档后再定。\n4. **注意生效时点**：2026-12-05 起按指数退避（1/2/4/8/16 分钟）执行，重试间隔不再固定 5 分钟，接收端的超时与幂等设计需相应调整（重试共 5 次，需做好消息去重）。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 797,
+      "budget": 797,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 35072.3,
+    "error": ""
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:29:19.313035+00:00",
+  "finished_at": "2026-12-20T09:30:38.571053+00:00",
+  "result": {
+    "qid": "NZ-11",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_account_2fa_v1#sec:3",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_account_subaccount_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9326865673065186,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14013,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 384,
+        "cold": 2855,
+        "history": 9760
+      },
+      "saved_by_masking": 8761,
+      "masked_tool_obs": 4,
+      "truncated_count": 0,
+      "output_tokens": 1103,
+      "history_input_tokens": 15251,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 10729,
+      "session_prefix_ratio": 0.7656461856847213,
+      "mask_pending_tokens": 2796,
+      "first_token_ms": 1940.38,
+      "ttft_ms": 15719.97,
+      "prompt_tokens": 10640,
+      "completion_tokens": 1736,
+      "cached_tokens": 10240,
+      "cache_miss_tokens": 400,
+      "reasoning_tokens": 949,
+      "attempts": 2
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "子账号权限「按订单/商品/营销/售后独立勾选」无证据支持，证据仅写「配置权限」",
+        "「保证金等资金操作全部冻结」中把保证金列入冻结范围属轻微延伸，规则只说资金操作全部冻结"
+      ],
+      "rationale": "核心规则（人工通道 1 个工作日、5 次失败锁 2 小时、资金冻结）引用准确且来源真实，但误称「佐证材料清单知识库未列明」（历史工单已明示法人身份证、营业执照、近 30 天提现流水截图），并把商品订单操作说成需解锁后才恢复、否认大促加急优先处理，遗漏「商品与订单履约不受影响」及子账号顶岗方案等参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n您的账号是被\"连续 5 次验证失败\"触发的**临时锁定（2 小时）**，不是永久封禁；但绑定手机已注销，短信验证码这条路走不通，必须走**\"实名信息 + 佐证材料\"人工通道换绑**，规则时效为 **1 个工作日**。锁定期间**资金操作全部冻结**，商品/订单类操作在解锁后即可恢复。规则内没有\"加急/优先处理\"的时效承诺，我无法向您承诺快于 1 个工作日的结果。\n\n## 依据条款\n\n- 二次验证默认短信验证码发送至主账号绑定手机；绑定手机不可用的，走\"实名信息 + 佐证材料\"人工通道，时效 1 个工作日 [Wiki:sop_account_2fa]、[Doc:sop_account_2fa_v1#2.2]、[Doc:sop_account_2fa_v1#2.1]\n- 连续 5 次验证失败锁定 2 小时，解锁后失败次数重新计数 [Doc:sop_account_2fa_v1#3.1]\n- 锁定期间资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]\n- 同类工单（绑定手机停机/注销导致锁定）的处置口径为：走实名信息 + 佐证材料人工通道换绑，并说明锁定影响范围 [Doc:TK-20261209-506#summary]\n- 若后续涉及提现，账号异动/换绑类触发的提现进入人工审核，时效 1–3 个工作日 [Doc:sop_payment_withdraw_v1#3.1]\n- 异地登录成功后系统向原绑定手机推送安全提醒短信（原号已注销，收不到属正常）[Doc:sop_account_2fa_v1#sec:3]\n\n## 建议操作步骤\n\n1. **先停止重试**：锁定 2 小时后自动解除、失败次数重新计数 [Doc:sop_account_2fa_v1#3.1]；继续试只会再次触发锁定。\n2. **同步提交人工通道申请**：提供主账号实名信息 + 佐证材料，走人工通道换绑手机，时效 1 个工作日 [Wiki:sop_account_2fa]、[Doc:sop_account_2fa_v1#2.2]。**具体佐证材料清单（是否需身份证、营业执照、流水等）知识库未列明**，请以人工通道受理时的告知为准。\n3. **锁定期间不要安排资金动作**：提现、保证金等资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]；解锁后如提现进入风控人工审核，时效 1–3 个工作日 [Doc:sop_payment_withdraw_v1#3.1]。\n4. **双12 备货的过渡方案**：解锁后由主账号登录操作；如需他人协助，可由主账号在\"店员管理\"中新增子账号（子账号须实名：员工手机号 + 真实姓名，权限按订单/商品/营销/售后独立勾选，资金操作仅主账号可用）[Doc:sop_account_subaccount_v1#sec:3]、[Doc:sop_account_subaccount_v1#2.1]。注意：新增子账号需主账号登录后台操作，锁定期间无法完成，须等解锁。\n5. **换绑完成后**：确认新手机号可正常接收验证码，再发起敏感操作；原绑定手机的安全提醒短信因号码已注销无法送达，不影响换绑结果 [Doc:sop_account_2fa_v1#sec:3]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "account",
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_account_2fa"
+      ],
+      "rag_query": "绑定手机号已注销 收不到验证码 二次验证失败五次账号被锁 解锁与换绑手机号流程 大促备货无法登录后台",
+      "reason": "既需查二次验证与账号锁定的现行规则，又需针对手机号注销导致收不到验证码、账号被锁的具体解锁换绑操作细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_account_2fa_v1#sec:3",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_account_subaccount_v1#2.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9326865673065186,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14013,
+      "budget": 16384,
+      "saved_by_masking": 8761,
+      "masked_tool_obs": 4,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 384,
+        "cold": 2855,
+        "history": 9760
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9410,
+        "history": 12107
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 10729,
+      "session_prefix_ratio": 0.7656461856847213,
+      "session_prefix_sha": "44c15aeec0e672a0",
+      "mask_pending_tokens": 2796,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 146824.8,
+    "error": ""
+  }
+}

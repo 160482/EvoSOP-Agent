@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:26:06.425562+00:00",
+  "finished_at": "2026-12-18T03:26:46.688217+00:00",
+  "result": {
+    "qid": "NZ-15",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9766767024993896,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7965,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1409,
+        "history": 6185
+      },
+      "saved_by_masking": 6068,
+      "masked_tool_obs": 4,
+      "truncated_count": 0,
+      "output_tokens": 1441,
+      "history_input_tokens": 10893,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "分级补差、退店30天公示期与T+7原路退回等要点均引用准确、无编造，但明确否认了参考要点中“不补缴进入限流与限制提现、不影响已售订单履约”的处置口径，遗漏该关键后果并让商家自行确认。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **补缴要求本身有明确依据**：2026-11-12 生效的《店铺保证金类目分级实施方案》废止了原“全类目统一 5000 元”条款，改为按类目三级收取，食品/美妆类目为 8000 元，且**存量店铺在续营时补齐差额** [Doc:notice_20261112_deposit#body]。您收到的“补 3000 到 8000”即对应此条。\n2. **“不补缴会怎样”——知识库未覆盖该情形**。现有规则只规定了“赔付代扣、违规罚款导致余额不足”时需 7 日内补缴、逾期限制提现 [Doc:sop_compliance_deposit_v1#3.1]，**并非**类目分级续营补缴场景；分级方案公告与工单摘要均未写明不补缴的具体处置（工单仅记录“告知不补缴的影响”，未留档具体内容）[Doc:TK-20261113-501#summary]。因此无法给出确定后果，需向合规/商家运营确认。\n3. **退店退还**：申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]；退还路径为原支付账户，到账时效 T+7 [Doc:sop_compliance_deposit_v1#4.2]。原第 5.1 条中“最后一笔订单完结满 30 天后无息退还”的表述已随该条废止，不再适用 [Doc:notice_20261112_deposit#body]。\n\n**需更正此前对话中的两处表述**：知识库中并无“合同约定保证金标准以平台最新公示规则为准”的条款原文，也无“不补缴将限流”的依据，前述说法不成立，特此更正。\n\n## 依据条款\n\n| 事项 | 条款 | 引用 |\n|---|---|---|\n| 分级标准与存量补差 | 普通类目 3000 / 食品美妆 8000 / 医疗器械大家电 20000；存量店铺续营补齐差额 | [Doc:notice_20261112_deposit#body] |\n| 旧 5000 元统一标准 | 原第 5.1 条已废止，停止适用 | [Doc:notice_20261112_deposit#body]、[Doc:sop_compliance_deposit_v1#5.1] |\n| 异议通道 | 仅限**生效日前**通过商家后台提交异议工单；生效日起按新规则执行 | [Doc:notice_20261112_deposit#body] |\n| 补缴与限制提现 | 仅适用于赔付代扣、违规罚款致余额不足，7 日内补缴，逾期限制提现 | [Doc:sop_compliance_deposit_v1#3.1] |\n| 退店退还 | 30 天公示期 + 售后赔付完结后退还；原支付账户，T+7 | [Doc:sop_compliance_deposit_v1#4.1]、[Doc:sop_compliance_deposit_v1#4.2] |\n| 适用范围 | 覆盖入驻、续营与退店全流程保证金管理 | [Doc:sop_compliance_deposit_v1#sec:2] |\n\n## 建议操作步骤\n\n1. **先确认类目归属**：核对店铺经营类目是否确属“食品/美妆”档（对应 8000 元），若实际为普通类目应只需 3000 元，可据此提出核对申请 [Doc:notice_20261112_deposit#body]。\n2. **就“不补缴后果”取得书面口径**：知识库无该情形规定，建议提交工单请合规/商家运营出具明确处置说明（是否影响续营、提现、店铺状态），再决定补缴或退店 [Doc:TK-20261113-501#summary]。\n3. **注意异议时效**：异议工单通道为生效日（2026-11-12）前，现已过期，规则已按新标准执行 [Doc:notice_20261112_deposit#body]；如仍主张合同约定，请走合同争议/法务通道，勿以“已提异议”为由暂缓补缴。\n4. **若选择退店**：提交退店申请 → 等待 30 天公示期 → 完结全部售后与赔付 → 保证金按原支付账户退回，到账 T+7 [Doc:sop_compliance_deposit_v1#4.1]、[Doc:sop_compliance_deposit_v1#4.2]。\n5. **待确认项**：退店时退还基数是已缴的 5000 元还是补缴后的 8000 元，知识库未明确，建议在退店申请前向客服确认。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "保证金补缴 合同约定5000系统要求8000 不补缴后果 店铺限制 退店保证金退还时间",
+      "reason": "问的是保证金补缴及退店退款的具体规则，目录中仅有运费险与延迟发货两词条均不相关，需走检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:TK-20261113-501#summary",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#5.1",
+        "Doc:sop_compliance_deposit_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9766767024993896,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7965,
+      "budget": 16384,
+      "saved_by_masking": 6068,
+      "masked_tool_obs": 4,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1409,
+        "history": 6185
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17290
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 73517.9,
+    "error": ""
+  }
+}

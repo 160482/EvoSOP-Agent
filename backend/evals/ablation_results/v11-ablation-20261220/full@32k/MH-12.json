@@ -1,0 +1,147 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:52:38.420252+00:00",
+  "finished_at": "2026-12-20T08:53:03.142463+00:00",
+  "result": {
+    "qid": "MH-12",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_marketing_fullreduce",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#sec:3",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Wiki:sop_marketing_coupon"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9969214797019958,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7952,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 2703,
+        "history": 3470
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 743,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4426,
+      "session_prefix_ratio": 0.55658953722334,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 6035.6,
+      "ttft_ms": 8481.47,
+      "prompt_tokens": 5766,
+      "completion_tokens": 770,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5254,
+      "reasoning_tokens": 205,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖了满减按占比分摊、仅退A为48元、B分摊18元不追回等全部要点，所有引用均有证据支持，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n- **只退 A 商品时，退款金额为 48 元**（A 实付 60 元 − A 分摊的满减优惠 12 元）。\n- **B 商品已分摊的 18 元优惠不会被追回**；即使退款后剩余金额（90 元）不再满足“每满 100 减 30”的门槛，其余商品仍按原分摊执行。\n\n## 依据条款\n\n1. 分摊算法：满减优惠按各商品实付金额占比分摊到单品 [Wiki:sop_marketing_fullreduce]；本单 A 60 元、B 90 元，合计 150 元，满减共 30 元，按占比分摊为 A 12 元、B 18 元 [Doc:sop_marketing_fullreduce_v1#2.1]。\n2. 部分退款时，仅退还该单品分摊的优惠部分 [Doc:sop_marketing_fullreduce_v1#2.2]。\n3. 退款计算公式：单品退款金额 = 单品实付价 − 该单品分摊的满减优惠 [Doc:sop_marketing_fullreduce_v1#3.1]，即 60 − 12 = 48 元；规则示例与本单情形完全一致 [Doc:sop_marketing_fullreduce_v1#sec:3]。\n4. 门槛不再满足的处理：退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Doc:sop_marketing_fullreduce_v1#3.2]。\n\n## 建议操作步骤\n\n1. 在退款单中按“单品实付价 − 单品分摊优惠”核算 A 商品退款额，确认为 **48 元**后执行退款。\n2. 对 B 商品维持原分摊 18 元不变，**不做优惠追回或补扣**，无需因剩余金额 90 元不满足满减门槛而调整 B 的到手价。\n3. 若该订单同时涉及价保补差，叠加跨店满减产生的优惠按分摊价计算 [Doc:sop_marketing_priceprotect_v1#3.2]，可参照上述分摊结果（A 12 元、B 18 元）作为口径。\n4. 若订单还使用了店铺优惠券，请注意现行规则下跨店满减与店铺优惠券互斥、结算时二选一 [Wiki:sop_marketing_coupon]；已核销的券退款时不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_marketing_fullreduce",
+        "sop_marketing_coupon"
+      ],
+      "rag_query": "跨店满减每满100减30 部分商品退款 退款金额如何分摊 剩余商品优惠是否追回",
+      "reason": "需先依据跨店满减退款分摊规则确定分摊与追回口径，再结合本题具体金额与部分退货场景计算退款金额。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_fullreduce",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#sec:3",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Wiki:sop_marketing_coupon"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9969214797019958,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7952,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 2703,
+        "history": 3470
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16258,
+        "history": 33249
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4426,
+      "session_prefix_ratio": 0.55658953722334,
+      "session_prefix_sha": "d5394f08f6d47c93",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 46693.7,
+    "error": ""
+  }
+}

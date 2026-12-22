@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:23:25.490716+00:00",
+  "finished_at": "2026-12-18T03:24:01.606211+00:00",
+  "result": {
+    "qid": "MH-18",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#sec:2",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:TK-20261209-506#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9806760549545288,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2712,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1142,
+        "history": 1199
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1159,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复引用均真实且判断无编造，覆盖锁定规则、资金冻结与子账号资金无权限，但遗漏人工通道“1个工作日”时效这一关键数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **主账号因连续 5 次二次验证失败被锁定 2 小时，解锁后重新计数** [Doc:sop_account_2fa_v1#3.1]。\n2. **锁定期间资金操作全部冻结** [Doc:sop_account_2fa_v1#3.2]；同时，**资金操作（提现、保证金）仅主账号可用，子账号一律无权限** [Doc:sop_account_subaccount_v1#3.2]。因此，**子账号不能顶替主账号做任何资金操作**，锁定期间更不可操作。\n3. **关于“子账号能顶替做哪些非资金操作”，知识库未覆盖完整清单**：现有证据只说明子账号由主账号开设并配置权限 [Doc:sop_account_subaccount_v1#sec:2]，流程为“主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活” [Doc:sop_account_subaccount_v1#sec:3]；但**没有规则明确主账号锁定期间子账号可代为执行的操作范围，也没有规则说明主账号锁定是否影响子账号登录与操作**。因此不能据此确认子账号可代为完成主账号敏感操作（如改绑手机/银行卡等）[Doc:sop_account_2fa_v1#sec:2]。\n\n## 依据条款\n\n- 连续 5 次验证失败锁定 2 小时，解锁后重新计数：[Doc:sop_account_2fa_v1#3.1]\n- 锁定期间资金操作全部冻结：[Doc:sop_account_2fa_v1#3.2]\n- 资金操作（提现、保证金）仅主账号可用，子账号一律无权限：[Doc:sop_account_subaccount_v1#3.2]\n- 二次验证适用于主账号异地登录、敏感操作（改绑手机/银行卡/提现）：[Doc:sop_account_2fa_v1#sec:2]\n- 子账号开设与权限分配适用范围：[Doc:sop_account_subaccount_v1#sec:2]\n- 子账号开设流程：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活：[Doc:sop_account_subaccount_v1#sec:3]\n- 参考工单：绑定手机失效导致二次验证失败锁定，可走实名信息 + 佐证材料人工通道加急换绑，并说明锁定影响范围：[Doc:TK-20261209-506#summary]\n\n## 建议操作步骤\n\n1. **确认锁定状态与剩余时间**：按规则等待 2 小时解锁，解锁后失败次数重新计数 [Doc:sop_account_2fa_v1#3.1]。\n2. **资金操作不要转由子账号处理**：提现、保证金等资金操作子账号无权限 [Doc:sop_account_subaccount_v1#3.2]，且锁定期间资金操作全部冻结 [Doc:sop_account_2fa_v1#3.2]。\n3. **非资金操作先核对子账号权限配置**：仅按主账号已配置的权限执行 [Doc:sop_account_subaccount_v1#sec:2]；若涉及主账号敏感操作（改绑手机/银行卡等），现有知识不足以确认子账号可代办，建议等待主账号解锁后由主账号完成二次验证 [Doc:sop_account_2fa_v1#sec:2]。\n4. **若锁定因绑定手机失效/停机导致**：可参考工单处置路径，走实名信息 + 佐证材料人工通道申请加急换绑，并向商家说明锁定影响范围 [Doc:TK-20261209-506#summary]。\n5. **如需明确“子账号可顶替操作清单”**：需补充子账号具体权限配置、拟执行的操作类型、主账号锁定是否限制子账号登录/操作等规则信息；当前知识库未覆盖该部分。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "主账号异地登录二次验证连续失败被锁定2小时 子账号权限可代为操作范围 资金操作限制",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#sec:2",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:TK-20261209-506#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9806760549545288,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2712,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1142,
+        "history": 1199
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17564
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 65333.4,
+    "error": ""
+  }
+}

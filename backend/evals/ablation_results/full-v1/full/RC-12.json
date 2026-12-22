@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:20:02.797371+00:00",
+  "finished_at": "2026-12-18T03:20:31.446016+00:00",
+  "result": {
+    "qid": "RC-12",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#3.3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9945114850997925,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3732,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1661,
+        "history": 1700
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1447,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论与数值完全正确，旧15天条款仅作废止说明且引用均可溯源；仅“以最后一次轨迹更新时间为起点”“系统仍按旧口径拦截”属少量无明示依据的操作性推断，且回复已提示起算时点待核实。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**当前（2026-11-15 起）包裹丢失理赔申请时效为：物流状态停滞满 10 天即可申请，停滞满 20 天不再受理。** 原“停滞满 15 天”的旧口径已随公告生效停止适用 [Doc:notice_20261115_logistics_lost#body]。\n\n关于“超过时效是否受理”，需区分两端：\n\n- **未满 10 天**：不满足申请条件，不予受理（需等物流停滞满 10 天后再提交）[Doc:notice_20261115_logistics_lost#body]。\n- **满 20 天及以上**：已超出受理窗口，不再受理 [Doc:notice_20261115_logistics_lost#body]。\n- **10～20 天之间**：属于有效申请窗口，应当受理 [Doc:notice_20261115_logistics_lost#body]。\n\n## 依据条款\n\n1. 《包裹丢失理赔申请时效调整公告》（生效日期 2026-11-15）：修改《包裹丢失认定与理赔规则》第 3.4 条，变更后规则为“包裹丢失理赔申请时效调整为物流状态停滞满 10 天即可申请，停滞满 20 天不再受理”；原第 3.4 条“停滞满 15 天，逾期不予受理”作为被废止/修改的旧条款留档，生效日起旧条款停止适用 [Doc:notice_20261115_logistics_lost#body]。\n2. 旧条款原文（仅作历史留档，不再适用）：《包裹丢失认定与理赔规则》第 3.4 条“包裹丢失理赔申请时效为物流状态停滞满 15 天，逾期不予受理” [Doc:sop_logistics_lost_v1#3.4]。\n3. 同类工单佐证：包裹无轨迹 12 天，商家按旧规则（15 天）判断未达时效、未注意到 11-15 公告已缩短为 10 天，导致系统驳回；处置为“依据新公告重新受理理赔申请，按停滞满 10 天口径核定” [Doc:TK-20261116-104#summary]。\n4. 配套口径（供受理时参考）：买家或商家均可发起理赔，责任方为物流公司时由平台先行垫付再向物流追偿 [Doc:sop_logistics_lost_v1#3.1]；理赔金额按订单实付金额全额赔付，含运费 [Doc:sop_logistics_lost_v1#3.2]；虚报丢失（实际已签收）按平台欺诈处理，追回赔付并处罚 [Doc:sop_logistics_lost_v1#3.3]。\n\n## 建议操作步骤\n\n1. **先核时效口径**：以物流轨迹最后更新时间为起点，计算停滞天数，按“满 10 天可申请、满 20 天不再受理”判断，勿再沿用 15 天旧口径 [Doc:notice_20261115_logistics_lost#body]。\n2. **停滞 10～20 天且被系统驳回**：属于系统仍按旧口径拦截的情形，按新公告口径重新提交/申请人工复核受理 [Doc:TK-20261116-104#summary]。\n3. **停滞未满 10 天**：暂不受理，告知商家待满 10 天后提交，避免重复咨询 [Doc:notice_20261115_logistics_lost#body]。\n4. **停滞已满 20 天**：明确告知已超受理窗口、不再受理，并说明旧 15 天口径已废止，避免商家误判 [Doc:notice_20261115_logistics_lost#body]。\n5. **受理时同步核对**：确认包裹是否实际已签收（防范虚报丢失）[Doc:sop_logistics_lost_v1#3.3]；赔付按订单实付金额全额（含运费）核定，责任方为物流公司时走平台先行垫付流程 [Doc:sop_logistics_lost_v1#3.2] [Doc:sop_logistics_lost_v1#3.1]。\n\n> 说明：本问题所依据的《包裹丢失认定与理赔规则》及 11-15 调整公告来自检索证据，未收录于当前 Wiki 索引（索引仅含运费险理赔与延迟发货两个词条），故以上均以检索证据角标引用。若需确认“停滞天数”的精确起算时点（如以最后一次轨迹更新时刻还是自然日计），现有证据未明确，建议向物流履约规则归口方核实。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "包裹丢失理赔申请时效是多少天，超过时效是否还会被受理",
+      "reason": "Wiki目录仅有运费险和延迟发货主题，未覆盖包裹丢失理赔时效，需检索具体规则。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#3.3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9945114850997925,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3732,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1661,
+        "history": 1700
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17036
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 49245.7,
+    "error": ""
+  }
+}

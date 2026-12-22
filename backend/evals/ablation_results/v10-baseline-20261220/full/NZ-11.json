@@ -1,0 +1,122 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:20:32.568620+00:00",
+  "finished_at": "2026-12-20T07:21:13.032533+00:00",
+  "result": {
+    "qid": "NZ-11",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 12,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Wiki:sop_account_subaccount",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:notice_20261118_subaccount#body"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9611983895301819,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 12594,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 741,
+        "cold": 2632,
+        "history": 8048
+      },
+      "saved_by_masking": 8969,
+      "masked_tool_obs": 6,
+      "truncated_count": 0,
+      "output_tokens": 2019,
+      "history_input_tokens": 13812,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "未编造规则且来源真实，但错误声称知识库未列明佐证材料清单（工单摘要中已列明法人身份证、营业执照照片、近30天提现流水截图），并遗漏“商品与订单履约不受影响”的明确结论。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n您的情况属于“绑定手机不可用导致二次验证无法完成、连续 5 次失败触发账号锁定”。处理路径是：**锁定本身 2 小时后自动解除，但根本解决必须走人工通道换绑手机**（实名信息 + 佐证材料，时效 1 个工作日）[Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#2.2]。双 12 备货期间，可用**已有子账号**承接订单、商品、营销、售后类操作，但**资金类操作（提现、保证金）子账号一律无权限，且锁定期间资金操作全部冻结** [Wiki:sop_account_subaccount][Doc:sop_account_2fa_v1#3.2]。\n\n## 依据条款\n\n**1. 锁定与解锁**\n- 连续 5 次验证失败，账号锁定 2 小时；解锁后失败次数重新计数 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#3.1]。\n- 账号处于验证失败锁定期间，资金操作全部冻结 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#3.2]。\n\n**2. 验证方式与人工通道**\n- 二次验证默认采用短信验证码，发送至主账号绑定手机 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#2.1]；适用于异地登录及改绑手机、改绑银行卡、提现等敏感操作 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#sec:2]。\n- 绑定手机不可用的，可通过人工通道完成验证：申请人需提供实名信息并提交佐证材料，人工通道处理时效为 1 个工作日 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#2.2]。\n- 同类工单先例处置口径：绑定手机注销导致二次验证失败 5 次触发锁定，走“实名信息 + 佐证材料”人工通道加急换绑，并向商家说明锁定影响范围 [Doc:TK-20261209-506#summary]。\n\n**3. 子账号应急边界**\n- 子账号须实名开设，登记员工手机号与真实姓名 [Wiki:sop_account_subaccount][Doc:sop_account_subaccount_v1#2.1]。\n- 订单管理、商品管理、营销管理、售后处理四类权限可独立勾选授予子账号 [Wiki:sop_account_subaccount]。\n- 资金操作（提现、保证金）仅主账号可用，子账号一律无权限 [Wiki:sop_account_subaccount][Doc:sop_account_subaccount_v1#3.2]。\n- 开设流程：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 [Wiki:sop_account_subaccount][Doc:sop_account_subaccount_v1#sec:3]。\n- 数量上限：已完成企业认证的店铺最多 50 个，未完成企业认证的店铺最多 20 个（自 2026-11-18 起执行，原 20 个上限条款已废止）[Wiki:sop_account_subaccount][Doc:notice_20261118_subaccount#body]。\n\n**4. 知识库未覆盖的部分（请注意）**\n- **佐证材料的具体清单**（如身份证、营业执照、流水截图等）在 Wiki 与检索证据中均无明文规定，仅有“实名信息 + 佐证材料”的原则性表述 [Doc:sop_account_2fa_v1#2.2]。具体材料清单请以人工通道受理页面/工单回复为准，我无法在此给出确定清单。\n- **加急时效承诺**：规则口径为 1 个工作日 [Wiki:sop_account_2fa]，知识库未规定“加急”可缩短至多少小时，仅见工单先例中采用“加急换绑 + 说明影响范围”的处置方式 [Doc:TK-20261209-506#summary]。\n- **锁定期间非资金类操作是否受限**：规则仅明确“资金操作全部冻结” [Doc:sop_account_2fa_v1#3.2]，未规定商品/订单类操作在锁定期间的处理，需以系统实际提示为准。\n\n## 建议操作步骤\n\n1. **先等锁定自动解除**：本次锁定为 2 小时，解锁后失败次数重新计数 [Doc:sop_account_2fa_v1#3.1]。**切勿再重复尝试验证码**，否则会再次累计 5 次重新锁定。\n2. **立即提交人工通道申请**：提供主账号实名信息 + 佐证材料，走人工通道完成身份验证并换绑为新手机号 [Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#2.2]。材料具体清单以受理页面为准（知识库未列明）。\n3. **同步说明双 12 影响范围**：参照同类工单处置口径，在工单中标注“双 12 备货、主账号无法登录、资金操作冻结”的影响，申请优先处理 [Doc:TK-20261209-506#summary]。注意时效口径仍为 1 个工作日 [Wiki:sop_account_2fa]，不要向商家承诺更短时效。\n4. **备货应急走子账号**：\n   - 若**已有**子账号：让运营用其子账号登录，承接订单管理、商品管理、营销管理、售后处理中已勾选的权限 [Wiki:sop_account_subaccount]。\n   - 若**尚未开设**子账号：开设流程需主账号操作（主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活）[Doc:sop_account_subaccount_v1#sec:3]，而主账号当前受二次验证阻塞，因此**需先完成换绑再开设**；请据此评估双 12 前的时间窗口。\n   - 明确告知商家：**资金操作（提现、保证金）子账号一律无权限**，且锁定期间资金操作全部冻结，需主账号恢复后处理 [Wiki:sop_account_subaccount][Doc:sop_account_2fa_v1#3.2]。\n5. **换绑后补做安全动作**：异地登录成功后系统会向原绑定手机推送安全提醒短信 [Wiki:sop_account_2fa]；因原手机已注销收不到，换绑完成后请商家自行核对登录记录与账号操作日志。\n6. **后续预防提示**：手机号停用/注销前，先在后台完成换绑（改绑手机属敏感操作，需二次验证）[Wiki:sop_account_2fa][Doc:sop_account_2fa_v1#sec:2]，避免再次出现验证码不可达。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_account_2fa",
+        "sop_account_subaccount"
+      ],
+      "rag_query": "绑定手机已注销收不到验证码，二次验证失败五次导致账号被锁，双12备货无法登录后台，如何解锁并换绑手机或使用子账号应急",
+      "reason": "需对照二次验证/子账号规则，并检索手机注销后收不到验证码导致账号锁定的具体解锁与换绑流程。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_account_2fa",
+        "Doc:sop_account_2fa_v1#2.2",
+        "Wiki:sop_account_subaccount",
+        "Doc:sop_account_2fa_v1#3.2",
+        "Doc:sop_account_2fa_v1#3.1",
+        "Doc:sop_account_2fa_v1#2.1",
+        "Doc:sop_account_2fa_v1#sec:2",
+        "Doc:TK-20261209-506#summary",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:notice_20261118_subaccount#body"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9611983895301819,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 12594,
+      "budget": 16384,
+      "saved_by_masking": 8969,
+      "masked_tool_obs": 6,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 741,
+        "cold": 2632,
+        "history": 8048
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9064,
+        "history": 14826
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 71974.8,
+    "error": ""
+  }
+}

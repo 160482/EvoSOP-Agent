@@ -1,0 +1,118 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:41:04.525474+00:00",
+  "finished_at": "2026-12-18T03:41:34.994995+00:00",
+  "result": {
+    "qid": "MH-06",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.6831204295158386,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8720,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 1113,
+        "cold": 3046,
+        "history": 4190
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1329,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "核心结论、10天新时效、平台垫付追偿及全额含运费赔付均与证据一致；仅将延迟发货5%标准称为“已失效”属依据新版规则的推断，证据未直接给出废止公告，略有外推但无实质虚构。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**可以申请理赔。** 包裹物流停滞 11 天，已达到现行理赔申请时效门槛（停滞满 10 天即可申请，满 20 天不再受理），且责任方为物流公司，符合\"平台先行垫付、再向物流追偿\"的处理路径 [Doc:notice_20261115_logistics_lost#body][Doc:sop_logistics_lost_v1#3.1]。\n\n**理赔金额：按该笔订单实付金额全额赔付，含运费** [Doc:sop_logistics_lost_v1#3.2]。\n\n---\n\n## 依据条款\n\n1. **认定标准**：物流状态停滞且无任何轨迹更新，或物流公司明确答复\"包裹丢失/破损无法投递\"，即符合丢失认定情形 [Doc:sop_logistics_lost_v1#2.1]。本单停滞 11 天且责任在物流公司，满足认定条件。\n\n2. **申请时效（关键，注意新旧口径）**：\n   - 原《包裹丢失认定与理赔规则》第 3.4 条为\"停滞满 15 天\" [Doc:sop_logistics_lost_v1#3.4]；\n   - 但 2026-11-15 生效的《包裹丢失理赔申请时效调整公告》已将该条**修改为：物流状态停滞满 10 天即可申请，停滞满 20 天不再受理**，旧条款同时停止适用 [Doc:notice_20261115_logistics_lost#body]；\n   - 工单佐证：曾有商家按旧口径（15 天）判断未达时效而被系统驳回，最终依据新公告按\"停滞满 10 天\"口径重新受理 [Doc:TK-20261116-104#summary]。\n   - 因此本单停滞 11 天：**已过 10 天门槛、未超 20 天上限，处于可受理窗口内**。\n\n3. **赔付金额**：按订单实付金额全额赔付，含运费 [Doc:sop_logistics_lost_v1#3.2]。\n\n4. **垫付与追偿**：买家或商家均可发起理赔；责任方为物流公司时，由平台先行垫付，再向物流公司追偿 [Doc:sop_logistics_lost_v1#3.1]。\n\n5. **处理流程**：商家后台 → 物流管理 → 异常包裹 → 发起理赔 → 平台 3 个工作日核定 [Doc:sop_logistics_lost_v1#sec:3]。\n\n6. **风险提示**：若实际已签收而虚报丢失，按平台欺诈处理，追回赔付并处罚 [Doc:sop_logistics_lost_v1#3.3]。\n\n> 说明：本场景属\"包裹丢失认定与理赔\"，不适用《延迟发货判定与赔付规则》的按超时时长比例赔付标准（3%/10%、上限 500 元）[Wiki:sop_logistics_delay]；检索中出现的\"5% 无上限\"为已失效的旧标准口径 [Doc:sop_logistics_delay_v2#3.2]，请勿混用。\n\n---\n\n## 建议操作步骤\n\n1. **确认停滞天数与轨迹**：核对物流轨迹最后更新时间，确认停滞已满 10 天且未满 20 天（本单 11 天符合），并留存轨迹截图。\n2. **收集责任凭证**：向物流公司索取\"包裹丢失/无法投递\"的书面或系统答复，作为责任归属物流公司的证据 [Doc:sop_logistics_lost_v1#2.1]。\n3. **后台发起理赔**：进入商家后台 → 物流管理 → 异常包裹 → 发起理赔，上传上述凭证 [Doc:sop_logistics_lost_v1#sec:3]。\n4. **等待核定**：平台在 3 个工作日内完成核定 [Doc:sop_logistics_lost_v1#sec:3]；核定通过后由平台先行垫付，再向物流公司追偿 [Doc:sop_logistics_lost_v1#3.1]。\n5. **金额核对**：按订单实付金额（含运费）核对赔付金额 [Doc:sop_logistics_lost_v1#3.2]。\n6. **时效提醒**：务必在停滞满 20 天前提交申请，逾期不再受理 [Doc:notice_20261115_logistics_lost#body]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay",
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "包裹物流停滞11天 物流公司责任 延迟理赔申请条件与赔付金额计算",
+      "reason": "需用延迟发货赔付规则与运费险理赔规则对照具体停滞11天的场景来核定能否理赔及金额。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#3.4",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:sop_logistics_lost_v1#3.3",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.6831204295158386,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8720,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 1113,
+        "cold": 3046,
+        "history": 4190
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58878,
+        "history": 109845
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 53553.4,
+    "error": ""
+  }
+}

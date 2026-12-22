@@ -1,0 +1,112 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:15:01.078423+00:00",
+  "finished_at": "2026-12-18T03:15:33.961014+00:00",
+  "result": {
+    "qid": "NZ-01",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_force_v1",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "refuse",
+      "guard_reason": "冷层最高 Rerank 分数 0.1968 低于安全阈值 0.3，强制安全拒答",
+      "max_rerank_score": 0.1967679113149643,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 12680,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1428,
+        "history": 10881
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 185,
+      "history_input_tokens": 9376,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 2.0,
+      "accuracy": 1.0,
+      "fabrications": [
+        "回复声称「未在已加载的 Wiki 词条与检索证据中找到充分依据」，但证据摘录中明确存在 sop_logistics_force_v1 第2.1/2.2/2.3/3.1 条等可直接回答该问题的条款"
+      ],
+      "rationale": "证据已完整覆盖补报时效、所需材料与免责后果，模型却以无依据的安全拒答回复，未给出任何参考要点，属误拒答且对知识库状态的描述与证据不符。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": false,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "很抱歉，当前知识库无法支持对该问题的可靠回答：\n- 未在已加载的 Wiki 词条与检索证据中找到充分依据（或回复引用未能通过确定性校验）。\n建议：\n1. 确认问题是否属于平台现行规则范围；\n2. 补充更多上下文（如报错截图、订单/工单信息）后重试；\n3. 该问题可转人工或提交工单，由平台规则方进一步确认。\n（本回复为引用校验守卫输出的安全拒答，不包含任何未经核实的结论。）",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "营销活动补报备的截止时间与所需上传材料清单（报备材料要求、逾期补报处理）",
+      "reason": "问题问的是具体补报备的时限与上传材料，属操作细节，且 Wiki 目录仅有运费险与延迟发货两个主题，无报备相关词条，需走 RAG 检索报备流程与材料条款。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "refuse",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_force_v1#2.3",
+        "Doc:TK-20261102-101#summary",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_force_v1#sec:2",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_delay_v2#4.1",
+        "Doc:sop_logistics_force_v1#sec:3",
+        "Doc:sop_compliance_deposit_v1#3.1"
+      ],
+      "invalid_citations": [
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_compliance_deposit_v1#3.1"
+      ],
+      "max_rerank_score": 0.1967679113149643,
+      "reason": "冷层最高 Rerank 分数 0.1968 低于安全阈值 0.3，强制安全拒答"
+    },
+    "context_audit": {
+      "total_tokens": 12680,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1428,
+        "history": 10881
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113428
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 61944.3,
+    "error": ""
+  }
+}

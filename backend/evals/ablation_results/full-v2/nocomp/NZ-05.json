@@ -1,0 +1,109 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:43:51.505595+00:00",
+  "finished_at": "2026-12-18T03:44:35.126608+00:00",
+  "result": {
+    "qid": "NZ-05",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9800512790679932,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 23590,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3030,
+        "history": 20189
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1403,
+      "history_input_tokens": 17285,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "新规要点（11-08生效、等额平台券不可提现90天、刷单套利原因、券可抵扣、异议窗口）均有证据支撑且转述正确，未编造来源；但错称“出资方问题知识库未覆盖”并推翻上一轮已给出的“平台券由平台出资、公告未改变商家侧义务”口径（该口径见于对话记忆层工具观测且属参考要点），导致关键要点被反向否定。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n买家看到的 86 元由现金变为优惠券，是平台规则调整的结果，并非针对该笔订单的个别操作。自 **2026-11-08** 起，大促价保补差统一改为发放**等额平台优惠券（不可提现、90 天有效）**，不再以现金退还差价；原“现金退还至原支付账户”的条款已同时废止 [Doc:notice_20261108_priceprotect#body]。此前商家按旧口径向买家解释，正是这类争议的常见根因 [Doc:TK-20261109-301#summary]。\n\n**需要更正我上一轮的表述**：关于“平台券由平台出资、商家出资仅限店铺自身降价场景”，当前知识库与检索证据中**没有**对应条款支撑，我上一轮的说法不严谨，请勿据此向买家或内部承诺出资归属。出资方问题属于知识库未覆盖范围，缺少《大促价保执行规则》中关于补差出资主体的条款，以及本次调整通知中的出资说明。\n\n## 依据条款\n\n1. **补差方式已变更**：废止《大促价保执行规则》第 4.1 条，改为发放等额平台优惠券（不可提现、90 天有效），不再现金退还差价；变更原因为现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者 [Doc:notice_20261108_priceprotect#body]。\n2. **旧条款已停止适用**：原第 4.1 条“一律以现金形式退还差价至买家原支付账户，实时到账”仅作为原文留档，自生效日起停止适用 [Doc:notice_20261108_priceprotect#body][Doc:sop_marketing_priceprotect_v1#4.1]。\n3. **差价金额本身的口径不变**：差价 = 价保期内同一商品最低成交价 − 买家实付单价（不含运费）[Doc:sop_marketing_priceprotect_v1#3.1]；叠加跨店满减产生的优惠按分摊价计算 [Doc:sop_marketing_priceprotect_v1#3.2]。因此 86 元金额若按此口径算出，金额无误，变的只是**发放形式** [Doc:TK-20261126-303#summary]。\n4. **处理流程**：买家在价保期内一键申请 → 系统自动比价 → 商家 24 小时内确认 → 补差发放 [Doc:sop_marketing_priceprotect_v1#sec:3]。\n5. **异议渠道已过窗口**：对本次调整有异议的商家，可在**生效日前**通过商家后台提交异议工单；生效日起按新规则执行 [Doc:notice_20261108_priceprotect#body]。当前已过生效日，无法再就本单走该异议通道。\n\n## 建议操作步骤\n\n1. **先核对金额**：按“价保期内最低成交价 − 买家实付单价（不含运费）”复核 86 元是否准确；若新低价含跨店满减，按分摊价计入 [Doc:sop_marketing_priceprotect_v1#3.1][Doc:sop_marketing_priceprotect_v1#3.2]。\n2. **统一解释口径**（对买家）：说明这是 2026-11-08 起全平台统一执行的规则调整，补差改为等额平台优惠券，券不可提现、有效期 90 天，可用于后续下单抵扣；金额与现金补差等额，权益未减少 [Doc:notice_20261108_priceprotect#body]。\n3. **说明调整原因**（如买家追问）：原现金通道被批量套利用于刷单回流，改用定向券是为了保障真实消费者 [Doc:notice_20261108_priceprotect#body]。\n4. **不要承诺现金补差**：旧现金条款已停止适用，向买家承诺现金退还属于按旧口径解释，会再次引发争议 [Doc:TK-20261109-301#summary]。\n5. **出资方问题暂不答复**：知识库未覆盖补差出资主体，建议向平台营销/财务口径确认后再回复买家或内部记账，避免沿用我上一轮未经证实的说法。\n6. **留档**：将本单的比价依据、券发放记录与沟通口径留档，便于后续同类咨询复用 [Doc:TK-20261109-301#summary]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "价保差价以优惠券形式返还规则 价保补差为什么是优惠券 商家如何向买家解释价保返还形式",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261108_priceprotect#body",
+        "Doc:TK-20261109-301#summary",
+        "Doc:sop_marketing_priceprotect_v1#4.1",
+        "Doc:sop_marketing_priceprotect_v1#3.1",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary",
+        "Doc:sop_marketing_priceprotect_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9800512790679932,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 23590,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3030,
+        "history": 20189
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 111874
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 81927.5,
+    "error": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:04:14.432367+00:00",
+  "finished_at": "2026-12-18T03:04:29.569881+00:00",
+  "result": {
+    "qid": "RC-11",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261115_logistics_lost",
+        "sop_logistics_lost_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9947910308837891,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 971,
+      "context_budget": 971,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 403,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复正确引用2026-11-15公告的新规则（停滞满10天可申请、满20天不再受理），并明确旧15天条款已停止适用，覆盖全部参考要点且无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：按 2026-11-15 生效的新规判断，包裹停滞 12 天且无任何轨迹更新，**可以申请丢失理赔**。若当前时点早于 2026-11-15，则仍按旧规需满 15 天，12 天不能申请。\n\n**依据**：\n- 《包裹丢失认定与理赔规则》第 2.1 条：物流状态停滞且无任何轨迹更新，属于丢失认定标准之一。\n- 2026-11-15《包裹丢失理赔申请时效调整公告》：第 3.4 条调整为“物流状态停滞满 10 天即可申请，停滞满 20 天不再受理”，旧“满 15 天”条款停止适用。\n- 12 天已满 10 天且未满 20 天，处于新规可申请区间。\n\n**建议操作**：\n1. 在商家后台提交丢失理赔申请，附上物流轨迹停滞 12 天无更新的截图/记录。\n2. 申请中注明依据 2026-11-15 生效的时效调整公告。\n3. 若系统仍按旧“满 15 天”口径驳回，提交异议/工单并引用该公告要求按新规重新受理。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 971,
+      "budget": 971,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 27938.4,
+    "error": ""
+  }
+}

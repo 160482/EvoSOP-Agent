@@ -1,0 +1,108 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:25:48.109889+00:00",
+  "finished_at": "2026-12-18T03:26:16.932306+00:00",
+  "result": {
+    "qid": "NZ-13",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:TK-20261207-603#summary",
+        "Doc:sop_it_webhook_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.970029890537262,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9988,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 1113,
+        "cold": 1598,
+        "history": 6906
+      },
+      "saved_by_masking": 6421,
+      "masked_tool_obs": 5,
+      "truncated_count": 0,
+      "output_tokens": 1119,
+      "history_input_tokens": 10723,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复事实均源自公告/规则/工单与对话记忆，无编造；覆盖指数退避1/2/4/8/16共5次、31分钟跨度与消息补偿路径，但遗漏对话记忆中已给出补偿接口单次最多24小时时间窗及验签±5分钟时间戳窗口这两个关键数值，并误将24小时上限列为知识缺口。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **12-06 晚的抖动发生在 12-05 新策略生效之后**，平台侧 Webhook 重试已按**指数退避 1/2/4/8/16 分钟共 5 次**执行（总跨度约 31 分钟），旧的“固定 5 分钟间隔重试 5 次”条款已停止适用 [Doc:notice_20261205_webhook#body]。20 分钟抖动理论上应被新策略覆盖，但仍被丢弃的消息属于“重试耗尽丢弃”，需走补偿通道。\n2. **补救主路径**：通过开放平台“**消息补偿**”接口按时间窗拉取被丢弃的消息 [Doc:sop_it_webhook_v1#sec:3]，该机制适用于订单/售后/物流消息的推送失败场景 [Doc:sop_it_webhook_v1#sec:2]，与工单中给出的兜底处置一致 [Doc:TK-20261207-603#summary]。\n3. **“售后超时”本身的免责/时效顺延**：知识库未覆盖该问题，无法给出确定结论（见下方缺口说明）。\n\n## 依据条款\n\n- 重试策略（现行）：推送失败后按 1/2/4/8/16 分钟重试共 5 次，**每次重试重新计算签名（时间戳更新）** [Doc:notice_20261205_webhook#body]\n- 旧条款（已废止，仅供留档比对）：固定间隔 5 分钟重试、最多 5 次后丢弃 [Doc:sop_it_webhook_v1#3.2]\n- 补偿通道：重试耗尽丢弃的消息可通过开放平台“消息补偿”接口按时间窗拉取 [Doc:sop_it_webhook_v1#sec:3]\n- 同类判例：网络抖动 20 分钟超过旧固定间隔策略恢复能力导致丢消息，处置为“同步指数退避新策略 + 消息补偿接口兜底” [Doc:TK-20261207-603#summary]\n\n## 建议操作步骤\n\n1. **确认接收端验签逻辑**：新策略每次重试都会刷新时间戳并重算签名，验签需允许时间戳窗口，避免重试消息被误判为过期签名而拒收 [Doc:notice_20261205_webhook#body]。\n2. **调用“消息补偿”接口**：以 12-06 晚抖动时段为时间窗，拉取该窗口内被丢弃的售后消息并补处理 [Doc:sop_it_webhook_v1#sec:3]。\n3. **核对丢消息清单**：将补偿拉取到的消息与本地售后工单比对，确认是否有售后单因消息缺失而超时未处理。\n4. **对已超时的售后单**：知识库未覆盖“因 Webhook 消息丢失导致售后超时”的时效顺延或免责规则，建议整理抖动时段、丢消息清单、补偿拉取记录作为凭证，通过商家后台提交工单由平台人工核定。\n\n## 知识缺口说明\n\n以下信息在现有知识库与检索证据中**未覆盖**，无法给出确定答复：\n\n- **“消息补偿”接口的时间窗长度上限**（证据仅表述为“按时间窗拉取”，未给出具体时长）——需查阅开放平台该接口的正式接口文档确认。\n- **售后超时的判定口径与顺延/免责规则**——知识库无对应词条，需平台售后规则或人工工单确认。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight",
+        "sop_logistics_delay"
+      ],
+      "rag_query": "售后 Webhook 消息丢失 网络抖动 补偿接口 重推 售后超时 补救",
+      "reason": "既需 Webhook 消息丢失后的补偿/重推操作细节，又需对照售后超时与运费/赔付的现行规则判定责任。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:TK-20261207-603#summary",
+        "Doc:sop_it_webhook_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.970029890537262,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9988,
+      "budget": 16384,
+      "saved_by_masking": 6421,
+      "masked_tool_obs": 5,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 1113,
+        "cold": 1598,
+        "history": 6906
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8708,
+        "history": 15093
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 53379.6,
+    "error": ""
+  }
+}

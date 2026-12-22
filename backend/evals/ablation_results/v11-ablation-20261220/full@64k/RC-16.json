@@ -1,0 +1,151 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T08:59:59.030058+00:00",
+  "finished_at": "2026-12-20T09:00:37.274238+00:00",
+  "result": {
+    "qid": "RC-16",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_coupon_v2#4.1",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#sec:3",
+        "Doc:notice_20261120_coupon#body",
+        "Doc:TK-20261121-302#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9956111311912537,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7651,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 2566,
+        "history": 3306
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1802,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4279,
+      "session_prefix_ratio": 0.5592732976081558,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 6121.0,
+      "ttft_ms": 14731.38,
+      "prompt_tokens": 5631,
+      "completion_tokens": 1983,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5119,
+      "reasoning_tokens": 688,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复正确说明跨店满减与店铺券已互斥，并完整覆盖满减分摊退款和店铺券按实付比例退回、已核销券不返还的规则，引用来源均见于证据，且未把旧叠加条款当作现行规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **现行规则下不存在“跨店满减 + 店铺券同时使用”的订单**：两者已改为互斥，买家结算时须二选一，不再采用先计算满减、后核销优惠券的方式 [Wiki:sop_marketing_coupon]。因此，不存在“两者同时使用后退款如何分摊”的现行计算口径；如果买家主张自己同时使用了这两种优惠，应先核对订单实际核销的是哪一种优惠。\n2. **如果订单实际只用了跨店满减**：按分摊规则计算，单品退款金额 = 单品实付价 − 该单品分摊的满减优惠 [Wiki:sop_marketing_fullreduce]；满减优惠按各商品实付金额占比分摊到单品 [Doc:sop_marketing_fullreduce_v1#2.1]，部分退款时仅退还该单品分摊的优惠部分 [Doc:sop_marketing_fullreduce_v1#2.2]；退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Doc:sop_marketing_fullreduce_v1#3.2]。\n3. **如果订单实际只用了店铺券**：退款时按实付比例退回，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]；券不可抵扣运费 [Wiki:sop_marketing_coupon]。\n4. **如果订单确为 2026-11-20 前按旧规则叠加下单的历史订单**：知识库未覆盖历史订单的退款过渡口径，无法给出确定结论（详见下方“知识缺口”）。\n\n## 依据条款\n\n- 跨店满减活动与店铺优惠券互斥，买家结算时须二选一，不可叠加使用，不再采用先计算满减后核销优惠券的方式 [Wiki:sop_marketing_coupon]（3.3）。\n- 同一订单最多使用 1 张平台券 + 1 张店铺券；店铺券与商品券互斥 [Wiki:sop_marketing_coupon]（3.1、3.2）。\n- 券不可抵扣运费 [Wiki:sop_marketing_coupon]（3.4）。\n- 退款时按实付比例退回，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]（4.1）、[Doc:sop_marketing_coupon_v2#4.1]。\n- 满减优惠按各商品实付金额占比分摊到单品 [Doc:sop_marketing_fullreduce_v1#2.1]；部分退款时仅退还该单品分摊的优惠部分 [Doc:sop_marketing_fullreduce_v1#2.2]。\n- 单品退款金额 = 单品实付价 − 该单品分摊的满减优惠 [Wiki:sop_marketing_fullreduce]（3.1）、[Doc:sop_marketing_fullreduce_v1#3.1]。\n- 退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Wiki:sop_marketing_fullreduce]（3.2）、[Doc:sop_marketing_fullreduce_v1#3.2]。\n- 计算示例：A 商品 60 元、B 商品 90 元，跨店每满 100 减 30，A 分摊 12 元、B 分摊 18 元；仅退 A 时退款 = 60 − 12 = 48 元 [Doc:sop_marketing_fullreduce_v1#sec:3]。\n- 叠加关系调整公告（生效 2026-11-20）：跨店满减与店铺优惠券改为互斥，原“可同时叠加、先满减后核券”的旧条款已废止留档，生效日起旧条款停止适用 [Doc:notice_20261120_coupon#body]。\n- 同类争议处置口径参考：优惠券与跨店满减叠加关系已改为互斥，需向买家提供新规生效时间与话术口径，并提示页面明示义务 [Doc:TK-20261121-302#summary]。\n\n## 建议操作步骤\n\n1. **先核对订单实际核销的优惠类型**：在订单详情中确认该订单核销的是跨店满减还是店铺券（现行规则下二者互斥，不会同时出现）。\n2. **若为跨店满减订单**：按“单品实付价 − 该单品分摊的满减优惠”计算退款；分摊按各商品实付金额占比；退款后门槛不再满足也不向其余商品追回。\n3. **若为店铺券订单**：按实付比例退回，已核销的券不返还（过期前系统退还的除外）；运费不参与券抵扣。\n4. **若买家坚持“当时是叠加用的”**：先确认下单时间是否早于 2026-11-20；若为 2026-11-20 及之后下单，按互斥新规向买家说明生效时间与口径，并检查商品或活动页面是否已明示互斥规则 [Doc:TK-20261121-302#summary]。\n5. **若为 2026-11-20 之前下单的历史订单**：不要引用旧条款（已废止，仅作留档，不得作为现行规则依据），先升级至营销活动规则负责人确认历史订单退款过渡口径后再答复买家。\n\n## 知识缺口\n\n- 缺少**订单下单时间**及**历史订单（2026-11-20 前按旧叠加规则成交）退款过渡口径**：知识库仅说明旧条款废止留档、生效日起停止适用，未给出历史订单退款时满减与店铺券的分摊顺序与退还规则，故该情形无法给出确定结论。\n- 缺少**该订单实际核销的优惠类型与金额明细**：需据此才能套用对应的退款计算口径。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_marketing_fullreduce",
+        "sop_marketing_coupon"
+      ],
+      "rag_query": "跨店满减与店铺优惠券同时使用时退款金额分摊计算方式 优惠券是否退还",
+      "reason": "需先取跨店满减分摊与优惠券核销的现行规则，再用具体叠加退款场景的细节做对照，故走 both。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce",
+        "Doc:sop_marketing_fullreduce_v1#2.1",
+        "Doc:sop_marketing_fullreduce_v1#2.2",
+        "Doc:sop_marketing_fullreduce_v1#3.2",
+        "Doc:sop_marketing_coupon_v2#4.1",
+        "Doc:sop_marketing_fullreduce_v1#3.1",
+        "Doc:sop_marketing_fullreduce_v1#sec:3",
+        "Doc:notice_20261120_coupon#body",
+        "Doc:TK-20261121-302#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9956111311912537,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7651,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 2566,
+        "history": 3306
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27858,
+        "history": 67586
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4279,
+      "session_prefix_ratio": 0.5592732976081558,
+      "session_prefix_sha": "d6b149a41a33c4fa",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 71706.2,
+    "error": ""
+  }
+}

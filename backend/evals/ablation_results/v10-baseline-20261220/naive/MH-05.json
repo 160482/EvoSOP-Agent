@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:57:24.918320+00:00",
+  "finished_at": "2026-12-20T06:57:45.322985+00:00",
+  "result": {
+    "qid": "MH-05",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_return_v1",
+        "sop_aftersales_freight_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9896824955940247,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 659,
+      "context_budget": 659,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 539,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复引用规则与工单均有依据且无编造，但遗漏了“平台补贴运费的自寄报销上限为揽收运费等值金额”这一关键要点，仅表示无法给出数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**：可以按规则引导买家转自寄；但“转自寄运费谁承担”目前**无法确定**，需先核实两次揽收失败的责任归属。若属商家责任，自寄运费全额报销；若属买家原因，则由买家承担，有运费险的先走运费险。\n\n**依据**：\n- 《退货上门揽收与自寄规则》2.2：揽收失败（地址超区/两次无人）可转自寄。\n- 同规则第4条：买家原因退货由买家承担运费，有运费险的先走运费险。\n- 同规则3.2：商家责任导致的退货，自寄运费全额报销，需提供运单与支付凭证。\n- 工单 TK-20261125-105 摘要：连续两次上门揽收失败需按规则转自寄，并明确报销口径与凭证要求；但片段未给出报销上限数值，也未明确“快递员未上门”的责任归属。\n\n**建议操作**：\n1. 先安抚买家情绪，记录两次预约失败的时间、预约记录和沟通证据。\n2. 核实失败原因：是地址超区、两次无人，还是快递员未上门；不能仅凭“快递员没来”直接认定责任。\n3. 按2.2引导买家转自寄，并告知需保留运单与支付凭证。\n4. 责任未核实前，不要承诺“全额报销”；核实为商家责任后按3.2全额报销，核实为买家原因则按第4条处理。\n5. 报销上限及具体口径需按规则/工单进一步确认，现有片段不足以给出数值。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 659,
+      "budget": 659,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 36783.8,
+    "error": ""
+  }
+}

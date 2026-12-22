@@ -1,0 +1,82 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:34:23.041973+00:00",
+  "finished_at": "2026-12-18T03:35:11.951235+00:00",
+  "result": {
+    "qid": "NZ-02",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay",
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.960561990737915,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16266,
+      "context_budget": 16266,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15225
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 874,
+      "history_input_tokens": 15225,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "申诉路径“商家后台→交易管理→延迟发货申诉→上传凭证、平台3个工作日内反馈”在证据摘录中无依据（仅见于被截断的历史工具观测）",
+        "“不可抗力需在24小时内报备”无证据支持",
+        "“上传红色预警截图、政府红头文件或物流停运公告”等材料清单无证据支持"
+      ],
+      "rationale": "核心结论（3%≈594元但封顶500元、超72小时10%仍封顶500、平台代扣不可撤回/不可私下协商、可申诉）均正确且覆盖要点，但回复额外补充了申诉路径、反馈时限、24小时报备及证明材料等证据中不存在的操作细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n- 按**现行新标准**，19800 元订单延迟两天：若按“超时 48 小时以内”计，赔付为 19800×3%=594 元，但**单笔上限 500 元**，所以应扣 **500 元**；若实际超时超过 72 小时，按 10% 为 1980 元，同样封顶 **500 元**。若超时恰在 48–72 小时之间，片段未列明该档比例，无法确定比例，但已列档位均受 500 元上限约束。\n- 此前对话中“现行仍按 5% 无上限赔付”的说法与 2026-11-01 公告不符，应更正：**5% 无上限旧条款已废止**。990 元正是 19800×5% 的旧标准结果。\n- **不能依据现有片段确认可以跟买家私下协商少赔**。赔付对象为买家，平台从商家保证金代扣；对话历史中客服口径为买家申请已在流程中的不可撤回。片段未提供“私下协商减免”的规则。\n\n## 依据\n- `notice_20261101_logistics_delay#body`：2026-11-01 起废止原第 3.2 条“5% 无上限”，改为分级：48 小时以内 3%；超过 72 小时 10%；单笔上限 500 元。\n- `sop_logistics_delay_v2#3.2`：旧条款原文为 5% 且上不封顶，已作为被废止旧条款留档。\n- `sop_logistics_delay_v2#3.1`：赔付对象为买家，平台从商家保证金中代扣。\n- 对话历史客服口径：买家申请已在流程中的不可撤回；有例外情形可提交申诉。\n- 规则更新版（对话历史 `read_wiki`）：申诉路径为商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈；不可抗力需在 24 小时内报备。\n\n## 建议操作\n1. 先核对扣款发生时间：若在 **2026-11-01 生效后**，按新标准应封顶 500 元，可据此核对 990 元扣款是否误用旧规则；若扣款发生在生效前，片段未说明新规是否追溯，无法确定能否改按新标准。\n2. 不建议私下与买家协商少赔；如认为存在例外情形（如不可抗力已按规定报备），走“延迟发货申诉”上传凭证。\n3. 若属不可抗力，需确认是否在事件发生后 24 小时内完成报备，并上传红色预警截图、政府红头文件或物流停运公告等证明材料。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 16266,
+      "budget": 16266,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15225
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 77636.1,
+    "error": ""
+  }
+}

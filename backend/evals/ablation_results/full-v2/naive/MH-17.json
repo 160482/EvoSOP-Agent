@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:33:42.420430+00:00",
+  "finished_at": "2026-12-18T03:34:06.350213+00:00",
+  "result": {
+    "qid": "MH-17",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_payment_withdraw_v1",
+        "notice_20261110_withdraw"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9923032522201538,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 922,
+      "context_budget": 922,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 602,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复对风控审核时效(1-3工作日)、冻结期间可见不可提、新版重试5次/10分钟/T+2（旧条款3次/T+1停止适用）四点转述均与证据一致且无编造；仅因未覆盖“审核通过后按提现流程重新发起、失败才进入自动重试”的处理路径而略微扣准确率。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n1. **审核期间资金会冻结**：换绑银行卡触发风控后，提现进入人工审核；审核期间资金冻结在平台账户，商户可见但不可提。\n2. **审核完成后是否会自动重试，现有片段无法确定**：片段只明确“提现失败后系统自动重试 5 次、每次间隔 10 分钟、到账 T+2”，但没有明确“人工审核完成后”是否必然触发自动重试，也没有写明审核时效与重试机制的先后叠加关系。\n\n## 依据\n- 《商家提现规则》第3.1条：触发风控（账号异动/换绑银行卡/交易异常）的提现进入人工审核，时效 **1-3 个工作日**。\n- 《商家提现规则》第3.2条：风控审核期间资金冻结在平台账户，**商户可见不可提**。\n- 2026-11-10 生效公告：修改第2.3条，提现失败自动重试次数调整为 **5 次**（每次间隔10分钟），到账时效由 T+1 调整为 **T+2**；旧条款“3次/T+1”停止适用。\n- 工单 TK-20261111-401 摘要：换绑银行卡触发提现风控人工审核；处置为解释风控审核流程与新版重试/到账时效（T+2、5次），**等待审核结果**。该摘要未明确“审核完成后自动重试”。\n\n## 建议操作\n- 先核对是否仍在 **1-3 个工作日**审核时效内；若已超过，建议提交支付结算工单核查审核状态。\n- 审核期间不要重复发起提现，避免叠加风控；以审核结果和系统重试记录为准。\n- 若需确认“审核完成后是否自动重试”，建议向支付结算侧核实该笔提现的审核结果及后续重试触发条件；现有片段不足以给出确定答案。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 922,
+      "budget": 922,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 43530.9,
+    "error": ""
+  }
+}

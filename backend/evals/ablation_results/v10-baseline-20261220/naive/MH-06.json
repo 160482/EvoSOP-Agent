@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:57:30.348103+00:00",
+  "finished_at": "2026-12-20T06:57:49.662457+00:00",
+  "result": {
+    "qid": "MH-06",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261115_logistics_lost",
+        "sop_logistics_lost_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9396234750747681,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 606,
+      "context_budget": 606,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 736,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 2.0,
+      "fabrications": [],
+      "rationale": "回复中所有条款（15天时效、平台先行垫付、全额含运费赔付）均可追溯到证据摘录，忠实度尚可；但未采用参考要点中的现行时效（停滞满10天即可申请），导致核心结论（11天不能申请）与参考要点相反，仅赔付与垫付要点正确。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**现在还不能申请理赔。** 物流停滞 11 天，尚未达到理赔申请时效要求的“停滞满 15 天”，需再等 4 天（即停滞满 15 天后）再发起。\n\n**理赔金额**：按订单实付金额**全额赔付，含运费**。\n\n## 依据\n\n- **时效门槛**（sop_logistics_lost_v1#3.4）：包裹丢失理赔申请时效为物流状态停滞满 15 天，逾期不予受理。当前 11 天未满 15 天，不满足受理条件。\n- **认定标准**（#2.1）：物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”。当前属于“停滞无轨迹更新”情形，认定标准本身可对应，但申请时效门槛未达。\n- **赔付金额**（#3.2）：按订单实付金额全额赔付，含运费。\n- **发起主体与垫付**（#3.1）：买家或商家均可发起理赔；责任方为物流公司时，由平台先行垫付，再向物流公司追偿。你已确认责任在物流公司，符合该垫付情形。\n\n## 建议操作\n\n1. **先做时效管理**：记录当前停滞起始日期，在停滞满 15 天当天或之后尽快提交理赔申请，避免“逾期不予受理”。\n2. **同步固定证据**：保留物流轨迹截图（证明无轨迹更新）、与物流公司的沟通记录；若物流公司已明确答复“包裹丢失/无法投递”，一并留存，便于认定。\n3. **提前备好金额口径**：按订单实付金额（含运费）核对，作为理赔金额依据。\n4. **可先行报备**：虽然现在不能正式受理，建议先向平台客服/物流对接人报备该单，说明责任方为物流公司，为后续平台先行垫付做准备。\n5. **待确认事项**：若物流公司已明确答复“包裹丢失”，是否可突破 15 天时效提前受理，检索片段未作规定，**无法确定**，建议直接向平台理赔通道确认。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 606,
+      "budget": 606,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 32996.2,
+    "error": ""
+  }
+}

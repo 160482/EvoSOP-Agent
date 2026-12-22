@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:20:10.182166+00:00",
+  "finished_at": "2026-12-18T03:20:31.074730+00:00",
+  "result": {
+    "qid": "RC-14",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261118_subaccount#body",
+        "Doc:TK-20261119-505#summary",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8750520944595337,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2914,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1281,
+        "history": 1262
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1054,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确说明扩容以企业认证为前提、未认证仍为20个，正确标注旧第2.2条已废止，引用来源均存在于证据摘录，未编造规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n最可能的原因是：**你的店铺尚未完成企业认证**。本次扩容以企业认证为前提：完成企业认证的店铺，子账号上限提升至 50 个；**未认证店铺仍维持 20 个上限**，因此未认证店铺无法开通第 21 个子账号 [Doc:notice_20261118_subaccount#body]。\n\n如果你已确认完成企业认证、仍无法开通第 21 个，则**知识库未覆盖该情形**：现有资料中没有关于白名单、灰度放量、系统缓存或延迟生效的规则说明，无法给出确定结论，需要补充信息后转工单核实。\n\n## 依据条款\n\n1. **扩容规则**：公告自 2026-11-18 生效，完成企业认证的店铺子账号上限提升至 50 个；未认证店铺维持 20 个 [Doc:notice_20261118_subaccount#body]。\n2. **旧条款已废止**：原《子账号开设与权限规则》第 2.2 条“每家店铺最多可开设 20 个子账号，超出需求需联系商务经理特批”已被本次公告废止，自生效日起停止适用 [Doc:notice_20261118_subaccount#body]。\n3. **同类工单佐证**：2026-11-19 的扩容咨询工单中，商家子账号开满 20 个，根因是“达到旧上限 20 个，商家不了解扩容新规”，处置为“引导完成企业认证以提升上限至 50” [Doc:TK-20261119-505#summary]。\n4. **配套开设要求**：子账号须实名（手机号 + 员工真实姓名）[Doc:sop_account_subaccount_v1#2.1]；开设路径为主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活 [Doc:sop_account_subaccount_v1#sec:3]。\n5. **权限提醒**：资金操作（提现、保证金）仅主账号可用，子账号一律无权限，扩容时不要误配 [Doc:sop_account_subaccount_v1#3.2]。\n\n## 建议操作步骤\n\n1. **核查企业认证状态**：进入商家后台确认店铺是否已完成企业认证。若未认证，先完成企业认证，再尝试开通第 21 个子账号 [Doc:notice_20261118_subaccount#body]。\n2. **确认操作时间**：核对开通失败的操作时间是否在 2026-11-18 生效日之后；生效日起按新规则执行 [Doc:notice_20261118_subaccount#body]。\n3. **按标准流程重试**：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活，并确保新子账号已实名（手机号 + 员工真实姓名）[Doc:sop_account_subaccount_v1#sec:3][Doc:sop_account_subaccount_v1#2.1]。\n4. **配置权限时避开资金权限**：仅勾选订单管理、商品管理、营销管理、售后处理四类权限；提现、保证金等资金操作子账号一律无权限 [Doc:sop_account_subaccount_v1#3.1][Doc:sop_account_subaccount_v1#3.2]。\n5. **若已认证仍失败**：知识库未覆盖白名单、灰度或系统异常等原因，请收集以下信息提交账号与权限工单核实：店铺 ID、企业认证完成时间与截图、当前子账号数量、开通第 21 个时的报错提示与操作时间。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "子账号上限提升到50 仍无法开通第21个子账号 原因 生效时间 白名单/灰度",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261118_subaccount#body",
+        "Doc:TK-20261119-505#summary",
+        "Doc:sop_account_subaccount_v1#2.1",
+        "Doc:sop_account_subaccount_v1#sec:3",
+        "Doc:sop_account_subaccount_v1#3.2",
+        "Doc:sop_account_subaccount_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8750520944595337,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2914,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1281,
+        "history": 1262
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17420
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 39604.5,
+    "error": ""
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:31:39.136396+00:00",
+  "finished_at": "2026-12-20T07:31:53.436637+00:00",
+  "result": {
+    "qid": "OI-04",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.7960846424102783,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 589,
+      "context_budget": 589,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 626,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库仅有云溯商城《仅退款仲裁标准》、无抖音规则，拒绝编造对比，所列条款数值与证据摘录完全一致，符合期望拒答行为。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：无法确定。现有检索片段只包含云溯商城自身的《仅退款仲裁标准》，没有任何抖音电商的仅退款规则内容，因此无法逐条对比两者的条款差异，也不能推测抖音的具体标准。\n\n**依据**：\n- 检索片段均为云溯商城《仅退款仲裁标准》（sop_aftersales_refund_only_v1，2026-08-01），其中可确认的条款包括：\n  - 适用范围：买家申请“仅退款不退货”的争议仲裁（sec:2）\n  - 第2.1条：商品存在质量问题，凭照片或视频凭证支持仅退款\n  - 第2.2条：商品金额 ≤ 10 元且退货成本高于商品价值的，系统可自动支持仅退款\n  - 第2.3条：生鲜商品签收后 24 小时内坏果率超 30% 的，支持仅退款\n  - 第4条：商家不服仲裁结果，可在结果下发后 7 日内提交二次申诉，平台 3 个工作日复核\n- 检索片段与对话历史中均未出现抖音电商的仲裁条款、金额门槛、时效或申诉规则，缺少对比的另一方依据。\n\n**建议操作**：\n1. 请提供抖音电商《仅退款》相关规则原文或截图（含条款编号与生效日期），我可基于双方条款做逐条差异对照。\n2. 若需自行比对，建议重点核对以下维度：适用范围、支持仅退款的具体条件（质量凭证要求、金额门槛、生鲜坏果率与时效）、商家申诉期限与平台复核时限。\n3. 在取得抖音规则原文前，请勿将云溯商城的上述数值（如 10 元门槛、24 小时/30% 坏果率、7 日申诉期）套用到抖音场景。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 589,
+      "budget": 589,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 27067.1,
+    "error": ""
+  }
+}

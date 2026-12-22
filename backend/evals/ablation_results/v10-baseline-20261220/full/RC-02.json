@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:14:17.647479+00:00",
+  "finished_at": "2026-12-20T07:14:44.316914+00:00",
+  "result": {
+    "qid": "RC-02",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3110,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 980,
+        "cold": 0,
+        "history": 957
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1596,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "结论明确采用新分级标准（3%、10%、上限500元），正确指出旧5%上不封顶条款已废止，并如实标注48–72小时区间规则空白及生效日适用时点口径未覆盖，全部依据均来自sop_logistics_delay，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**按新标准（现行分级赔付标准）执行，原“一律按实付金额 5% 赔付、上不封顶”的老标准已废止，不再适用。** 不存在“两条规则并行、择一适用”的情况：自调整生效日起，一律按现行分级标准执行，旧标准同时停止适用 [Wiki:sop_logistics_delay]。\n\n具体赔付比例按超时时长分级：\n- 超时 48 小时以内：按该笔订单实付金额的 **3%** 赔付；\n- 超时超过 72 小时：按该笔订单实付金额的 **10%** 赔付；\n- 单笔赔付金额上限 **500 元** [Wiki:sop_logistics_delay]。\n\n⚠️ 需特别注意：**超时落在 48–72 小时区间（含 60 小时这类情形）的，现行规则未定义赔付比例**，知识库明确要求不得推定适用比例，只能答复单笔上限 500 元并提示等待规则补充 [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n1. **旧标准已废止**：《延迟发货判定与赔付规则》第 5 条明确“原‘一律按实付金额 5% 赔付、上不封顶’的标准已废止，不再适用”，并给出分级标准与 500 元单笔上限 [Wiki:sop_logistics_delay]。\n2. **新旧冲突时的适用顺序**：第 10 条规定，对赔付标准调整有异议的商家，可在**调整生效日前**通过商家后台提交异议工单；**自生效日起一律按现行分级赔付标准执行，旧标准同时停止适用** [Wiki:sop_logistics_delay]。因此 11 月 1 日之后发生的延迟发货订单，只能适用新标准。\n3. **超时判定基准**：以订单详情页展示的“承诺发货时间”为准，以物流单号首次揽收扫描时间为准；有物流单号但 48 小时内无物流轨迹的，认定为虚假发货，视同延迟发货 [Wiki:sop_logistics_delay]。\n4. **赔付对象与代扣**：赔付对象为买家，款项由平台从商家保证金中代扣；买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]。\n5. **实战判例支持**：2026-12-18 判例中，超时 60 小时落在 48–72 小时区间，处置口径为“不推定适用比例，答复单笔上限 500 元并提示等待规则补充” [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **先确认订单超时发生时间**：核对订单详情页“承诺发货时间”与物流单号首次揽收扫描时间，确认超时是否发生在 2026-11-01 之后 [Wiki:sop_logistics_delay]。\n2. **按超时时长归档到对应档位**：\n   - ≤48 小时 → 3%；\n   - >72 小时 → 10%；\n   - 48–72 小时区间 → **不作比例推定**，仅告知单笔上限 500 元，并说明规则待补充 [Wiki:sop_logistics_delay]。\n3. **核算金额并封顶**：按该笔订单实付金额计算后，单笔不超过 500 元 [Wiki:sop_logistics_delay]。\n4. **若商家主张按老标准 5%**：告知旧标准已废止、自生效日起停止适用；异议工单仅可在生效日前提交，生效后不再受理旧标准主张 [Wiki:sop_logistics_delay]。\n5. **若商家称属不可抗力**：核查是否在事件发生后 24 小时内完成报备；未报备的按判例口径，引导其在商家后台补报不可抗力并上传凭证（如红色预警凭证），审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay]。\n6. **商家仍有异议**：走“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n\n## 知识库未覆盖 / 需补充确认的信息\n\n- **48–72 小时区间的赔付比例**：规则仅定义“48 小时以内 3%”“超过 72 小时 10%”，该区间无条款，知识库明确不推定适用 [Wiki:sop_logistics_delay]。\n- **“11 月 1 日之后发生”的时点口径**：规则只写“自生效日起”，未明确以**下单时间**还是**超时发生时间**作为划分依据；若订单跨生效日（如 10 月末下单、11 月超时），适用哪套标准知识库未覆盖，需向规则归口方确认。\n- **不可抗力报备的具体免责标准**：本条仅指向《不可抗力报备与免责规则》，该词条正文未在本次检索片段中提供，需另行调取 [Wiki:sop_logistics_delay]。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "",
+      "reason": "问题属于延迟发货赔付标准与规则生效时点（新旧标准适用）的宏观规则判定，直接对应延迟发货判定与赔付规则词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3110,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 980,
+        "cold": 0,
+        "history": 957
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 8820,
+        "history": 16821
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 49998.3,
+    "error": ""
+  }
+}

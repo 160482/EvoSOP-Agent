@@ -1,0 +1,141 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:28:05.181777+00:00",
+  "finished_at": "2026-12-20T08:28:30.586161+00:00",
+  "result": {
+    "qid": "RC-08",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Wiki:sop_payment_withdraw",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9948404431343079,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8021,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 819,
+        "cold": 2782,
+        "history": 3406
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1417,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4380,
+      "session_prefix_ratio": 0.546066575239995,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2597.23,
+      "ttft_ms": 7954.23,
+      "prompt_tokens": 6204,
+      "completion_tokens": 1581,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5692,
+      "reasoning_tokens": 486,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "完整正确说明 T+2 与 5 次重试（间隔 10 分钟）及银行通道升级、增加资金风控复核的原因，明确将旧 3 次/T+1 条款标注为已废止留档，引用来源均真实存在于证据中，补充的风控审核与重新发起规则亦与温层 Wiki 一致，且对资金回退流程诚实标注知识库未覆盖。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **到账时效由 T+1 调整为 T+2 的原因**：银行通道升级后，T+1 达成率下降；平台因此延长到账时效，并增加一道资金风控复核，同时提高自动重试次数，以提升提现成功率。该调整自 **2026-11-10** 起生效 [Doc:notice_20261110_withdraw#body]。\n2. **自动重试次数已不再是 3 次**：现行规则为**自动重试 5 次，每次间隔 10 分钟**；旧的“3 次、T+1 到账”条款已废止，仅作留档，不得再作为现行规则依据 [Doc:notice_20261110_withdraw#body]。\n\n## 依据条款\n\n| 事项 | 现行规则 | 来源 |\n|---|---|---|\n| 到账时效 | 资金于 **T+2 日内**到账（含一道资金风控复核），自 2026-11-10 起执行 | [Wiki:sop_payment_withdraw] 第 4 条 |\n| 失败重试 | 提现失败后系统**自动重试 5 次，每次间隔 10 分钟** | [Wiki:sop_payment_withdraw] 第 4 条 |\n| 调整原因 | 银行通道升级后 T+1 达成率下降，延长到账时效并增加重试次数以提升成功率 | [Doc:notice_20261110_withdraw#body] |\n| 旧条款（已废止，仅留档） | “提现失败后系统自动重试 3 次，每次间隔 10 分钟，资金于 T+1 日内到账” | [Doc:sop_payment_withdraw_v1#2.3]、[Doc:notice_20261110_withdraw#body] |\n| 同类工单佐证 | 商家按旧规则预期 T+1 到账而催办，根因是时效已调整为 T+2；商家按旧规则（3 次）误判剩余重试机会 | [Doc:TK-20261117-402#summary]、[Doc:TK-20261208-405#summary] |\n\n补充说明（同属提现场景，供判断是否叠加）：\n- 若提现触发风控（账号异动、换绑银行卡、交易异常），将进入**人工审核，时效 1-3 个工作日**；审核期间资金冻结在平台账户，商户可见但不可提 [Wiki:sop_payment_withdraw] 第 5、6 条。\n- 因**银行卡信息错误**导致的提现失败**不占用自动重试次数**，商户修正后可重新发起提现 [Wiki:sop_payment_withdraw] 第 7 条。\n- 可提现余额 = 已结算金额 − 待售后金额 − 违规冻结金额 [Wiki:sop_payment_withdraw] 第 2 条；单日提现上限 50 万元，超额需提前 1 个工作日预约大额通道 [Wiki:sop_payment_withdraw] 第 3 条。\n\n## 建议操作步骤\n\n1. **纠正预期**：向商家说明 2026-11-10 起到账时效为 T+2（含资金风控复核），重试次数为 5 次、间隔 10 分钟；不要再按 T+1 或 3 次重试判断“异常”或“剩余机会” [Doc:notice_20261110_withdraw#body]。\n2. **区分失败类型**：先确认失败原因是否为银行卡信息错误。若是，则不计入自动重试次数，指导商家修正卡信息后重新发起提现 [Wiki:sop_payment_withdraw] 第 7 条。\n3. **排查风控叠加**：核查该笔提现是否因账号异动、换绑银行卡或交易异常进入人工审核。若已进入，按 1-3 个工作日审核时效告知商家，并说明审核期间资金冻结、可见不可提 [Wiki:sop_payment_withdraw] 第 5、6 条。\n4. **核对余额与额度**：如商家质疑可提金额，按“已结算金额 − 待售后金额 − 违规冻结金额”核算；单笔或单日超 50 万元时，提示提前 1 个工作日预约大额通道 [Wiki:sop_payment_withdraw] 第 2、3 条。\n5. **时效承诺边界**：仅按规则明示的 T+2、1-3 个工作日等口径答复，不承诺规则之外的时效。\n\n> 说明：知识库未覆盖“提现自动重试 5 次全部耗尽后资金的具体回退/处理流程”的规则条款（工单 [Doc:TK-20261208-405#summary] 仅提及存在资金回退机制，规则正文未明示）。如需向商家给出该环节的确定口径，请补充对应规则或由支付结算侧确认。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "payment",
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_payment_withdraw",
+        "sop_it_webhook"
+      ],
+      "rag_query": "提现到账时间 T+1 变为 T+2 原因；Webhook 消息推送自动重试次数规则 3 次",
+      "reason": "提现到账时效属支付结算规则，重试次数属开放平台推送规则，均需查现行词条并对照具体变更场景",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Wiki:sop_payment_withdraw",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9948404431343079,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8021,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 819,
+        "cold": 2782,
+        "history": 3406
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59153,
+        "history": 110655
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4380,
+      "session_prefix_ratio": 0.546066575239995,
+      "session_prefix_sha": "f5428bde999f78f7",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 47418.2,
+    "error": ""
+  }
+}

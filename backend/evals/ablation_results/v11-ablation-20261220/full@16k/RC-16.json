@@ -1,0 +1,137 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T12:01:27.430233+00:00",
+  "finished_at": "2026-12-20T12:01:51.357340+00:00",
+  "result": {
+    "qid": "RC-16",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261120_coupon"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2603,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 765,
+        "cold": 0,
+        "history": 729
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1293,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 1797,
+      "session_prefix_ratio": 0.6903572800614676,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1831.97,
+      "ttft_ms": 6341.79,
+      "prompt_tokens": 1815,
+      "completion_tokens": 1265,
+      "cached_tokens": 1536,
+      "cache_miss_tokens": 279,
+      "reasoning_tokens": 352,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "准确说明跨店满减与店铺券互斥、不可叠加，并分别给出满减分摊与券按实付比例退回且已核销不返还的现行规则，未使用已废止叠加条款，无编造内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n按现行规则，**\"跨店满减 + 店铺券\"同时使用的情形本身不应出现**——两者互斥，买家结算时须二选一，不可叠加 [Wiki:sop_marketing_coupon]。因此该订单属于异常订单，**知识库未覆盖\"两者被同时核销后如何退款\"的处理口径**，不能直接套用满减分摊或优惠券退款公式给出确定金额。\n\n若核实后订单实际只享受了其中一种优惠，则分别按下列规则计算：\n- 实际为**跨店满减**订单：按各商品实付金额占比分摊满减，部分退款仅退该单品分摊的优惠部分 [Wiki:sop_marketing_fullreduce]；\n- 实际为**店铺券**订单：退款按实付比例退回，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]。\n\n## 依据条款\n\n1. **互斥规则**：跨店满减活动与店铺优惠券互斥，买家结算时须二选一，不可叠加使用，且不再采用\"先计算满减后核销优惠券\"的方式 [Wiki:sop_marketing_coupon]（该规则更新日期为 2026-11-20）。\n2. **满减分摊算法**：满减优惠按各商品实付金额占比分摊到单品；部分退款时仅退还该单品分摊的优惠部分 [Wiki:sop_marketing_fullreduce]。\n3. **满减退款计算**：单品退款金额 = 单品实付价 − 该单品分摊的满减优惠；退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Wiki:sop_marketing_fullreduce]。\n4. **满减计算示例**：订单含 A 商品 60 元、B 商品 90 元，使用跨店每满 100 减 30：A 分摊 12 元、B 分摊 18 元；仅退 A 时退款金额 = 60 − 12 = 48 元 [Wiki:sop_marketing_fullreduce]。\n5. **券的退款处理**：退款时按实付比例退回，已核销的券不再返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]。\n6. **券不可抵扣运费** [Wiki:sop_marketing_coupon]。\n\n## 建议操作步骤\n\n1. **先核单，确认优惠实际核销形态**：调取订单优惠明细，确认该单究竟是\"跨店满减\"还是\"店铺券\"生效，还是两者同时被计入。这一步是后续计算的前提，因为互斥规则下两者不应并存 [Wiki:sop_marketing_coupon]。\n2. **若仅一种优惠生效**：\n   - 跨店满减订单：按\"单品实付价 − 该单品分摊满减\"计算退款，分摊按各商品实付金额占比；门槛不再满足也不追回其余商品 [Wiki:sop_marketing_fullreduce]。\n   - 店铺券订单：按实付比例退回，已核销的券不返还（过期前系统退还的除外）[Wiki:sop_marketing_coupon]。\n   - 两种情形下券均不可抵扣运费 [Wiki:sop_marketing_coupon]。\n3. **若确认两者被同时核销**：暂停按上述任一公式出退款金额，作为异常订单升级至营销规则/产品侧核查（互斥校验为何未拦截），由规则方给出该异常场景的退款口径后再执行退款。\n\n## 知识库未覆盖的部分\n\n以下信息缺失，无法据现有知识给出确定结论：\n- 互斥优惠被同时核销的**异常订单退款口径**（是否按某一优惠优先、是否需追回、由谁承担差额）——知识库无相关条款；\n- 该异常场景的**处理时效与责任归属**——证据未载明；\n- 该订单**实际核销的优惠类型与金额明细**——需从订单数据中调取，知识库无法提供。\n\n（本次未返回可引用的检索证据片段，以上仅依据 Wiki 规则作答。）",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "marketing",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_marketing_coupon",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "跨店满减与店铺券叠加后部分退款优惠分摊计算",
+      "reason": "询问优惠券叠加与满减退款分摊的规则定义，属宏观规则类，已在营销域子索引中命中对应词条",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Wiki:sop_marketing_fullreduce"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2603,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 765,
+        "cold": 0,
+        "history": 729
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9050,
+        "history": 14374
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 1797,
+      "session_prefix_ratio": 0.6903572800614676,
+      "session_prefix_sha": "477149651905d30a",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 43621.0,
+    "error": ""
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:00:00.418736+00:00",
+  "finished_at": "2026-12-20T09:00:21.838211+00:00",
+  "result": {
+    "qid": "RC-17",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_api_gateway"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1813,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 422,
+        "cold": 0,
+        "history": 377
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 653,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1362,
+      "session_prefix_ratio": 0.7512410369553226,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3333.89,
+      "ttft_ms": 3335.32,
+      "prompt_tokens": 1342,
+      "completion_tokens": 552,
+      "cached_tokens": 1024,
+      "cache_miss_tokens": 318,
+      "reasoning_tokens": 63,
+      "attempts": 2
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖 60 QPS 阈值、429 须带 Retry-After（秒）及退避重试、大促预案等全部要点，未引用已废止的 100 QPS 旧条款，所有陈述均有证据依据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自 2026-12-01 起，开放平台单应用（按 app_key 维度）限流阈值为 **60 QPS**；触发限流时返回 **429 状态码**，且响应必须携带 **Retry-After 头（单位为秒）** [Wiki:sop_api_gateway]。\n\n## 依据条款\n\n1. **限流维度**：按应用（app_key）维度限流，不按接口细分；大促预案另有规定的除外 [Wiki:sop_api_gateway]。\n2. **常规阈值**：读接口与写接口共享应用级配额 [Wiki:sop_api_gateway]。\n3. **阈值与响应契约**：自 2026-12-01 起，单应用限流阈值为 60 QPS；触发限流时返回 429 状态码，且响应必须携带 Retry-After 头（单位为秒）[Wiki:sop_api_gateway]。\n4. **大促期间调整**：大促期间按预案动态下调阈值，并提前 72 小时通过站内信公告 [Wiki:sop_api_gateway]。\n\n## 建议操作步骤\n\n1. **核对生效版本**：确认当前适用的是 2026-12-01 起生效的 60 QPS 阈值；若处于大促期间，需查看站内信公告的预案阈值（提前 72 小时发布），以公告值为准 [Wiki:sop_api_gateway]。\n2. **客户端退避重试**：遇到 429 时，按响应头中 Retry-After 的值退避重试，不要立即重发请求 [Wiki:sop_api_gateway]。\n3. **配额核算**：注意读接口与写接口共享同一应用级配额，需合并计算调用量，避免读写互相挤占 [Wiki:sop_api_gateway]。\n4. **申请提额**：若持续触发限流，可通过工单提交业务说明申请配额提升 [Wiki:sop_api_gateway]。\n\n> 说明：本次知识库仅覆盖上述限流规则，未提供具体接口级阈值、大促预案的具体下调数值或提额审批时效；如需这些信息，需另行查询大促预案公告或工单流程文档。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_api_gateway"
+      ],
+      "rag_query": "开放平台 API 网关单应用限流阈值 触发限流返回 429",
+      "reason": "该问题询问开放平台网关限流的现行规则与触发后的返回结果，属于规则定义类问题，因此直接选用开放平台的 API 网关限流词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_api_gateway"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1813,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 422,
+        "cold": 0,
+        "history": 377
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28182,
+        "history": 70651
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1362,
+      "session_prefix_ratio": 0.7512410369553226,
+      "session_prefix_sha": "25885c8c148b660b",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 40683.0,
+    "error": ""
+  }
+}

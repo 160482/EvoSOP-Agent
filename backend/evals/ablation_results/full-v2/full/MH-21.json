@@ -1,0 +1,111 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:52:36.319179+00:00",
+  "finished_at": "2026-12-18T03:53:07.753924+00:00",
+  "result": {
+    "qid": "MH-21",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#3.2",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:TK-20261207-603#summary",
+        "Doc:sop_it_webhook_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9842664003372192,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7137,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3473,
+        "history": 3293
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1629,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "覆盖全部参考要点且正确区分已废止的固定间隔旧规与指数退避新规，仅个别操作建议（按消息 ID 幂等去重、落库解耦）超出证据，属实务建议而非编造规则。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自建系统接入 Webhook 消息推送有三项硬性要求：**3 秒内返回 2xx**、**携带签名头并验签**、**失败消息进入重试队列**。推送失败后，现行规则（2026-12-05 起生效）按**指数退避 1/2/4/8/16 分钟重试共 5 次**，**每次重试都会重新计算签名（时间戳更新）**；重试耗尽后消息被丢弃，可通过开放平台“消息补偿”接口按时间窗拉取兜底。\n\n> 说明：Wiki 索引中仅收录“运费险理赔与运费承担规则”“延迟发货判定与赔付规则”两个词条，**未覆盖 Webhook 推送主题**；以下结论全部依据检索证据中的《消息推送 Webhook 重试规则》及其升级公告。\n\n---\n\n## 依据条款\n\n### 一、接入硬性要求\n\n| 要求 | 内容 | 依据 |\n|---|---|---|\n| 适用范围 | 适用于订单/售后/物流消息通过 Webhook 推送到商家自建系统的失败重试 | [Doc:sop_it_webhook_v1#sec:2] |\n| 响应时限 | 接收端须在 **3 秒内返回 2xx**；超时或非 2xx 视为推送失败 | [Doc:sop_it_webhook_v1#2.1] |\n| 签名验签 | 推送消息带签名头 **X-Evosop-Signature**，接收端应验签 | [Doc:sop_it_webhook_v1#2.2] |\n\n### 二、失败重试机制（注意新旧规则切换）\n\n- **现行规则（2026-12-05 生效）**：推送失败重试改为**指数退避**——失败后按 **1/2/4/8/16 分钟**重试共 **5 次**，每次重试重新计算签名（时间戳更新）[Doc:notice_20261205_webhook#body]。\n- **已废止的旧条款**：原第 3.2 条“固定间隔 5 分钟重试，最多重试 5 次后丢弃该消息”自生效日起停止适用 [Doc:notice_20261205_webhook#body][Doc:sop_it_webhook_v1#3.2]。\n- **重试顺序**：失败消息进入重试队列，按**先进先出**顺序重试 [Doc:sop_it_webhook_v1#3.1]。\n- **变更原因与佐证**：固定 5 分钟间隔在短时网络抖动场景恢复过慢；工单记录显示某商家网络抖动 20 分钟，旧固定间隔策略重试耗尽导致丢消息，处置即为同步指数退避新策略与消息补偿接口兜底 [Doc:notice_20261205_webhook#body][Doc:TK-20261207-603#summary]。\n\n### 三、重试时的签名处理\n\n- 每次重试**重新计算签名，时间戳更新** [Doc:notice_20261205_webhook#body]。\n- 接收端对每次推送（含重试）均应使用 `X-Evosop-Signature` 验签 [Doc:sop_it_webhook_v1#2.2]。\n\n### 四、重试耗尽后的兜底\n\n- 重试耗尽丢弃的消息，可通过开放平台**“消息补偿”接口按时间窗拉取** [Doc:sop_it_webhook_v1#sec:3]。\n\n---\n\n## 建议操作步骤\n\n1. **接口改造**：确保接收端在 **3 秒内返回 2xx**，超时或非 2xx 会被判定为推送失败 [Doc:sop_it_webhook_v1#2.1]；建议将消息落库与业务处理解耦，先快速应答再异步处理。\n2. **验签逻辑**：按 `X-Evosop-Signature` 头实现验签 [Doc:sop_it_webhook_v1#2.2]；**验签必须使用本次推送携带的时间戳重新计算**，不能缓存首次签名结果，否则重试消息会验签失败 [Doc:notice_20261205_webhook#body]。\n3. **重试窗口评估**：按指数退避 1/2/4/8/16 分钟（共 5 次）评估自身系统的可恢复时长，避免网络抖动期间消息耗尽丢弃 [Doc:notice_20261205_webhook#body]。\n4. **幂等设计**：重试队列按先进先出重试 [Doc:sop_it_webhook_v1#3.1]，同一条消息可能多次到达，接收端需按消息 ID 做幂等去重。\n5. **补偿兜底**：对接开放平台“消息补偿”接口，对重试耗尽丢弃的消息按时间窗拉取补齐 [Doc:sop_it_webhook_v1#sec:3]。\n6. **口径同步**：如商家侧仍按“固定 5 分钟间隔”理解重试机制，需同步为指数退避新规，避免误判消息丢失时点 [Doc:notice_20261205_webhook#body][Doc:TK-20261207-603#summary]。\n\n---\n\n**知识库未覆盖部分**：签名算法的具体计算方式（如签名串拼接规则、密钥获取方式）、消息补偿接口的时间窗上限与调用参数、重试队列的并发/超时细节，检索证据中均未给出，需另行查阅开放平台接口文档或向平台技术支持确认。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "Webhook 消息推送接入硬性要求 推送失败重试机制 重试时签名处理方式",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_it_webhook_v1#sec:2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#3.2",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:TK-20261207-603#summary",
+        "Doc:sop_it_webhook_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9842664003372192,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7137,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 3473,
+        "history": 3293
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 15256
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 55582.8,
+    "error": ""
+  }
+}

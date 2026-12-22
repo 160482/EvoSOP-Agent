@@ -1,0 +1,145 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:04:17.065196+00:00",
+  "finished_at": "2026-12-20T09:04:55.260773+00:00",
+  "result": {
+    "qid": "MH-22",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Doc:notice_20261120_coupon#body",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:TK-20261121-302#summary",
+        "Wiki:sop_marketing_fullreduce",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9896503686904907,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 9120,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 3401,
+        "history": 3940
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1887,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4897,
+      "session_prefix_ratio": 0.5369517543859649,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 3605.87,
+      "ttft_ms": 10514.36,
+      "prompt_tokens": 6456,
+      "completion_tokens": 1813,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5944,
+      "reasoning_tokens": 507,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复完整覆盖三项参考要点（2026-11-20起互斥二选一、页面/话术明示义务、1张平台券+1张店铺券及店铺券与商品券互斥），并正确识别旧3.3条已废止不得引用；所有引用来源均见于证据摘录，对页面未明示纠纷判定未编造结论而是明确说明知识库缺口并建议上报。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不能一起用。** 按现行规则，跨店满减与店铺优惠券**互斥**，买家结算时须**二选一**，不再采用“先计算满减再核销优惠券”的方式。客服话术必须按 2026-11-20 生效的新规口径回答，**不得再沿用“可叠加、先满减后核券”的旧话术**。\n\n关于“页面未写清楚产生纠纷如何判”：**知识库未覆盖该问题的明确判定条款**——现有材料仅提示商家负有页面明示义务，未给出页面未明示情形下的纠纷判定标准或责任归属规则，因此无法给出确定结论（详见下文“知识缺口”）。\n\n---\n\n## 依据条款\n\n**1. 现行叠加规则（核心口径）**\n- 跨店满减活动与店铺优惠券互斥，买家结算时须二选一，不可叠加使用，不再采用先计算满减后核销优惠券的方式 [Wiki:sop_marketing_coupon]（第 3.3 条）。\n- 同一订单最多使用 1 张平台券 + 1 张店铺券 [Wiki:sop_marketing_coupon]（第 3.1 条）——即“平台券 + 店铺券”可以同用，但“跨店满减 + 店铺券”不行，两者不要混淆。\n- 店铺券与商品券互斥，不可同时使用 [Wiki:sop_marketing_coupon]（第 3.2 条）。\n- 券不可抵扣运费 [Wiki:sop_marketing_coupon]（第 3.4 条）。\n- 店铺券、商品券仅限本店使用，由商家出资（平台补贴活动除外）[Wiki:sop_marketing_coupon]（第 2.2 条）。\n\n**2. 旧条款已废止，不得作为话术依据**\n- 原第 3.3 条“跨店满减与单张店铺优惠券可同时叠加使用，结算时先计算满减再核销优惠券”已被 2026-11-20 生效的调整公告修改并停止适用 [Doc:notice_20261120_coupon#body]；该旧条文（sop_marketing_coupon_v2#3.3，2026-07-15）仅作留档，不得作为现行规则引用 [Doc:sop_marketing_coupon_v2#3.3]。\n- 同类争议已有先例：买家按旧规则预期“先满减后用券”，结算时无法叠加；根因为**叠加关系已改为互斥、商家话术未同步更新**，处置口径为“提供新规生效时间与话术口径，提示页面明示义务” [Doc:TK-20261121-302#summary]。\n\n**3. 若纠纷涉及退款金额（补充口径）**\n- 满减优惠按各商品实付金额占比分摊到单品；部分退款仅退还该单品分摊的优惠部分；单品退款金额 = 单品实付价 − 该单品分摊的满减优惠；退款导致满减门槛不再满足的，其余商品仍按原分摊执行，不追回 [Wiki:sop_marketing_fullreduce]（第 2.1、2.2、3.1、3.2 条）。\n- 价保补差基数需计入跨店满减分摊优惠，按分摊价计算 [Doc:sop_marketing_priceprotect_v1#3.2]；相关工单确认买家差价算法正确 [Doc:TK-20261126-303#summary]。\n\n---\n\n## 建议操作步骤\n\n**一、客服话术（拍前咨询场景）**\n1. 明确回答“不可叠加”：跨店满减与店铺优惠券互斥，结算时只能二选一，系统不会先算满减再核券。\n2. 说明生效时间：该口径自 **2026-11-20** 起执行，此前旧规则已停止适用 [Doc:notice_20261120_coupon#body]。\n3. 主动给出可叠加组合，避免买家误解：同一订单最多 1 张平台券 + 1 张店铺券；店铺券与商品券不可同用；券不抵扣运费 [Wiki:sop_marketing_coupon]。\n4. 提示买家以结算页实际可选优惠为准，并建议商家在商品详情页/活动页明示互斥关系（工单处置要求“提示页面明示义务”）[Doc:TK-20261121-302#summary]。\n5. 禁止使用旧话术“先满减后核券”，并同步检查店铺客服快捷话术、详情页文案是否仍为旧口径。\n\n**二、页面未明示引发纠纷的处理**\n1. 可先按现行规则口径向买家解释互斥关系与生效时间，并核对结算页是否已正确展示二选一。\n2. 同步排查店铺页面/活动说明是否存在旧规则残留文案，及时修正（对应工单根因“话术未同步更新”）[Doc:TK-20261121-302#summary]。\n3. 若纠纷涉及退款金额，按满减分摊规则核算并解释 [Wiki:sop_marketing_fullreduce]。\n4. 涉及责任归属或赔付判定的，**不得自行承诺结论或时效**，需按平台纠纷处理流程上报，以规则明示口径为准。\n\n---\n\n## 知识缺口（需补充确认）\n\n- 知识库**未覆盖**“页面未明示优惠互斥关系时纠纷如何判定、责任由谁承担、是否构成商家违规”的判定条款；现有材料仅有“提示页面明示义务”的处置提示 [Doc:TK-20261121-302#summary]。\n- 缺少的信息包括：页面明示义务的具体规则条款（如商品详情页/活动页信息披露要求）、纠纷判定与责任划分标准、以及对应的处罚/赔付口径。建议向营销活动规则归口部门确认后再对外答复。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "marketing",
+        "compliance"
+      ],
+      "wiki_topics": [
+        "sop_marketing_coupon",
+        "sop_marketing_fullreduce"
+      ],
+      "rag_query": "跨店满减与店铺券能否叠加使用 客服话术 页面未明确说明 纠纷判定",
+      "reason": "需先依据优惠券叠加与跨店满减规则确认能否同享，再检索页面未写清时的纠纷判定与客服口径。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_coupon",
+        "Doc:notice_20261120_coupon#body",
+        "Doc:sop_marketing_coupon_v2#3.3",
+        "Doc:TK-20261121-302#summary",
+        "Wiki:sop_marketing_fullreduce",
+        "Doc:sop_marketing_priceprotect_v1#3.2",
+        "Doc:TK-20261126-303#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9896503686904907,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 9120,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 765,
+        "cold": 3401,
+        "history": 3940
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27858,
+        "history": 66737
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4897,
+      "session_prefix_ratio": 0.5369517543859649,
+      "session_prefix_sha": "7ca5f451856c92c9",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 73348.9,
+    "error": ""
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:38:32.633460+00:00",
+  "finished_at": "2026-12-18T03:39:00.307460+00:00",
+  "result": {
+    "qid": "RC-08",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:TK-20261111-401#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9967103004455566,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 6152,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2951,
+        "history": 2830
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1456,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖新规要点：到账时效从 T+1 延长为 T+2，并增加资金风控复核；自动重试 5 次、每次间隔 10 分钟；原因是银行通道升级后 T+1 达成率下降。回复还明确把旧条款（重试 3 次、T+1 到账）标注为已废止。所有引用来源都能在证据摘录中找到依据，没有编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **到账时效由 T+1 调整为 T+2**：自 2026-11-10 起生效，原因是银行通道升级后 T+1 达成率下降，同时新增一道资金风控复核环节，因此延长到账时效 [Doc:notice_20261110_withdraw#body]。\n2. **自动重试次数已不是 3 次，而是 5 次**（每次间隔 10 分钟）。原“重试 3 次、T+1 到账”的旧条款已随公告生效停止适用 [Doc:notice_20261110_withdraw#body]。\n3. 若商家仍按旧规则（T+1、3 次）判断异常或剩余机会，属于按已废止条款误判，需按新规解释 [Doc:TK-20261117-402#summary][Doc:TK-20261208-405#summary]。\n\n> 说明：本问题在 Wiki 词条（仅收录运费险理赔、延迟发货赔付）中**未覆盖**，以下结论均依据检索到的公告与规则文档。\n\n## 依据条款\n\n| 事项 | 现行规则 | 依据 |\n|---|---|---|\n| 到账时效 | T+2（增加一道资金风控复核） | [Doc:notice_20261110_withdraw#body] |\n| 变更原因 | 银行通道升级后 T+1 达成率下降，延长时效并增加重试次数以提升成功率 | [Doc:notice_20261110_withdraw#body] |\n| 自动重试 | 5 次，每次间隔 10 分钟 | [Doc:notice_20261110_withdraw#body] |\n| 旧条款（已废止） | “提现失败后系统自动重试 3 次，每次间隔 10 分钟，资金于 T+1 日内到账” | [Doc:sop_payment_withdraw_v1#2.3]（原文留档于 [Doc:notice_20261110_withdraw#body]） |\n| 重试次数例外 | 银行卡信息错误导致的失败**不占用**重试次数，修正后可重新发起 | [Doc:sop_payment_withdraw_v1#sec:3] |\n| 风控审核叠加 | 触发风控（账号异动/换绑银行卡/交易异常）的提现进入人工审核，时效 1-3 个工作日 | [Doc:sop_payment_withdraw_v1#3.1] |\n\n同类工单佐证：\n- 商家按旧规则预期 T+1、第 2 天未到账来电催办，根因为时效已调整为 T+2 [Doc:TK-20261117-402#summary]；\n- 换绑银行卡触发风控人工审核，商家对审核时效与重试机制叠加关系理解有误，处置为解释新版 T+2、5 次 [Doc:TK-20261111-401#summary]；\n- 连续第 4 次失败时商家按旧规则（3 次）误判仅剩最后一次机会，处置为同步新规 5 次及耗尽后资金回退机制 [Doc:TK-20261208-405#summary]。\n\n## 建议操作步骤\n\n1. **先确认提现发起时间**：若在 2026-11-10 及之后发起，一律按 T+2、5 次重试口径答复；生效日前发起且仍按旧规则的，按公告“生效日起按新规则执行，旧条款同时停止适用”处理 [Doc:notice_20261110_withdraw#body]。\n2. **核对是否触发风控审核**：如为换绑银行卡、账号异动、交易异常等情形，需说明提现进入人工审核、时效 1-3 个工作日，与自动重试机制叠加，不能仅按 T+2 承诺到账 [Doc:sop_payment_withdraw_v1#3.1][Doc:TK-20261111-401#summary]。\n3. **核对失败原因**：若失败原因为银行卡信息错误，告知商家该失败不占用重试次数，修正信息后可重新发起 [Doc:sop_payment_withdraw_v1#sec:3]。\n4. **纠正商家预期**：明确告知“重试 3 次、T+1 到账”已废止，现行是 5 次重试（间隔 10 分钟）、T+2 到账，避免其按旧规则误判异常或剩余机会 [Doc:notice_20261110_withdraw#body][Doc:TK-20261208-405#summary]。\n5. **如商家对调整有异议**：公告载明可在生效日前通过商家后台提交异议工单；生效日后按新规则执行 [Doc:notice_20261110_withdraw#body]。\n6. **知识库缺口反馈**：Wiki 未收录提现相关词条，建议补充“商家提现规则（含 2026-11-10 变更）”词条，以便后续排障直接引用。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "提现到账时间由 T+1 调整为 T+2 的原因；提现失败自动重试次数是否为 3 次",
+      "reason": "Wiki 目录仅含运费险理赔与延迟发货规则，均与提现到账时效和自动重试无关，因此遵循无相关主题时必须走 rag。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:TK-20261111-401#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9967103004455566,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 6152,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2951,
+        "history": 2830
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 111937
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 52097.8,
+    "error": ""
+  }
+}

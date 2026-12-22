@@ -1,0 +1,105 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:20:11.555013+00:00",
+  "finished_at": "2026-12-20T07:20:45.462115+00:00",
+  "result": {
+    "qid": "NZ-09",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 4,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_aftersales_refund_only_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8290712833404541,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 15040,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 459,
+        "cold": 2796,
+        "history": 10612
+      },
+      "saved_by_masking": 8643,
+      "masked_tool_obs": 9,
+      "truncated_count": 0,
+      "output_tokens": 1124,
+      "history_input_tokens": 15938,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型完整覆盖了可提交欺诈投诉并附仲裁单号、平台核实后限制账户并评估补偿、近90天≥5次仅退款被驳回进入人工审核等要点，所引条款与工单摘要均有证据支持，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n这笔 298 元目前**没有可直接向买家强制追偿的规则依据**，知识库也未覆盖“买家称货物已丢弃”情形下的货物归属与货款追偿细则。可走的路径有两条，且相互独立：\n\n1. **对仲裁结果不服**：在结果下发后 7 日内提交二次申诉，平台 3 个工作日内复核 [Wiki:sop_aftersales_refund_only]；\n2. **买家滥用仅退款且拒不退货**：提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿 [Doc:TK-20261112-202#summary]。\n\n## 依据条款\n\n- 商家对仲裁结果不服的，可在结果下发后 7 日内提交二次申诉；平台在收到二次申诉后 3 个工作日内完成复核 [Wiki:sop_aftersales_refund_only]（同 [Doc:sop_aftersales_refund_only_v1#sec:3]）。\n- 仅退款仲裁后买家实际拒退货物、商家咨询追偿的同类工单处置口径：引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿 [Doc:TK-20261112-202#summary]。\n- 买家近 90 天内有 ≥ 5 次仅退款申请被驳回，属于历史仅退款滥用，该申请应进入人工审核 [Wiki:sop_aftersales_refund_only]（同 [Doc:sop_aftersales_refund_only_v1#3.2]）。**注**：此前对话中提到的“该买家 6 次被驳回记录”未在本次检索证据中出现，请以工单系统实际查询结果为准，勿据此对外表述。\n- 支持仅退款的条件限于：质量问题凭照片/视频凭证、金额 ≤ 10 元且退货成本高于商品价值、生鲜签收 24 小时内坏果率超 30% [Wiki:sop_aftersales_refund_only]。您这笔 298 元服装订单若仅以“有味道”为由判退，需核对当时提交的凭证是否被采信。\n\n**知识库未覆盖的部分**：买家声称货物已丢弃时货物的所有权归属、平台基金补偿的具体标准与上限、欺诈投诉单的入口与处理时效、二次申诉的具体入口路径。这些需以工单系统实际反馈为准。\n\n## 建议操作步骤\n\n1. **先核对时限**：确认仲裁结果下发日期，若在 7 日内，立即提交二次申诉，附上挂拍图等无质量问题凭证 [Wiki:sop_aftersales_refund_only]。\n2. **同步提交欺诈投诉单**：写明订单号、仲裁单号、买家“已丢弃不退货”的沟通记录截图，请求核实买家滥用行为并评估补偿 [Doc:TK-20261112-202#summary]。\n3. **补充举证材料**：发货前商品实拍、质检/进货凭证、与买家的完整聊天记录，用于证明商品无质量问题及买家拒不退货。\n4. **保留追偿权利**：在工单中明确记录损失金额 298 元及诉求（补偿或恢复货款），等待平台复核结论。\n5. **注意**：两条路径的受理入口与时效知识库未覆盖，提交前请向在线客服确认当前入口，避免超期。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "仅退款已退款 买家称商品已丢弃无法退回 货物归属与商家货款损失追偿 申诉渠道",
+      "reason": "需先对照仅退款仲裁规则确定已退款后货物处理与责任归属，再检索买家丢弃商品导致商家损失的具体处置与申诉细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_aftersales_refund_only_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8290712833404541,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 15040,
+      "budget": 16384,
+      "saved_by_masking": 8643,
+      "masked_tool_obs": 9,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 459,
+        "cold": 2796,
+        "history": 10612
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9340,
+        "history": 15231
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 54386.0,
+    "error": ""
+  }
+}

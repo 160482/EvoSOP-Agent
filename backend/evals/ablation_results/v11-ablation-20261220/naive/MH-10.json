@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:27:09.624391+00:00",
+  "finished_at": "2026-12-20T07:27:32.038206+00:00",
+  "result": {
+    "qid": "MH-10",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_freight_v1",
+        "sop_aftersales_refund_only_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9782442450523376,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 726,
+      "context_budget": 726,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 728,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "所有引用均可在证据摘录中找到依据，正确处理了超出保额 8 元按责任划分、商家担责、未投保抗辩等要点，并拒绝编造抗辩话术；但遗漏「无凭证建议协商折中」这一参考要点，且未明确「质量问题属商家责任」的定性，仅以“需凭证核实”作条件化表述。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 本单运费险保额 10 元，顺丰运费 18 元，**超出保额的 8 元按退货责任划分**：若认定为商家责任（质量问题），由商家承担；若认定为买家责任，由买家承担。\n- 买家以“质量问题”退货，并不当然等于已认定商家责任；需结合质量凭证核实。**片段未提供商家“抗辩质量问题”的具体规则、举证标准或话术，无法确定商家可如何抗辩**，只能按现有处置建议要求买家提供质量凭证。\n\n**依据**\n- `sop_aftersales_freight_v1#2.2`：超出保额部分按责任划分，商家责任商家承担，买家责任买家承担。\n- `sop_aftersales_freight_v1#2.1`：退货完成（商家签收）后运费险自动理赔，额度以保单为准（默认首重 10 元）。\n- `sop_aftersales_freight_v1#3.1`：未投保订单中商家责任（质量、错发、漏发）退货运费全额由商家承担；本单有运费险，不直接适用该条。\n- `sop_aftersales_freight_v1#4.1`：质量问题退货未投保的，商家承担全部运费，不得以“未投保”抗辩；本单已投保，该例外不直接适用。\n- `TK-20261120-203#summary`：超保额部分责任需按退货原因划分；处置为说明理赔时效与超保额责任划分，引导商家向买家索要质量凭证。\n\n**建议操作**\n1. 先确认退货原因及质量凭证，向买家索要质量问题凭证，再判断是否属于商家责任。\n2. 运费险 10 元按保单理赔；超出 10 元的 8 元，待责任认定后由责任方承担。\n3. 若质量问题成立，商家承担超出的 8 元；若认定为买家责任，则由买家承担。\n4. 关于“商家如何抗辩质量问题”，现有片段不足以给出确定规则，建议不要自行编造抗辩话术，按工单处置要求先收集质量凭证核实。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 726,
+      "budget": 726,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 40189.2,
+    "error": ""
+  }
+}

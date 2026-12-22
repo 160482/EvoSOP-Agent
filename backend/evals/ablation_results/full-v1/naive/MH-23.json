@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:06:33.687830+00:00",
+  "finished_at": "2026-12-18T03:06:50.349053+00:00",
+  "result": {
+    "qid": "MH-23",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_license_v1",
+        "TK-20261124-502"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9932470321655273,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 972,
+      "context_budget": 972,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 398,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复忠实引用工单摘要中的15天缓冲期与自动恢复机制，未编造任何规则或来源；但遗漏了缓冲期内补传新证审核2个工作日自动恢复、临期30天推送提醒及平台不承担销量损失等参考要点，未能给出完整处理路径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "**结论**：根据现有片段，食品经营许可证过期会触发类目商品下架，但存在 **15 天缓冲期与自动恢复机制**，并非过期后立即永久下架。至于“新证还要几天才办下来，这期间商品能否提前恢复”，片段未明确说明恢复触发条件，**无法确定**。\n\n**依据**：工单《资质证照临期商品被下架申诉》（2026-11-24）摘要显示：食品经营许可证过期 3 天导致类目商品被下架，商家误以为无缓冲期；处置中说明 **15 天缓冲期与自动恢复机制**，并登记提醒触达问题反馈。片段未说明是否必须等新证上传/审核通过后才恢复，也未说明缓冲期起算和恢复的具体操作。\n\n**建议操作**：\n1. 尽快办理并提交新证，避免超过 15 天缓冲期。\n2. 通过商家后台或工单确认：当前缓冲期剩余天数、自动恢复的触发条件、是否需要上传新证及审核。\n3. 若后台未显示恢复进度，提交工单并引用该工单口径，要求核实类目恢复状态。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 972,
+      "budget": 972,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 29652.5,
+    "error": ""
+  }
+}

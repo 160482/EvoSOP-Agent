@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:15:20.684325+00:00",
+  "finished_at": "2026-12-20T07:15:31.598623+00:00",
+  "result": {
+    "qid": "RC-17",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_api_gateway"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261201_apigateway"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1972,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 422,
+        "cold": 0,
+        "history": 377
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 486,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖60 QPS阈值、429状态码及Retry-After头要求，所有引用均出自sop_api_gateway证据摘录，无编造来源或已废止旧条款，并正确注明大促具体数值未给出。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n自 2026-12-01 起，开放平台**单应用（app_key）限流阈值为 60 QPS**；触发限流时返回 **429 状态码**，且响应**必须携带 Retry-After 头（单位为秒）** [Wiki:sop_api_gateway]。\n\n## 依据条款\n\n- **限流维度**：按应用（app_key）维度限流，不按接口细分；大促预案另有规定的除外 [Wiki:sop_api_gateway]。\n- **常规阈值**：读接口与写接口共享应用级配额 [Wiki:sop_api_gateway]。\n- **阈值与响应契约**：自 2026-12-01 起，单应用限流阈值为 60 QPS；触发限流时返回 429 状态码，且响应必须携带 Retry-After 头（单位为秒） [Wiki:sop_api_gateway]。\n- **大促期间**：按预案动态下调阈值，并提前 72 小时通过站内信公告 [Wiki:sop_api_gateway]。\n\n## 建议操作步骤\n\n1. 客户端遇到 429 时，按响应头中 Retry-After 的值退避重试 [Wiki:sop_api_gateway]。\n2. 若持续触发限流，可通过工单提交业务说明申请配额提升 [Wiki:sop_api_gateway]。\n3. 大促前关注站内信公告，提前 72 小时获知阈值下调安排并调整调用节奏 [Wiki:sop_api_gateway]。\n\n> 说明：以上仅覆盖常规阈值；大促期间的具体下调数值需以预案公告为准，知识库未给出具体数值。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_api_gateway"
+      ],
+      "rag_query": "开放平台 API 网关限流阈值 触发限流返回错误码",
+      "reason": "该问题属于开放平台 API 网关限流规则，询问阈值和触发限流时的返回内容，直接对应 sop_api_gateway 词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_api_gateway"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1972,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 422,
+        "cold": 0,
+        "history": 377
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9374,
+        "history": 17929
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 20101.5,
+    "error": ""
+  }
+}

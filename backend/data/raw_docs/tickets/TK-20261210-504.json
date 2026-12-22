@@ -1,0 +1,90 @@
+{
+  "doc_id": "TK-20261210-504",
+  "doc_type": "ticket",
+  "title": "刷单误判申诉（真实发货凭证）",
+  "category": "店铺合规",
+  "channel": "在线客服",
+  "created_at": "2026-12-10 09:17",
+  "merchant_id": "M-61299",
+  "summary": "店铺被系统判定刷单降权，商家提交真实底单申诉",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "09:17:19",
+      "text": "你好！我们店被判定刷单 62 单，降权 30 天还扣了 3000！这些全是真实订单，我们有底单！",
+      "noise": true
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "09:17:42",
+      "text": "您好，误判申诉需要提供：快递底单、称重记录、物流轨迹三选二以上，覆盖被判定订单的 80% 以上。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "09:18:34",
+      "text": "底单有，称重记录……仓库只有大概记录行不行？",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "09:19:19",
+      "text": "称重记录非必需，但需要覆盖足够比例。您先提交底单与轨迹，平台 7 个工作日复核，复核通过后解除降权并退还扣罚。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "09:19:54",
+      "text": "7 个工作日太久了！双12马上开始，降权就没流量了，这谁顶得住？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "09:20:28",
+      "text": "已为您标记双12影响加急，复核通道会优先处理加急单。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "09:21:14",
+      "text": "那加急能多久？",
+      "noise": false
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "09:21:28",
+      "text": "加急单一般 3 个工作日出结论，请您保持电话畅通。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "09:22:20",
+      "text": "行行行，我今天就传。真是无语，去年也有一次误判，折腾了半个月才退钱。",
+      "noise": true
+    },
+    {
+      "turn": 10,
+      "speaker": "agent",
+      "ts": "09:22:43",
+      "text": "抱歉再次给您带来困扰，我们已完整记录。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": false,
+    "root_cause": "系统刷单判定疑似误伤真实订单，商家申诉材料待复核。",
+    "action": "受理申诉并标记双12加急，等待复核结论后解除降权与扣罚。",
+    "related_docs": [
+      "sop_compliance_fakesales_v1"
+    ]
+  }
+}

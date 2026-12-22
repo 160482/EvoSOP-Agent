@@ -1,0 +1,105 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T07:07:45.422604+00:00",
+  "finished_at": "2026-12-20T07:08:13.394543+00:00",
+  "result": {
+    "qid": "MH-14",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 3,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Wiki:sop_compliance_deposit",
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 4757,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1808,
+        "cold": 0,
+        "history": 1776
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1751,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "主要条款（定金全额退还、等额违约金、7日补缴逾期限制提现）均准确引用证据；但将“缺货违约金是否由保证金代扣”判为知识库未覆盖，遗漏了参考要点中“同口径代扣”的处理路径，且“违约金以实际支付定金金额为准”属无条款依据的推断。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **预售缺货时，定金必须全额退还买家，且商家还需另行支付与定金等额的违约金**（即买家共拿到：退还的定金 + 等额违约金）。这与“定金支付后不支持退款”的一般规则不同——缺货属于例外情形，按缺货违约条款处理 [Wiki:sop_marketing_presale]。\n2. **赔付代扣导致保证金余额不足的，商家须在 7 日内补缴，逾期将被限制提现**；扣罚前系统会向商家推送站内信与短信双重通知 [Wiki:sop_compliance_deposit]。\n\n## 依据条款\n\n**一、预售缺货的定金处理**\n\n- 缺货违约：商家预售缺货的，应向买家支付**与定金等额的违约金**，并**全额退还定金** [Wiki:sop_marketing_presale]（第 4.1 条）。\n- 一般规则对照：定金支付后不支持退款，七天无理由退货规则不适用于定金 [Wiki:sop_marketing_presale]（第 2.1 条）——但该条不适用于缺货违约情形，缺货时定金须退还。\n- 定金膨胀比例以商品详情页明示为准（如 100 抵 200）[Wiki:sop_marketing_presale]（第 2.2 条），计算“与定金等额”的违约金时应以买家**实际支付的定金金额**为准，而非膨胀后的抵扣额。\n- 尾款未按时支付的情形不同：未按时支付尾款的，定金不予退还，商家不得追讨差价 [Wiki:sop_marketing_presale]（第 3.2 条）——请勿与缺货情形混淆。\n\n**二、保证金余额不足的影响**\n\n- 补缴义务：赔付代扣、违规罚款导致保证金余额不足的，须在 **7 日内补缴；逾期限制提现** [Wiki:sop_compliance_deposit]（第 3.1 条）。\n- 扣罚通知：保证金扣罚前，系统向商家推送**站内信与短信双重通知** [Wiki:sop_compliance_deposit]（第 3.2 条）。\n- 代扣来源：延迟发货的赔付对象为买家，赔付款项由平台**从商家保证金中代扣** [Wiki:sop_logistics_delay]（第 4 条）。\n- 保证金标准（用于判断余额是否充足）：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元；存量店铺续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]（第 2.1–2.5 条）。\n- 退店影响：商家申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还，退还路径为原支付账户、到账时效 T+7 [Wiki:sop_compliance_deposit]（第 4.1–4.2 条）。\n\n**三、知识库未覆盖的部分（需补充确认）**\n\n- 预售缺货的违约金**是否同样由平台从保证金代扣**，知识库未明确规定；现有条款仅明确“延迟发货赔付”由保证金代扣 [Wiki:sop_logistics_delay]。若需确认缺货违约金的扣款路径，需补充该场景的扣款口径说明。\n- 预售缺货与延迟发货赔付**是否叠加适用**、以及缺货违约金是否计入“单笔赔付上限 500 元” [Wiki:sop_logistics_delay]，知识库未覆盖，不宜推定。\n- 缺货违约金的**支付时限**、买家申请入口与举证要求，知识库未覆盖。\n\n## 建议操作步骤\n\n1. **核对订单与缺货事实**：确认该订单为预售模式（定金膨胀/定金立减）、买家已支付定金金额、商品详情页明示的定金膨胀比例 [Wiki:sop_marketing_presale]。\n2. **退还定金**：按买家实际支付的定金金额**全额退还**，不得以“定金不退”为由拒绝 [Wiki:sop_marketing_presale]。\n3. **支付违约金**：另行向买家支付**与定金等额的违约金** [Wiki:sop_marketing_presale]；因扣款路径知识库未明确，建议先与平台确认该笔违约金是否走保证金代扣，避免重复或漏付。\n4. **关注保证金余额**：查看当前保证金余额与所属类目标准（3000/8000/20000 元）[Wiki:sop_compliance_deposit]；若因代扣导致余额不足，**在 7 日内完成补缴**，避免逾期被限制提现 [Wiki:sop_compliance_deposit]。\n5. **留意通知**：扣罚前系统会发站内信与短信双重通知，及时查收并留存记录 [Wiki:sop_compliance_deposit]。\n6. **如同时存在延迟发货争议**：按“商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证”提交，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]；若属不可抗力，须在事件发生后 **24 小时内**完成报备 [Wiki:sop_logistics_delay]。\n7. **如对规则调整有异议**：可在生效日前通过商家后台提交异议工单 [Wiki:sop_compliance_deposit][Wiki:sop_logistics_delay]；生效日起一律按现行标准执行。",
+    "routing": {
+      "route": "wiki",
+      "wiki_topics": [
+        "sop_marketing_presale",
+        "sop_compliance_deposit",
+        "sop_logistics_delay"
+      ],
+      "rag_query": "",
+      "reason": "问题涉及预售定金处理、缺货赔付及保证金余额不足影响，均属于现行规则定义，需查阅预售、保证金和延迟发货相关词条。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_marketing_presale",
+        "Wiki:sop_compliance_deposit",
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 4757,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 1808,
+        "cold": 0,
+        "history": 1776
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58186,
+        "history": 111372
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 51277.8,
+    "error": ""
+  }
+}

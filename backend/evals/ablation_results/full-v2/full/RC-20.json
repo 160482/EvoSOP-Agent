@@ -1,0 +1,107 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:49:25.678819+00:00",
+  "finished_at": "2026-12-18T03:50:05.026550+00:00",
+  "result": {
+    "qid": "RC-20",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9818722605705261,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5741,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2700,
+        "history": 2670
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1274,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "覆盖指数退避与每次重试重算签名等全部要点，且明确旧固定间隔条款已废止；仅验签失败应返回非2xx并进入重试的建议属轻度推断，证据未直接规定。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **重试时签名不会\"沿用旧签名\"，而是每次重试都重新计算签名（时间戳更新）**。自 2026-12-05 起，Webhook 推送失败重试改为指数退避（1/2/4/8/16 分钟，共 5 次），且**每次重试重新计算签名、更新时间戳** [Doc:notice_20261205_webhook#body]。因此接收端若仍用首次推送时的旧签名/旧时间戳去验签，就会出现验签失败——这是接收端验签逻辑未随新规适配所致，而非签名\"失效\"。\n2. 原\"固定间隔 5 分钟重试\"的第 3.2 条旧条款已随公告生效停止适用 [Doc:notice_20261205_webhook#body]，不要再按旧口径判断重试节奏。\n3. **关于\"验签失败\"的专门处置流程（如时间戳容差窗口、验签失败是否单独计数等），知识库未覆盖**，现有规则仅规定了签名头与验签义务、推送失败判定与重试/补偿机制，缺少验签失败场景的细则。\n\n## 依据条款\n\n- 变更后重试规则：推送失败重试改为指数退避，失败后按 1/2/4/8/16 分钟重试共 5 次，**每次重试重新计算签名（时间戳更新）**；生效日期 2026-12-05，旧第 3.2 条（固定 5 分钟间隔、最多 5 次后丢弃）同时停止适用 [Doc:notice_20261205_webhook#body]。\n- 推送要求：推送消息带签名头 `X-Evosop-Signature`，**接收端应验签** [Doc:sop_it_webhook_v1#2.2]。\n- 失败判定：接收端须在 3 秒内返回 2xx；**超时或非 2xx 视为推送失败** [Doc:sop_it_webhook_v1#2.1]。\n- 重试队列：失败消息进入重试队列，按先进先出顺序重试 [Doc:sop_it_webhook_v1#3.1]。\n- 兜底补偿：重试耗尽丢弃的消息可通过开放平台\"消息补偿\"接口按时间窗拉取 [Doc:sop_it_webhook_v1#sec:3]。\n- 同类案例参考：商家自建系统网络抖动 20 分钟，按旧固定间隔重试导致消息重试耗尽被丢弃；处置为同步指数退避新策略 + 消息补偿接口兜底 [Doc:TK-20261207-603#summary]。\n\n## 建议操作步骤\n\n1. **核对接收端验签实现**：确认验签使用的是**当次请求携带的 `X-Evosop-Signature` 签名头及其对应时间戳**，而不是缓存首次推送的签名或时间戳；每次重试都应重新取头验签 [Doc:notice_20261205_webhook#body][Doc:sop_it_webhook_v1#2.2]。\n2. **确认重试节奏已按新规**：排查日志中重试间隔是否为 1/2/4/8/16 分钟（而非固定 5 分钟），以判断是否仍受旧策略影响 [Doc:notice_20261205_webhook#body]。\n3. **验签失败时的返回约定**：若验签不通过，接收端应返回非 2xx（或超时），该次推送即按\"推送失败\"进入重试队列 [Doc:sop_it_webhook_v1#2.1][Doc:sop_it_webhook_v1#3.1]；同时排查是否因时间戳更新导致本地校验逻辑误判。\n4. **重试耗尽后的兜底**：若消息已重试 5 次耗尽被丢弃，通过开放平台\"消息补偿\"接口按时间窗拉取补回 [Doc:sop_it_webhook_v1#sec:3][Doc:TK-20261207-603#summary]。\n5. **需补充确认的信息**：验签失败的具体判定口径（时间戳容差、是否单独计数、是否影响重试次数）知识库未覆盖，建议向平台/IT 运维侧确认后再固化到内部 SOP。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "Webhook 失败重试 消息签名失效 时间戳变化 验签失败 处理方式",
+      "reason": "问题属于 Webhook 重试与验签失败的具体技术排障，Wiki 目录仅有运费险与延迟发货两个主题，无相关内容，需走 RAG 检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261205_webhook#body",
+        "Doc:sop_it_webhook_v1#2.2",
+        "Doc:sop_it_webhook_v1#2.1",
+        "Doc:sop_it_webhook_v1#3.1",
+        "Doc:sop_it_webhook_v1#sec:3",
+        "Doc:TK-20261207-603#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9818722605705261,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5741,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2700,
+        "history": 2670
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 16034
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 74603.0,
+    "error": ""
+  }
+}

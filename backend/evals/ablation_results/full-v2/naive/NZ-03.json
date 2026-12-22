@@ -1,0 +1,80 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:34:24.450497+00:00",
+  "finished_at": "2026-12-18T03:34:57.603493+00:00",
+  "result": {
+    "qid": "NZ-03",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_address_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.967556893825531,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 17634,
+      "context_budget": 17634,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 17016
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 649,
+      "history_input_tokens": 17016,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 2.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "《发货前地址修改规则》4. 处理流程：商家端收到拦截请求后 24 小时内响应，逾期视为同意拦截（证据摘录中该规则仅收录 1、2.1、2.2、3.1 条，无第 4 条）",
+        "《发货前地址修改规则》3.2：因修改地址产生的新增运费由发起方承担（商家原因除外）——该条款编号及“商家原因除外”的限定在证据中不存在，运费承担内容仅见于工单 TK-20261110-103 摘要"
+      ],
+      "rationale": "主要排障路径与四项参考要点均已覆盖，但回复虚构了《发货前地址修改规则》第 4 条（24 小时响应、逾期视为同意拦截）与 3.2 条的条款编号及除外情形，属编造规则细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：不能直接改地址。订单已交给快递、进入发货流程后，需由商家联系快递拦截包裹退回，再按新地址重新发货；若该单尚未产生揽收扫描，则仍属“未发货”，买家可自行修改地址（每日限 3 次）。因此第一步是先确认该单有没有揽收扫描记录。\n\n**依据**：\n- 《发货前地址修改规则》2.1：订单未发货（无揽收扫描）时，买家可自行修改地址，每日限 3 次。\n- 《发货前地址修改规则》2.2：订单已进入发货流程的，需联系商家拦截包裹后重新发货。\n- 《发货前地址修改规则》4. 处理流程：商家端收到拦截请求后 24 小时内响应，逾期视为同意拦截。\n- 《发货前地址修改规则》3.1：修改地址不改变原承诺发货时限。\n- 《发货前地址修改规则》3.2：因修改地址产生的新增运费由发起方承担（商家原因除外）。\n- 工单 TK-20261110-103：订单已揽收后买家申请改址，需走快递拦截流程；买家填写错误由买家承担新增运费。\n\n**建议操作**：\n1. 先在商家后台查该运单是否已有首次揽收扫描：无扫描 → 引导买家在订单页自助改址；已有扫描 → 走拦截。\n2. 走拦截时，在 24 小时内响应拦截请求，联系快递做拦截退回，退回后按新地址重新发货。\n3. 提前告知买家：改址不延长原承诺发货时限；拦截/重新发货产生的新增运费由发起方承担，若为买家填写错误，可与买家协商由其承担，并保留沟通记录。\n4. 拦截单号与物流轨迹请在商家后台“物流管理-运单查询”自助核对，客服侧无法代查单号明细。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 17634,
+      "budget": 17634,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 17016
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 47877.1,
+    "error": ""
+  }
+}

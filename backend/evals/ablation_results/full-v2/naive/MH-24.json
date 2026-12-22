@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:34:06.350860+00:00",
+  "finished_at": "2026-12-18T03:34:28.411314+00:00",
+  "result": {
+    "qid": "MH-24",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_fakesales_v1",
+        "TK-20261210-504"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9928023219108582,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 707,
+      "context_budget": 707,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 666,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复严格依据工单摘要与刷单SOP作答，材料、7个工作日复核、降权30天+扣罚3000元及解除降权扣罚均有依据，未误引虚假宣传SOP的5日条款；仅未覆盖参考要点中的“三选二且覆盖80%订单”和加急约3个工作日等细节（证据摘录中亦未给出，故只扣准确率小分）。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n- 申诉材料：需提供**真实发货凭证**，包括**底单、称重记录、物流轨迹**。\n- 复核时限：平台**7 个工作日**复核。\n- 你提到“62 单”已达到“情节严重”标准（单量 ≥ 50 单），按规则对应**店铺降权 30 天 + 保证金扣罚 3000 元**；请核对处罚通知是否同时含保证金扣罚。\n- 无法确定：个案是否会被认定为误判、复核后是否必然解除降权/扣罚，以及“加急”是否缩短 7 个工作日时限。\n\n**依据**\n- 《刷单炒信判定与处置》申诉条款：误判申诉需提供真实发货凭证（底单、称重记录、物流轨迹），平台 7 个工作日复核。\n- 同 SOP 第 3.2 条：情节严重（单量 ≥ 50 单或涉案金额 ≥ 5 万）：店铺降权 30 天 + 保证金扣罚 3000 元。\n- 同 SOP 第 3.1 条：判定刷单的订单删除销量与评价，订单不计入活动门槛。\n- 工单摘要显示：此类申诉受理后标记加急，等待复核结论后解除降权与扣罚；但该摘要不足以确定你当前个案的处理结果或加急时限。\n\n**建议操作**\n1. 整理并提交**底单、称重记录、物流轨迹**三类真实发货凭证，确保与涉案 62 单可对应。\n2. 核对处罚通知中的**降权 30 天**及是否含**保证金扣罚 3000 元**。\n3. 提交申诉后按**7 个工作日**跟进复核结论；如已有双12加急工单，可确认加急状态，但不要据此认定时限必然缩短。\n4. 若复核认定误判，再依据复核结论申请解除降权与扣罚；若维持判定，相关订单将删除销量与评价且不计入活动门槛。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 707,
+      "budget": 707,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 38979.1,
+    "error": ""
+  }
+}

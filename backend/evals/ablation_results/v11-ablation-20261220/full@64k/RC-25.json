@@ -1,0 +1,137 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T09:01:08.166887+00:00",
+  "finished_at": "2026-12-20T09:01:37.896286+00:00",
+  "result": {
+    "qid": "RC-25",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 2,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261118_subaccount"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2685,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 849,
+        "cold": 0,
+        "history": 822
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1660,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1787,
+      "session_prefix_ratio": 0.6655493482309125,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2625.85,
+      "ttft_ms": 10016.14,
+      "prompt_tokens": 1912,
+      "completion_tokens": 1722,
+      "cached_tokens": 768,
+      "cache_miss_tokens": 1144,
+      "reasoning_tokens": 519,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "要点覆盖完整、数值与条款引用均与证据一致，未使用已废止旧口径；仅将'3.3 自 2026-11-18 起执行'直接标注为'现行有效'属轻微推断，且引用提现失败重试等与提问无关条款属冗余。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **子账号“20 个已满”取决于店铺是否完成企业认证**：未完成企业认证的店铺上限为 20 个；**已完成企业认证的店铺上限为 50 个**。若你的店铺已完成企业认证，20 个并非上限，可继续开设至 50 个；若未完成企业认证，需先完成企业认证才能突破 20 个。[Wiki:sop_account_subaccount]\n2. **财务子账号不能帮忙提现**：资金操作（提现、保证金）**仅主账号可用，子账号一律无权限**，无论该子账号是否命名为“财务”。出差期间仍需由主账号本人发起提现。[Wiki:sop_account_subaccount]\n\n## 依据条款\n\n**子账号数量与开设**\n- 3.1 已完成企业认证的店铺，每家店铺最多可开设 50 个子账号。[Wiki:sop_account_subaccount]\n- 3.2 未完成企业认证的店铺，每家店铺最多可开设 20 个子账号。[Wiki:sop_account_subaccount]\n- 3.3 本条自 2026-11-18 起执行（现行有效）。[Wiki:sop_account_subaccount]\n- 2. 子账号须实名开设，登记信息包括员工手机号与员工真实姓名。[Wiki:sop_account_subaccount]\n- 6. 开设流程：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活。[Wiki:sop_account_subaccount]\n- 5.1 订单管理、商品管理、营销管理、售后处理四类权限可独立勾选授予子账号（客服扩编可按需勾选订单管理、售后处理等）。[Wiki:sop_account_subaccount]\n- 4. 子账号删除后，其名下操作日志保留 180 天（如需回收闲置账号可参考）。[Wiki:sop_account_subaccount]\n\n**提现权限与时效**\n- 5.2 资金操作（提现、保证金）仅主账号可用，子账号一律无权限。[Wiki:sop_account_subaccount]\n- 3. 单日提现上限为 50 万元；超过该额度的，需提前 1 个工作日预约大额通道。[Wiki:sop_payment_withdraw]\n- 4. 提现失败后系统自动重试 5 次，每次间隔 10 分钟；资金于 T+2 日内到账（含一道资金风控复核）。[Wiki:sop_payment_withdraw]\n- 5. 出现账号异动、换绑银行卡、交易异常等风控触发情形的提现，进入人工审核，审核时效为 1-3 个工作日。[Wiki:sop_payment_withdraw]\n- 6. 风控审核期间，资金冻结在平台账户，商户可见不可提。[Wiki:sop_payment_withdraw]\n- 7. 因银行卡信息错误导致的提现失败不占用自动重试次数，商户修正后可重新发起提现。[Wiki:sop_payment_withdraw]\n\n## 建议操作步骤\n\n**一、双11 客服子账号扩编**\n1. 先确认店铺企业认证状态：若**已完成企业认证**，当前 20 个未达上限，可直接按流程继续开设至 50 个；若**未完成企业认证**，上限即为 20 个，需先完成企业认证后再扩编（企业认证的具体办理流程知识库未覆盖，需另行查询入驻/资质相关规则）。\n2. 新增子账号按流程操作：主账号 → 店员管理 → 新增子账号 → 配置权限 → 员工手机验证激活。[Wiki:sop_account_subaccount]\n3. 每个子账号须实名登记员工手机号与真实姓名，勿共用账号。[Wiki:sop_account_subaccount]\n4. 客服岗位按需勾选订单管理、售后处理等权限，四类权限可独立勾选；**不要**向任何子账号承诺资金类权限（本就无法授予）。[Wiki:sop_account_subaccount]\n5. 如需腾出名额，可删除闲置子账号，注意其操作日志仍保留 180 天。[Wiki:sop_account_subaccount]\n\n**二、出差期间的提现安排**\n1. 财务子账号无法提现，需由**主账号本人**发起提现操作。[Wiki:sop_account_subaccount]\n2. 若本次提现金额超过单日 50 万元，须**提前 1 个工作日**预约大额通道，出差前先确认额度与预约。[Wiki:sop_payment_withdraw]\n3. 提前核对可提现余额 = 已结算金额 − 待售后金额 − 违规冻结金额，避免因待售后或冻结金额导致可提额度不足。[Wiki:sop_payment_withdraw]\n4. 若近期有换绑银行卡、账号异动、交易异常等情形，提现会进入人工审核（1-3 个工作日），审核期间资金冻结、可见不可提，请预留时间。[Wiki:sop_payment_withdraw]\n5. 提现失败系统自动重试 5 次（间隔 10 分钟），到账时效 T+2 日内；若因银行卡信息错误失败，不占用重试次数，修正后可重新发起。[Wiki:sop_payment_withdraw]\n\n**知识库未覆盖的部分**：主账号在出差期间是否存在委托他人操作、主账号异地登录/设备验证等账号安全机制，现有知识未涉及，无法给出确定结论；建议按主账号本人操作处理，或另行查询账号与安全域（account）相关规则。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "account",
+        "payment"
+      ],
+      "wiki_topics": [
+        "sop_account_subaccount",
+        "sop_payment_withdraw"
+      ],
+      "rag_query": "子账号数量上限 20 个 扩编 子账号权限 提现 操作人 财务子账号",
+      "reason": "问题分别问子账号数量上限与权限、以及子账号能否操作提现，均属账号与支付域现行规则，直接查词条即可。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_account_subaccount",
+        "Wiki:sop_payment_withdraw"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2685,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 849,
+        "cold": 0,
+        "history": 822
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27760,
+        "history": 69807
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1787,
+      "session_prefix_ratio": 0.6655493482309125,
+      "session_prefix_sha": "7c416a1d19456b1f",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 55967.8,
+    "error": ""
+  }
+}

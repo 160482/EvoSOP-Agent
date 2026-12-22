@@ -1,0 +1,111 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T02:31:57.198488+00:00",
+  "finished_at": "2026-12-18T02:32:43.811899+00:00",
+  "result": {
+    "qid": "NZ-01",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_force_v1#2.3",
+        "Wiki:sop_logistics_delay",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_logistics_force_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.7386708855628967,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14925,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1254,
+        "history": 12545
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1098,
+      "history_input_tokens": 10550,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "引用条款（24小时报备、2.3逾期不免责、2.2材料三选一、3.1免责范围、处理流程、申诉流程、15日买方时限）均与证据一致，无虚构来源；仅“您目前已超过24小时”属对对话中“停工三天”的轻微推断，且已恰当声明知识库未覆盖逾期补报截止时限。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**关于“是否来得及”**：按规则，不可抗力报备应在事件发生后 **24 小时内**完成；未按期报备的，相关订单**不享受免责** [Doc:sop_logistics_force_v1#2.1][Doc:sop_logistics_force_v1#2.3]。您目前已超过 24 小时，属于逾期报备，**存在被认定不享受免责的风险**。\n\n不过，平台实战判例中存在**补报**路径：商家补报不可抗力并上传红色预警凭证，审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。因此建议您**立即补报**，不要拖延。\n\n⚠️ 需说明：知识库**未覆盖**“逾期补报的截止时限”以及“补报是否必然受理”的明确规定，这两点无法给出确定结论，需以平台实际审核结果为准。\n\n## 依据条款\n\n| 事项 | 规则 |\n|---|---|\n| 报备时限 | 不可抗力发生地商家应在事件发生后 24 小时内于商家后台完成报备 [Doc:sop_logistics_force_v1#2.1] |\n| 逾期后果 | 未按期报备的，相关订单不享受免责 [Doc:sop_logistics_force_v1#2.3] |\n| 免责范围 | 报备成功后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1] |\n| 报备材料 | 需上传官方证明材料：气象部门红色预警截图、政府红头文件或物流公司停运公告 [Doc:sop_logistics_force_v1#2.2] |\n| 报备入口与时效 | 商家后台 → 物流管理 → 不可抗力报备 → 上传材料 → 平台 2 个工作日审核 [Doc:sop_logistics_force_v1#sec:3] |\n| 申诉入口与时效 | 商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay] |\n\n## 建议操作步骤\n\n1. **立即补报**：进入 商家后台 → 物流管理 → 不可抗力报备，填写台风影响起止时间（覆盖仓库停工三天及压件期间）[Doc:sop_logistics_force_v1#sec:3]。\n2. **上传证明材料**（三选一即可，建议多传）[Doc:sop_logistics_force_v1#2.2]：\n   - 气象部门**红色预警截图**（首选，与判例一致）\n   - 政府**红头文件**\n   - **物流公司停运公告**\n3. **同步发起延迟发货申诉**：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n4. **等待审核**：报备审核约 2 个工作日 [Doc:sop_logistics_force_v1#sec:3]；审核通过后，报备起止时间内的发货延迟不纳入赔付 [Doc:sop_logistics_force_v1#3.1]，已进入赔付流程的订单可申诉原路退回 [Doc:TK-20261102-101#summary]。\n5. **注意买家侧时限**：买家需在订单超时后 15 日内发起赔付申请 [Wiki:sop_logistics_delay]，请留意投诉订单的时间节点，尽早处理。\n\n如补报被驳回，请保留驳回通知，可再次联系客服核实具体原因。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "延迟发货补报备的截止时间是否还能报备，报备需上传哪些材料清单",
+      "reason": "补报备时效与材料要求既需对照延迟发货报备规则，也需检索具体操作与材料清单细节",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_logistics_force_v1#2.1",
+        "Doc:sop_logistics_force_v1#2.3",
+        "Wiki:sop_logistics_delay",
+        "Doc:TK-20261102-101#summary",
+        "Doc:sop_logistics_force_v1#3.1",
+        "Doc:sop_logistics_force_v1#2.2",
+        "Doc:sop_logistics_force_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.7386708855628967,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14925,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1254,
+        "history": 12545
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59215,
+        "history": 112275
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 65546.4,
+    "error": ""
+  }
+}

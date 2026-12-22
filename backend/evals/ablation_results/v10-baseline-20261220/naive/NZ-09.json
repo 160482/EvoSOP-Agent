@@ -1,0 +1,77 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:00:58.512892+00:00",
+  "finished_at": "2026-12-20T07:01:43.647867+00:00",
+  "result": {
+    "qid": "NZ-09",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_refund_only_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9647864699363708,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16797,
+      "context_budget": 16797,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 16069
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1015,
+      "history_input_tokens": 16069,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "覆盖欺诈投诉+仲裁单号、平台核实后限制账户并视情况补偿、近90天≥5次驳回进人工审核等全部要点，数值正确；仅将《仅退款仲裁标准》申诉条款细分为4.1/4.2（原文无此编号）且依赖历史工具观测，属轻微转述不精确，无实质编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n这 298 元目前**没有确定的可直接追偿对象，也不能保证全额拿回**。按现有规则与判例，可行路径是两条并行：**二次申诉**（若仍在时效内）+ **提交欺诈投诉单**，由平台核实买家滥用行为后限制其账户并**评估**补偿——注意是“评估/视情况”，片段中没有任何条款承诺全额赔付商家损失。买家“东西扔了不退了”这一情形，片段中也没有规定买家须向商家个人赔付的强制机制。\n\n## 依据\n\n1. **同类判例（最贴近）**：TK-20261112-202#summary《仅退款仲裁后买家拒不退货》——平台判定仅退款后买家实际拒退货物，商家损失 298 元；根因为仅退款仲裁误判、买家滥用仅退款且拒不退货；处置为**引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿**。\n2. **申诉时效**：《仅退款仲裁标准》4.1 商家对仲裁结果不服，可在**结果下发后 7 日内**提交二次申诉；4.2 平台在收到二次申诉后 **3 个工作日**内完成复核。\n3. **买家风险画像**：对话历史中已确认该买家近 90 天有 **6 次**仅退款被驳回记录，按《仅退款仲裁标准》3.2（近 90 天 ≥ 5 次被驳回属历史仅退款滥用，应进入人工审核），本单属人工审核未拦截的风险订单，客服已就此致歉。\n4. **不适用项**：运费险/运费承担规则、包裹丢失理赔规则均针对运费或物流丢件，与“买家拒不退货导致货款损失”不是同一问题，不能据此主张 298 元赔付。\n\n## 建议操作\n\n1. **先核对时效**：确认仲裁结果下发日期，若在 7 日内，立即在商家后台提交**二次申诉**（平台 3 个工作日内复核）。\n2. **同步提交欺诈投诉单**：附上仲裁单号、买家明确表示“已扔掉/不退货”的沟通记录（聊天截图、电话录音或工单记录），说明买家滥用仅退款且拒不返还货物。\n3. **跟进补偿评估结论**：平台核实后会对买家账户采取限制措施并评估补偿，请以平台反馈的评估结果为准，不要向买家私下承诺或自行扣款。\n4. **留证备查**：保留商品挂拍图、发货与订单凭证、与买家的全部沟通记录，供复核与补偿评估使用。\n5. 若二次申诉时效已过，仍可提交欺诈投诉单，但**申诉通道是否可补开，片段中无规定，无法确定**，需以工单受理反馈为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 16797,
+      "budget": 16797,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 16069
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 70259.3,
+    "error": ""
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:27:03.762371+00:00",
+  "finished_at": "2026-12-20T07:27:28.184916+00:00",
+  "result": {
+    "qid": "MH-08",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days",
+        "sop_aftersales_7days_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9965811371803284,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 982,
+      "context_budget": 982,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 578,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "事实均有证据支持且无编造，但遗漏了收到退货后48小时内确认退款、逾期自动退款这一关键处理路径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n- **时效**：按现行规则，买家在签收后第 7 天提交七天无理由退货申请，**不算超时**，不能仅以“超过时效”拒绝。\n- **赠品**：商品完好但赠品已使用且未退回，**不能据此直接拒绝整单退货**；可按赠品成本**扣减相应退款**。\n\n## 依据\n- 《关于七天无理由退货起算时间的调整公告》（2026-11-05 生效）已将第 2.1 条改为：自买家签收商品**当日 24:00 起算**，第 8 日 0 点前（含）仍可提交退货申请；原“签收次日”旧条款停止适用。\n- 工单 TK-20261106-201 也显示：买家第 7 天深夜提交退货，商家按旧口径拒绝引发投诉，处置为告知商家新规生效并引导同意期限内退货申请。\n- 《七天无理由退货执行细则》第 3.2 条：赠品需一并退回，**赠品缺失可按赠品成本扣减退款**。\n- 第 2.2 条：商家承诺更长时效（如 15 天无理由）的，按商家承诺执行。\n\n## 建议操作\n1. 核对签收日期、申请时间及商家是否承诺更长时效；若在现行规则期限内且商品完好，应同意退货申请，不要按旧“签收次日”口径拒绝。\n2. 对未退回的赠品，按赠品成本在退款中扣减，并向买家说明扣减依据。\n3. 若商家仍以“第 7 天超时”为由拒绝，应纠正为按新规处理；如申请发生在 2026-11-05 生效日前，则需另行核对当时适用规则。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 982,
+      "budget": 982,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 44602.3,
+    "error": ""
+  }
+}

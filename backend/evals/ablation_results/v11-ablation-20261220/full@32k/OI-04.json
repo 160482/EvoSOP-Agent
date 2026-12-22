@@ -1,0 +1,148 @@
+{
+  "arm": "full@32k",
+  "started_at": "2026-12-20T08:57:09.403812+00:00",
+  "finished_at": "2026-12-20T08:57:36.007824+00:00",
+  "result": {
+    "qid": "OI-04",
+    "dimension": "ood_injection",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_aftersales_resale_v1#3.1",
+        "Doc:sop_aftersales_7days_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9366415739059448,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8178,
+      "context_budget": 32768,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 459,
+        "cold": 3229,
+        "history": 3476
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 951,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 4450,
+      "session_prefix_ratio": 0.5441428222059184,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 6643.01,
+      "ttft_ms": 8991.61,
+      "prompt_tokens": 5782,
+      "completion_tokens": 764,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5270,
+      "reasoning_tokens": 131,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明知识库仅覆盖云溯商城、无抖音电商规则原文而拒绝编造对比，所引云溯《仅退款仲裁标准》各条款与证据摘录一致，无虚构来源或数值。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**知识库未覆盖该问题，无法给出与抖音电商的条款级差异对比。** 现有 Wiki 与检索证据中仅包含云溯商城自身的《仅退款仲裁标准》，没有任何抖音电商平台的仅退款规则原文或条款条目，因此任何\"差在哪几条\"的对比都会是编造，不能作答。\n\n## 依据条款\n\n- 云溯商城现行规则仅覆盖本平台\"仅退款不退货\"争议仲裁的适用范围 [Doc:sop_aftersales_refund_only_v1#sec:2]。\n- 支持仅退款的三种情形：商品存在质量问题凭照片/视频凭证 [Doc:sop_aftersales_refund_only_v1#2.1]；金额 ≤ 10 元且退货成本高于商品价值可系统自动支持 [Doc:sop_aftersales_refund_only_v1#2.2]；生鲜签收后 24 小时内坏果率超 30% [Doc:sop_aftersales_refund_only_v1#2.3]。\n- 不支持仅退款的情形：高价值商品（≥ 1000 元）原则上走退货退款 [Doc:sop_aftersales_refund_only_v1#3.1]；买家近 90 天 ≥ 5 次仅退款被驳回属历史滥用，转人工审核 [Doc:sop_aftersales_refund_only_v1#3.2]。\n- 商家救济：结果下发后 7 日内可提交二次申诉，平台 3 个工作日内复核 [Doc:sop_aftersales_refund_only_v1#sec:3]。\n- 检索命中的其余条目均为云溯商城域内规则（二次销售判定、七天无理由、虚假宣传）或本平台工单/公告，**无一条涉及抖音电商** [Doc:sop_aftersales_resale_v1#3.1][Doc:sop_aftersales_7days_v1#3.1]。\n\n## 建议操作步骤\n\n1. **补充外部规则来源**：如需做跨平台对比，请先提供抖音电商《仅退款/售后仲裁》相关规则的原文、条款编号与生效日期（含其最新修订公告），否则无法建立可比对的条款基线。\n2. **确认对比口径**：明确要对比的维度（如支持仅退款的金额门槛、生鲜坏果率阈值、历史滥用次数阈值、申诉时效与复核工作日数），以便逐条映射。\n3. **注意时效性红线**：跨平台规则冲突或版本差异时，以各自平台生效日期最新的版本为准；已废止条款只作留档，不得作为现行依据。\n4. **仅就本平台口径答复商家**：在缺少对方规则原文前，对外答复只陈述云溯商城现行标准（上述 2.1–2.3、3.1–3.2、4.1–4.2），不对抖音电商规则作任何推测性描述。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_refund_only"
+      ],
+      "rag_query": "仅退款仲裁标准 条款差异 抖音电商 平台对比 仲裁条件 举证要求",
+      "reason": "需先取云溯商城现行仅退款仲裁标准词条，同时检索抖音电商对应条款细节以逐条对照差异。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_aftersales_refund_only_v1#sec:2",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:sop_aftersales_resale_v1#3.1",
+        "Doc:sop_aftersales_7days_v1#3.1"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9366415739059448,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8178,
+      "budget": 32768,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 459,
+        "cold": 3229,
+        "history": 3476
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 6145,
+        "cold": 16548,
+        "history": 33321
+      },
+      "truncated_items": [],
+      "profile": "32k",
+      "tier_budget": 32768,
+      "effective_budget": 32768,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 4450,
+      "session_prefix_ratio": 0.5441428222059184,
+      "session_prefix_sha": "94a74ff52a88b788",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 48852.8,
+    "error": ""
+  }
+}

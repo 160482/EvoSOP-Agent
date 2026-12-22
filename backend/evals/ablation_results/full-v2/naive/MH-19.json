@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:33:49.237320+00:00",
+  "finished_at": "2026-12-18T03:34:05.363582+00:00",
+  "result": {
+    "qid": "MH-19",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_it_dashboard_v1",
+        "TK-20261209-604"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9969226717948914,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 675,
+      "context_budget": 675,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 570,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复事实均能对应证据，流程、阈值与对账口径正确；但未提及大促链路积压一般自动追平回补，也未明确日常≤5分钟基准，覆盖略不完整。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：该看板延迟 40 分钟已超出大促预热期放宽标准（≤15 分钟），应按异常处理：先查系统公告确认大促放宽口径，再提 IT 值班加急工单；临时对账可使用订单明细 CSV，并按统一支付口径核对。\n\n**依据**：\n- 大促期间实时看板延迟标准放宽至 **≤15 分钟**，且应提前公告（`sop_it_dashboard_v1#2.2`）。\n- 看板延迟超标处理流程：**先查系统公告（是否大促放宽），再提工单，IT 值班 30 分钟内响应**（`sop_it_dashboard_v1#sec:3`）。\n- 类似工单中，40 分钟延迟被判定为“超标准（40 分钟 > 15 分钟放宽口径）”，处置为提交 IT 值班加急工单，并建议临时使用**订单明细 CSV 对账**（`TK-20261209-604#summary`）。\n- 统一支付口径：**以支付成功时间为准，不含风控拦截订单**（`sop_it_dashboard_v1#3.1`）。\n- 离线报表为 **T+1 上午 10 点前产出**（`sop_it_dashboard_v1#2.1`）。\n\n**建议操作**：\n1. 先查系统公告，确认双12预热期是否已发布大促放宽公告；具体公告内容片段中无法确定。\n2. 40 分钟仍超过 15 分钟放宽口径，提交 IT 值班加急工单，并关注 30 分钟内响应。\n3. 商家紧急对账时，临时使用**订单明细 CSV**核对；口径按“支付成功时间”统计，并剔除风控拦截订单。\n4. 延迟看板不建议作为最终对账依据；后续可结合 T+1 离线报表复核。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 675,
+      "budget": 675,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 26825.2,
+    "error": ""
+  }
+}

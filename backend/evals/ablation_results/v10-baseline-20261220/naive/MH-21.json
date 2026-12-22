@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T06:58:46.911236+00:00",
+  "finished_at": "2026-12-20T06:59:06.375446+00:00",
+  "result": {
+    "qid": "MH-21",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_it_webhook_v1",
+        "notice_20261205_webhook"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9884148836135864,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 821,
+      "context_budget": 821,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1020,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复完整且准确地覆盖了 3 秒 2xx、签名头验签、2026-12-05 新规则下按 1/2/4/8/16 分钟指数退避共 5 次重试与每次重算签名这几项要求，并正确标明旧的固定 5 分钟条款已停止适用；所有陈述均有证据支撑，且主动说明空白处无法确定；但未提及重试耗尽后可通过「消息补偿」接口按时间窗拉取，遗漏了一条补充处理路径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**接入硬性要求（两条）**\n1. 接收端必须在 **3 秒内返回 2xx**；超时或返回非 2xx 均视为推送失败。\n2. 推送消息带有签名头 **X-Evosop-Signature**，接收端**应当验签**。\n\n**推送失败的重试**\n- 重试规则在 **2026-12-05** 发生过一次升级，因此需要按生效日期区分：\n  - **2026-12-05 起（新规则）**：采用指数退避，失败后按 **1/2/4/8/16 分钟** 重试，**共 5 次**。\n  - **2026-12-05 之前（旧条款，已停止适用）**：按固定间隔 **5 分钟** 重试，最多 5 次后丢弃该消息。\n- 适用范围：订单、售后、物流消息通过 Webhook 推送到商家自建系统的失败重试。\n\n**重试时的签名处理**\n- 按新规则，**每次重试都会重新计算签名（时间戳更新）**，因此接收端不能缓存或复用首次推送的签名值，必须对每次请求独立验签。\n\n## 依据\n\n- 《消息推送 Webhook 重试规则》2.1：接收端须在 3 秒内返回 2xx；超时或非 2xx 视为推送失败。\n- 《消息推送 Webhook 重试规则》2.2：推送消息带签名头（X-Evosop-Signature），接收端应验签。\n- 《消息推送 Webhook 重试规则》1. 适用范围：适用于订单、售后、物流消息通过 Webhook 推送到商家自建系统的失败重试。\n- 《Webhook 推送重试策略升级公告》（生效日期 2026-12-05）：修改第 3.2 条，推送失败重试改为指数退避 1/2/4/8/16 分钟共 5 次，**每次重试重新计算签名（时间戳更新）**；原第 3.2 条“固定间隔 5 分钟重试，最多重试 5 次后丢弃该消息”停止适用。\n- 公告争议处理：对调整有异议的商家，可在生效日前通过商家后台提交异议工单；生效日起按新规则执行。\n\n## 建议操作\n\n1. **接口侧**：把接收端的处理超时控制在 3 秒内，并保证成功时返回 2xx；耗时逻辑改为异步处理，避免因超时被判为失败并触发重试。\n2. **验签侧**：按 X-Evosop-Signature 实现验签，并且**每次请求都重新验签**（不要复用旧签名）；同时注意时间戳更新带来的时钟偏差容忍问题。\n3. **幂等侧**：由于最多会重试 5 次，同一消息可能重复到达，建议按消息唯一标识做幂等去重。\n4. **规则版本确认**：请以你系统实际对接时间对照 2026-12-05 生效日确认适用哪一版重试策略；若在生效日前有异议，走商家后台异议工单。\n\n> 说明：片段未给出签名算法的具体计算方式、重试间隔是否含首次推送、以及消息唯一标识字段名，这些无法从现有资料确定，需另行查阅接口文档或咨询平台。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 821,
+      "budget": 821,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 34242.4,
+    "error": ""
+  }
+}

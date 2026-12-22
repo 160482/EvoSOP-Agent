@@ -1,0 +1,136 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T12:00:49.197221+00:00",
+  "finished_at": "2026-12-20T12:01:41.454582+00:00",
+  "result": {
+    "qid": "RC-10",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 3,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9699670672416687,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 7760,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 597,
+        "cold": 2818,
+        "history": 3236
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1714,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1109,
+      "session_prefix_tokens": 4299,
+      "session_prefix_ratio": 0.5539948453608248,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 5768.15,
+      "ttft_ms": 28299.43,
+      "prompt_tokens": 5562,
+      "completion_tokens": 2672,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 5050,
+      "reasoning_tokens": 1449,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确说明保证金已改为按类目三级收取、存量店铺续营补齐差额，并正确将原5000元统一标准作为已废止条款处理，未编造规则或后果。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n按现行规则，**若该店铺属于食品/美妆类目，续营时被要求补缴至 8000 元是有规则依据的**：保证金已改为按经营类目三级收取，存量店铺续营须按所属类目标准补齐差额；原“全类目统一 5000 元”标准自 2026-11-12 起已停止适用 [Wiki:sop_compliance_deposit]（第2.2、2.5、5.2条）[Doc:notice_20261112_deposit#body]。\n\n但需先核实两点：**① 店铺实际经营类目是否确为食品/美妆**（对应 8000 元档）；**② 系统通知的补缴金额是否与类目标准一致**。若类目归属有误，则 8000 元的标准不适用。\n\n## 依据条款\n\n1. **现行缴纳标准（按类目三级）**：普通类目 3000 元、食品/美妆类目 8000 元、医疗器械/大家电类目 20000 元 [Wiki:sop_compliance_deposit]（第2.1–2.3条）。\n2. **存量店铺续营补差额**：存量店铺在续营时须按所属类目标准补齐差额 [Wiki:sop_compliance_deposit]（第2.5条）；公告亦载明“存量店铺在续营时补齐差额” [Doc:notice_20261112_deposit#body]。\n3. **旧统一标准已停止适用**：自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用 [Wiki:sop_compliance_deposit]（第5.2条）；公告“被废止/修改的旧条款（原文留档）”载明原第5.1条为“全类目店铺保证金统一为 5000 元，退店时在最后一笔订单完结满 30 天后无息退还” [Doc:notice_20261112_deposit#body]。\n4. **同类争议的既有处置口径**：工单 TK-20261113-501 记录“商家入驻合同写 5000 元保证金，续营被通知补缴至 8000 元”，根因为“保证金类目分级新规与商家入驻时的统一标准冲突”，处置为“解释分级方案与合同条款依据，告知不补缴的影响与退店退还路径，等待商家决策” [Doc:TK-20261113-501#summary]。\n5. **退店退还路径**：申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还；退还路径为原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit]（第4.1、4.2条）。\n\n**需说明的证据缺口**：\n- 续营补差额**逾期不补的具体后果**，证据未载明。规则第3.1条的“7 日内补缴、逾期限制提现”仅针对“赔付代扣、违规罚款导致保证金余额不足”的情形 [Wiki:sop_compliance_deposit]（第3.1条），**不能直接套用于续营补差额**。\n- 异议工单的提交窗口，规则仅载明“可在**生效日前**通过商家后台提交异议工单” [Wiki:sop_compliance_deposit]（第5.1条）[Doc:notice_20261112_deposit#body]；生效日（2026-11-12）之后是否仍受理异议，证据未载明。\n- 公告称“废止《店铺保证金规则》第 5.1 条”，其原文留档内容为原统一 5000 元条款，与现行版本第 5.1 条（异议条款）存在编号差异，证据未进一步说明；建议以现行规则文本及生效日期为准。\n- 合同条款的具体内容（入驻合同写 5000 元如何与分级新规衔接）证据未载明，无法判断合同层面的具体依据。\n\n## 建议操作步骤\n\n1. **核实类目与金额**：在商家后台核对店铺经营类目；若为食品/美妆类目，8000 元标准适用，补缴差额符合现行规则 [Wiki:sop_compliance_deposit]（第2.2、2.5条）。\n2. **核对通知**：确认系统通知的补缴金额、期限与类目标准一致；如类目归属有误，先走类目/资质核对，再谈补缴。\n3. **对商家答复口径**（参照既有工单处置）：解释类目分级方案与合同条款依据，告知不补缴的影响与退店退还路径，等待商家决策 [Doc:TK-20261113-501#summary]。注意：不补缴的具体影响证据未载明，**不得自行承诺或编造后果**。\n4. **异议处理**：规则仅载明生效日前可提交异议工单 [Wiki:sop_compliance_deposit]（第5.1条）；现已过生效日，是否可受理证据未载明，建议引导商家通过商家后台工单咨询合规确认，不作时效承诺。\n5. **商家不接受补缴时**：可告知退店路径——申请退店后进入 30 天公示期，处理完结全部售后与赔付后方可退还，退还至原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit]（第4.1、4.2条）。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "compliance",
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "店铺保证金标准调整 续营 补缴保证金 差额 处理流程",
+      "reason": "需查保证金规则的现行缴纳标准判断补缴是否合理，并结合具体补缴操作场景细节",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:TK-20261113-501#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9699670672416687,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 7760,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1109,
+        "warm": 597,
+        "cold": 2818,
+        "history": 3236
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9195,
+        "history": 11837
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1109,
+      "static_prefix_sha": "a13a6cf3ac7de30a",
+      "session_prefix_tokens": 4299,
+      "session_prefix_ratio": 0.5539948453608248,
+      "session_prefix_sha": "e4c7545b53f1081c",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 100736.6,
+    "error": ""
+  }
+}

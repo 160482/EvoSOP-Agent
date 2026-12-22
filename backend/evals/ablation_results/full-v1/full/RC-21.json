@@ -1,0 +1,113 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:20:51.932207+00:00",
+  "finished_at": "2026-12-18T03:21:32.002608+00:00",
+  "result": {
+    "qid": "RC-21",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#2.2",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.990257978439331,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3447,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1557,
+        "history": 1519
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1844,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "将风控审核时效与自动重试、T+2 到账描述为“叠加关系”，证据未支持且与正确处理路径不符"
+      ],
+      "rationale": "规则更新、风控审核时效、资金冻结及限额等要点基本正确，但把风控审核与自动重试错误描述为叠加关系，且未明确审核通过后重新发起、失败才进入自动重试的处理顺序。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n“自动重试 3 次、T+1 到账”是**已被废止的旧规则**，自 2026-11-10 起不再适用 [Doc:notice_20261110_withdraw#body]。当前流程分两条线，且二者会**叠加**：\n\n1. **提现失败自动重试**：重试次数已调整为 **5 次**（每次间隔 10 分钟），到账时效由 T+1 调整为 **T+2**（新增一道资金风控复核）[Doc:notice_20261110_withdraw#body]。\n2. **风控人工审核**：因账号异动、换绑银行卡、交易异常等触发风控的提现，进入人工审核，时效为 **1-3 个工作日**；审核期间资金冻结在平台账户，商户可见不可提 [Doc:sop_payment_withdraw_v1#3.1][Doc:sop_payment_withdraw_v1#3.2]。\n\n因此，该商家“失败并进入风控审核”的状态，不能按旧规则预期 T+1 到账；需先等待人工审核结果，再按新时效（T+2）与 5 次重试机制处理 [Doc:TK-20261111-401#summary]。\n\n## 依据条款\n\n| 事项 | 现行规则 | 来源 |\n|---|---|---|\n| 重试次数与到账时效 | 失败自动重试 **5 次**（间隔 10 分钟）；到账 **T+2**（增加资金风控复核） | [Doc:notice_20261110_withdraw#body] |\n| 旧条款状态 | 原第 2.3 条“重试 3 次、T+1 到账”已被修改并**停止适用**，原文仅作留档 | [Doc:notice_20261110_withdraw#body] |\n| 生效时间 | 2026-11-10 生效；有异议者可在生效日前提交异议工单，生效日起按新规执行 | [Doc:notice_20261110_withdraw#body] |\n| 风控审核触发与时效 | 账号异动、换绑银行卡、交易异常触发风控的提现进入人工审核，时效 **1-3 个工作日** | [Doc:sop_payment_withdraw_v1#3.1] |\n| 审核期间资金状态 | 资金冻结在平台账户，商户可见不可提 | [Doc:sop_payment_withdraw_v1#3.2] |\n| 不占用重试次数的情形 | 银行卡信息错误导致的失败不占用重试次数，修正后可重新发起 | [Doc:sop_payment_withdraw_v1#sec:3] |\n| 金额是否超限 | 单日提现上限 50 万，超过需提前 1 个工作日预约大额通道；12 万未触及该阈值 | [Doc:sop_payment_withdraw_v1#2.2] |\n| 同类工单处置口径 | 换绑银行卡触发风控人工审核的案例中，客服按“风控审核流程 + 新版 T+2、5 次”解释，并等待审核结果 | [Doc:TK-20261111-401#summary] |\n| 同类工单处置口径 | 商家按旧规则预期 T+1 未到账来电催办，处置为解释新时效与重试次数调整 | [Doc:TK-20261117-402#summary] |\n| 同类工单处置口径 | 连续第 4 次失败时，按新规 5 次同步剩余机会，并说明耗尽后资金回退机制 | [Doc:TK-20261208-405#summary] |\n\n## 建议操作步骤\n\n1. **先纠正预期**：向商家说明“3 次 / T+1”是 2026-11-10 前的旧规则，已停止适用；现行规则为 5 次重试、T+2 到账 [Doc:notice_20261110_withdraw#body]。\n2. **确认提现发起日期**：若该笔提现发起于 2026-11-10 之前，需按公告的生效时间边界核对适用版本；若在生效日及之后，一律按新规解释 [Doc:notice_20261110_withdraw#body]。\n3. **区分失败原因**：\n   - 若为**银行卡信息错误**导致失败，不占用重试次数，指导商家修正卡信息后重新发起 [Doc:sop_payment_withdraw_v1#sec:3]；\n   - 若为**通道异常**导致连续失败，按 5 次上限核算剩余重试机会 [Doc:TK-20261208-405#summary]。\n4. **核查风控审核状态**：确认是否因换绑银行卡、账号异动或交易异常进入人工审核；审核时效为 1-3 个工作日，期间资金冻结、可见不可提，需向商家明确说明 [Doc:sop_payment_withdraw_v1#3.1][Doc:sop_payment_withdraw_v1#3.2]。\n5. **说明叠加关系**：风控审核时效（1-3 个工作日）与自动重试、T+2 到账是叠加关系，不能简单按 T+1 判断异常 [Doc:TK-20261111-401#summary]。\n6. **金额核对**：12 万未超过单日 50 万上限，无需预约大额通道，可排除该因素 [Doc:sop_payment_withdraw_v1#2.2]。\n\n## 知识库未覆盖的说明\n\n- 本系统 Wiki 索引仅收录“运费险理赔与运费承担规则”“延迟发货判定与赔付规则”两个词条，**未收录提现类词条**，以上结论均来自检索证据片段，非 Wiki 规则。\n- 以下信息知识库未给出具体条款，无法给出确定结论，需补充确认：\n  1. **重试耗尽后资金回退的具体时效与路径**：工单仅提及“耗尽后资金回退机制”，无对应规则条款 [Doc:TK-20261208-405#summary]；\n  2. **风控审核通过后与自动重试的先后顺序及计时起点**（审核结束才开始计 T+2，还是并行计算）；\n  3. **该笔提现的准确发起日期与失败原因代码**，用于判定适用新旧版本及是否占用重试次数。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "商家提现失败 风控审核 自动重试 3 次 T+1 到账 提现审核流程",
+      "reason": "",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#sec:3",
+        "Doc:sop_payment_withdraw_v1#2.2",
+        "Doc:TK-20261117-402#summary",
+        "Doc:TK-20261208-405#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.990257978439331,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3447,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1557,
+        "history": 1519
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9710,
+        "history": 17138
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 72295.2,
+    "error": ""
+  }
+}

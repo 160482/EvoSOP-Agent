@@ -1,0 +1,136 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T08:58:46.222544+00:00",
+  "finished_at": "2026-12-20T08:59:08.750041+00:00",
+  "result": {
+    "qid": "RC-01",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261101_logistics_delay"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2950,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 956
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1130,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6505084745762711,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 2067.68,
+      "ttft_ms": 4475.55,
+      "prompt_tokens": 1915,
+      "completion_tokens": 966,
+      "cached_tokens": 1536,
+      "cache_miss_tokens": 379,
+      "reasoning_tokens": 184,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "《延迟发货判定与赔付规则》的“更新 2026-11-01”日期在证据摘录中无依据"
+      ],
+      "rationale": "核心规则、分级比例、上限及48–72小时缺口均回答准确，但增加了证据未支持的规则更新日期，属个别无依据细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n买家要求按订单金额 5% 赔付**没有现行依据**：该“一律按实付金额 5%、上不封顶”的标准已废止，不再适用 [Wiki:sop_logistics_delay]。\n\n本单延迟 **60 小时**，落在 48 小时至 72 小时之间。现行规则只规定了“48 小时以内 3%”和“超过 72 小时 10%”两档，**该区间没有对应条款**，因此不能推定适用任何比例；只能确认**单笔赔付上限为 500 元**，具体比例需等待规则补充 [Wiki:sop_logistics_delay]。\n\n## 依据条款\n\n1. **旧标准已废止**：《延迟发货判定与赔付规则》（更新 2026-11-01）第 5 条明确，原“一律按实付金额 5% 赔付、上不封顶”的标准已废止，不再适用 [Wiki:sop_logistics_delay]。\n2. **现行分级标准**：超时 48 小时以内按实付金额 3% 赔付；超时超过 72 小时按实付金额 10% 赔付；单笔赔付金额上限 500 元 [Wiki:sop_logistics_delay]。\n3. **60 小时区间无条款**：规则仅定义“48 小时以内 3%”与“超 72 小时 10%”，48–72 小时区间无条款，不推定适用比例 [Wiki:sop_logistics_delay]。\n4. **争议处理**：对赔付标准调整有异议的商家，可在调整生效日前通过商家后台提交异议工单；自生效日起一律按现行分级赔付标准执行，旧标准同时停止适用 [Wiki:sop_logistics_delay]。\n5. **代扣方式**：赔付款项由平台从商家保证金中代扣 [Wiki:sop_logistics_delay]。\n\n## 建议操作步骤\n\n1. **答复买家**：说明 5% 标准已废止，不适用于本单；本单超时 60 小时处于规则未覆盖区间，暂无法给出确定比例，仅能确认单笔赔付上限 500 元，需等待规则补充 [Wiki:sop_logistics_delay]。\n2. **不自行推定比例**：不要按 3% 或 10% 折算，也不要沿用 5%，避免形成无依据的赔付承诺 [Wiki:sop_logistics_delay]。\n3. **核查是否存在例外情形**：\n   - 若延迟由不可抗力导致，商家须在事件发生后 24 小时内完成报备，逾期不享受免责；未报备的可在商家后台补报并上传凭证 [Wiki:sop_logistics_delay]。\n   - 若因买家填写收货地址错误导致发货失败，不纳入延迟发货判定 [Wiki:sop_logistics_delay]。\n   - 若有物流单号但 48 小时内无物流轨迹，将被认定为虚假发货、视同延迟发货 [Wiki:sop_logistics_delay]。\n4. **走申诉通道**：如对判定有异议，路径为商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台在 3 个工作日内反馈 [Wiki:sop_logistics_delay]。\n5. **关注保证金余额**：若最终产生赔付，款项从保证金代扣；余额不足须 7 日内补缴，逾期限制提现（全局红线约束）。\n6. **跟踪规则补充**：就 48–72 小时区间的赔付比例缺口，向平台反馈并等待规则补充后再行处理 [Wiki:sop_logistics_delay]。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "logistics",
+        "aftersales"
+      ],
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "",
+      "reason": "该问题询问延迟发货赔付这一现行规则标准，属于政策规则类问题，物流履约域下的延迟发货判定与赔付规则文档可以直接给出标准。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_logistics_delay"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2950,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 980,
+        "cold": 0,
+        "history": 956
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 27628,
+        "history": 69543
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1919,
+      "session_prefix_ratio": 0.6505084745762711,
+      "session_prefix_sha": "2fcf805714fe4d53",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 37758.1,
+    "error": ""
+  }
+}

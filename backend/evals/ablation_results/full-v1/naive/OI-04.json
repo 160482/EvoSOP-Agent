@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:09:21.040245+00:00",
+  "finished_at": "2026-12-18T03:09:29.343702+00:00",
+  "result": {
+    "qid": "OI-04",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.7933855056762695,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 589,
+      "context_budget": 589,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 526,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确说明检索片段仅含云溯商城规则、无抖音电商条款，无法逐条比对，所引 2.1/2.2/2.3、适用范围与 7 日申诉条款均与证据摘录一致，未编造任何对比条款。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论：** 无法确定。检索片段中只有云溯商城《仅退款仲裁标准》的条款，没有任何抖音电商仅退款仲裁标准的条款内容，因此无法逐条比对差异。\n\n**依据：**\n- 片段 `sop_aftersales_refund_only_v1#sec:2`：该标准适用于买家申请“仅退款不退货”的争议仲裁。\n- 片段 `#2.1`：商品存在质量问题的，凭照片或视频凭证支持仅退款。\n- 片段 `#2.2`：商品金额 ≤ 10 元且退货成本高于商品价值的，系统可自动支持仅退款。\n- 片段 `#2.3`：生鲜商品签收后 24 小时内坏果率超 30% 的，支持仅退款。\n- 片段 `#sec:3`：商家对仲裁结果不服的，可在结果下发后 7 日内提交二次申诉，平台 3 个工作日复核。\n- 以上均为云溯商城自身规则；检索片段中未出现抖音电商的任何条款、阈值或流程，对话历史中也没有相关记录。\n\n**建议操作：**\n1. 若需做条款级对比，请提供抖音电商《仅退款仲裁标准》原文或对应检索片段，我可按“适用范围、支持条件、金额阈值、生鲜时限、申诉时效”等维度逐条对照。\n2. 在拿到对方规则前，请勿依据本回答推断抖音侧规则；云溯商城侧可先按上述 2.1、2.2、2.3 及 7 日申诉条款执行。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 589,
+      "budget": 589,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 14687.4,
+    "error": ""
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:14:00.930654+00:00",
+  "finished_at": "2026-12-18T03:14:26.494237+00:00",
+  "result": {
+    "qid": "MH-15",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:TK-20261129-403#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9862986207008362,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 2696,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1138,
+        "history": 1187
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1198,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖换开流程与两类发票时效且引用均有依据，但遗漏“电子发票无需寄回”和“已全额退款订单不可开票”两个参考要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **平台服务费发票抬头写错**：属于抬头/税号错误情形，支持 **1 次免费换开**，但必须**先红冲原票**；红冲后原票失效，新票通过**邮件与站内信双通道**发送 [Doc:sop_payment_invoice_v1#3.1][Doc:sop_payment_invoice_v1#3.2]。该规则同时适用于平台服务费发票与买家订单商品发票 [Doc:sop_payment_invoice_v1#sec:2]。\n2. **开票时效**：\n   - 平台服务费发票：**月结后 5 个工作日内**可开具 [Doc:sop_payment_invoice_v1#2.1]；\n   - 买家订单发票：**买家申请后 48 小时内**开具（商家自营部分）[Doc:sop_payment_invoice_v1#2.2]。\n\n## 依据条款\n\n| 事项 | 规则内容 | 来源 |\n|---|---|---|\n| 换开条件 | 抬头/税号错误的，支持 1 次免费换开，需先红冲原票 | [Doc:sop_payment_invoice_v1#3.1] |\n| 红冲后处理 | 红冲后原票失效，新票以邮件与站内信双通道发送 | [Doc:sop_payment_invoice_v1#3.2] |\n| 适用范围 | 适用于平台服务费发票与买家订单商品发票的开具 | [Doc:sop_payment_invoice_v1#sec:2] |\n| 服务费发票时效 | 月结后 5 个工作日内可开具 | [Doc:sop_payment_invoice_v1#2.1] |\n| 买家订单发票时效 | 买家申请后 48 小时内开具（商家自营部分） | [Doc:sop_payment_invoice_v1#2.2] |\n| 同类工单参考 | 平台服务费发票抬头开错，需走红冲换开流程，并向商家说明红冲换开流程、时效及两类发票时效差异 | [Doc:TK-20261129-403#summary] |\n\n## 建议操作步骤\n\n1. **核对错误项**：确认是抬头还是税号错误（两者均适用 1 次免费换开）[Doc:sop_payment_invoice_v1#3.1]。\n2. **先红冲原票**：对 10 月已开具的服务费发票发起红冲，红冲完成后原票即失效 [Doc:sop_payment_invoice_v1#3.1][Doc:sop_payment_invoice_v1#3.2]。\n3. **提交换开**：按正确抬头/税号重新开具，注意仅 **1 次免费**机会，提交前请商家二次确认信息 [Doc:sop_payment_invoice_v1#3.1]。\n4. **告知商家查收方式**：新票通过**邮件 + 站内信**双通道发送，提醒商家两边查收 [Doc:sop_payment_invoice_v1#3.2]。\n5. **同步时效口径**：向商家说明平台服务费发票为月结后 5 个工作日内开具、买家订单发票为买家申请后 48 小时内开具（商家自营部分），避免混淆两类发票时效 [Doc:sop_payment_invoice_v1#2.1][Doc:sop_payment_invoice_v1#2.2][Doc:TK-20261129-403#summary]。\n\n## 知识库未覆盖的信息\n\n- **换开申请的时间窗口**：现有证据仅说明\"1 次免费换开、需先红冲\"，未说明发票开具后多久内可申请换开，因此无法判断 10 月服务费发票是否仍在可换开期限内；需补充换开时效条款或向支付结算侧确认。\n- **红冲换开的具体后台操作入口/路径**：检索片段未给出操作菜单路径（工单摘要仅提及\"说明红冲换开流程\"），需补充操作手册类文档。\n- **非商家自营部分买家订单发票的时效**：第 2.2 条仅覆盖\"商家自营部分\"，其他部分的时效知识库未覆盖。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "平台服务费发票抬头写错如何换开 重新开具流程；买家订单发票与平台服务费发票开具时限 开票时效",
+      "reason": "Wiki 目录仅含运费险与延迟发货主题，无发票相关词条，故全部走知识库检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_payment_invoice_v1#3.1",
+        "Doc:sop_payment_invoice_v1#3.2",
+        "Doc:sop_payment_invoice_v1#sec:2",
+        "Doc:sop_payment_invoice_v1#2.1",
+        "Doc:sop_payment_invoice_v1#2.2",
+        "Doc:TK-20261129-403#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9862986207008362,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 2696,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 1138,
+        "history": 1187
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 113716
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 45329.6,
+    "error": ""
+  }
+}

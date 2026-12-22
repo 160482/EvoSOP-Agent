@@ -1,0 +1,109 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:21:38.668268+00:00",
+  "finished_at": "2026-12-18T03:22:28.565806+00:00",
+  "result": {
+    "qid": "MH-04",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 5,
+      "citations": [
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_logistics_delay_v2"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9962555170059204,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 3832,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1291,
+        "history": 1740
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1075,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "主要处理路径与拦截运费承担正确、引用来源均真实，但遗漏了未发货时买家可自助改址每日限3次及买家地址错误导致发货失败不纳入延迟发货判定，且将本单直接认定为买家填写错误略缺依据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n订单已交快递揽收后，买家申请修改收货地址，无法再通过买家端自助修改，需要走**快递拦截流程**；拦截产生的新增运费按“谁发起谁承担”划分——本单由买家发起，且属买家填写错误，**新增运费由买家承担**（商家原因除外）[Doc:TK-20261110-103#summary][Doc:sop_logistics_address_v1#3.2]。商家端须在收到拦截请求后 **24 小时内响应，逾期视为同意拦截**[Doc:sop_logistics_address_v1#sec:3]。\n\n> 说明：《运费险理赔与运费承担规则》仅适用于退货理赔与未投保订单的退货运费划分，本场景为改址拦截而非退货，不直接适用 [Wiki:sop_aftersales_freight]。\n\n## 依据条款\n\n1. **已揽收后改址需走拦截**：订单已揽收后买家申请改址，需走快递拦截流程；处置口径为说明拦截流程与运费承担划分，买家填写错误由买家承担新增运费 [Doc:TK-20261110-103#summary]。\n2. **商家响应时效**：商家端收到拦截请求后 24 小时内响应，逾期视为同意拦截 [Doc:sop_logistics_address_v1#sec:3]。\n3. **新增运费承担**：因修改地址产生的新增运费由发起方承担（商家原因除外）[Doc:sop_logistics_address_v1#3.2]。\n4. **运费险规则不适用**：该规则适用范围为已投保运费险订单的退货理赔与未投保订单的运费承担划分 [Wiki:sop_aftersales_freight][Doc:sop_aftersales_freight_v1#sec:2]。\n\n## 建议操作步骤\n\n1. **核实状态与原因**：确认订单已揽收、买家改址诉求及原因（是否买家填写错误），留存沟通记录。\n2. **24 小时内响应拦截请求**：在时效内响应并联系快递发起拦截，避免逾期被视为同意拦截 [Doc:sop_logistics_address_v1#sec:3]。\n3. **向买家明确费用口径**：告知拦截产生的新增运费由发起方（买家）承担；若核实为商家原因（如商家发错地址），则由商家承担 [Doc:sop_logistics_address_v1#3.2]。\n4. **拦截结果跟进**：拦截成功后按新地址派送；若拦截失败或已派送，需与买家协商后续处理。\n\n## 知识缺口提示\n\n- 知识库未覆盖**拦截失败后的处理规则**（如已派送、买家拒收、二次派送费用等），需补充该场景规则或升级物流履约工单确认。\n- 引用第 2、3 条的《发货前地址修改规则》名义上针对“发货前”场景，本单已揽收，其适用性建议向规则归口方确认；当前仅有工单处置口径（买家填写错误由买家承担新增运费）作为佐证 [Doc:TK-20261110-103#summary]。\n- 知识库未给出拦截手续费/新增运费的具体金额标准，需以快递实际计费为准。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "买家下单后20分钟要求改收货地址，货物已交快递揽收，如何处理拦截及拦截运费由谁承担",
+      "reason": "需同时对照运费承担规则与已揽收后改地址拦截的具体操作细节。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Wiki:sop_aftersales_freight",
+        "Doc:sop_aftersales_freight_v1#sec:2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9962555170059204,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 3832,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1291,
+        "history": 1740
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9373,
+        "history": 16749
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 84464.2,
+    "error": ""
+  }
+}

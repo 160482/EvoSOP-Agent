@@ -1,0 +1,108 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:30:52.394760+00:00",
+  "finished_at": "2026-12-20T07:31:29.023828+00:00",
+  "result": {
+    "qid": "NZ-14",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_it_dashboard_v1",
+        "TK-20261209-604"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9798341393470764,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 16517,
+      "context_budget": 16517,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15824
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 766,
+      "history_input_tokens": 15824,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 4.0,
+      "fabrications": [
+        "对账口径中“支付口径：以支付成功时间为准，不含风控拦截订单”在证据摘录和对话记忆中均无出处，属无依据的规则细节"
+      ],
+      "rationale": "主要结论、超标判定（≤5/≤15 分钟）、先查公告再提工单、IT 30 分钟响应、临时用订单明细 CSV 对账均与证据一致，但额外给出的“支付口径”规则无任何证据支撑，且与自身“未给出细节”的声明略有矛盾。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不正常。** 即使按大促期间放宽后的标准（≤15 分钟）衡量，40 分钟也已超标；按日常标准（≤5 分钟）更严重超标。**今晚对账请先用订单明细 CSV 作为临时口径**，不要用滞后的看板数字。\n\n## 依据\n\n- 《数据看板延迟与口径规则》2.1：实时看板延迟标准 ≤ 5 分钟。\n- 同规则 2.2：大促期间实时看板延迟标准放宽至 ≤ 15 分钟，且平台应提前公告。\n- 同规则异常处理：看板延迟超标的，先查系统公告确认是否属于大促放宽情形，再提工单，IT 值班 30 分钟内响应。\n- 同类工单 TK-20261209-604（2026-12-09）：大促预热期实时看板延迟 40 分钟，根因判定为“数据链路积压导致看板延迟超标准（40 分钟 > 15 分钟放宽口径）”，处置为提交 IT 值班加急工单，并**建议临时使用订单明细 CSV 对账**。\n\n## 建议操作\n\n1. **先看系统公告**：确认双12预热是否已发布延迟放宽公告（这是规则要求的第一步）；但无论是否放宽，40 分钟均已超标，可直接按异常处理。\n2. **提工单**：提交 IT 值班工单（对话中已生成加急工单 IT-20261209-887），值班响应时限 30 分钟；请提供店铺 ID M-88921 与延迟起点（19:35 起停留在 19:30 数据）。\n3. **今晚对账用订单明细 CSV**：明细数据为准时口径，可临时替代看板；看板追平后会有数据回补，届时再复核差异。\n4. **对账时注意两个口径**（避免把口径差异误判为“对不平”）：\n   - 支付口径：以支付成功时间为准，**不含风控拦截订单**；\n   - 退款口径：退款成功**当日**从当日交易中扣减，**不追溯**调整历史数据。\n\n**无法确定的部分**：片段未给出本次双12预热是否已发布放宽公告的具体内容，也未说明看板追平的具体时限与回补机制细节，需以系统公告和 IT 工单回复为准。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 16517,
+      "budget": 16517,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 15824
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 54860.8,
+    "error": ""
+  }
+}

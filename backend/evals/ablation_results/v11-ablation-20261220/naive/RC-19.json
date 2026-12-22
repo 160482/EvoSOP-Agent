@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:25:49.258526+00:00",
+  "finished_at": "2026-12-20T07:26:03.513992+00:00",
+  "result": {
+    "qid": "RC-19",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261205_webhook",
+        "sop_it_webhook_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9995558857917786,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 902,
+      "context_budget": 902,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 520,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖指数退避新规（1/2/4/8/16 分钟共 5 次、重算签名）并明确废止旧固定间隔规则，仅将“消息补偿接口兜底方案”错标为公告内容（实际出自 IT 运维工单摘要），属轻微转述不精确，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n自 **2026-12-05** 起，Webhook 推送失败后的重试策略为：**指数退避重试，间隔依次为 1、2、4、8、16 分钟，共重试 5 次**；每次重试都会重新计算签名并更新时间戳。原“固定间隔 5 分钟、最多重试 5 次”的旧规则已停止适用。\n\n**依据**\n- 《Webhook 推送重试策略升级公告》（2026-12-05）：修改《消息推送 Webhook 重试规则》第 3.2 条，推送失败重试改为指数退避：失败后按 **1/2/4/8/16 分钟**重试共 **5 次**，每次重试重新计算签名（时间戳更新）。\n- 公告同时留档并废止原第 3.2 条：“按固定间隔 5 分钟重试，最多重试 5 次后丢弃该消息。”\n- 《消息推送 Webhook 重试规则》第 3.1 条仍规定：失败消息进入重试队列，按先进先出顺序重试。\n- 适用范围：订单/售后/物流消息通过 Webhook 推送到商家自建系统的失败重试。\n\n**建议操作**\n- 若你是在核对当前策略，请按 **1/2/4/8/16 分钟、共 5 次、每次重算签名**配置或验证商家侧接收逻辑。\n- 若涉及 2026-12-05 之前的历史失败消息，需按当时旧规则判断；公告生效日起按新规则执行。\n- 对短时网络抖动导致重试耗尽的消息，可结合公告提到的“消息补偿接口兜底方案”处理。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 902,
+      "budget": 902,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 25419.6,
+    "error": ""
+  }
+}

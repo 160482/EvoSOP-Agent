@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:27:32.041062+00:00",
+  "finished_at": "2026-12-20T07:27:45.553134+00:00",
+  "result": {
+    "qid": "MH-13",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_marketing_presale_v1",
+        "notice_20261108_priceprotect"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.98391193151474,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 631,
+      "context_budget": 631,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 745,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复覆盖定金不退、不得追讨差价、按价保补差等主要要点且均有证据依据、无编造，但遗漏了价保补差现为等额平台优惠券（不可提现、90天有效）这一关键要点，仅表示片段未覆盖。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **定金能否退**：买家未按时支付尾款的，**定金不退**；并且定金支付后本身就不支持退款（7天无理由退货不适用于定金）。商家也不得向买家追讨差价。\n2. **尾款期内降价**：按规则应**按价保规则补差**。但片段中未包含价保规则的具体条款（补差申请入口、时限、计算方式等），因此**无法确定具体补差流程与标准**；另外，3.3 条只写“尾款支付期内商品降价”，未明确是否适用于“未付尾款”的订单，这一点也无法从片段确定。\n\n## 依据\n\n- 《预售定金与尾款规则》3.2 条：未按时支付尾款的，定金不退，商家不得追讨差价。\n- 《预售定金与尾款规则》2.1 条：定金支付后不支持退款（7 天无理由不适用定金）。\n- 《预售定金与尾款规则》3.3 条：尾款支付期内商品降价的，按价保规则补差。\n- 适用范围（第1条）：适用于预售模式商品（定金膨胀/定金立减）的订单处理。\n- 参考工单 TK-20261203-304：同类“买家未按时付尾款、定金不退、买家扬言举报”场景，处置口径为确认页面明示有效，并建议商家提供小额柔性补偿化解升级。\n\n## 建议操作\n\n1. 先核对订单是否属于预售模式（定金膨胀/定金立减），并确认商品页/下单页对“定金不退”的明示是否有效留存。\n2. 对未按时付尾款的订单：按 3.2 条答复买家定金不退，不追讨差价；如买家情绪升级，可参考工单做法，以小额柔性补偿安抚，避免争议升级（补偿属商家自主行为，非规则义务）。\n3. 对尾款期内降价的情形：先确认该订单是否已支付尾款，再按平台价保规则处理补差；**具体补差标准与操作路径请以平台价保规则原文为准**（本次检索片段未覆盖，建议调取价保规则文档后再答复买家）。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 631,
+      "budget": 631,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 23620.9,
+    "error": ""
+  }
+}

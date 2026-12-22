@@ -1,0 +1,107 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:42:12.642966+00:00",
+  "finished_at": "2026-12-18T03:42:43.088799+00:00",
+  "result": {
+    "qid": "MH-17",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 6,
+      "citations": [
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:sop_payment_withdraw_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.991978645324707,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5819,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2727,
+        "history": 2721
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1503,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "事实陈述均有证据支持、无编造，但第三问未按参考要点说明“审核通过后按提现流程重新发起、失败才进入自动重试”，仅称知识库未明确，遗漏关键处理路径。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **审核期间资金是冻结的**：换绑银行卡属于触发风控的情形，提现会进入人工审核；审核期间资金冻结在平台账户，商户可见但不可提现 [Doc:sop_payment_withdraw_v1#3.1] [Doc:sop_payment_withdraw_v1#3.2]。\n2. **审核时效为 1–3 个工作日** [Doc:sop_payment_withdraw_v1#3.1]。您提到“好几天了”，若已超过 3 个工作日仍未出结果，知识库未覆盖超时处置规则，建议按下方步骤提交工单跟进。\n3. **“审核完成后是否自动重试提现”这一点知识库未明确覆盖**。现有规则只规定了“提现失败后系统自动重试”的机制（新版为 5 次、每次间隔 10 分钟、到账时效 T+2）[Doc:notice_20261110_withdraw#body]，而风控审核属于“提现进入人工审核”，并非“提现失败”，两者是否衔接、审核通过后是自动发起还是需商家重新发起，缺少明确条款。同类工单的处置方式为“解释风控审核流程与新版重试/到账时效（T+2、5 次），等待审核结果” [Doc:TK-20261111-401#summary]，可作为参考，但不能据此推定审核通过后会自动重试。\n\n## 依据条款\n\n| 事项 | 规则内容 | 来源 |\n|---|---|---|\n| 触发风控情形 | 账号异动、换绑银行卡、交易异常导致的提现进入人工审核 | [Doc:sop_payment_withdraw_v1#3.1] |\n| 审核时效 | 人工审核时效为 1–3 个工作日 | [Doc:sop_payment_withdraw_v1#3.1] |\n| 审核期间资金状态 | 资金冻结在平台账户，商户可见不可提 | [Doc:sop_payment_withdraw_v1#3.2] |\n| 重试次数与到账时效（现行） | 自 2026-11-10 起，提现失败自动重试 5 次（每次间隔 10 分钟），到账时效由 T+1 调整为 T+2（增加一道资金风控复核） | [Doc:notice_20261110_withdraw#body] |\n| 旧条款（已停止适用） | 原第 2.3 条“自动重试 3 次、T+1 到账”已被上述公告修改，生效日起旧条款停止适用 | [Doc:sop_payment_withdraw_v1#2.3] [Doc:notice_20261110_withdraw#body] |\n| 同类工单参考 | 换绑银行卡触发风控人工审核，商家对审核时效与重试机制的叠加关系理解有误；处置为解释流程与新版时效（T+2、5 次），等待审核结果 | [Doc:TK-20261111-401#summary] |\n| 例外情形（供区分） | 银行卡信息错误导致的失败不占用重试次数，修正后可重新发起 | [Doc:sop_payment_withdraw_v1#sec:3] |\n\n> 说明：本次检索到的 Wiki 词条仅覆盖“运费险理赔与运费承担”“延迟发货判定与赔付”，与提现风控问题无关，故本答复全部依据检索证据条款。\n\n## 建议操作步骤\n\n1. **向商家明确资金状态**：换绑银行卡触发的提现已进入人工风控审核，审核期间该笔资金冻结在平台账户，后台可见但不可提现，属正常流程 [Doc:sop_payment_withdraw_v1#3.1] [Doc:sop_payment_withdraw_v1#3.2]。\n2. **核对审核时长**：按 1–3 个工作日口径核对是否超时 [Doc:sop_payment_withdraw_v1#3.1]；若仍在时效内，告知商家等待审核结果 [Doc:TK-20261111-401#summary]。\n3. **若已超过 3 个工作日**：知识库未覆盖超时处置规则，建议升级至支付结算或风控条线工单核实审核进度，不要向商家承诺具体到账时间。\n4. **关于重试，按现行规则口径答复**：提现失败后的自动重试为 5 次、每次间隔 10 分钟，到账时效 T+2 [Doc:notice_20261110_withdraw#body]；不要引用已停止适用的“3 次、T+1”旧口径 [Doc:sop_payment_withdraw_v1#2.3]。\n5. **审核通过后是否自动重试**：知识库无明确条款，建议在工单中向支付结算条线确认后再答复商家，避免就“是否自动重试”作出确定性承诺。\n6. **区分失败原因**：若后续失败原因为银行卡信息填写错误，则不占用重试次数，修正后可重新发起 [Doc:sop_payment_withdraw_v1#sec:3]。",
+    "routing": {
+      "route": "rag",
+      "wiki_topics": [],
+      "rag_query": "商家换绑银行卡后提现进入风控审核，审核期间资金是否冻结，审核完成后是否自动重试提现",
+      "reason": "该问题涉及提现风控审核与资金冻结的具体操作细节，Wiki 目录中的运费险与延迟发货词条均不相关，因此需要通过 RAG 检索。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_payment_withdraw_v1#3.1",
+        "Doc:sop_payment_withdraw_v1#3.2",
+        "Doc:notice_20261110_withdraw#body",
+        "Doc:TK-20261111-401#summary",
+        "Doc:sop_payment_withdraw_v1#2.3",
+        "Doc:sop_payment_withdraw_v1#sec:3"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.991978645324707,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5819,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 0,
+        "cold": 2727,
+        "history": 2721
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 59880,
+        "history": 112171
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 56262.0,
+    "error": ""
+  }
+}

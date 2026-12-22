@@ -1,0 +1,137 @@
+{
+  "arm": "full@64k",
+  "started_at": "2026-12-20T08:58:46.225103+00:00",
+  "finished_at": "2026-12-20T08:59:09.889882+00:00",
+  "result": {
+    "qid": "RC-03",
+    "dimension": "rule_conflict",
+    "passed": false,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261105_aftersales_7days"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": null,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1788,
+      "context_budget": 65536,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 401,
+        "cold": 0,
+        "history": 373
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1023,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 1341,
+      "session_prefix_ratio": 0.75,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 1803.04,
+      "ttft_ms": 6532.89,
+      "prompt_tokens": 1207,
+      "completion_tokens": 1069,
+      "cached_tokens": 1024,
+      "cache_miss_tokens": 183,
+      "reasoning_tokens": 377,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 5.0,
+      "fabrications": [
+        "《七天无理由退货执行规则》“更新 2026-11-05”的日期在证据摘录中无依据",
+        "称特殊类目是“唯一可据以拒绝的时效外理由”无证据支持"
+      ],
+      "rationale": "结论和时效条款引用正确，但编造了规则更新日期并对拒绝理由作了无依据的“唯一”限定。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**不可以。** 买家在签收商品后第 7 天 23:00 提交七天无理由退货申请，仍在规则允许的申请时效内，商家不能以“超时效”为由拒绝 [Wiki:sop_aftersales_7days]。\n\n## 依据条款\n\n1. **申请时效起算与截止**：七天无理由退货期限自买家**签收商品当日 24:00 起算**，**第 8 日 0 点前（含）仍可提交**退货申请 [Wiki:sop_aftersales_7days]。\n   - 按此口径，签收当日 24:00 起算满 7 日，截止点为第 8 日 0 点（含）；买家第 7 天 23:00 提交，早于截止点，属于时效内申请。\n2. **商家承诺更长时效的从其承诺**：若商家自行承诺更长时效（如 15 天无理由），按商家承诺执行 [Wiki:sop_aftersales_7days]，此时更不可能构成超时效。\n3. **不适用情形（唯一可据以拒绝的时效外理由）**：特殊类目（生鲜、定制、贴身衣物等）不适用七天无理由退货 [Wiki:sop_aftersales_7days]。若本单商品属于上述特殊类目，可据此拒绝，但**拒绝理由应为“类目不支持七天无理由”，而非“超时效”**。\n4. **受理后的义务**：若申请成立，商家收到退货后应在 **48 小时内确认退款**，逾期系统自动退款 [Wiki:sop_aftersales_7days]；同时需核验商品完好、不影响二次销售，赠品需一并退回（赠品缺失可按赠品成本扣减退款）[Wiki:sop_aftersales_7days]。\n\n## 建议操作步骤\n\n1. **核对签收时间**：调取物流签收记录，确认签收日期，按“签收当日 24:00 起算、第 8 日 0 点（含）截止”复核申请时间是否落在窗口内。\n2. **核对商品类目**：确认商品是否属于生鲜、定制、贴身衣物等不适用七天无理由的特殊类目；若属于，按类目规则答复买家，不要使用“超时效”话术。\n3. **核对商家承诺**：检查商品页/店铺是否标注了更长无理由时效（如 15 天），如有则按承诺时效执行。\n4. **正常受理并留痕**：确认在时效内后，按流程同意退货申请，并在收到退货后 48 小时内完成退款确认，避免触发系统自动退款。\n5. **退货验收**：收货时按《影响二次销售的判定标准》核验商品完好性及赠品是否齐全，如有缺失按赠品成本扣减。\n\n> 说明：本答复仅依据知识库中《七天无理由退货执行规则》（更新 2026-11-05）作出；《影响二次销售的判定标准》的具体判定细则未在本次检索片段中给出，如需据此判定商品完好性，需另行调取该文档。",
+    "routing": {
+      "route": "wiki",
+      "domains": [
+        "aftersales",
+        "logistics"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_7days"
+      ],
+      "rag_query": "七天无理由退货 申请时效 起算时间 签收次日 23点提交是否超时",
+      "reason": "该问题属于七天无理由退货时效规则的宏观判定，应直接查阅售后域中的执行规则词条。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_7days"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": null,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 1788,
+      "budget": 65536,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 401,
+        "cold": 0,
+        "history": 373
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 7587,
+        "cold": 28206,
+        "history": 70699
+      },
+      "truncated_items": [],
+      "profile": "64k",
+      "tier_budget": 65536,
+      "effective_budget": 65536,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 1341,
+      "session_prefix_ratio": 0.75,
+      "session_prefix_sha": "85b6b3bd590556f6",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 40139.9,
+    "error": ""
+  }
+}

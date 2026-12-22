@@ -1,0 +1,119 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:23:01.207726+00:00",
+  "finished_at": "2026-12-18T03:23:33.633063+00:00",
+  "result": {
+    "qid": "MH-14",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 10,
+      "citations": [
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Doc:sop_logistics_delay_v2#sec:2",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:TK-20261102-101#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_compliance_deposit_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.936322808265686,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 4376,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1234,
+        "history": 2016
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1691,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "回复对定金违约与保证金代扣的引用准确且明确标注知识缺口、无编造，但未覆盖参考要点中保证金余额不足需7日内补缴、逾期限制提现的关键处置，准确率扣分。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**1）预售缺货无法发货时，买家定金的处理**：商家应向买家**支付与定金等额的违约金，并全额退还定金**（即买家可收回定金，并额外获得一笔与定金等额的违约金）[Doc:sop_marketing_presale_v1#sec:3]。\n\n**2）赔付导致保证金余额不足的影响**：**知识库未覆盖该问题**。现有规则只明确“延迟发货赔付款项由平台从商家保证金中代扣”[Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1]，但**未规定保证金余额不足时的后果与处置方式**（例如是否限制店铺经营、是否要求补缴、是否影响申诉受理等），因此无法给出确定结论。\n\n## 依据条款\n\n| 事项 | 规则内容 | 来源 |\n|---|---|---|\n| 预售缺货违约 | 商家预售缺货的，向买家支付定金等额违约金并全额退还定金 | [Doc:sop_marketing_presale_v1#sec:3] |\n| 预售规则适用范围 | 适用于预售模式商品（定金膨胀/定金立减）的订单处理 | [Doc:sop_marketing_presale_v1#sec:2] |\n| 延迟发货适用范围 | 适用于云溯商城全平台订单在承诺发货时限内未完成发货的判定与赔付处理 | [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:2] |\n| 赔付对象与代扣 | 赔付对象为买家，赔付款项由平台从商家保证金中代扣 | [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#3.1] |\n| 发货时限判定 | 以订单详情页“承诺发货时间”为准，以物流单号首次揽收扫描时间为准 | [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.1] |\n| 虚假发货 | 有物流单号但 48 小时内无物流轨迹，视同延迟发货 | [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#2.2] |\n| 赔付标准 | 超时 48 小时以内按实付金额 3%；超时超过 72 小时按 10%；单笔上限 500 元 | [Wiki:sop_logistics_delay] |\n| 例外情形 | 买家填写收货地址错误导致发货失败，不纳入延迟发货判定 | [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#4.2] |\n| 不可抗力例外 | 因不可抗力导致延迟，商家应在 24 小时内完成报备 | [Wiki:sop_logistics_delay] |\n| 申诉流程 | 商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 | [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:3] |\n\n**知识缺口说明（无法确定的部分）**：\n- 保证金余额不足的具体影响与处置规则：知识库无对应条款；\n- 预售缺货违约（定金等额违约金）与延迟发货赔付（实付金额 3%/10%）**是否同时适用、是否叠加计算**：知识库未明确；\n- 延迟发货赔付标准中“超时 48 小时以内”与“超时超过 72 小时”之间的 48–72 小时区间如何适用：规则文本未覆盖。\n\n## 建议操作步骤\n\n**针对定金处理**\n1. 确认订单属于预售模式商品（定金膨胀/定金立减），核对订单详情页的定金金额 [Doc:sop_marketing_presale_v1#sec:2]。\n2. 按“定金等额违约金 + 全额退还定金”的标准向买家执行，即买家实际收到 2 倍定金金额（定金原路退回 + 等额违约金）[Doc:sop_marketing_presale_v1#sec:3]。\n3. 同步核对订单是否已进入延迟发货赔付流程：若已进入，需注意两套规则可能并行，建议先按延迟发货规则走申诉/报备路径，避免重复扣款（该叠加关系知识库未明确，建议向平台规则归口部门确认）。\n\n**针对保证金余额不足**\n4. 现有知识库无法给出处置口径，建议补充查询以下信息后再判断：\n   - 商家保证金账户当前余额与待代扣金额；\n   - 平台关于保证金不足的专项规则（如《商家保证金管理规则》类文档，知识库中未收录）；\n   - 该笔赔付是否已实际发生代扣、是否产生欠缴。\n5. 若延迟发货赔付已触发且商家认为不应承担，可按标准申诉路径处理：商家后台 → 交易管理 → 延迟发货申诉 → 上传凭证，平台 3 个工作日内反馈 [Wiki:sop_logistics_delay][Doc:sop_logistics_delay_v2#sec:3]。\n6. 若延迟由不可抗力导致，应在事件发生后 **24 小时内**完成不可抗力报备并上传凭证（如红色预警证明）；审核通过后赔付申诉原路退回 [Wiki:sop_logistics_delay][Doc:TK-20261102-101#summary]。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay"
+      ],
+      "rag_query": "预售商品缺货无法发货 买家定金如何处理 延迟发货赔付 保证金余额不足影响",
+      "reason": "延迟发货判定与赔付规则可从 Wiki 获取，但预售定金处理及保证金余额不足的具体影响需结合知识库细节",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:sop_marketing_presale_v1#sec:3",
+        "Wiki:sop_logistics_delay",
+        "Doc:sop_logistics_delay_v2#3.1",
+        "Doc:sop_marketing_presale_v1#sec:2",
+        "Doc:sop_logistics_delay_v2#sec:2",
+        "Doc:sop_logistics_delay_v2#2.1",
+        "Doc:sop_logistics_delay_v2#2.2",
+        "Doc:sop_logistics_delay_v2#4.2",
+        "Doc:sop_logistics_delay_v2#sec:3",
+        "Doc:TK-20261102-101#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.936322808265686,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 4376,
+      "budget": 16384,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 755,
+        "cold": 1234,
+        "history": 2016
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9045,
+        "history": 16141
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 54500.6,
+    "error": ""
+  }
+}

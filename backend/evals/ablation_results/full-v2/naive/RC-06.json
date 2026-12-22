@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:31:28.426148+00:00",
+  "finished_at": "2026-12-18T03:31:43.959698+00:00",
+  "result": {
+    "qid": "RC-06",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261108_priceprotect",
+        "sop_marketing_priceprotect_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9906747937202454,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 981,
+      "context_budget": 981,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 842,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型回复完整覆盖了新规要点（等额平台券、不可提现、90天有效、不再现金）、变更原因（现金通道被批量套利用于刷单回流）和生效日期，并明确旧现金条款已废止、无现金例外；所引用来源均在证据摘录中存在，无编造内容。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：平台自 **2026-11-08** 起将大促价保补差由“现金退还”改为“等额平台优惠券”，原因是现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者。商家应按新规向买家解释：价保通过后补差以等额平台券发放，不可提现、90 天有效，不再以现金退还差价；旧现金条款已停止适用。片段中没有“买家坚持即可退现金”的例外依据，商家不应承诺现金补差。\n\n**依据**：\n- `notice_20261108_priceprotect#body`：生效日期 2026-11-08；废止《大促价保执行规则》第 4.1 条；变更后价保补差改为发放等额平台优惠券（不可提现、90 天有效），不再以现金形式退还差价；变更原因为现金补差通道被批量套利用于刷单回流，改用定向券保障真实消费者；生效日起按新规则执行，旧条款停止适用。\n- `sop_marketing_priceprotect_v1#4.1`：原规则为“大促价保订单一律以现金形式退还差价至买家原支付账户，实时到账”，但该条已被上述通知废止。\n- `TK-20261109-301#summary`：价保补差规则已由现金改为等额平台券，商家仍按旧口径解释引发争议；处置为向商家提供新规解释口径与出资说明。\n- `TK-20261126-303#summary`：处置中已同步补差方式为新规口径（平台券）。\n\n**建议操作**：\n1. 对买家统一口径解释：  \n   “您的价保申请已按规则处理。自 2026-11-08 起，大促价保补差方式已调整为发放等额平台优惠券，不再以现金退还差价。该券不可提现，有效期 90 天。原现金补差条款已停止适用，因此无法按现金方式补差。”\n2. 强调这是平台统一规则调整，不是商家自行更改；避免继续使用“现金实时到账”的旧口径。\n3. 如买家追问原因，可简要说明：平台为防范现金补差通道被批量套利用于刷单回流，改为定向券以保障真实消费者。\n4. 如买家坚持要求现金，片段不足以支持任何现金例外处理；不要自行承诺现金补差，可按平台新规口径继续解释或引导其走平台客服渠道。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 981,
+      "budget": 981,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 28815.0,
+    "error": ""
+  }
+}

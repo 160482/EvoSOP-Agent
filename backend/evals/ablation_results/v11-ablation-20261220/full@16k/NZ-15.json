@@ -1,0 +1,144 @@
+{
+  "arm": "full@16k",
+  "started_at": "2026-12-20T09:29:47.954166+00:00",
+  "finished_at": "2026-12-20T09:30:28.833709+00:00",
+  "result": {
+    "qid": "NZ-15",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 7,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_account_subaccount_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9800451397895813,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14021,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 2651,
+        "history": 9759
+      },
+      "saved_by_masking": 9455,
+      "masked_tool_obs": 5,
+      "truncated_count": 0,
+      "output_tokens": 1176,
+      "history_input_tokens": 16076,
+      "over_budget": false,
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 10720,
+      "session_prefix_ratio": 0.764567434562442,
+      "mask_pending_tokens": 2339,
+      "first_token_ms": 4631.05,
+      "ttft_ms": 10094.1,
+      "prompt_tokens": 10422,
+      "completion_tokens": 1282,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 9910,
+      "reasoning_tokens": 401,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 3.0,
+      "fabrications": [],
+      "rationale": "退店退还（30天公示、原路退回、T+7）及类目分级标准引用准确、无虚构来源；但漏答不补缴将限流与限制提现、不影响已售订单履约这一核心处置，并误称知识库未覆盖，且未明确存量店铺续营时补齐差额。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n**1）关于“不补缴会怎样”**：知识库中**没有**针对“类目分级差额逾期未补缴”的专门处置条款，因此无法给出确定后果。现行规则只明确了另一种情形：因赔付代扣、违规罚款导致保证金**余额不足**的，须在 7 日内补缴，逾期限制提现 [Wiki:sop_compliance_deposit][Doc:sop_compliance_deposit_v1#3.1]。类目分级差额补缴的期限与逾期处置措施，知识库未覆盖，需另行确认（缺少：类目分级差额补缴的期限条款、逾期未补缴的处置条款）。\n\n**2）关于退店退款**：申请退店后进入 30 天公示期，须处理完结全部售后与赔付后方可退还 [Wiki:sop_compliance_deposit][Doc:sop_compliance_deposit_v1#4.1]；退还路径为原支付账户，到账时效 T+7 [Wiki:sop_compliance_deposit][Doc:sop_compliance_deposit_v1#4.2]。\n\n## 依据条款\n\n- 补缴与扣罚：赔付代扣、违规罚款导致余额不足的，须在 7 日内补缴；逾期限制提现 [Doc:sop_compliance_deposit_v1#3.1]。\n- 扣罚前通知：保证金扣罚前，系统向商家推送站内信与短信双重通知 [Doc:sop_compliance_deposit_v1#3.2]。\n- 退店退还：申请退店后进入 30 天公示期，处理完结全部售后与赔付后退还 [Doc:sop_compliance_deposit_v1#4.1]；退还路径为原支付账户，到账时效 T+7 [Doc:sop_compliance_deposit_v1#4.2]。\n- 标准变更：自 2026-11-12 起按类目分级标准执行，原统一 5000 元标准及对应退还时限条款同时停止适用 [Wiki:sop_compliance_deposit]；原第 5.1 条（统一 5000 元、最后一笔订单完结满 30 天后无息退还）已废止，仅作留档，不得作为现行依据 [Doc:notice_20261112_deposit#body]。\n- 异议通道：对类目分级调整有异议的商家，可在生效日前通过商家后台提交异议工单 [Wiki:sop_compliance_deposit]；本次调整的异议提交时点为生效日前 [Doc:notice_20261112_deposit#body]。\n\n## 建议操作步骤\n\n1. **先确认类目与差额**：核对店铺所属经营类目对应的标准（普通类目 3000 元、食品/美妆 8000 元、医疗器械/大家电 20000 元）[Wiki:sop_compliance_deposit]，确认 8000 元是否与您的类目匹配。\n2. **就“不补缴的后果”走工单确认**：由于知识库未覆盖类目分级差额逾期未补缴的处置，建议通过商家后台工单向合规侧确认具体影响，不要依据推测做决策。\n3. **若选择补缴**：由主账号操作（资金操作仅主账号可用 [Doc:sop_account_subaccount_v1#3.2]），按系统提示补齐差额。\n4. **若选择退店**：提交退店申请 → 等待 30 天公示期 → 处理完结全部售后与赔付 → 保证金按原支付账户退还，到账时效 T+7 [Doc:sop_compliance_deposit_v1#4.1][Doc:sop_compliance_deposit_v1#4.2]。\n5. **若对调整本身有异议**：按规则通过商家后台提交异议工单 [Wiki:sop_compliance_deposit]；需注意异议提交时点为生效日前，当前已过该时点，建议在工单中说明情况由合规侧判定。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "compliance",
+        "open_platform"
+      ],
+      "wiki_topics": [
+        "sop_compliance_deposit"
+      ],
+      "rag_query": "店铺保证金补缴 逾期未补缴限制提现 退店保证金退款到账时间",
+      "reason": "保证金补缴、逾期限制提现与退店退款属保证金规则，需查现行保证金条款并对照具体补缴/退店场景细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_compliance_deposit",
+        "Doc:sop_compliance_deposit_v1#3.1",
+        "Doc:sop_compliance_deposit_v1#4.1",
+        "Doc:sop_compliance_deposit_v1#4.2",
+        "Doc:sop_compliance_deposit_v1#3.2",
+        "Doc:notice_20261112_deposit#body",
+        "Doc:sop_account_subaccount_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9800451397895813,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14021,
+      "budget": 16384,
+      "saved_by_masking": 9455,
+      "masked_tool_obs": 5,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 597,
+        "cold": 2651,
+        "history": 9759
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9195,
+        "history": 12086
+      },
+      "truncated_items": [],
+      "profile": "16k",
+      "tier_budget": 16384,
+      "effective_budget": 16384,
+      "model_window": 65536,
+      "window_capacity": 60130,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 10720,
+      "session_prefix_ratio": 0.764567434562442,
+      "session_prefix_sha": "ff6b33f7dfd40281",
+      "mask_pending_tokens": 2339,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 63667.7,
+    "error": ""
+  }
+}

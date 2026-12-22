@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:33:04.748280+00:00",
+  "finished_at": "2026-12-18T03:33:39.391508+00:00",
+  "result": {
+    "qid": "MH-09",
+    "dimension": "multi_hop",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_refund_only_v1",
+        "sop_aftersales_resale_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.8262155055999756,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 696,
+      "context_budget": 696,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 932,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 2.0,
+      "fabrications": [],
+      "rationale": "回复引用的规则与工单均有证据依据、无编造，但遗漏“商家主张完好需提供开箱视频或清晰对比照片”这一关键举证要点，并将举证失败后果误判为无法确定，未按参考要点适用“按不影响二次销售处理、需正常退款”。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **现有检索片段无法确定商家针对“质量问题”仅退款抗辩的具体举证清单、举证标准，以及举证失败后的确定后果。**片段只规定了买家主张质量问题时的支持条件，没有规定商家应提交哪些反证、由谁承担举证责任、失败后如何处理。\n2. 可以确定的是：买家申请“仅退款不退货”并主张商品存在质量问题的，属于《仅退款仲裁标准》适用范围；**商品存在质量问题的，凭照片/视频凭证支持仅退款**。因此商家抗辩应围绕“买家质量主张是否成立、照片/视频凭证是否有效”展开，但片段未给出商家反证的具体规则。\n3. 片段中“商家未提供有效举证的，按不影响二次销售处理，需正常退款”仅针对**影响二次销售**的举证责任，不能直接等同于“质量问题抗辩失败”的后果。\n4. 若平台已判定仅退款且买家拒不退货，片段显示可引导商家提交**欺诈投诉单**，平台核实买家滥用行为后限制其账户并评估补偿。\n\n## 依据\n\n- 《仅退款仲裁标准》第1条：适用于买家申请“仅退款不退货”的争议仲裁。\n- 《仅退款仲裁标准》第2.1条：商品存在质量问题的，凭照片/视频凭证支持仅退款。\n- 《影响二次销售的判定标准》第3.2条：商家未提供有效举证的，按不影响二次销售处理，需正常退款。\n- 工单《仅退款仲裁后买家拒不退货》：平台判定仅退款后买家实际拒退货物，商家咨询追偿；处置为引导商家提交欺诈投诉单，平台核实后限制账户并评估补偿。\n\n## 建议操作\n\n1. **针对买家质量主张提交反证**：可准备商品合格证明/同批次质检材料、出库或打包视频、验收记录、与买家的沟通记录，并对买家照片/视频与本单商品的关联性、完整性提出异议。以上为操作建议，片段未将其规定为法定或平台必备举证清单。\n2. **不要直接套用“二次销售”规则判断质量问题抗辩失败后果**：该规则只适用于影响二次销售争议；质量问题仅退款中商家举证失败的具体后果，需向平台仲裁或客服确认。\n3. **若已发生仅退款误判且买家拒不退货**：按工单处置思路提交欺诈投诉单，由平台核实买家滥用行为后评估限制账户及补偿。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 696,
+      "budget": 696,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 63263.1,
+    "error": ""
+  }
+}

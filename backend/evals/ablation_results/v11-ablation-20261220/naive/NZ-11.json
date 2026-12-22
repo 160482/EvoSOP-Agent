@@ -1,0 +1,112 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:30:12.835182+00:00",
+  "finished_at": "2026-12-20T07:31:10.185753+00:00",
+  "result": {
+    "qid": "NZ-11",
+    "dimension": "noise_robustness",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_account_2fa_v1",
+        "sop_account_subaccount_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.7979364991188049,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 12681,
+      "context_budget": 12681,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 12048
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1208,
+      "history_input_tokens": 12048,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 3.0,
+      "accuracy": 3.0,
+      "fabrications": [
+        "“解锁后失败次数重新计数”无任何依据",
+        "“子账号可独立勾选订单管理、商品管理、营销管理、售后处理四类权限”与“权限分级”内容在证据摘录中不存在",
+        "“主账号 → 店员管理 → 新增子账号”开设流程路径无依据",
+        "“保证金”被列为资金冻结项，证据仅提及提现",
+        "引用未收录的 sop_account_2fa_v1#3.1 具体条款支撑锁定与重新计数细节"
+      ],
+      "rationale": "核心路径（人工通道换绑、1 个工作日、锁定冻结资金、工单加急先例）忠实于证据且多处主动声明无法确认，但遗漏了佐证材料清单与“商品与订单履约不受影响”两项参考要点，并掺入若干无依据的策略/流程细节。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": false,
+      "judge_accuracy": false
+    },
+    "answer": "## 结论\n\n1. **账号锁定本身会自解，但解决不了根本问题**：连续 5 次验证失败锁定 2 小时，解锁后失败次数重新计数；但您的绑定手机已注销，短信验证码永远收不到，解锁后再试仍会失败并再次锁定。**必须走“实名信息 + 佐证材料”人工通道换绑手机**，这是唯一可行路径。\n2. **锁定期间资金操作全部冻结**（提现、保证金等）；片段仅规定资金冻结，未提及其他后台功能的限制，因此锁定是否影响备货相关操作，无法从片段确定。\n3. **人工通道时效为 1 个工作日**。片段中没有“双12 加急优先处理”的正式规则条款，无法确认加急时效承诺；但工单 TK-20261209-506（同类：绑定手机注销导致锁定）的处置为“走人工通道**加急换绑**”，可作为先例参考。\n4. **佐证材料的具体清单，检索片段中没有依据**，无法确认是否包含身份证、营业执照、提现流水等（此前对话中列出的清单未在片段中得到印证），请以人工通道实际受理要求为准。\n5. **子账号可临时顶班，但有两个前提**：子账号可独立勾选订单管理、商品管理、营销管理、售后处理四类权限；**资金操作（提现、保证金）仅主账号可用，子账号一律无权限**。另外，开设子账号的流程是“主账号 → 店员管理 → 新增子账号”，需主账号操作；主账号锁定期间能否新开子账号，片段未明确，无法确定。\n\n## 依据\n\n- 失败锁定：连续 5 次验证失败锁定 2 小时，解锁后重新计数（sop_account_2fa_v1#3.1）\n- 锁定期间资金操作全部冻结（sop_account_2fa_v1#3.2）\n- 默认短信验证码发送至主账号绑定手机（sop_account_2fa_v1#2.1）；绑定手机不可用走“实名信息 + 佐证材料”人工通道，时效 1 个工作日（sop_account_2fa_v1#2.2）\n- 同类工单先例：绑定手机注销导致二次验证失败 5 次锁定，处置为人工通道加急换绑并说明锁定影响范围（TK-20261209-506）\n- 子账号权限分级与资金权限红线（sop_account_subaccount_v1 权限分级；开设流程需主账号操作）\n- 改绑手机属敏感操作，需二次验证（sop_account_2fa_v1 适用范围）——即换号应在旧号仍可用时先换绑再注销\n\n## 建议操作\n\n1. **停止继续尝试短信验证码**，避免解锁后再次触发 5 次锁定。\n2. **立即提交人工通道申请**：提供店铺 ID、主账号实名信息 + 佐证材料，说明“绑定手机已注销、双12 备货受阻”，请求加急换绑（参照 TK-20261209-506 处置方式）；材料清单以受理方实际要求为准。\n3. **同步告知锁定影响范围**：锁定期间资金操作冻结，请提前安排提现/保证金相关事项。\n4. **备货临时方案**：若运营已有子账号且已勾选订单/商品/营销/售后权限，可先由其处理备货；资金操作仍需等主账号恢复。若尚未开设子账号，因开设需主账号操作，请向人工通道一并说明需求。\n5. **后续预防**：换号前先在旧号可用状态下完成换绑（改绑手机本身需二次验证），再注销旧号。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 12681,
+      "budget": 12681,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 12048
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 92058.2,
+    "error": ""
+  }
+}

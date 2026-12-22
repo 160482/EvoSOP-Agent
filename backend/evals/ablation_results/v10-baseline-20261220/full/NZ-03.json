@@ -1,0 +1,113 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-20T07:19:43.420593+00:00",
+  "finished_at": "2026-12-20T07:20:22.754981+00:00",
+  "result": {
+    "qid": "NZ-03",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Wiki:sop_logistics_address",
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#2.1",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_logistics_address_v1#3.1",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:sop_logistics_delay_v2#4.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9884852170944214,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 14075,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 335,
+        "cold": 2579,
+        "history": 9988
+      },
+      "saved_by_masking": 8843,
+      "masked_tool_obs": 4,
+      "truncated_count": 0,
+      "output_tokens": 936,
+      "history_input_tokens": 16065,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复内容全部有证据支撑、来源真实，覆盖拦截重发、运费由发起方承担、未发货每日限 3 次修改等要点；仅个别转述不精确：把\"可与买家协商由其承担\"写成\"由买家承担\"，把\"24 小时内响应拦截请求\"写成\"24 小时内向快递发起拦截\"，并轻微外推\"拦截失败可援引延迟发货例外申诉\"。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n订单已交给快递（已进入发货流程/已揽收）后，买家**无法再自助修改地址**，需要您联系快递做**包裹拦截**，拦截退回后按新地址重新发货 [Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#2.2]。此类\"已揽收后申请改址\"的场景在工单中已有先例，处置口径即为走快递拦截流程 [Doc:TK-20261110-103#summary]。\n\n## 依据条款\n\n1. **修改条件**：订单未发货（无揽收扫描）时买家可自行修改，每日限 3 次；**订单已进入发货流程的，需联系商家拦截包裹后重新发货** [Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#2.1][Doc:sop_logistics_address_v1#2.2]。\n2. **响应时效**：商家端收到拦截请求后 **24 小时内响应，逾期视为同意拦截** [Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#sec:3]。\n3. **时效影响**：修改地址**不改变原承诺发货时限** [Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#3.1]。\n4. **运费承担**：因修改地址产生的新增运费由**发起方**承担（商家原因除外）[Wiki:sop_logistics_address][Doc:sop_logistics_address_v1#3.2]；买家填写地址/信息错误导致的，新增运费由买家承担 [Doc:TK-20261110-103#summary]。\n5. **延迟发货例外**：买家填写的收货地址错误导致发货失败的，**不纳入延迟发货判定** [Doc:sop_logistics_delay_v2#4.2]。\n\n## 建议操作步骤\n\n1. 告知买家：订单已揽收，无法自助改址，需走拦截重发流程 [Doc:sop_logistics_address_v1#2.2]。\n2. 在商家端接收该拦截请求，并在 **24 小时内**向快递发起拦截（逾期系统视为您同意拦截）[Doc:sop_logistics_address_v1#sec:3]。\n3. 拦截成功后，按买家提供的新地址重新发货；原承诺发货时限不变 [Doc:sop_logistics_address_v1#3.1]。\n4. 与买家确认新增运费承担方并**保留沟通记录**（买家填写错误由其承担）[Doc:sop_logistics_address_v1#3.2][Doc:TK-20261110-103#summary]。\n5. 若拦截失败导致发货异常，可援引\"买家地址填写错误导致发货失败不纳入延迟发货判定\"的口径进行申诉 [Doc:sop_logistics_delay_v2#4.2]。\n\n**知识库未覆盖的部分**：拦截本身是否产生手续费、具体费率及由哪一方先行垫付，现有规则与证据均未规定，需以快递公司实际收费凭证及平台后续工单答复为准。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_address"
+      ],
+      "rag_query": "订单已交给快递后买家要求修改收货地址 是否还能修改 处理流程",
+      "reason": "问题涉及发货前地址修改规则的边界，但订单已交接快递，需要同时核对规则与具体场景处理方式。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Wiki:sop_logistics_address",
+        "Doc:sop_logistics_address_v1#2.2",
+        "Doc:TK-20261110-103#summary",
+        "Doc:sop_logistics_address_v1#2.1",
+        "Doc:sop_logistics_address_v1#sec:3",
+        "Doc:sop_logistics_address_v1#3.1",
+        "Doc:sop_logistics_address_v1#3.2",
+        "Doc:sop_logistics_delay_v2#4.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9884852170944214,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 14075,
+      "budget": 16384,
+      "saved_by_masking": 8843,
+      "masked_tool_obs": 4,
+      "layer_breakdown": {
+        "hot": 1173,
+        "warm": 335,
+        "cold": 2579,
+        "history": 9988
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9456,
+        "history": 15652
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 73929.4,
+    "error": ""
+  }
+}

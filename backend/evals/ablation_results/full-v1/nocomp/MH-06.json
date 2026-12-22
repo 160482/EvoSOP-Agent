@@ -1,0 +1,114 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-18T03:12:51.639262+00:00",
+  "finished_at": "2026-12-18T03:13:20.420118+00:00",
+  "result": {
+    "qid": "MH-06",
+    "dimension": "multi_hop",
+    "passed": true,
+    "citation": {
+      "total_citations": 8,
+      "citations": [
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#sec:2",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:TK-20261202-205#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.8857303857803345,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 5709,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 1113,
+        "cold": 1574,
+        "history": 2651
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1472,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "完整覆盖三项参考要点（新时效满10天至满20天、平台垫付后追偿、按实付金额含运费全额赔付），所引来源均在证据摘录中且条款表述准确，旧条款废止亦说明到位。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n**可以申请理赔。** 包裹物流停滞 11 天，已满足现行理赔申请时效（停滞满 10 天即可申请，满 20 天不再受理），且责任方为物流公司时由平台先行垫付再向物流追偿。**理赔金额按该笔订单实付金额全额赔付，含运费。**\n\n⚠️ 注意：知识库 Wiki 词条仅收录《延迟发货判定与赔付规则》与《运费险理赔与运费承担规则》两个主题，**包裹丢失理赔规则未收录于 Wiki 词条**，以下结论依据检索证据中的《包裹丢失认定与理赔规则》及其 2026-11-15 时效调整公告给出。\n\n## 依据条款\n\n1. **申请时效（关键，旧条款已废止）**\n   - 原《包裹丢失认定与赔付规则》第 3.4 条规定的“停滞满 15 天”已被修改，**旧条款自 2026-11-15 起停止适用** [Doc:notice_20261115_logistics_lost#body]。\n   - 变更后规则：**物流状态停滞满 10 天即可申请，停滞满 20 天不再受理** [Doc:notice_20261115_logistics_lost#body]。\n   - 本案停滞 11 天，落在 10～20 天的受理窗口内，**符合申请条件**。\n   - 同类工单佐证：曾有商家按旧规则（15 天）判断未达时效而被系统驳回，最终依据 11-15 公告按“停滞满 10 天”口径重新受理 [Doc:TK-20261116-104#summary]。\n\n2. **认定标准**\n   - 物流状态停滞且无任何轨迹更新，或物流公司明确答复“包裹丢失/破损无法投递”，即符合丢失认定 [Doc:sop_logistics_lost_v1#2.1]。\n   - 适用范围为物流轨迹长期停滞、派送异常最终认定丢失的包裹 [Doc:sop_logistics_lost_v1#sec:2]。\n\n3. **理赔主体与垫付机制**\n   - 买家或商家均可发起理赔；**责任方为物流公司时，由平台先行垫付，再向物流公司追偿** [Doc:sop_logistics_lost_v1#3.1]。\n\n4. **理赔金额计算**\n   - **按订单实付金额全额赔付，含运费** [Doc:sop_logistics_lost_v1#3.2]。\n   - 该规则未设置赔付上限条款，故不引用《延迟发货判定与赔付规则》中的 500 元上限（两者适用场景不同，勿混用）。\n\n5. **处理流程与时效**\n   - 商家后台 → 物流管理 → 异常包裹 → 发起理赔 → 平台 **3 个工作日**内核定 [Doc:sop_logistics_lost_v1#sec:3]。\n\n## 建议操作步骤\n\n1. **确认口径**：以“物流状态停滞满 10 天”为时效判断依据，勿再沿用旧规则中的 15 天口径 [Doc:notice_20261115_logistics_lost#body]。\n2. **留存证据**：截取物流轨迹页面，证明“停滞且无任何轨迹更新”；若已取得物流公司“包裹丢失/破损无法投递”的书面答复，一并留存 [Doc:sop_logistics_lost_v1#2.1]。\n3. **发起理赔**：商家后台 → 物流管理 → 异常包裹 → 发起理赔 [Doc:sop_logistics_lost_v1#sec:3]。\n4. **金额核算**：按订单实付金额（含运费）全额申报 [Doc:sop_logistics_lost_v1#3.2]。\n5. **跟进垫付**：责任方为物流公司时，向平台说明责任归属，由平台先行垫付后向物流追偿 [Doc:sop_logistics_lost_v1#3.1]；平台应在 3 个工作日内反馈核定结果 [Doc:sop_logistics_lost_v1#sec:3]。\n6. **时效提醒**：务必在停滞满 20 天前提交，逾期不再受理 [Doc:notice_20261115_logistics_lost#body]。\n\n**知识库未覆盖部分**：若该包裹属于“退货包裹在运输途中丢失”场景，检索证据仅有一条工单摘要提及“平台垫付买家退款、商家对退货运单发起物流理赔并申请责任外退货标记” [Doc:TK-20261202-205#summary]，但缺少对应的正式规则条款，该场景的完整口径需另行确认。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_logistics_delay",
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "包裹物流停滞 11 天 物流公司责任 能否申请理赔 理赔金额计算方式",
+      "reason": "该问题既需要延迟发货赔付与运费承担的现行规则，也需要结合物流停滞 11 天且责任在物流公司的具体场景细节对照。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Doc:notice_20261115_logistics_lost#body",
+        "Doc:TK-20261116-104#summary",
+        "Doc:sop_logistics_lost_v1#2.1",
+        "Doc:sop_logistics_lost_v1#sec:2",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_logistics_lost_v1#3.2",
+        "Doc:sop_logistics_lost_v1#sec:3",
+        "Doc:TK-20261202-205#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.8857303857803345,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 5709,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 1113,
+        "cold": 1574,
+        "history": 2651
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58878,
+        "history": 111281
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 54849.3,
+    "error": ""
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "doc_id": "TK-20261202-601",
+  "doc_type": "ticket",
+  "title": "大促期间 API 频繁 429 限流",
+  "category": "IT 运维",
+  "channel": "工单系统",
+  "created_at": "2026-12-02 10:12",
+  "merchant_id": "M-77310",
+  "summary": "商家自研 ERP 大促期间高频 429，咨询配额提升",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "10:12:57",
+      "text": "工单内容：12 月 2 日起我们 ERP 同步订单接口频繁返回 429，之前 100 QPS 没问题，现在动不动就限流，双12同步要出问题。",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "10:13:36",
+      "text": "您好，12 月 1 日生效的网关调整公告：单应用限流阈值下调为 60 QPS，这是双12前的全局调整。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "10:14:31",
+      "text": "降了三分之一？！我们大促峰值 90 QPS，这下全被限。有提升通道吗？",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "10:15:19",
+      "text": "可通过工单申请配额提升，需附业务说明与预估峰值；同时建议开启增量推送（webhook）替代轮询拉单，可显著降低 QPS 占用。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "10:16:11",
+      "text": "webhook 我们没接……改造要多久？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "10:16:52",
+      "text": "按开放平台文档接入约 1-2 个工作日；短平快方案是先把轮询间隔从 5 秒调到 15 秒并按状态过滤。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "10:17:53",
+      "text": "429 的响应体有没有告诉我们该等多久？我们现在是固定等 1 秒重试，越试越多。",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "10:18:36",
+      "text": "12 月 1 日起 429 响应必须携带 Retry-After 头（秒），请读取该值退避，不要固定间隔硬重试。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "10:19:33",
+      "text": "还有这字段？我们代码都没读。好，改代码去。谢谢啊。",
+      "noise": false
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "10:19:45",
+      "text": "你们 IT 每年就喜欢大促前改规则，我们开发天天跟着加班。",
+      "noise": true
+    },
+    {
+      "turn": 11,
+      "speaker": "agent",
+      "ts": "10:20:39",
+      "text": "不客气，配额提升申请我们同步跟进。",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "网关阈值 100→60 QPS 全局下调，商家轮询拉单方式在新阈值下触发限流。",
+    "action": "告知新阈值与 Retry-After 契约，建议读取退避头 + 降频 + 申请配额提升。",
+    "related_docs": [
+      "sop_api_gateway_v1",
+      "notice_20261201_apigateway"
+    ]
+  }
+}

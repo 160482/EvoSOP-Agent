@@ -1,0 +1,101 @@
+{
+  "arm": "full",
+  "started_at": "2026-12-18T03:25:21.250861+00:00",
+  "finished_at": "2026-12-18T03:26:06.424898+00:00",
+  "result": {
+    "qid": "NZ-09",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 1,
+      "citations": [
+        "Doc:TK-20261112-202#summary"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [
+        "sop_aftersales_refund_only_v1"
+      ],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9819023609161377,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 8675,
+      "context_budget": 16384,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1578,
+        "history": 6296
+      },
+      "saved_by_masking": 4258,
+      "masked_tool_obs": 4,
+      "truncated_count": 0,
+      "output_tokens": 793,
+      "history_input_tokens": 8515,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 4.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "引用工单 TK-20261112-202#summary 与 Wiki 目录均真实，欺诈投诉+平台核实限制账户并评估补偿的处置口径转述准确、无编造；但漏掉参考要点中“近90天≥5次仅退款被驳回买家进入人工审核风控”这一环节（对话历史中已有该买家6次驳回记录），且称二次申诉时限知识库未收录与历史观测中的《仅退款仲裁标准》4.商家申诉（7日内提交）略有出入。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n平台判定仅退款后买家拒不退货的情形，知识库中**没有正式规则条款**（Wiki 仅收录运费险与延迟发货两类规则），但有一则同类工单处置口径可参照：引导商家提交**欺诈投诉单**，平台核实买家滥用行为后**限制其账户并评估补偿** [Doc:TK-20261112-202#summary]。因此，这 298 元目前**没有可直接主张的确定赔付依据**，只能通过欺诈投诉路径由平台核实后评估补偿，补偿金额与到账时效知识库未覆盖。\n\n## 依据条款\n\n- 同类工单《仅退款仲裁后买家拒不退货》（2026-11-12）：根因为仅退款仲裁存在误判、买家滥用仅退款且拒不退货，商家损失 298 元；处置为引导商家提交欺诈投诉单，平台核实买家滥用行为后限制其账户并评估补偿 [Doc:TK-20261112-202#summary]。\n- 知识库未覆盖的部分：仅退款仲裁的判定标准、商家二次申诉的受理条件与时限、平台补偿的额度计算与到账时效，均无对应规则条款，无法给出确定承诺。\n\n## 建议操作步骤\n\n1. **提交欺诈投诉单**：在工单中写明订单号、仲裁单号、退款金额 298 元，并说明买家明确表示“商品已丢弃、不予退回” [Doc:TK-20261112-202#summary]。\n2. **附举证材料**：此前上传的挂拍图（证明商品外观无异常）一并作为附件提交，用于支持“仲裁误判”的主张 [Doc:TK-20261112-202#summary]。\n3. **保留沟通记录**：买家声称丢弃商品的聊天/通话记录截图，作为“拒不退货”的直接证据 [Doc:TK-20261112-202#summary]。\n4. **等待核实结果**：平台核实买家滥用行为后，将限制其账户并评估补偿；具体补偿金额与时效以工单回复为准（知识库未覆盖该口径）。\n5. **如对仲裁结果本身不服**：可向工单客服咨询二次申诉的受理条件与时限，该流程细则知识库未收录，需以平台工单答复为准。",
+    "routing": {
+      "route": "both",
+      "wiki_topics": [
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "平台判仅退款已退款给买家，买家称商品已丢弃不退回，商家298元货款如何追回、能否申诉或要求赔付",
+      "reason": "需对照运费/理赔承担规则，并检索仅退款后货物归属与货款追回的具体处理口径。",
+      "adjusted": false
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 2,
+      "citations": [
+        "Doc:TK-20261112-202#summary"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9819023609161377,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 8675,
+      "budget": 16384,
+      "saved_by_masking": 4258,
+      "masked_tool_obs": 4,
+      "layer_breakdown": {
+        "hot": 371,
+        "warm": 430,
+        "cold": 1578,
+        "history": 6296
+      },
+      "layer_quota_actual": {
+        "hot": 1638,
+        "warm": 4016,
+        "cold": 9373,
+        "history": 16444
+      },
+      "truncated_items": []
+    },
+    "duration_ms": 85884.6,
+    "error": ""
+  }
+}

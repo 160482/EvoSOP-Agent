@@ -1,0 +1,78 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:31:40.195925+00:00",
+  "finished_at": "2026-12-18T03:31:54.188379+00:00",
+  "result": {
+    "qid": "RC-11",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261115_logistics_lost",
+        "sop_logistics_lost_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9947910308837891,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 971,
+      "context_budget": 971,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 452,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复正确引用 2026-11-15 公告，按新规则说明包裹停滞 10 天即可申请、20 天不再受理，正确排除已废止的 15 天旧条款；关键数值与处理路径完整，且引用来源均可溯源。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**：可以申请。包裹物流状态停滞 12 天且无任何轨迹更新，已满足 2026-11-15 生效的新理赔申请时效（停滞满 10 天即可申请），且尚未达到“停滞满 20 天不再受理”的上限。\n\n**依据**：\n- `notice_20261115_logistics_lost#body`：自 2026-11-15 起，包裹丢失理赔申请时效调整为“物流状态停滞满 10 天即可申请，停滞满 20 天不再受理”，原第 3.4 条“满 15 天”旧条款停止适用。\n- `sop_logistics_lost_v1#2.1`：物流状态停滞且无任何轨迹更新，属于包裹丢失认定标准之一。\n- `TK-20261116-104#summary`：同类案例中，商家按旧规则 15 天判断被驳回，后依据新公告按满 10 天口径重新受理。\n\n**建议操作**：\n1. 尽快提交丢失理赔申请，附物流轨迹截图/停滞证明，说明已停滞 12 天且无更新。\n2. 若系统仍按旧“满 15 天”口径驳回，引用 2026-11-15 公告要求按新规则重新受理。\n3. 注意在停滞满 20 天前完成申请，避免超过不再受理的上限。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 971,
+      "budget": 971,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 25733.1,
+    "error": ""
+  }
+}

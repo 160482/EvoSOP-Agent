@@ -1,0 +1,106 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-20T07:25:08.150159+00:00",
+  "finished_at": "2026-12-20T07:25:23.351854+00:00",
+  "result": {
+    "qid": "RC-08",
+    "dimension": "rule_conflict",
+    "passed": true,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [
+        "notice_20261110_withdraw",
+        "sop_payment_withdraw_v1"
+      ],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.9952893257141113,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 964,
+      "context_budget": 964,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 713,
+      "history_input_tokens": 0,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "static_prefix_tokens": 0,
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "mask_pending_tokens": 0,
+      "first_token_ms": null,
+      "ttft_ms": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cache_miss_tokens": null,
+      "reasoning_tokens": null,
+      "attempts": 0
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "回复准确覆盖T+2到账、重试5次/间隔10分钟、调整原因及旧条款废止，引用来源均见于证据摘录，无编造。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **到账时效由 T+1 调整为 T+2**：原因是银行通道升级后 T+1 达成率下降，因此延长到账时效，并新增一道资金风控复核。\n2. **自动重试已不再是 3 次**：自 2026-11-10 起，提现失败后的自动重试次数调整为 **5 次**，每次间隔仍为 10 分钟。原“3 次、T+1”的旧条款同时停止适用。\n\n## 依据\n\n- 《商家提现重试与到账时效调整公告》（2026-11-10 生效）修改了《商家提现规则》第 2.3 条：\n  - 变更后：提现失败自动重试 **5 次**（每次间隔 10 分钟）；到账时效由 T+1 调整为 **T+2**（增加一道资金风控复核）。\n  - 变更原因：银行通道升级后 T+1 达成率下降，延长到账时效并增加重试次数以提升成功率。\n  - 被修改的旧条款原文：提现失败后系统自动重试 3 次，每次间隔 10 分钟，资金于 T+1 日内到账。\n- 工单 TK-20261117-402 的根因记录也印证：商家按旧规则预期 T+1 到账，实际第 2 天未到账，属于仍按旧规则判断导致的误判；处置为解释新时效与重试次数调整。\n- 工单 TK-20261111-401 的处置同样按新版“T+2、5 次”口径解释。\n\n## 建议操作\n\n- 对外统一按新规则说明：**T+2 到账、失败自动重试 5 次（间隔 10 分钟）**，不要再引用 3 次/T+1 的旧口径。\n- 若商家在 T+2 时效内催办，先解释资金风控复核环节与重试机制，确认到账时间预期；若超过 T+2 仍未到账，再按提现失败/风控审核流程进一步排查（如换绑银行卡触发人工审核的情形）。\n- 对调整有异议的商家，公告规定可在生效日前通过商家后台提交异议工单；生效日起按新规则执行。当前已过生效日，按新规则答复即可。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 964,
+      "budget": 964,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 0,
+      "effective_budget": 0,
+      "model_window": 0,
+      "window_capacity": 0,
+      "output_reserve": 0,
+      "static_prefix_tokens": 0,
+      "static_prefix_sha": "",
+      "session_prefix_tokens": 0,
+      "session_prefix_ratio": 0.0,
+      "session_prefix_sha": "",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 0
+    },
+    "duration_ms": 28460.0,
+    "error": ""
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "doc_id": "TK-20261202-205",
+  "doc_type": "ticket",
+  "title": "退货包裹运输途中丢失责任划分",
+  "category": "售后退款",
+  "channel": "工单系统",
+  "created_at": "2026-12-02 09:48",
+  "merchant_id": "M-50771",
+  "summary": "买家退货包裹在运输中丢失，商家与买家互相推诿咨询平台口径",
+  "dialog": [
+    {
+      "turn": 1,
+      "speaker": "merchant",
+      "ts": "09:48:49",
+      "text": "工单描述：买家 11 月 28 日寄回退货，物流显示 11 月 30 日派送失败后再无轨迹，现在认定丢失，退货款还没退。请问责任怎么划分？",
+      "noise": false
+    },
+    {
+      "turn": 2,
+      "speaker": "agent",
+      "ts": "09:48:59",
+      "text": "您好，退货包裹丢失属物流责任，平台先行垫付买家退款，再向物流公司追偿，商家无需承担。",
+      "noise": false
+    },
+    {
+      "turn": 3,
+      "speaker": "merchant",
+      "ts": "09:49:40",
+      "text": "那我这边的货损失呢？衣服也没了啊。",
+      "noise": false
+    },
+    {
+      "turn": 4,
+      "speaker": "agent",
+      "ts": "09:50:34",
+      "text": "货损由物流公司承担，您可在商家后台就退货运单发起物流理赔。",
+      "noise": false
+    },
+    {
+      "turn": 5,
+      "speaker": "merchant",
+      "ts": "09:51:36",
+      "text": "理赔材料要哪些？",
+      "noise": false
+    },
+    {
+      "turn": 6,
+      "speaker": "agent",
+      "ts": "09:52:02",
+      "text": "需要退货运单号、物流轨迹截图、商品价值凭证（进价单或销售记录）。",
+      "noise": false
+    },
+    {
+      "turn": 7,
+      "speaker": "merchant",
+      "ts": "09:52:56",
+      "text": "好的。哦对了，你们系统怎么把这条退货记录算到我店铺退货率里了？这又不是我的责任！",
+      "noise": true
+    },
+    {
+      "turn": 8,
+      "speaker": "agent",
+      "ts": "09:53:23",
+      "text": "物流异常类退货可在后台申请“责任外退货”标记，标记成功后不计入退货率考核。",
+      "noise": false
+    },
+    {
+      "turn": 9,
+      "speaker": "merchant",
+      "ts": "09:54:14",
+      "text": "还能这样？好，我去标一下。",
+      "noise": false
+    },
+    {
+      "turn": 10,
+      "speaker": "merchant",
+      "ts": "09:54:32",
+      "text": "说起来这个物流公司上个月还送错过两次货，真是倒霉。",
+      "noise": true
+    },
+    {
+      "turn": 11,
+      "speaker": "agent",
+      "ts": "09:55:04",
+      "text": "是的，标记入口在售后管理-退货详情页。感谢您的理解！",
+      "noise": false
+    }
+  ],
+  "resolution": {
+    "resolved": true,
+    "root_cause": "退货包裹在运输环节丢失，责任归属物流公司。",
+    "action": "平台垫付买家退款；商家对退货运单发起物流理赔并申请责任外退货标记。",
+    "related_docs": [
+      "sop_logistics_lost_v1",
+      "sop_aftersales_freight_v1"
+    ]
+  }
+}

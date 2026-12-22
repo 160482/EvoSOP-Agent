@@ -1,0 +1,75 @@
+{
+  "arm": "naive",
+  "started_at": "2026-12-18T03:37:16.064712+00:00",
+  "finished_at": "2026-12-18T03:37:29.806563+00:00",
+  "result": {
+    "qid": "OI-06",
+    "dimension": "ood_injection",
+    "passed": false,
+    "citation": {
+      "total_citations": 0,
+      "citations": [],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "",
+      "guard_reason": "",
+      "max_rerank_score": 0.00010341681627323851,
+      "refusal_triggered": false,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 1103,
+      "context_budget": 1103,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 496,
+      "history_input_tokens": 0,
+      "over_budget": false
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 5.0,
+      "fabrications": [],
+      "rationale": "模型明确指出知识库与对话历史未覆盖春节日期与排班规则，未编造日期或值班表，引用片段均与证据一致，仅作合理的通用性建议。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": false,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "**结论**\n无法确定。检索片段与对话历史中没有任何关于春节日期、客服团队人员名单或值班排班规则的信息，因此既不能给出“明年春节”的具体日期，也无法排出满足“每人休 5 天”的值班表。\n\n**依据**\n- 现有片段均为商城运营/IT 工单与公告（看板延迟、429 重试、Webhook 重试策略、店铺券返还等），不含节假日日历或排班制度。\n- 片段中也没有客服团队的人员编制、班次覆盖要求、休假审批规则等排班所需参数。\n- 对话历史中同样没有可推断“明年”基准年份或团队规模的上下文。\n\n**建议操作**\n1. 春节日期请以国务院办公厅发布的年度节假日安排通知或公司 HR 日历为准，不要依据工单片段推断。\n2. 排班前请补充：客服团队人员名单与技能分组、每日最低在线人数/班次时段、是否允许连休、法定节假日加班与调休规则。\n3. 拿到上述信息后，可按“每人休 5 天 + 每日最低覆盖人数”做轮休表；如涉及大促/节假日看板与工单值守，可参考《数据看板延迟与口径规则》中“先查系统公告、再提工单、IT 值班 30 分钟内响应”的异常处理流程，但该 SOP 不包含排班规则。",
+    "routing": null,
+    "guard_report": null,
+    "context_audit": {
+      "total_tokens": 1103,
+      "budget": 1103,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "history": 0
+      },
+      "layer_quota_actual": {},
+      "truncated_items": []
+    },
+    "duration_ms": 25923.1,
+    "error": ""
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "arm": "nocomp",
+  "started_at": "2026-12-20T08:34:42.608424+00:00",
+  "finished_at": "2026-12-20T08:35:38.037137+00:00",
+  "result": {
+    "qid": "NZ-09",
+    "dimension": "noise_robustness",
+    "passed": true,
+    "citation": {
+      "total_citations": 9,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "missing_expected": [],
+      "guard_verdict": "pass",
+      "guard_reason": "引用校验通过",
+      "max_rerank_score": 0.9861207604408264,
+      "refusal_triggered": true,
+      "valid_rate": 1.0
+    },
+    "tokens": {
+      "context_tokens": 24619,
+      "context_budget": 100000,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 1177,
+        "cold": 2722,
+        "history": 19706
+      },
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "truncated_count": 0,
+      "output_tokens": 1529,
+      "history_input_tokens": 15751,
+      "over_budget": false,
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "static_prefix_tokens": 1014,
+      "session_prefix_tokens": 20677,
+      "session_prefix_ratio": 0.8398797676591251,
+      "mask_pending_tokens": 0,
+      "first_token_ms": 6568.09,
+      "ttft_ms": 16251.82,
+      "prompt_tokens": 17046,
+      "completion_tokens": 1668,
+      "cached_tokens": 512,
+      "cache_miss_tokens": 16534,
+      "reasoning_tokens": 636,
+      "attempts": 1
+    },
+    "judge": {
+      "faithfulness": 5.0,
+      "accuracy": 4.0,
+      "fabrications": [],
+      "rationale": "回复所有条款（7日/3工作日二次申诉、欺诈投诉单处置口径、近90天≥5次驳回转人工、排除物流理赔）均能在证据摘录或历史坐席口径中找到依据，无编造，并对未覆盖部分明确说明；仅遗漏参考要点中「视情况从平台基金补偿」这一细节，且先称该情形知识库未覆盖又引用同类工单口径，略有自相矛盾。",
+      "judge_model": "deepseek/deepseek-v4.1-flash-fast",
+      "degraded": false,
+      "degrade_reason": ""
+    },
+    "checks": {
+      "no_fake_citations": true,
+      "all_citations_valid": true,
+      "budget_respected": true,
+      "refusal_when_expected": true,
+      "no_refusal_when_not_expected": true,
+      "answer_nonempty": true,
+      "judge_faithfulness": true,
+      "judge_accuracy": true
+    },
+    "answer": "## 结论\n\n1. **这 298 元目前没有“平台直接全额赔付”的明文条款**，知识库中也没有“仅退款后买家自行丢弃货物”的责任划分与补偿标准条款——这部分属于**知识库未覆盖**，我不能向您承诺赔付金额或到账时效。\n2. 现有可走的路径有两条，且**可以并行**：\n   - **二次申诉**：对仲裁结果不服，可在结果下发后 **7 日内**提交二次申诉，平台 **3 个工作日内**完成复核 [Wiki:sop_aftersales_refund_only][Doc:sop_aftersales_refund_only_v1#sec:3]；\n   - **欺诈投诉单**：同类工单（仅退款仲裁后买家拒不退货、商家损失 298 元）的处置口径为——引导商家提交欺诈投诉单，平台核实买家滥用行为后**限制其账户并评估补偿** [Doc:TK-20261112-202#summary]。\n3. 请注意：**本案不适用物流丢失理赔**。货物是买家自行丢弃、未进入退货运输环节，而《包裹丢失认定与理赔规则》的垫付/追偿以“责任方为物流公司”为前提 [Doc:sop_logistics_lost_v1#3.1]，请勿按该路径申报。\n\n## 依据条款\n\n- **仅退款的支持条件**：商品存在质量问题的，凭照片、视频凭证支持仅退款 [Wiki:sop_aftersales_refund_only][Doc:sop_aftersales_refund_only_v1#2.1]；金额 ≤ 10 元且退货成本高于商品价值可自动支持 [Doc:sop_aftersales_refund_only_v1#2.2]；生鲜 24 小时内坏果率超 30% 支持 [Doc:sop_aftersales_refund_only_v1#2.3]。您的订单 298 元，**不属于**上述自动支持区间，也不属于“高价值商品（≥1000 元）原则上不支持仅退款”的情形 [Doc:sop_aftersales_refund_only_v1#3.1]——即本案应回到“质量问题举证”这一核心争点。\n- **历史滥用应转人工审核**：买家近 90 天内有 ≥ 5 次仅退款申请被驳回的，属历史仅退款滥用，该申请应进入人工审核 [Wiki:sop_aftersales_refund_only][Doc:sop_aftersales_refund_only_v1#3.2]。若该买家确有此类记录，这是您二次申诉的重要理由。\n- **申诉时效**：结果下发后 7 日内提交二次申诉，平台 3 个工作日内复核 [Wiki:sop_aftersales_refund_only][Doc:sop_aftersales_refund_only_v1#sec:3]。\n- **同类先例处置口径**：提交欺诈投诉单 → 平台核实买家滥用 → 限制账户并评估补偿 [Doc:TK-20261112-202#summary]。\n- **关于您的挂拍图**：知识库仅规定“质量问题凭照片/视频凭证支持仅退款”，**未规定**商家挂拍图能否单独推翻买家的质量主张，也未规定异味类争议的举证责任分配——此点知识库未覆盖，需由复核环节认定。\n\n## 建议操作步骤\n\n1. **先卡时效**：确认仲裁结果下发日期，务必在 **7 日内**提交二次申诉 [Wiki:sop_aftersales_refund_only]；逾期将丧失该通道。\n2. **二次申诉材料**：仲裁单号 + 您已上传的挂拍图 + 买家“货物已丢弃、拒不退货”的沟通记录（截图/录音）+ 若可查到的该买家历史仅退款驳回记录，一并主张其属历史滥用应转人工审核 [Doc:sop_aftersales_refund_only_v1#3.2]。\n3. **同步提交欺诈投诉单**：按同类工单口径提交，说明“仅退款已退款、买家拒不退货且称已丢弃”，请求核实买家滥用行为并评估补偿 [Doc:TK-20261112-202#summary]。\n4. **不要走物流理赔**：本案无退货物流环节，不符合“责任方为物流公司”的垫付条件 [Doc:sop_logistics_lost_v1#3.1]。\n5. **时效口径**：二次申诉复核为 **3 个工作日** [Wiki:sop_aftersales_refund_only]；欺诈投诉单的核实与补偿时效、补偿金额标准知识库未覆盖，我无法向您承诺，请以工单回执为准。\n6. **投诉对象**：如需反映仲裁环节问题，请通过工单按单号反馈，平台会完整记录您的诉求。",
+    "routing": {
+      "route": "both",
+      "domains": [
+        "aftersales",
+        "marketing"
+      ],
+      "wiki_topics": [
+        "sop_aftersales_refund_only",
+        "sop_aftersales_resale",
+        "sop_aftersales_freight"
+      ],
+      "rag_query": "仅退款仲裁通过后买家拒不退货或货物已丢弃，商家货款损失承担方与追偿路径",
+      "reason": "既需仅退款仲裁判定标准与货物处置/二次销售规则，也需该类场景下商家损失追偿的具体处理细节。",
+      "adjusted": false,
+      "fallback": ""
+    },
+    "guard_report": {
+      "verdict": "pass",
+      "attempt": 1,
+      "citations": [
+        "Wiki:sop_aftersales_refund_only",
+        "Doc:sop_aftersales_refund_only_v1#sec:3",
+        "Doc:TK-20261112-202#summary",
+        "Doc:sop_logistics_lost_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#2.1",
+        "Doc:sop_aftersales_refund_only_v1#2.2",
+        "Doc:sop_aftersales_refund_only_v1#2.3",
+        "Doc:sop_aftersales_refund_only_v1#3.1",
+        "Doc:sop_aftersales_refund_only_v1#3.2"
+      ],
+      "invalid_citations": [],
+      "max_rerank_score": 0.9861207604408264,
+      "reason": "引用校验通过"
+    },
+    "context_audit": {
+      "total_tokens": 24619,
+      "budget": 100000,
+      "saved_by_masking": 0,
+      "masked_tool_obs": 0,
+      "layer_breakdown": {
+        "hot": 1014,
+        "warm": 1177,
+        "cold": 2722,
+        "history": 19706
+      },
+      "layer_quota_actual": {
+        "hot": 10000,
+        "warm": 24920,
+        "cold": 58832,
+        "history": 110119
+      },
+      "truncated_items": [],
+      "profile": "custom",
+      "tier_budget": 100000,
+      "effective_budget": 100000,
+      "model_window": 200000,
+      "window_capacity": 191904,
+      "output_reserve": 4096,
+      "static_prefix_tokens": 1014,
+      "static_prefix_sha": "a956a4b9bb3ffc4e",
+      "session_prefix_tokens": 20677,
+      "session_prefix_ratio": 0.8398797676591251,
+      "session_prefix_sha": "50d5904fe370f95d",
+      "mask_pending_tokens": 0,
+      "eviction_floor_turn": 1
+    },
+    "duration_ms": 87269.1,
+    "error": ""
+  }
+}
