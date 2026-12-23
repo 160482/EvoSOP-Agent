@@ -222,7 +222,7 @@ section{margin-bottom:52px}
         <tr><td>引用角标格式</td><td>契约写作 <code>[Doc:doc_id#chunk_id]</code></td><td><span class="mark">以当前代码为准</span>：<code>chunk_id</code> 本身就含 <code>#</code> 与第二个冒号（形如 <code>sop_xxx#sec:3</code>）。守卫只校验 <code>[Doc:整个chunk_id]</code> 是否在当次上下文集合中（<code>app/agent/guard.py</code> <code>CITATION_RE</code>）；前端 <code>SourceModal</code> 曾因 <code>split(':',2)[1]</code> 截断穿帮，已修复为仅剥 <code>Wiki:/Doc:</code> 前缀。</td></tr>
         <tr><td>SSE 事件序列</td><td><code>routing → tool_call* → context_audit → token* → guard? → answer? → done</code></td><td>与代码一致，另有两点文档常省略：①守卫 <code>refuse</code> 时先推 <code>guard</code> 再推一条由守卫直接产出的 <code>answer</code>（安全拒答模板）；②链路异常兜底为 <code>error</code> → <code>done</code> 两帧后关流，连接不悬挂（<code>app/api/chat.py</code>）。</td></tr>
         <tr><td>域预选数量</td><td>统一表述为 Top-2</td><td><span class="mark">以当前代码为准</span>：在线 Router 只加载 ≤2 个域子索引（<code>DOMAIN_TOP_K=2</code>）；反馈闭环离线放宽到 Top-3（<code>FEEDBACK_DOMAIN_TOP_K=3</code>，<code>app/feedback/worker.py</code>）。</td></tr>
-        <tr><td>观测掩码轮距</td><td>统一表述为「>2 轮折叠」</td><td><span class="mark">以当前代码为准</span>：<code>16k/32k</code> 档 <code>mask_turn_distance=2</code>；<code>64k/128k</code> 档为 <code>1</code>（「入层即折叠」，64k 噪音准确率低于 16k 达 13.4pp 的归因修复）。</td></tr>
+        <tr><td>观测掩码轮距</td><td>统一表述为「>2 轮折叠」</td><td><span class="mark">以当前代码为准</span>：<code>16k/32k</code> 档 <code>mask_turn_distance=2</code>；<code>64k/128k</code> 档为 <code>1</code>（「入层即折叠」，归因修复后最终批次 64k 噪音准确率 73.3%，已不低于 16k 的 66.7%）。</td></tr>
         <tr><td>64k/128k 档启动前提</td><td>可直接切档</td><td><span class="mark">以当前代码为准</span>：启动校验要求「档位预算 ≤ 窗口 − 输出预留 − 安全余量」（默认窗口 65,536 时容量仅 60,130）。扩容档必须同步调大 <code>LLM_CONTEXT_WINDOW</code>，否则 <code>Settings</code> 校验直接抛错、快速失败。</td></tr>
       </tbody>
     </table></div>
@@ -537,7 +537,7 @@ active_sources:               # 构成当前正文的全部来源文档
     </div></details>
 
     <details class="fold"><summary>Q7 · 为什么高档位（64k/128k）反而「入层即折叠」（mask_turn_distance=1）？</summary><div class="foldbody">
-      <p>归因：64k 历史配额大，若保留原始工具观测，长观测会稀释注意力——<strong>实测 64k 长对话噪音准确率低于 16k 达 13.4pp 且方向两次运行一致</strong>。修复：高档位把掩码轮距收紧到 1（上一轮及更早的观测立即折叠），大窗口用于容纳更多对话轮与冷层证据，而非堆积观测原文；<code>cap_tool_obs</code> 同步档位联动（64k 档单条观测上限 7,052 tokens）。复验后 64k 标注「入层即折叠」档，评测口径同步声明。</p>
+      <p>归因：64k 历史配额大，若保留原始工具观测，长观测会稀释注意力——<strong>修复前的两轮运行实测 64k 长对话噪音准确率低于 16k 达 13.4pp 且方向一致</strong>。修复：高档位把掩码轮距收紧到 1（上一轮及更早的观测立即折叠），大窗口用于容纳更多对话轮与冷层证据，而非堆积观测原文；<code>cap_tool_obs</code> 同步档位联动（64k 档单条观测上限 7,052 tokens）。复验后 64k 标注「入层即折叠」档，最终批次 64k 噪音准确率 73.3%，已不低于 16k 的 66.7%。</p>
     </div></details>
 
     <details class="fold"><summary>Q8 · 为什么引用低置信阈值只看 Rerank 分数？守卫为什么零 LLM？</summary><div class="foldbody">
@@ -574,7 +574,7 @@ active_sources:               # 构成当前正文的全部来源文档
         <tr><td>nocomp（无上下文压缩）</td><td>84.0%</td><td>88.0%</td><td>53.3%</td><td>100.0%</td><td>0%</td><td>24,927</td></tr>
         <tr class="hl"><td><b>full@16k（v1.1 基线档）</b></td><td>92.0%</td><td>92.0%</td><td>66.7%</td><td>100.0%</td><td>0%</td><td>14,407</td></tr>
         <tr><td>full@32k</td><td>88.0%</td><td>96.0%</td><td>73.3%</td><td>100.0%</td><td>0%</td><td>14,838</td></tr>
-        <tr><td>full@64k（入层即折叠）</td><td>80.0%</td><td>92.0%</td><td>53.3%</td><td>100.0%</td><td>0%</td><td>14,963</td></tr>
+        <tr><td>full@64k（入层即折叠）</td><td>80.0%</td><td>92.0%</td><td>73.3%</td><td>100.0%</td><td>0%</td><td>15,252</td></tr>
       </tbody>
     </table></div>
     <div class="card soft">

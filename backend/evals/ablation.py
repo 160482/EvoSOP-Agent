@@ -569,7 +569,8 @@ def render_markdown_report(report: dict[str, Any]) -> str:
             if dim:
                 cells.append(_fmt(m[dim].get(key), pct))
             else:
-                cells.append(_fmt(report.get(key), pct))
+                # 逐臂取跨维度合并值（顶层 report[key] 是目标臂的同源字段，仅供验收对照）
+                cells.append(_fmt(m.get(key), pct))
         lines.append(f"| {label} | " + " | ".join(cells) + " |")
     lines.append("")
 
@@ -611,8 +612,10 @@ def render_markdown_report(report: dict[str, Any]) -> str:
     # 4) Bad Cases
     lines.append("## 4. Bad Case 清单（完整版未通过样本）")
     lines.append("")
+    # 完整版 = v1.0 七项的评估目标臂（full@16k 优先；旧报告无该字段时回落裸 full）
+    target_arm = report["meta"].get("eval_target_arm", "full")
     failed_rows = [
-        r for r in report["records"].get("full", [])
+        r for r in report["records"].get(target_arm, [])
         if not r["result"]["passed"]
     ]
     if not failed_rows:
@@ -638,8 +641,8 @@ def render_markdown_report(report: dict[str, Any]) -> str:
     for arm in meta["arms"]:
         m = report["arms"][arm]
         degraded = sum(len(m[d.value].get("degraded_qids", [])) for d in dims)
-    lines.append(f"| {_arm_title(arm)} | {m['total']} | {degraded} | "
-                 f"{sum(m[d.value].get('total_tokens', 0) for d in dims):,} |")
+        lines.append(f"| {_arm_title(arm)} | {m['total']} | {degraded} | "
+                     f"{sum(m[d.value].get('total_tokens', 0) for d in dims):,} |")
     lines.append("")
 
     # v1.1 验收对照

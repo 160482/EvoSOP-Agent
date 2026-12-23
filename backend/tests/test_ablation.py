@@ -223,6 +223,45 @@ class TestMarkdownReport:
         assert "full-RC-22" in md  # 未通过样本进入清单
         assert "judge_accuracy" in md
 
+    def test_cross_metric_rows_render_per_arm(self):
+        """回归：伪造引用率与裁判均值逐臂取值，而非全部读顶层（目标臂）同源字段。"""
+        from evals.ablation import build_report, render_markdown_report
+
+        records = {
+            "naive": _canned_records("naive", conflict_passed=20, fake_in_naive=True),
+            "nocomp": _canned_records("nocomp", conflict_passed=22),
+            "full": _canned_records("full", conflict_passed=23),
+        }
+        report = build_report(records, dataset_version="v1.0", total_cases=80,
+                              arms=["naive", "nocomp", "full"], concurrency=4)
+        md = render_markdown_report(report)
+        fake_row = next(line for line in md.splitlines() if line.startswith("| 伪造引用率"))
+        fake_cells = [c.strip() for c in fake_row.split("|")[2:-1]]
+        assert fake_cells[0] != "0.0%" and fake_cells[1] == "0.0%" and fake_cells[2] == "0.0%"
+        judge_row = next(line for line in md.splitlines() if line.startswith("| 裁判平均准确率"))
+        judge_cells = [c.strip() for c in judge_row.split("|")[2:-1]]
+        assert len(set(judge_cells)) == len(judge_cells)  # 逐臂递增，互不相同
+
+    def test_coverage_section_lists_every_arm(self):
+        """回归：运行覆盖必须逐臂输出，不得只渲染最后一个臂。"""
+        from evals.ablation import render_markdown_report
+
+        md = render_markdown_report(_build())
+        coverage = md.split("## 5. 运行覆盖", 1)[1].split("## ", 1)[0]
+        for arm in ("纯 Naive RAG 基线", "无压缩 EvoSOP", "完整版 EvoSOP"):
+            assert f"| {arm} |" in coverage
+
+    def test_bad_cases_read_eval_target_arm(self):
+        """回归：Bad Case 清单取 eval_target_arm（full@16k）的失败样本，而非裸 full 臂。"""
+        from evals.ablation import render_markdown_report
+
+        report = _v11_report({"full@16k": [_v11_res("RC-T9", "rule_conflict", passed=False)]})
+        report["records"]["full"].append(
+            _record("full", _v11_res("RC-F9", "rule_conflict", arm="full", passed=False)))
+        md = render_markdown_report(report)
+        assert "RC-T9" in md
+        assert "RC-F9" not in md
+
 
 # ---------------------------------------------------------------------------
 # 检查点续跑 / 端到端离线冒烟
